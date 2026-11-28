@@ -51,7 +51,9 @@ c = c.convert('RGB'); d = ImageDraw.Draw(c)
 def panel(sp):
     # скрин аналитики: src приводится к 1080x1920, потом crop, масштаб до w
     global c, d
-    im = Image.open(P(sp['src'])).convert('RGB').resize((W, H), Image.LANCZOS).crop(tuple(sp['crop']))
+    im = Image.open(P(sp['src'])).convert('RGB')
+    if not sp.get('src_raw'): im = im.resize((W, H), Image.LANCZOS)
+    im = im.crop(tuple(sp['crop']))
     k = sp['w'] / im.width; im = im.resize((sp['w'], round(im.height * k)), Image.LANCZOS)
     im = im.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
     x, y = sp['x'], sp['y']; r = 26
