@@ -31,6 +31,10 @@ def card(spec):
 for cs in cfg.get('cards_behind', []): card(cs)
 
 p = Image.open(P(cfg['person'])).convert('RGBA')
+if cfg.get('erase'):   # старые плашки/графики в исходнике позы (строки исходника)
+    a_ = p.getchannel('A'); dd_ = ImageDraw.Draw(a_)
+    for y0_, y1_ in cfg['erase']: dd_.rectangle((0, y0_, p.width, y1_), fill=0)
+    p.putalpha(a_)
 Hp = cfg['hp']; p = p.resize((round(p.width * Hp / p.height), Hp), Image.LANCZOS)
 if cfg.get('mirror_person'): p = p.transpose(Image.FLIP_LEFT_RIGHT)
 arr = np.array(p).astype(np.float32); arr[..., 0] *= 1.05; arr[..., 2] *= 0.90
@@ -87,6 +91,30 @@ def arrow(pts, col=(255, 226, 26)):
 
 if 'panel' in cfg: panel(cfg['panel'])
 
+def rmask(size, r):
+    m = Image.new('L', size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, size[0] - 1, size[1] - 1), r, fill=255); return m
+def icon(kind, box):
+    global c, d
+    x0, y0, x1, y1 = box; S = x1 - x0; R = int(S * 0.2)
+    m = Image.new('L', c.size, 0); ImageDraw.Draw(m).rounded_rectangle((x0, y0 + 12, x1, y1 + 12), R, fill=160)
+    c.paste((0, 0, 0), (0, 0), m.filter(ImageFilter.GaussianBlur(18)))
+    if kind == 'fv':
+        lg = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'обложки_2026-11-27', 'исходники', 'logo_FV.jpg')).convert('RGB')
+        lg = lg.crop((60, 60, 1220, 1220)).resize((S, S), Image.LANCZOS)
+        c.paste(lg, (x0, y0), rmask((S, S), R)); d = ImageDraw.Draw(c)
+        d.rounded_rectangle(box, R, outline=(214, 172, 92), width=5)
+    elif kind == 'youtube':
+        g = Image.new('RGB', (S, S)); gd = ImageDraw.Draw(g)
+        for i in range(S):
+            t = i / (S - 1); gd.line((0, i, S, i), fill=(int(255 - 35 * t), int(22 - 18 * t), int(22 - 18 * t)))
+        c.paste(g, (x0, y0), rmask((S, S), R)); d = ImageDraw.Draw(c)
+        d.rounded_rectangle(box, R, outline=(255, 120, 110), width=4)
+        cx, cy = x0 + S / 2 + S * 0.03, y0 + S / 2; k = S / 320
+        tm = Image.new('L', (W * 2, H * 2), 0)
+        ImageDraw.Draw(tm).polygon([((cx - 52 * k) * 2, (cy - 68 * k) * 2), ((cx - 52 * k) * 2, (cy + 68 * k) * 2), ((cx + 70 * k) * 2, cy * 2)], fill=255)
+        c.paste(WHITE, (0, 0), tm.filter(ImageFilter.GaussianBlur(5)).resize(c.size, Image.LANCZOS)); d = ImageDraw.Draw(c)
+for ic in cfg.get('icons', []): icon(ic['kind'], tuple(ic['box']))
+
 def fit(text, maxw, start):
     for s in range(start, 30, -2):
         if d.textlength(text, font=ImageFont.truetype(FONT, s)) <= maxw: return s
@@ -97,7 +125,8 @@ for parts, mx in cfg['lines']:
     full = ''.join(t for t, _ in parts)
     lines.append(([(t, COL[k]) for t, k in parts], fit(full, 930, mx)))
 y0 = cfg['plate_y']; y = y0 + 20
-hgt = sum(s * 1.12 for _, s in lines) + 30
+hgt = max(sum(s * 1.12 for _, s in lines) + 30, cfg.get('plate_min_h', 0) - 14)
+y = y0 + 20 + (hgt - (sum(s * 1.12 for _, s in lines) + 30)) / 2
 plate(c, (35, y0, 1045, int(y0 + hgt + 14)))
 d = ImageDraw.Draw(c)
 for parts, s in lines:
