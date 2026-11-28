@@ -32,6 +32,11 @@ for f in sorted(glob.glob(f'{R}/.claude/skills/**/*', recursive=True)):
         pairs.append(('Скиллы', f, f'{A}/инструкции/skills/{rel}', rel.split('/')[0]))
 for f in sorted(glob.glob(f'{R}/scripts/*.py')):
     pairs.append(('Скрипты', f, f'{A}/скрипты/{os.path.basename(f)}', ''))
+FIN = sorted(glob.glob(f'{R}/обложки_2026-11-28/рилсы_drive/*.jpg') + glob.glob(f'{R}/обложки_2026-11-28/рилсы_drive/*.json')
+             + glob.glob(f'{R}/обложки_2026-11-28/рилсы_drive/*.md') + glob.glob(f'{R}/обложки_2026-11-28/обложка_*.jpg')
+             + glob.glob(f'{R}/обложки_2026-11-27/обложка_*.jpg') + [f'{R}/обложки_2026-11-28/слои/фон_студия_gpt.png'])
+for f in FIN:
+    pairs.append(('Готовые обложки', f, f'{A}/обложки/{os.path.relpath(f, R).replace("/", "__")}', ''))
 for k, (orig, note) in UPL.items():
     pairs.append(('Исходники из чата', f'{U}/{k}', f'{A}/исходники_из_чата/{k.split("-")[0]}__{orig}', note))
 missing = sorted(f for f in set(os.listdir(U)) - set(UPL) if not f.startswith('.'))
