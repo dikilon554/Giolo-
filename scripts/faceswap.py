@@ -28,8 +28,17 @@ def restore(img, strength):
     mb = cv2.warpAffine(mask, Ai, (w, h))[..., None] * strength
     return (img * (1 - mb) + back * mb).astype(np.uint8)
 
-src = cv2.imread(sys.argv[1]); tgt = cv2.imread(sys.argv[2])
+# источник: одно фото или несколько через запятую (эмбеддинг усредняется)
+srcs = [biggest(cv2.imread(f)) for f in sys.argv[1].split(',')]
+sf = srcs[0]
+if len(srcs) > 1:
+    e = np.mean([f.normed_embedding for f in srcs], axis=0); e /= np.linalg.norm(e)
+    sf.embedding = e * np.linalg.norm(srcs[0].embedding)
+tgt = cv2.imread(sys.argv[2])
 strength = float(sys.argv[4]) if len(sys.argv) > 4 else 0.8
-out = sw.get(tgt, biggest(tgt), biggest(src), paste_back=True)
+passes = int(sys.argv[5]) if len(sys.argv) > 5 else 1
+out = tgt
+for _ in range(passes):
+    out = sw.get(out, biggest(out), sf, paste_back=True)
 out = restore(out, strength)
 cv2.imwrite(sys.argv[3], out)
