@@ -14,6 +14,8 @@ from PIL import Image, ImageDraw, ImageFont
 SRC, WORDS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PREVIEW = None; RANGE = None
+CUT = "--cut13" in sys.argv          # первые 13.3 с: улица «живой комикс» (без марионетки) + Земля до конца фразы
+END13 = 13.32
 if "--preview" in sys.argv:
     i = sys.argv.index("--preview"); PREVIEW = [float(x) for x in sys.argv[i + 1].split(",")]; PDIR = sys.argv[i + 2]; os.makedirs(PDIR, exist_ok=True)
 if "--range" in sys.argv:
@@ -368,9 +370,9 @@ def sphere(th):
     return (A1 * (1 - w) + A2 * w) * Shd[..., None]
 
 
-T2a, T2b = X12[0], X23[1]
+T2a, T2b = X12[0], (END13 if CUT else X23[1])
 ts2 = np.arange(int(T2a * FPS), int(T2b * FPS) + 2) / FPS
-v2 = np.array([2.5 if t < 9.29 else 2.5 + 3.5 * smooth((t - 9.29) / 1.3) for t in ts2])   # «вращается» → «со скоростью»
+v2 = np.array([2.5 if t < 9.29 else 2.5 + (2.0 if CUT else 3.5) * smooth((t - 9.29) / 1.3) for t in ts2])   # «вращается» → «со скоростью»
 th2 = np.cumsum(v2) / FPS; th2 -= th2[-1] / 2
 sv = np.array([10 if t < 9.29 else 10 + 150 * smooth((t - 9.6) / 1.4) for t in ts2]); drift2 = np.cumsum(sv) / FPS
 NS = 220; ssx, ssy = rng.uniform(0, OW, NS), rng.uniform(0, OH, NS); ssr = rng.uniform(0.8, 1.9, NS)
@@ -560,7 +562,41 @@ def mix(fa, fb, t, rng_):
     a = (t - rng_[0]) / (rng_[1] - rng_[0]); return fa(t) * (1 - a) + fb(t) * a
 
 
+def frame1c(t):
+    """«живой комикс»: человек не режется, двигается только камера (проезд → стоп-удар → наезд на лицо)"""
+    img = S1.astype(np.float32)
+    walk = 1.0 if t < 2.6 else max(0.0, 1 - (t - 2.6) / (T_STOP - 2.6)) ** 1.5
+    # проезд вправо (по направлению шага), к «и вдруг» камера замедляется, на «останавливается» встаёт
+    def path(x):
+        x = min(x, T_STOP); return 95 * (x / T_STOP) if x < 2.6 else 95 * (2.6 / T_STOP) + 95 * (1 / T_STOP) * (T_STOP - 2.6) * (1 - (1 - (x - 2.6) / (T_STOP - 2.6)) ** 2)
+    ccx = 470 + path(t); ccy = 360
+    bob = 2.2 * np.sin(2 * np.pi * 1.8 * t) * walk                         # лёгкое покачивание шага
+    z = 1.02 + 0.04 * smooth(min(t, T_STOP) / T_STOP)
+    punch = 0.07 * ease_out((t - T_STOP) / 0.08) * np.exp(-max(t - T_STOP - 0.08, 0) * 4.5)
+    f_in = ease_io((t - 4.75) / 2.1)                                         # «всего на пять секунд» — наезд на лицо
+    zz = z + punch + 0.32 * f_in
+    ccx += (488 - ccx) * f_in; ccy += (285 - ccy) * f_in
+    half = SH * OW / OH / 2 / zz; ccx = float(np.clip(ccx, half + 2, SW - half - 2))
+    hv = SH / 2 / zz; ccy = float(np.clip(ccy, hv + 2, SH - hv - 2))
+    sx, sy = shake(t, [(T_STOP, 1.0)], 10, 10)
+    M = T(sx, sy + bob * OH / SH) @ cam(ccx, ccy, zz)
+    f = warp(img, M, border=cv2.BORDER_REPLICATE)
+    te = t - T_STOP                                                          # радиальный смаз удара 0.25 с
+    if 0 <= te < 0.25:
+        a = 1 - te / 0.25; acc = f.copy()
+        for k, sc in enumerate((1.012, 1.024, 1.036)):
+            acc += warp(img, T(sx, sy) @ cam(ccx, ccy, zz * (1 + (sc - 1) * a)), border=cv2.BORDER_REPLICATE)
+        f = acc / 4
+    return f
+
+
 def render(t):
+    if CUT:
+        if t < X12[0]: f = frame1c(t)
+        elif t < X12[1]: f = mix(frame1c, frame2, t, X12)
+        else: f = frame2(t)
+        f = np.clip(f, 0, 255); bl = cv2.GaussianBlur(f, (0, 0), 1.6); f = np.clip(f + 0.35 * (f - bl), 0, 255)
+        draw_caption(f, t); return f
     if t < X12[0]: f = frame1(t)
     elif t < X12[1]: f = mix(frame1, frame2, t, X12)
     elif t < X23[0]: f = frame2(t)
@@ -581,11 +617,13 @@ if PREVIEW:
     sys.exit()
 
 k0, k1 = (0, N) if not RANGE else (int(RANGE[0] * FPS), int(RANGE[1] * FPS))
+if CUT: k0, k1 = 0, int(END13 * FPS)
+AF = f",afade=t=out:st={k1 / FPS - 0.12:.2f}:d=0.12" if CUT else ""
 enc = subprocess.Popen([
     "ffmpeg", "-nostdin", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}", "-r", str(FPS), "-i", "-",
     "-ss", f"{k0 / FPS:.3f}", "-i", SRC, "-filter_complex",
     "[0:v]scale=in_range=pc:out_range=tv:out_color_matrix=bt709:flags=accurate_rnd,format=yuv420p[v];"
-    "[1:a]aresample=48000,loudnorm=I=-14:TP=-1.5:LRA=11[a]",
+    f"[1:a]aresample=48000,atrim=0:{(k1 - k0) / FPS:.3f},loudnorm=I=-14:TP=-1.5:LRA=11{AF}[a]",
     "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-profile:v", "high", "-b:v", "14M", "-maxrate", "18M", "-bufsize", "28M",
     "-preset", "medium", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "-t", f"{(k1 - k0) / FPS:.3f}", OUT], stdin=subprocess.PIPE)
