@@ -121,7 +121,8 @@ blocks = [  # слова: индексы avatar_millioner.words.json
     ("avatar", bd(31, 32), bd(46, 47), {"zoom": 1.0, "name": "a1b"}),
     ("motion", bd(46, 47), bd(60, 61), {"scene": "yt", "cy": 1760}),
     ("clip", bd(60, 61), bd(68, 69), {"file": "СКОЛЬКО ЮТУБ ПЛАТИТ", "ss": 0.4, "speed": "auto", "cy": 1700}),
-    ("avatar", bd(68, 69), bd(82, 83), {"zoom": 1.0, "name": "gptph"}),
+    ("clip", bd(68, 69), bd(78, 79), {"file": "video_20261130_182220.mp4", "ss": 0.5, "end": 3.8, "speed": "auto", "cy": 1760, "crop": "crop=iw:ih*0.80:0:0"}),
+    ("clip", bd(78, 79), bd(82, 83), {"file": "video_20261130_182240.mp4", "ss": 0.2, "end": 1.9, "speed": "auto", "cy": 1760, "crop": "crop=iw:ih*0.86:0:0"}),
     ("clip", bd(82, 83), bd(86, 87), {"file": "рилс_шукура", "ss": 12.46, "end": 14.4, "speed": "auto", "cy": 1700, "vf_extra": BOX}),
     ("motion", bd(86, 87), bd(95, 96), {"scene": "forge", "cy": 1780}),
     ("clip", bd(95, 96), bd(101, 102), {"file": "рилс_шукура", "ss": 14.4, "end": 16.8, "speed": "auto", "cy": 1700, "vf_extra": BOX}),
@@ -324,7 +325,7 @@ gift_plate = text_layer([[("Подарки первым пользователя
 HOOK_Y = 150
 CNT0 = CNT1 = 10 ** 9                               # счётчик 1 000 000 убран по просьбе
 IND0 = new_f(sT(32)); IND1 = next(b_["f0"] for b_ in B if b_.get("scene") == "studio_views")
-B_YT = next(b_["f0"] for b_ in B if b_.get("scene") == "yt"); B_GPT = next(b_["f0"] for b_ in B if b_.get("name") == "gptph"); B_FORGE = next(b_["f0"] for b_ in B if b_["kind"] == "clip" and b_.get("file") == "рилс_шукура")
+B_YT = next(b_["f0"] for b_ in B if b_.get("scene") == "yt"); B_GPT = next(b_["f0"] for b_ in B if b_.get("file") == "video_20261130_182220.mp4"); B_FORGE = next(b_["f0"] for b_ in B if b_["kind"] == "clip" and b_.get("file") == "рилс_шукура")
 _hb = B[0]
 bl_hook = {"f0": 0, "f1": _hb["f1"]}              # плашка на аватаре до вставок; на время окон прячется (как в рилсе 9)
 HOOK_POS = (0, 70)
@@ -887,7 +888,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс19_v4.mp4"
+final = f"{OUT}/рилс19_v5.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(f"{CL}/{bl.get('afile', bl['file'])}", bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
