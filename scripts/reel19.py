@@ -125,8 +125,7 @@ blocks = [  # слова: индексы avatar_millioner.words.json
     ("clip", bd(78, 79), bd(82, 83), {"file": "video_20261130_182240.mp4", "ss": 0.2, "end": 1.9, "speed": "auto", "cy": 1760, "crop": "crop=iw:ih*0.86:0:0"}),
     ("clip", bd(82, 83), bd(86, 87), {"file": "рилс_шукура", "ss": 12.46, "end": 14.4, "speed": "auto", "cy": 1700, "vf_extra": BOX}),
     ("motion", bd(86, 87), bd(95, 96), {"scene": "forge", "cy": 1780}),
-    ("clip", bd(95, 96), bd(101, 102), {"file": "рилс_шукура", "ss": 14.4, "end": 16.8, "speed": "auto", "cy": 1700, "vf_extra": BOX}),
-    ("clip", bd(101, 102), bd(106, 107), {"file": "рилс_шукура", "ss": 19.95, "end": 22.1, "speed": "auto", "cy": 1700, "vf_extra": BOX}),
+    ("motion", bd(95, 96), bd(106, 107), {"scene": "team2", "cy": 1700}),
     ("motion", bd(106, 107), bd(112, 113), {"scene": "style", "cy": 1780}),
     ("motion", bd(112, 113), bd(123, 124), {"scene": "progress", "cy": 1700}),
     ("clip", None, None, {"hold": 8.2, "file": "VID_20261130_162228_355.mp4", "ss": 43.0, "end": 51.2, "speed": 1.0, "audio": True, "cy": 1700}),
@@ -801,19 +800,115 @@ MOTION = {"yt": scene_yt, "pay": scene_pay, "gpt": scene_gpt, "forge": scene_for
 S_ST = Src(Image.open(f"{CL}/file_0000000068108210922338a6a987a773.png").convert("RGB"))
 ST_REV = (1090, 372, 1380, 495); ST_VIEWS = (283, 372, 560, 495); ST_GRAPH = (300, 560, 1290, 760)
 def scene_studio(img, t, d, mode):
+    cx, cy, Z = 836, 470, 1.0; img.paste(S_ST.render(cx, cy, Z), (0, 0))
     if mode == "rev":
-        keys = [(0, 836, 470, 1.45), (0.55 * d, 1235, 440, 2.6)]; hl, hlt = ST_REV, 0.4 * d
+        ex, ey, rx, ry = 1235, 433, 200, 90; a0, a1 = 0.18 * d, 0.85 * d; u = _sm((t - a0) / max(a1 - a0, 1e-6))
+        ang = -np.pi / 2 + 2.05 * np.pi * u; pts = [S_ST.T(ex + rx * np.cos(th), ey + ry * np.sin(th), cx, cy, Z) for th in np.linspace(-np.pi / 2, ang, max(2, int(60 * u) + 2))]
+        if u > 0.01:
+            ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(ov).line(pts, fill=(255, 70, 60, 235), width=9, joint="curve"); img.alpha_composite(ov)
+        sx, sy = keyval([(0, 1500, 900), (a0, 1500, 900)], t); px, py = (S_ST.T(sx, sy, cx, cy, Z) if t < a0 else pts[-1])
+        if t < a0: px, py = S_ST.T(*keyval([(0, 1500, 900), (a0, ex, ey - ry)], t), cx, cy, Z)
     else:
-        keys = [(0, 836, 470, 1.45), (0.6 * d, 770, 600, 2.0)]; hl, hlt = ST_GRAPH, 0.35 * d
-    cx, cy, Z = keyval(keys, t); img.paste(S_ST.render(cx, cy, Z), (0, 0))
-    if t > hlt: hl_rect(img, S_ST, hl, cx, cy, Z, col=(255, 70, 60), al=min(1, (t - hlt) / 0.2), fill=(255, 70, 60))
-    if mode == "rev": px, py = keyval([(0, 1500, 900), (0.55 * d, 1300, 470)], t)
-    else:
-        u = _sm((t - 0.2 * d) / max(0.7 * d, 0.1)); px, py = 330 + 900 * u, 700 - 150 * u
-    px, py = S_ST.T(px, py, cx, cy, Z); draw_cursor(img, px, py)
+        u = _sm((t - 0.15 * d) / max(0.7 * d, 0.1)); xs = [330 + 900 * k / 40 for k in range(41)]; n = max(2, int(41 * u))
+        pts = [S_ST.T(x, 700 - 150 * (k / 40) + 18 * np.sin(k * 0.9), cx, cy, Z) for k, x in enumerate(xs[:n])]
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(ov).line(pts, fill=(255, 70, 60, 235), width=8, joint="curve"); img.alpha_composite(ov); px, py = pts[-1]
+    draw_cursor(img, px, py)
 def scene_studio_rev(img, t, d): scene_studio(img, t, d, "rev")
 def scene_studio_views(img, t, d): scene_studio(img, t, d, "views")
 MOTION.update({"studio_rev": scene_studio_rev, "studio_views": scene_studio_views})
+
+# --- «Команда»: дорогой тёмный моушн с золотом, анимированные линейные иконки, звуковые эффекты
+GOLD_A, GOLD_B = (255, 226, 150), (196, 144, 52)
+_tb = next(b_ for b_ in B if b_.get("scene") == "team2")
+T2 = [max(0.45, (new_f(sT(i)) - _tb["f0"]) / FPS - 0.05) for i in (102, 103, 104, 106)]
+def _gradimg(w, h, c0=GOLD_A, c1=GOLD_B):
+    g = np.linspace(0, 1, h)[:, None, None]; a = (np.array(c0) * (1 - g) + np.array(c1) * g).astype(np.uint8)
+    return Image.fromarray(np.repeat(a, w, axis=1)).convert("RGBA")
+def icon_gold(kind, t, size=250):
+    s = 3; N = size * s; im = Image.new("L", (N, N), 0); d = ImageDraw.Draw(im); w = 9 * s; k = N / 240.0
+    P = lambda *xy: [v * k for v in xy]
+    if kind == "artist":
+        d.ellipse(P(26, 48, 200, 192), outline=255, width=w); d.ellipse(P(138, 128, 186, 178), fill=0)
+        d.arc(P(138, 128, 186, 178), 0, 360, fill=255, width=w // 2)
+        for i, (x, y) in enumerate([(70, 104), (104, 76), (142, 86), (66, 150)]):
+            if t * 5 > i: d.ellipse(P(x - 13, y - 13, x + 13, y + 13), fill=255)
+        d.line(P(160, 172, 222, 38), fill=255, width=int(13 * k)); d.polygon(P(150, 190, 160, 172, 176, 180, 164, 200), fill=255)
+    elif kind == "anim":
+        d.rounded_rectangle(P(24, 46, 216, 194), int(18 * k), outline=255, width=w)
+        for yy in range(66, 180, 30):
+            d.rectangle(P(36, yy, 52, yy + 14), fill=255); d.rectangle(P(188, yy, 204, yy + 14), fill=255)
+        p = 1 + 0.10 * np.sin(t * 7); cx, cy = 120, 120
+        d.polygon(P(cx - 24 * p, cy - 34 * p, cx - 24 * p, cy + 34 * p, cx + 34 * p, cy), fill=255)
+    elif kind == "voice":
+        d.rounded_rectangle(P(92, 28, 148, 128), int(28 * k), outline=255, width=w)
+        d.arc(P(66, 78, 174, 176), 20, 160, fill=255, width=w); d.line(P(120, 176, 120, 208), fill=255, width=w); d.line(P(88, 208, 152, 208), fill=255, width=w)
+        for j in range(2):
+            R = 104 + 26 * j + 8 * np.sin(t * 8 + j); a = int(255 * (0.9 - 0.3 * j))
+            d.arc(P(120 - R, 80 - R, 120 + R, 80 + R), 155, 205, fill=a, width=w // 2 + 2); d.arc(P(120 - R, 80 - R, 120 + R, 80 + R), -25, 25, fill=a, width=w // 2 + 2)
+    else:
+        for (x0, x1, y0) in [(26, 104, 56), (112, 214, 56), (46, 140, 112), (148, 206, 112)]:
+            d.rounded_rectangle(P(x0, y0, x1, y0 + 42), int(10 * k), outline=255, width=int(7 * k))
+        d.line(P(26, 176, 214, 176), fill=255, width=int(5 * k))
+        x = 40 + 160 * ((t * 0.55) % 1); d.line(P(x, 34, x, 190), fill=255, width=int(7 * k)); d.polygon(P(x - 11, 28, x + 11, 28, x, 46), fill=255)
+    m = im.resize((size, size), Image.LANCZOS); g = _gradimg(size, size); g.putalpha(m); return g
+CW, CH = 470, 520
+def _card_body(label):
+    pad = 70; W_, H_ = CW + 2 * pad, CH + 2 * pad
+    glow = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); ImageDraw.Draw(glow).rounded_rectangle([pad - 6, pad - 6, pad + CW + 6, pad + CH + 6], 56, fill=(232, 180, 70, 120)); glow = glow.filter(ImageFilter.GaussianBlur(26))
+    body = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); m = Image.new("L", (CW, CH), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, CW - 1, CH - 1], 48, fill=255)
+    fill = _gradimg(CW, CH, (34, 34, 40), (14, 14, 17)); body.paste(fill, (0, 0), m)
+    bm = Image.new("L", (CW, CH), 0); ImageDraw.Draw(bm).rounded_rectangle([0, 0, CW - 1, CH - 1], 48, outline=255, width=4)
+    bg = _gradimg(CW, CH); body.paste(bg, (0, 0), bm)
+    tl = Image.new("L", (CW, CH), 0); ImageDraw.Draw(tl).rounded_rectangle([14, 10, CW - 15, 120], 40, fill=26); body.paste(Image.new("RGBA", (CW, CH), (255, 255, 255, 255)), (0, 0), tl)
+    tx = mtext(label, 50, (255, 236, 190, 255)); body.alpha_composite(tx, ((CW - tx.width) // 2, 420))
+    out = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); out.alpha_composite(glow); out.alpha_composite(body, (pad, pad)); return out, m, pad
+TEAM2 = [("artist", "ХУДОЖНИК"), ("anim", "АНИМАТОР"), ("voice", "ДИКТОР"), ("edit", "МОНТАЖЁР")]
+_CB = [_card_body(lbl) for _, lbl in TEAM2]
+_dk = np.zeros((H, W, 3), np.float32); _yy_, _xx_ = np.mgrid[0:H, 0:W]
+_r2 = ((_xx_ - 540) ** 2 + (_yy_ - 760) ** 2) / (760.0 ** 2); _dk[:] = np.array([9, 9, 12]) + np.array([34, 24, 6]) * np.exp(-_r2 * 1.6)[..., None]
+_vig = 1 - 0.35 * (((_xx_ - 540) / 540.0) ** 2 + ((_yy_ - 960) / 960.0) ** 2); _dk *= _vig[..., None]
+DARKBG = Image.fromarray(np.clip(_dk, 0, 255).astype(np.uint8)).convert("RGBA")
+_prt = np.random.default_rng(7); PART = [(float(_prt.uniform(0, W)), float(_prt.uniform(0, H)), float(_prt.uniform(2, 6)), float(_prt.uniform(18, 50)), float(_prt.uniform(0, 6.28))) for _ in range(46)]
+POS2 = [(300, 760), (780, 760), (300, 1300), (780, 1300)]
+def scene_team2(img, t, d):
+    img.paste(DARKBG, (0, 0)); ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+    for (x, y, r, sp, ph) in PART:
+        yy = (y - sp * t) % H; a = int(90 + 70 * np.sin(t * 2 + ph)); od.ellipse([x - r, yy - r, x + r, yy + r], fill=(240, 200, 110, a))
+    ov = ov.filter(ImageFilter.GaussianBlur(1.2)); img.alpha_composite(ov)
+    ta = mtext("ВМЕСТО ТЕБЯ РАБОТАЕТ", 56, (232, 190, 90, 255)); mput(img, ta, 540, 250, _eb(t / 0.35), min(1, t / 0.25))
+    tb = mtext("ЦЕЛАЯ КОМАНДА", 90, (255, 255, 255, 255)); mput(img, tb, 540, 370, _eb((t - 0.12) / 0.4), min(1, max(0, (t - 0.12) / 0.25)))
+    for i, (kind, lbl) in enumerate(TEAM2):
+        tl = t - T2[i]
+        if tl < 0: continue
+        body, m, pad = _CB[i]; u = _eb(tl / 0.55); al = min(1.0, tl / 0.18)
+        lay = body.copy(); ic = icon_gold(kind, tl); lay.alpha_composite(ic, (pad + (CW - 250) // 2, pad + 70))
+        sh = Image.new("L", (CW, CH), 0)
+        if tl < 0.75:
+            xs = int(-200 + 900 * (tl / 0.75)); sd = ImageDraw.Draw(sh); sd.polygon([(xs, 0), (xs + 90, 0), (xs - 60, CH), (xs - 150, CH)], fill=70)
+            sh = Image.composite(sh, Image.new("L", (CW, CH), 0), m); lay.alpha_composite(Image.merge("RGBA", (Image.new("L", (CW, CH), 255),) * 3 + (sh,)), (pad, pad))
+        cx, cy = POS2[i]; fy = 5 * np.sin(t * 2.0 + i)
+        mput(img, lay, cx, cy + (1 - min(u, 1.0)) * 150 + fy, 0.80 + 0.20 * u, al)
+MOTION.update({"team2": scene_team2})
+# звуковые эффекты: заголовок и появление карточек
+def _whoosh(dur, f0, f1, rng):
+    n = int(dur * 44100); t = np.arange(n) / 44100; x = rng.standard_normal(n); y = np.zeros(n); lp = 0.0
+    fc = f0 * (f1 / f0) ** (t / dur)
+    for i in range(n):
+        a = 1 - np.exp(-2 * np.pi * fc[i] / 44100); lp += a * (x[i] - lp); y[i] = lp
+    env = np.minimum(1, t / (dur * 0.35)) * np.exp(-3.0 * np.maximum(0, t - dur * 0.35) / dur); y = y / (np.abs(y).max() + 1e-9) * env; return y.astype(np.float32)
+def _tick(freq=1318.0, dur=0.28):
+    n = int(dur * 44100); t = np.arange(n) / 44100
+    y = 0.5 * np.sin(2 * np.pi * freq * t) * np.exp(-t * 22) + 0.3 * np.sin(2 * np.pi * freq * 1.5 * t) * np.exp(-t * 30) + 0.7 * np.sin(2 * np.pi * 78 * t) * np.exp(-t * 16); return y.astype(np.float32)
+SFX = f"{OUT}/sfx.wav"; _fx = np.zeros(int((NEW_TOTAL / FPS + 1.0) * 44100), np.float32); _rg = np.random.default_rng(3)
+def _put(arr, at, g=1.0):
+    i = int(at * 44100)
+    if i >= 0 and i + len(arr) < len(_fx): _fx[i:i + len(arr)] += arr * g
+_put(_whoosh(0.5, 300, 3500, _rg), _tb["f0"] / FPS + 0.0, 0.5)
+for _i, _tt in enumerate(T2):
+    _at = _tb["f0"] / FPS + _tt; _put(_whoosh(0.32, 500 + 80 * _i, 4200, _rg), _at - 0.05, 0.45); _put(_tick(1318.0 * (1.0 + 0.12 * _i)), _at + 0.12, 0.55)
+import wave as _wf
+with _wf.open(SFX, "wb") as _f_:
+    _f_.setnchannels(2); _f_.setsampwidth(2); _f_.setframerate(44100); _f_.writeframes((np.stack([_fx, _fx], 1) * 0.6 * 32767).clip(-32767, 32767).astype("<i2").tobytes())
 
 # ----------------------------------------------------------------------- 7. наложение, динамика, звук, экспорт
 vid = f"{OUT}/video_noaudio.mp4"
@@ -888,7 +983,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс19_v5.mp4"
+final = f"{OUT}/рилс19_v7.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(f"{CL}/{bl.get('afile', bl['file'])}", bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
@@ -908,8 +1003,8 @@ af = (f"[1:a]highpass=f=55,afade=t=in:st=0:d=0.06,afade=t=out:st={dur - 1.4:.2f}
       "[ca0]asplit=2[ca][cak];"
       "[vs][cak]amix=inputs=2:normalize=0:duration=first[key];"
       "[m][key]sidechaincompress=threshold=0.02:ratio=8:attack=8:release=300[md];"
-      "[v][md][c][ca]amix=inputs=4:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89:level=disabled[a]")
-run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", vid, "-i", music, "-i", base_a, "-i", CLICKS, "-i", clipaud, "-filter_complex", af, "-map", "0:v", "-map", "[a]",
+      "[5:a]volume=-5dB[fx];[v][md][c][ca][fx]amix=inputs=5:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89:level=disabled[a]")
+run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", vid, "-i", music, "-i", base_a, "-i", CLICKS, "-i", clipaud, "-i", SFX, "-filter_complex", af, "-map", "0:v", "-map", "[a]",
      "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "-t", f"{dur:.3f}", final])
 json.dump({"caps": [[a / FPS, b / FPS, t] for a, b, t, k in caps], "blocks": B},
           open(f"{OUT}/timeline.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
