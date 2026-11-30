@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AV = f"{ROOT}/исходники/рилс19/avatar_millioner.mp4"
 CL = f"{ROOT}/исходники/рилс19"
 RESULT = None
-GRADE = "null"                                  # аватар не затемняем (конкурент светлый, как в рилсе 12)
+GRADE = "eq=brightness=-0.20:contrast=1.22:saturation=0.72:gamma=0.80,colorbalance=rs=-0.05:bs=0.08:rm=-0.04:bm=0.06,vignette=PI/3.8"   # затемнение аватара, вариант B из рилса 9
 OUT = f"{ROOT}/монтаж_2026-11-30/рилс19"; os.makedirs(OUT, exist_ok=True)
 FM = f"{ROOT}/assets/fonts/Montserrat_800ExtraBold.ttf"
 EMOJI = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
@@ -116,17 +116,21 @@ def new_f(t): return new_f0(t) + sum(n for H, n in HOLDL if H < t - 1e-6)
 LEAD = 3
 BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
 blocks = [  # слова: индексы avatar_millioner.words.json
-    ("avatar", 0.0, bd(46, 47), {"zoom": 1.0, "name": "a1"}),
+    ("avatar", 0.0, bd(24, 25), {"zoom": 1.0, "name": "a1"}),
+    ("motion", bd(24, 25), bd(31, 32), {"scene": "studio_rev", "cy": 1760}),
+    ("avatar", bd(31, 32), bd(46, 47), {"zoom": 1.0, "name": "a1b"}),
     ("motion", bd(46, 47), bd(60, 61), {"scene": "yt", "cy": 1760}),
-    ("motion", bd(60, 61), bd(68, 69), {"scene": "pay", "cy": 1760}),
-    ("motion", bd(68, 69), bd(82, 83), {"scene": "gpt", "cy": 1780}),
+    ("clip", bd(60, 61), bd(68, 69), {"file": "СКОЛЬКО ЮТУБ ПЛАТИТ", "ss": 0.4, "speed": "auto", "cy": 1700}),
+    ("avatar", bd(68, 69), bd(82, 83), {"zoom": 1.0, "name": "gptph"}),
     ("clip", bd(82, 83), bd(86, 87), {"file": "рилс_шукура", "ss": 12.46, "end": 14.4, "speed": "auto", "cy": 1700, "vf_extra": BOX}),
     ("motion", bd(86, 87), bd(95, 96), {"scene": "forge", "cy": 1780}),
-    ("motion", bd(95, 96), bd(106, 107), {"scene": "team", "cy": 1660}),
+    ("clip", bd(95, 96), bd(101, 102), {"file": "рилс_шукура", "ss": 14.4, "end": 16.8, "speed": "auto", "cy": 1700, "vf_extra": BOX}),
+    ("clip", bd(101, 102), bd(106, 107), {"file": "рилс_шукура", "ss": 19.95, "end": 22.1, "speed": "auto", "cy": 1700, "vf_extra": BOX}),
     ("motion", bd(106, 107), bd(112, 113), {"scene": "style", "cy": 1780}),
     ("motion", bd(112, 113), bd(123, 124), {"scene": "progress", "cy": 1700}),
     ("clip", None, None, {"hold": 8.2, "file": "VID_20261130_162228_355.mp4", "ss": 43.0, "end": 51.2, "speed": 1.0, "audio": True, "cy": 1700}),
-    ("motion", bd(123, 124), bd(133, 134), {"scene": "up", "cy": 1700}),
+    ("clip", bd(123, 124), bd(128, 129), {"file": "рилс_шукура", "ss": 22.7, "end": 24.6, "speed": "auto", "cy": 1700, "vf_extra": BOX}),
+    ("motion", bd(128, 129), bd(133, 134), {"scene": "studio_views", "cy": 1760}),
     ("avatar", bd(133, 134), bd(146, 147), {"zoom": 1.0, "name": "a2"}),
     ("avatar", bd(146, 147), bd(157, 158), {"zoom": 1.0, "name": "gift"}),
     ("demo", bd(157, 158), TOTAL, {"cy": 1856}),
@@ -318,9 +322,9 @@ _gz = 54
 while max(fnt(_gz).getlength("Подарки первым пользователям") + _gz * 1.2, fnt(_gz).getlength("ссылка в шапке профиля")) > 980: _gz -= 2
 gift_plate = text_layer([[("Подарки первым пользователям", WHITE)], [("ссылка в шапке профиля", YEL)]], _gz, 7, emojis=["\U0001F381", None], gap=1.2)
 HOOK_Y = 150
-CNT0 = new_f(sT(4)); CNT1 = new_f(eT(7))
-IND0 = new_f(sT(32)); IND1 = next(b_["f0"] for b_ in B if b_["kind"] == "motion" and b_.get("scene") == "up")
-B_YT = next(b_["f0"] for b_ in B if b_.get("scene") == "yt"); B_GPT = next(b_["f0"] for b_ in B if b_.get("scene") == "gpt"); B_FORGE = next(b_["f0"] for b_ in B if b_["kind"] == "clip" and b_.get("file") == "рилс_шукура")
+CNT0 = CNT1 = 10 ** 9                               # счётчик 1 000 000 убран по просьбе
+IND0 = new_f(sT(32)); IND1 = next(b_["f0"] for b_ in B if b_.get("scene") == "studio_views")
+B_YT = next(b_["f0"] for b_ in B if b_.get("scene") == "yt"); B_GPT = next(b_["f0"] for b_ in B if b_.get("name") == "gptph"); B_FORGE = next(b_["f0"] for b_ in B if b_["kind"] == "clip" and b_.get("file") == "рилс_шукура")
 _hb = B[0]
 bl_hook = {"f0": 0, "f1": _hb["f1"]}              # плашка на аватаре до вставок; на время окон прячется (как в рилсе 9)
 HOOK_POS = (0, 70)
@@ -365,7 +369,6 @@ def win_mask(ww, wh, r=18):
     return _masks[k]
 
 
-win_data.append(static_win("file_0000000068108210922338a6a987a773.png", (1090, 376, 290, 119), (700, 288), sT(29), bd(31, 32)))      # Studio: «Estimated revenue» на «вот такие деньги»
 def active_win(f):
     for (f0, f1, arr) in win_data:
         if f0 <= f < f1: return f0, f1, arr
@@ -692,7 +695,7 @@ def scene_gpt(img, t, d):
 # --- Forge Vision: вставка текста, формат, стиль, создание, прогресс
 def crop_sheet(path, box): return load19(path).crop(box)
 TG1 = load19("Screenshot_20261129_200025_org.telegram.messenger.jpg")
-SX0 = 620   # сдвиг колонки Telegram
+SX0 = 635   # сдвиг колонки Telegram (ширина 1190 = вся форма)
 FORGE_TEXT = open(f"{CL}/forge_text.txt", encoding="utf-8").read().strip()
 FIELD_BG = tuple(int(v) for v in np.asarray(TG1)[760:770, 700:710].reshape(-1, 3).mean(0))
 def tg_variant(paste=False, fmt=False):
@@ -708,24 +711,24 @@ def tg_variant(paste=False, fmt=False):
         d.rectangle([630, 1090, 860, 1165], fill=FIELD_BG); d.rounded_rectangle([637, 1097, 855, 1158], 22, fill=(36, 36, 40), outline=(60, 60, 64), width=2)
         d.text((746, 1128), "16:9 YouTube", font=f2(30), fill=(200, 200, 200), anchor="mm")
         d.rounded_rectangle([871, 1097, 1060, 1158], 22, fill=(36, 36, 40), outline=(232, 190, 90), width=3); d.text((965, 1128), "9:16 Shorts", font=f2(30), fill=(240, 200, 100), anchor="mm")
-    return im.crop((SX0, 0, 1840, 1600))
+    return im.crop((SX0, 0, 1825, 1600))
 S_F0, S_F1, S_F2 = Src(tg_variant()), Src(tg_variant(paste=True)), Src(tg_variant(paste=True, fmt=True))
 def scene_forge(img, t, d):
     ts = 3.6 / d if d < 3.6 else 1.0; t = t * ts
     PASTE, FMT = 1.2, 2.3
     S = S_F2 if t > FMT + 0.12 else (S_F1 if t > PASTE + 0.15 else S_F0)
-    cx, cy, Z = keyval([(0, 610, 760, 1.5), (1.2, 610, 800, 1.55), (2.3, 610, 950, 1.55), (3.6, 610, 1010, 1.55)], t)
+    cx, cy, Z = keyval([(0, 595, 800, 1.0), (3.6, 595, 800, 1.0)], t)
     img.paste(S.render(cx, cy, Z), (0, 0))
     px, py = keyval([(0, 1100, 1300), (0.2, 1100, 1300), (0.8, 700, 820), (PASTE + 0.3, 700, 820), (FMT - 0.1, 345, 1128)], t); px, py = S.T(px, py, cx, cy, Z)
     if 0.7 < t < PASTE + 0.3:
         tp = mpill("Вставить", 36, (60, 60, 64, 255), px=34, py=14); img.alpha_composite(tp, (int(px - 40), int(py - 110)))
     click_ring(img, px, py, t - 0.85); click_ring(img, px, py, t - FMT)
     draw_cursor(img, px, py, 1.0 if (0 < t - 0.85 < 0.15 or 0 < t - FMT < 0.15) else 0.0)
-SG = load19("style_grid.jpg").crop((SX0, 0, 1840, 1600)); S_SG = Src(SG)
+SG = load19("style_grid.jpg").crop((SX0, 0, 1825, 1600)); S_SG = Src(SG)
 STYLE_TILE = (1039 - SX0, 794, 1419 - SX0, 1061); BTN = (639 - SX0, 1478, 1819 - SX0, 1576)
 def scene_style(img, t, d):
     ts = 2.9 / d if d < 2.9 else 1.0; t = t * ts
-    cx, cy, Z = keyval([(0, 610, 900, 1.0), (0.3, 610, 900, 1.0), (1.0, 610, 960, 1.28), (2.0, 610, 1230, 1.1)], t)
+    cx, cy, Z = keyval([(0, 595, 800, 1.0), (2.9, 595, 800, 1.0)], t)
     img.paste(S_SG.render(cx, cy, Z), (0, 0))
     px, py = keyval([(0, 1100, 500), (0.2, 1100, 500), (0.9, 610, 920), (1.6, 610, 920), (2.0, 610, 1530)], t); px, py = S_SG.T(px, py, cx, cy, Z)
     if t > 1.0: hl_rect(img, S_SG, STYLE_TILE, cx, cy, Z, col=(232, 190, 90), al=min(1, (t - 1.0) / 0.2), pad=6, width=9)
@@ -735,10 +738,10 @@ def scene_style(img, t, d):
     click_ring(img, px, py, t - 0.95); click_ring(img, px, py, t - 2.1)
     draw_cursor(img, px, py, 1.0 if (0 < t - 0.95 < 0.15 or 0 < t - 2.1 < 0.15) else 0.0)
 TG2 = load19("Screenshot_20261129_200047_org.telegram.messenger.jpg")
-S_PRG = Src(TG2.crop((SX0, 880, 1840, 1600)))
+S_PRG = Src(TG2.crop((SX0, 880, 1825, 1600)))
 PRG_BAR = (639 - SX0, 1483 - 880, 1819 - SX0, 1576 - 880)
 def scene_progress(img, t, d):
-    cx, cy, Z = keyval([(0, 610, 360, 1.0), (0.5, 610, 360, 1.0), (1.5, 610, 650, 1.45)], t)
+    cx, cy, Z = keyval([(0, 595, 360, 1.0), (2.0, 595, 360, 1.0)], t)
     img.paste(S_PRG.render(cx, cy, Z), (0, 0))
     x0, y0 = S_PRG.T(PRG_BAR[0], PRG_BAR[1], cx, cy, Z); x1, y1 = S_PRG.T(PRG_BAR[2], PRG_BAR[3], cx, cy, Z)
     pc = 4 + 12 * _sm(t / max(d, 0.1)); ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dd = ImageDraw.Draw(ov)
@@ -791,6 +794,25 @@ def scene_up(img, t, d):
     if u >= 0.95: mput(img, mtext("РАСТУТ КАЖДЫЙ ДЕНЬ", 64, RED), 540, 1420, _eb((t2 - d2 * 0.85) / 0.3))
 MOTION = {"yt": scene_yt, "pay": scene_pay, "gpt": scene_gpt, "forge": scene_forge, "style": scene_style, "progress": scene_progress, "team": scene_team, "up": scene_up, "tea": scene_tea, "upload": scene_upload}
 
+
+
+# --- YouTube Studio целиком: общий вид, наезд на доход / просмотры, подсветка, курсор по графику
+S_ST = Src(Image.open(f"{CL}/file_0000000068108210922338a6a987a773.png").convert("RGB"))
+ST_REV = (1090, 372, 1380, 495); ST_VIEWS = (283, 372, 560, 495); ST_GRAPH = (300, 560, 1290, 760)
+def scene_studio(img, t, d, mode):
+    if mode == "rev":
+        keys = [(0, 836, 470, 1.45), (0.55 * d, 1235, 440, 2.6)]; hl, hlt = ST_REV, 0.4 * d
+    else:
+        keys = [(0, 836, 470, 1.45), (0.6 * d, 770, 600, 2.0)]; hl, hlt = ST_GRAPH, 0.35 * d
+    cx, cy, Z = keyval(keys, t); img.paste(S_ST.render(cx, cy, Z), (0, 0))
+    if t > hlt: hl_rect(img, S_ST, hl, cx, cy, Z, col=(255, 70, 60), al=min(1, (t - hlt) / 0.2), fill=(255, 70, 60))
+    if mode == "rev": px, py = keyval([(0, 1500, 900), (0.55 * d, 1300, 470)], t)
+    else:
+        u = _sm((t - 0.2 * d) / max(0.7 * d, 0.1)); px, py = 330 + 900 * u, 700 - 150 * u
+    px, py = S_ST.T(px, py, cx, cy, Z); draw_cursor(img, px, py)
+def scene_studio_rev(img, t, d): scene_studio(img, t, d, "rev")
+def scene_studio_views(img, t, d): scene_studio(img, t, d, "views")
+MOTION.update({"studio_rev": scene_studio_rev, "studio_views": scene_studio_views})
 
 # ----------------------------------------------------------------------- 7. наложение, динамика, звук, экспорт
 vid = f"{OUT}/video_noaudio.mp4"
@@ -865,7 +887,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс19_v2.mp4"
+final = f"{OUT}/рилс19_v4.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(f"{CL}/{bl.get('afile', bl['file'])}", bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
