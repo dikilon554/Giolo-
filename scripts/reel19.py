@@ -130,7 +130,7 @@ blocks = [  # слова: индексы avatar_millioner.words.json
     ("motion", bd(112, 113), bd(123, 124), {"scene": "progress", "cy": 1700}),
     ("clip", None, None, {"hold": 8.2, "file": "VID_20261130_162228_355.mp4", "ss": 43.0, "end": 51.2, "speed": 1.0, "audio": True, "cy": 1700}),
     ("clip", bd(123, 124), bd(128, 129), {"file": "рилс_шукура", "ss": 22.7, "end": 24.6, "speed": "auto", "cy": 1700, "vf_extra": BOX}),
-    ("motion", bd(128, 129), bd(133, 134), {"scene": "studio_views", "cy": 1760}),
+    ("motion", bd(128, 129), bd(133, 134), {"scene": "views2", "cy": 1760}),
     ("avatar", bd(133, 134), bd(146, 147), {"zoom": 1.0, "name": "a2"}),
     ("avatar", bd(146, 147), bd(157, 158), {"zoom": 1.0, "name": "gift"}),
     ("demo", bd(157, 158), TOTAL, {"cy": 1856}),
@@ -323,7 +323,7 @@ while max(fnt(_gz).getlength("Подарки первым пользовател
 gift_plate = text_layer([[("Подарки первым пользователям", WHITE)], [("ссылка в шапке профиля", YEL)]], _gz, 7, emojis=["\U0001F381", None], gap=1.2)
 HOOK_Y = 150
 CNT0 = CNT1 = 10 ** 9                               # счётчик 1 000 000 убран по просьбе
-IND0 = new_f(sT(32)); IND1 = next(b_["f0"] for b_ in B if b_.get("scene") == "studio_views")
+IND0 = new_f(sT(32)); IND1 = next(b_["f0"] for b_ in B if b_.get("scene") == "views2")
 B_YT = next(b_["f0"] for b_ in B if b_.get("scene") == "yt"); B_GPT = next(b_["f0"] for b_ in B if b_.get("file") == "video_20261130_182220.mp4"); B_FORGE = next(b_["f0"] for b_ in B if b_["kind"] == "clip" and b_.get("file") == "рилс_шукура")
 _hb = B[0]
 bl_hook = {"f0": 0, "f1": _hb["f1"]}              # плашка на аватаре до вставок; на время окон прячется (как в рилсе 9)
@@ -845,6 +845,9 @@ def icon_gold(kind, t, size=250):
         for j in range(2):
             R = 104 + 26 * j + 8 * np.sin(t * 8 + j); a = int(255 * (0.9 - 0.3 * j))
             d.arc(P(120 - R, 80 - R, 120 + R, 80 + R), 155, 205, fill=a, width=w // 2 + 2); d.arc(P(120 - R, 80 - R, 120 + R, 80 + R), -25, 25, fill=a, width=w // 2 + 2)
+    elif kind == "eye":
+        d.arc(P(20, 40, 220, 200), 200, 340, fill=255, width=w); d.arc(P(20, 40, 220, 200), 20, 160, fill=255, width=w)
+        r = 34 + 6 * np.sin(t * 6); d.ellipse(P(120 - r, 120 - r, 120 + r, 120 + r), outline=255, width=w); d.ellipse(P(108, 108, 132, 132), fill=255)
     else:
         for (x0, x1, y0) in [(26, 104, 56), (112, 214, 56), (46, 140, 112), (148, 206, 112)]:
             d.rounded_rectangle(P(x0, y0, x1, y0 + 42), int(10 * k), outline=255, width=int(7 * k))
@@ -889,6 +892,30 @@ def scene_team2(img, t, d):
         cx, cy = POS2[i]; fy = 5 * np.sin(t * 2.0 + i)
         mput(img, lay, cx, cy + (1 - min(u, 1.0)) * 150 + fy, 0.80 + 0.20 * u, al)
 MOTION.update({"team2": scene_team2})
+
+def scene_views2(img, t, d):
+    img.paste(DARKBG, (0, 0)); ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+    for (x, y, r, sp, ph) in PART:
+        yy = (y - sp * t) % H; a = int(90 + 70 * np.sin(t * 2 + ph)); od.ellipse([x - r, yy - r, x + r, yy + r], fill=(240, 200, 110, a))
+    img.alpha_composite(ov.filter(ImageFilter.GaussianBlur(1.2)))
+    mput(img, mtext("ПРОСМОТРЫ", 56, (232, 190, 90, 255)), 540, 250, _eb(t / 0.3), min(1, t / 0.2)); mput(img, mtext("РАСТУТ КАЖДЫЙ ДЕНЬ", 68, (255, 255, 255, 255)), 540, 365, _eb((t - 0.1) / 0.35), min(1, max(0, (t - 0.1) / 0.2)))
+    cw, ch = 900, 720; u = _sm(t / max(d * 0.82, 0.1)); ss = 2
+    card = Image.new("RGBA", (cw, ch), (0, 0, 0, 0)); m = Image.new("L", (cw, ch), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, cw - 1, ch - 1], 52, fill=255)
+    card.paste(_gradimg(cw, ch, (34, 34, 40), (14, 14, 17)), (0, 0), m); bm = Image.new("L", (cw, ch), 0); ImageDraw.Draw(bm).rounded_rectangle([0, 0, cw - 1, ch - 1], 52, outline=255, width=4); card.paste(_gradimg(cw, ch), (0, 0), bm)
+    gd = ImageDraw.Draw(card)
+    for k in range(4): gd.line([60, 150 + k * 125, cw - 60, 150 + k * 125], fill=(70, 62, 44, 120), width=2)
+    n = 15; xs = [70 + (cw - 140) * i / (n - 1) for i in range(n)]; ys = [ch - 90 - (480 * ((i / (n - 1)) ** 1.55) + 26 * np.sin(i * 1.9)) for i in range(n)]
+    k_ = min(n - 1, u * (n - 1)); i0 = int(k_); fr = k_ - i0
+    pts = [(xs[i], ys[i]) for i in range(i0 + 1)] + ([(xs[i0] + (xs[i0 + 1] - xs[i0]) * fr, ys[i0] + (ys[i0 + 1] - ys[i0]) * fr)] if i0 < n - 1 else [])
+    if len(pts) >= 2:
+        fill = Image.new("L", (cw, ch), 0); ImageDraw.Draw(fill).polygon(pts + [(pts[-1][0], ch - 90), (pts[0][0], ch - 90)], fill=70); fg = _gradimg(cw, ch, GOLD_A, GOLD_B); fg.putalpha(fill); card.alpha_composite(fg)
+        glow = Image.new("RGBA", (cw, ch), (0, 0, 0, 0)); ImageDraw.Draw(glow).line(pts, fill=(255, 190, 70, 200), width=26, joint="curve"); card.alpha_composite(glow.filter(ImageFilter.GaussianBlur(14)))
+        ln = Image.new("L", (cw * ss, ch * ss), 0); ImageDraw.Draw(ln).line([(x * ss, y * ss) for x, y in pts], fill=255, width=13 * ss, joint="curve"); ln = ln.resize((cw, ch), Image.LANCZOS)
+        lg = _gradimg(cw, ch); lg.putalpha(ln); card.alpha_composite(lg)
+        ex, ey = pts[-1]; pr = 22 + 6 * np.sin(t * 9); gd.ellipse([ex - pr - 14, ey - pr - 14, ex + pr + 14, ey + pr + 14], fill=(255, 200, 90, 60)); gd.ellipse([ex - 16, ey - 16, ex + 16, ey + 16], fill=(255, 245, 210, 255), outline=(232, 190, 90, 255), width=5)
+    eye = icon_gold("eye", t, 130); card.alpha_composite(eye, (36, 30))
+    cy_ = 1010; mput(img, card, 540, cy_ + (1 - min(_eb((t - 0.15) / 0.5), 1.0)) * 140, 0.85 + 0.15 * min(_eb((t - 0.15) / 0.5), 1.0), min(1.0, max(0, (t - 0.15) / 0.2)))
+MOTION.update({"views2": scene_views2})
 # звуковые эффекты: заголовок и появление карточек
 def _whoosh(dur, f0, f1, rng):
     n = int(dur * 44100); t = np.arange(n) / 44100; x = rng.standard_normal(n); y = np.zeros(n); lp = 0.0
@@ -906,6 +933,9 @@ def _put(arr, at, g=1.0):
 _put(_whoosh(0.5, 300, 3500, _rg), _tb["f0"] / FPS + 0.0, 0.5)
 for _i, _tt in enumerate(T2):
     _at = _tb["f0"] / FPS + _tt; _put(_whoosh(0.32, 500 + 80 * _i, 4200, _rg), _at - 0.05, 0.45); _put(_tick(1318.0 * (1.0 + 0.12 * _i)), _at + 0.12, 0.55)
+_vb = next(b_ for b_ in B if b_.get("scene") == "views2"); _va = _vb["f0"] / FPS
+_put(_whoosh(0.45, 300, 3800, _rg), _va, 0.5)
+for _j, _tt in enumerate([0.35, 0.75, 1.15]): _put(_tick(1046.0 * (1.0 + 0.18 * _j), 0.22), _va + _tt, 0.5)
 import wave as _wf
 with _wf.open(SFX, "wb") as _f_:
     _f_.setnchannels(2); _f_.setsampwidth(2); _f_.setframerate(44100); _f_.writeframes((np.stack([_fx, _fx], 1) * 0.6 * 32767).clip(-32767, 32767).astype("<i2").tobytes())
@@ -983,7 +1013,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс19_v7.mp4"
+final = f"{OUT}/рилс19_v9.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(f"{CL}/{bl.get('afile', bl['file'])}", bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
