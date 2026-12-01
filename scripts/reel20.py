@@ -110,7 +110,7 @@ print(f"якорей времени: {len(XX)}")
 # ----------------------------------------------------------------------- 4. раскладка блоков (по новому времени)
 bd = lambda a, b: (eT(a) + sT(b)) / 2                    # граница между фразами = середина паузы
 # аватар останавливается: на этих границах вставлен блок (аватар молчит, идёт вставка со звуком)
-HOLDL = [(bd(86, 87), 250)]             # аватар останавливается после «вот что у меня получилось»: готовый ролик 10 с со своим звуком
+HOLDL = [(bd(86, 87), 170)]             # аватар останавливается после «вот что у меня получилось»: готовый ролик 10 с со своим звуком
 NEW_TOTAL += sum(n for _, n in HOLDL)
 def new_f(t): return new_f0(t) + sum(n for H, n in HOLDL if H < t - 1e-6)
 LEAD = 3
@@ -120,11 +120,14 @@ blocks = [  # слова: индексы avatar_dve_nedeli.words.json
     ("avatar", 0.0, bd(7, 8), {"zoom": 1.0, "name": "a1"}),
     ("motion", bd(7, 8), bd(22, 23), {"scene": "list2", "cy": 1760}),
     ("motion", bd(22, 23), bd(34, 35), {"scene": "jump2", "cy": 1760}),
-    ("avatar", bd(34, 35), bd(64, 65), {"zoom": 1.0, "name": "a2"}),
+    ("avatar", bd(34, 35), bd(41, 42), {"zoom": 1.0, "name": "a2"}),
+    ("motion", bd(41, 42), bd(64, 65), {"scene": "two2", "cy": 1760}),
     ("clip", bd(64, 65), bd(73, 74), {"file": "рилс_шукура", "ss": 12.46, "end": 15.4, "speed": "auto", "cy": 1700, "vf_extra": BOX}),
-    ("clip", bd(73, 74), bd(81, 82), {"file": "VID_20261201_155613_451.mp4", "ss": "end", "speed": 1.0, "cy": 1700}),
+    ("clip", bd(73, 74), bd(75, 76), {"file": "VID_20261201_155613_451.mp4", "ss": 0.0, "end": 1.7, "speed": "auto", "cy": 1700}),
+    ("clip", bd(75, 76), bd(77, 78), {"file": "VID_20261201_155613_451.mp4", "ss": 3.4, "end": 4.6, "speed": "auto", "cy": 1700}),
+    ("clip", bd(77, 78), bd(81, 82), {"file": "VID_20261201_155613_451.mp4", "ss": 5.6, "end": 6.8, "speed": "auto", "cy": 1700}),
     ("avatar", bd(81, 82), bd(86, 87), {"zoom": 1.0, "name": "a3"}),
-    ("clip", None, None, {"hold": 10.0, "file": "VID_20261201_155620_168.mp4", "ss": 0.0, "end": 10.0, "speed": 1.0, "audio": True, "cy": 1700}),
+    ("clip", None, None, {"hold": 6.8, "file": "VID_20261201_155620_168.mp4", "ss": 0.0, "end": 6.8, "speed": 1.0, "audio": True, "cy": 1700}),
     ("motion", bd(86, 87), bd(94, 95), {"scene": "income2", "cy": 1760}),
     ("avatar", bd(94, 95), bd(105, 106), {"zoom": 1.0, "name": "gift"}),
     ("demo", bd(105, 106), TOTAL, {"cy": 1856}),
@@ -985,6 +988,48 @@ def scene_income2(img, t, d):
     gd.ellipse([40, 30, 150, 140], outline=(232, 190, 90, 255), width=7); gd.text((95, 87), "$", font=fnt(70), fill=(255, 226, 150, 255), anchor="mm")
     mput(img, card, 540, 1010 + (1 - min(_eb((t - 0.15) / 0.5), 1.0)) * 140, 0.85 + 0.15 * min(_eb((t - 0.15) / 0.5), 1.0), min(1.0, max(0, (t - 0.15) / 0.2)))
 MOTION.update({"list2": scene_list2, "jump2": scene_jump2, "income2": scene_income2})
+
+def scene_two2(img, t, d):
+    img.paste(DARKBG, (0, 0)); ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+    for (x, y, r, sp, ph) in PART:
+        yy = (y - sp * t) % H; a = int(90 + 70 * np.sin(t * 2 + ph)); od.ellipse([x - r, yy - r, x + r, yy + r], fill=(240, 200, 110, a))
+    img.alpha_composite(ov.filter(ImageFilter.GaussianBlur(1.2)))
+    f0 = _two["f0"]; T_two = (new_f(sT(42)) - f0) / FPS - 0.05; T_real = (new_f(sT(48)) - f0) / FPS - 0.05; T_old = (new_f(sT(54)) - f0) / FPS - 0.05
+    GOLD = (232, 190, 90, 255); WH = (255, 255, 255, 255)
+    def panel(w, h):
+        c = Image.new("RGBA", (w, h), (0, 0, 0, 0)); m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], 48, fill=255)
+        c.paste(_gradimg(w, h, (34, 34, 40), (14, 14, 17)), (0, 0), m); bm = Image.new("L", (w, h), 0); ImageDraw.Draw(bm).rounded_rectangle([0, 0, w - 1, h - 1], 48, outline=255, width=4); c.paste(_gradimg(w, h), (0, 0), bm); return c
+    def head(a, b, tt):
+        mput(img, mtext(a, 52, GOLD), 540, 230, _eb(tt / 0.3), min(1, tt / 0.2)); mput(img, mtext(b, 82, WH), 540, 340, _eb((tt - 0.1) / 0.35), min(1, max(0, (tt - 0.1) / 0.2)))
+    if t < T_real:
+        tt = t - max(T_two, 0.0) if T_two > 0 else t; head("ВАЖЕН НЕ ОДИН ИДЕАЛЬНЫЙ", "ДВА РОЛИКА В ДЕНЬ", max(tt, 0.0))
+        for k in range(2):
+            tk = tt - 0.15 - 0.35 * k
+            if tk > 0:
+                c = panel(400, 430); ic = icon_gold("anim", tk, 230); c.alpha_composite(ic, (85, 40)); c.alpha_composite(mtext("РОЛИК", 54, (255, 236, 190, 255)), (200 - mtext("РОЛИК", 54, (255, 236, 190, 255)).width // 2, 305)); c.alpha_composite(mtext(f"{k + 1}", 70, GOLD), (170, 345)) if False else None
+                mput(img, c, 330 + 420 * k, 880, 0.8 + 0.2 * min(_eb(tk / 0.5), 1.0), min(1.0, tk / 0.18))
+        if tt > 1.0: mput(img, mtext("× 2", 150, GOLD), 540, 1250, _eb((tt - 1.0) / 0.4))
+    elif t < T_old:
+        tt = t - T_real; head("И ЭТО", "ВПОЛНЕ РЕАЛЬНО", tt)
+        c = panel(760, 520); cd = ImageDraw.Draw(c); u = _sm((tt - 0.2) / 0.6); pts = [(180, 270), (330, 400), (590, 140)]
+        n = max(2, int(2 + 40 * u)); xs = np.linspace(0, 1, 42)
+        seg1 = [(180 + 150 * x, 270 + 130 * x) for x in np.linspace(0, 1, 20)]; seg2 = [(330 + 260 * x, 400 - 260 * x) for x in np.linspace(0, 1, 28)]; allp = seg1 + seg2; k = max(2, int(len(allp) * u))
+        if u > 0.01: cd.line(allp[:k], fill=GOLD_A, width=34, joint="curve")
+        c.alpha_composite(mtext("БЕЗ ТВОЕГО ВОВЛЕЧЕНИЯ", 44, (230, 230, 230, 255)), (380 - mtext("БЕЗ ТВОЕГО ВОВЛЕЧЕНИЯ", 44, (230, 230, 230, 255)).width // 2, 440))
+        mput(img, c, 540, 960, 0.85 + 0.15 * min(_eb((tt - 0.1) / 0.5), 1.0), min(1.0, max(0, (tt - 0.1) / 0.2)))
+    else:
+        tt = t - T_old; head("РАНЬШЕ", "НЕДЕЛЯ И КОМАНДА", tt)
+        c = panel(760, 560); cd = ImageDraw.Draw(c)
+        cd.rounded_rectangle([80, 70, 680, 400], 28, outline=(232, 190, 90, 255), width=8); cd.rectangle([80, 70, 680, 150], fill=(232, 190, 90, 255))
+        for k in range(7): cd.text((120 + 80 * k, 215 + (k // 7) * 70), str(k + 1), font=fnt(40), fill=(230, 230, 230, 255))
+        for k in range(7): cd.text((120 + 80 * k, 300), "•", font=fnt(40), fill=(150, 130, 90, 255))
+        cd.text((380, 110), "7 ДНЕЙ", font=fnt(48), fill=(20, 20, 20, 255), anchor="mm")
+        c.alpha_composite(mtext("ЦЕЛАЯ КОМАНДА", 44, (230, 230, 230, 255)), (380 - mtext("ЦЕЛАЯ КОМАНДА", 44, (230, 230, 230, 255)).width // 2, 470))
+        if tt > 1.0:
+            u = _sm((tt - 1.0) / 0.35); ln = Image.new("RGBA", (760, 560), (0, 0, 0, 0)); ImageDraw.Draw(ln).line([(60, 60), (60 + 640 * u, 60 + 380 * u)], fill=(232, 49, 46, 255), width=16); c.alpha_composite(ln)
+        mput(img, c, 540, 960, 0.85 + 0.15 * min(_eb((tt - 0.1) / 0.5), 1.0), min(1.0, max(0, (tt - 0.1) / 0.2)))
+_two = next(b_ for b_ in B if b_.get("scene") == "two2")
+MOTION.update({"two2": scene_two2})
 # звуковые эффекты: заголовок и появление карточек
 def _whoosh(dur, f0, f1, rng):
     n = int(dur * 44100); t = np.arange(n) / 44100; x = rng.standard_normal(n); y = np.zeros(n); lp = 0.0
@@ -1004,6 +1049,8 @@ for _i, _tt in enumerate(LT): _at = _lb["f0"] / FPS + _tt; _put(_whoosh(0.3, 500
 _jb = next(b_ for b_ in B if b_.get("scene") == "jump2"); _ja = _jb["f0"] / FPS; _put(_whoosh(0.5, 300, 3800, _rg), _ja, 0.5); _put(_tick(1568.0, 0.4), _ja + 0.7 * (_jb["f1"] - _jb["f0"]) / FPS, 0.6)
 _ib = next(b_ for b_ in B if b_.get("scene") == "income2"); _ia = _ib["f0"] / FPS; _put(_whoosh(0.45, 300, 3800, _rg), _ia, 0.5)
 for _j, _tt in enumerate([0.35, 0.75, 1.15]): _put(_tick(1046.0 * (1.0 + 0.18 * _j), 0.22), _ia + _tt, 0.5)
+_put(_whoosh(0.45, 300, 3800, _rg), _two["f0"] / FPS, 0.5)
+for _tt in (0.7, 1.15): _put(_tick(1318.0 * (1 + _tt * 0.1), 0.25), _two["f0"] / FPS + _tt, 0.5)
 import wave as _wf
 with _wf.open(SFX, "wb") as _f_:
     _f_.setnchannels(2); _f_.setsampwidth(2); _f_.setframerate(44100); _f_.writeframes((np.stack([_fx, _fx], 1) * 0.6 * 32767).clip(-32767, 32767).astype("<i2").tobytes())
@@ -1081,7 +1128,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс20_v3.mp4"
+final = f"{OUT}/рилс20_v4.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(f"{CL}/{bl.get('afile', bl['file'])}", bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
