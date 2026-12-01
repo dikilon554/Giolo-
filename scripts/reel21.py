@@ -122,16 +122,16 @@ BLUR = "split[ba][bb];[bb]crop=1080:190:0:1215,boxblur=45:3[bl];[ba][bl]overlay=
 blocks = [  # слова: индексы avatar_prosto.words.json
     ("avatar", 0.0, bd(11, 12), {"zoom": 1.0, "name": "a1", "cy": 1700}),
     ("clip", bd(11, 12), bd(14, 15), {"file": "ЗАХОД В ЮТУБ", "ss": 0.0, "speed": "auto", "cy": 1700}),
-    ("avatar", bd(14, 15), bd(23, 24), {"zoom": 1.0, "name": "a2", "cy": 1700}),
+    ("clip", bd(14, 15), bd(23, 24), {"file": "VID_20261201_213105_707.mp4", "ss": 1.2, "end": 5.4, "speed": "auto", "cy": 1700}),
     ("clip", bd(23, 24), bd(27, 28), {"file": "ЗАХОД В CHATGPT", "ss": 0.0, "speed": "auto", "cy": 1700}),
-    ("clip", bd(27, 28), bd(35, 36), {"file": "video_20261201_164418.mp4", "ss": 0.0, "speed": "auto", "cy": 1700}),
-    ("clip", bd(35, 36), bd(37, 38), {"file": "video_20261201_164436.mp4", "ss": 0.0, "speed": "auto", "cy": 1700}),
+    ("clip", bd(27, 28), bd(33, 34), {"file": "video_20261201_164418.mp4", "ss": 0.0, "speed": "auto", "cy": 1700}),
+    ("clip", bd(33, 34), bd(37, 38), {"file": "video_20261201_164436.mp4", "ss": 0.0, "speed": "auto", "cy": 1700}),
     ("clip", bd(37, 38), bd(41, 42), {"file": "рилс_шукура", "ss": 12.46, "end": 14.4, "speed": "auto", "cy": 1700, "vf_extra": BOX, "full": True}),
     ("avatar", bd(41, 42), bd(49, 50), {"zoom": 1.0, "name": "a3", "cy": 1700}),
-    ("clip", bd(49, 50), bd(53, 54), {"file": "video_20261201_164532.mp4", "ss": 0.3, "end": 2.3, "speed": "auto", "cy": 1700}),
+    ("clip", bd(49, 50), bd(53, 54), {"file": "video_20261201_164532.mp4", "ss": 1.7, "end": 3.5, "speed": "auto", "cy": 1700}),
     ("clip", bd(53, 54), bd(56, 57), {"file": "video_20261201_164532.mp4", "ss": 6.8, "end": 8.0, "speed": "auto", "cy": 1700}),
     ("clip", bd(56, 57), bd(58, 59), {"file": "video_20261201_164532.mp4", "ss": 9.6, "end": 10.8, "speed": "auto", "cy": 1700}),
-    ("clip", bd(58, 59), bd(67, 68), {"file": "VID_20261201_165132_245.mp4", "ss": 31.0, "end": 36.5, "speed": "auto", "cy": 1700, "vf_extra": BLUR, "full": True}),
+    ("clip", bd(58, 59), bd(67, 68), {"file": "VID_20261201_165132_245.mp4", "ss": 31.0, "end": 36.5, "speed": "auto", "cy": 1700, "full": True}),
     ("clip", bd(67, 68), bd(72, 73), {"file": "рилс_шукура", "ss": 22.7, "end": 24.6, "speed": "auto", "cy": 1700, "vf_extra": BOX, "full": True}),
     ("motion", bd(72, 73), bd(80, 81), {"scene": "income_s", "cy": 1760, "full": True}),
     ("avatar", bd(80, 81), bd(89, 90), {"zoom": 1.0, "name": "gift", "cy": 1700}),
@@ -273,7 +273,7 @@ WHITE, GREEN = (255, 255, 255, 255), (60, 220, 110, 255)
 
 # субтитры: (слова от, до, текст)
 KEYS = {"деньги", "миллионы", "15", "минут", "сам", "выплаты", "просмотры", "бесплатный", "промокоды", "доступ"}
-EXCL = set()
+EXCL = set(range(58, 67))                   # на готовом ролике его субтитры, наши выключены
 PROPER = {"YouTube", "ChatGPT", "Forge", "Vision"}
 REPL = {"forgevision": "Forge Vision"}
 MERGE = {39: (39, 40, "Forge Vision")}
@@ -1206,7 +1206,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс21_v6.mp4"
+final = f"{OUT}/рилс21_v7.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(f"{CL}/{bl.get('afile', bl['file'])}", bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
