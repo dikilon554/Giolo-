@@ -120,23 +120,21 @@ BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
 BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
 BLUR = "split[ba][bb];[bb]crop=1080:190:0:1215,boxblur=45:3[bl];[ba][bl]overlay=0:1215"          # размываем вшитые субтитры Рима
 blocks = [  # слова: индексы avatar_prosto.words.json
-    ("avatar", 0.0, bd(4, 5), {"zoom": 1.0, "name": "a1", "cy": 1700}),
-    ("clip", bd(4, 5), bd(11, 12), {"file": "VID_20261201_165132_245.mp4", "ss": 8.0, "end": 12.5, "speed": "auto", "cy": 1700, "vf_extra": BLUR}),
+    ("avatar", 0.0, bd(11, 12), {"zoom": 1.0, "name": "a1", "cy": 1700}),
     ("clip", bd(11, 12), bd(14, 15), {"file": "ЗАХОД В ЮТУБ", "ss": 0.0, "speed": "auto", "cy": 1700}),
-    ("clip", bd(14, 15), bd(23, 24), {"file": "VID_20261201_165132_245.mp4", "ss": 14.0, "end": 20.0, "speed": "auto", "cy": 1700, "vf_extra": BLUR}),
+    ("avatar", bd(14, 15), bd(23, 24), {"zoom": 1.0, "name": "a2", "cy": 1700}),
     ("clip", bd(23, 24), bd(27, 28), {"file": "ЗАХОД В CHATGPT", "ss": 0.0, "speed": "auto", "cy": 1700}),
     ("clip", bd(27, 28), bd(35, 36), {"file": "video_20261201_164418.mp4", "ss": 0.0, "speed": "auto", "cy": 1700}),
     ("clip", bd(35, 36), bd(37, 38), {"file": "video_20261201_164436.mp4", "ss": 0.0, "speed": "auto", "cy": 1700}),
     ("clip", bd(37, 38), bd(41, 42), {"file": "рилс_шукура", "ss": 12.46, "end": 14.4, "speed": "auto", "cy": 1700, "vf_extra": BOX, "full": True}),
-    ("avatar", bd(41, 42), bd(46, 47), {"zoom": 1.0, "name": "a2", "cy": 1700}),
-    ("clip", bd(46, 47), bd(49, 50), {"file": "VID_20261201_165132_245.mp4", "ss": 24.0, "end": 27.0, "speed": "auto", "cy": 1700, "vf_extra": BLUR}),
+    ("avatar", bd(41, 42), bd(49, 50), {"zoom": 1.0, "name": "a3", "cy": 1700}),
     ("clip", bd(49, 50), bd(53, 54), {"file": "video_20261201_164532.mp4", "ss": 0.3, "end": 2.3, "speed": "auto", "cy": 1700}),
     ("clip", bd(53, 54), bd(56, 57), {"file": "video_20261201_164532.mp4", "ss": 6.8, "end": 8.0, "speed": "auto", "cy": 1700}),
     ("clip", bd(56, 57), bd(58, 59), {"file": "video_20261201_164532.mp4", "ss": 9.6, "end": 10.8, "speed": "auto", "cy": 1700}),
-    ("clip", bd(58, 59), bd(67, 68), {"file": "VID_20261201_165132_245.mp4", "ss": 31.0, "end": 36.5, "speed": "auto", "cy": 1700, "vf_extra": BLUR}),
+    ("clip", bd(58, 59), bd(67, 68), {"file": "VID_20261201_165132_245.mp4", "ss": 31.0, "end": 36.5, "speed": "auto", "cy": 1700, "vf_extra": BLUR, "full": True}),
     ("clip", bd(67, 68), bd(72, 73), {"file": "рилс_шукура", "ss": 22.7, "end": 24.6, "speed": "auto", "cy": 1700, "vf_extra": BOX, "full": True}),
     ("motion", bd(72, 73), bd(80, 81), {"scene": "income_s", "cy": 1760, "full": True}),
-    ("clip", bd(80, 81), bd(89, 90), {"file": "VID_20261201_165132_245.mp4", "ss": 40.0, "end": 49.0, "speed": "auto", "cy": 1700, "vf_extra": BLUR, "name": "gift"}),
+    ("avatar", bd(80, 81), bd(89, 90), {"zoom": 1.0, "name": "gift", "cy": 1700}),
     ("demo", bd(89, 90), TOTAL, {"cy": 1856, "full": True}),
 ]
 WINS = []
@@ -1122,28 +1120,16 @@ def _styles(sz=300):
 def _eye_count(t):
     c = Image.new("RGBA", (520, 300), (0, 0, 0, 0)); ic = _gm(190, "eye"); c.alpha_composite(ic, (0, 55))
     n = int(900 * min(1, t / 1.0) ** 1.5); c.alpha_composite(mtext(f"{n}", 120, (255, 226, 150, 255), 4, (0, 0, 0, 255)), (220, 75)); return c
-def _setup_ov():
-    sp = lambda a, b: (new_f(sT(a)), new_f(eT(b)) + 8)
-    for (a, b, fn) in [
-        (14, 14, mk_ov("YouTube", _frame_icon("play"))), (19, 22, mk_ov("просмотры", _frame_icon("eye"), 118)),
-        (25, 26, mk_ov("ChatGPT", lambda t: LOGO_GPT, 118)), (28, 30, mk_ov("сценарий", _typing(), 120, 980, 1290)),
-        (35, 36, mk_ov("копируешь", _frame_icon("copy"), 110)),
-        (46, 50, mk_ov("он делает сам", _frame_icon("check"), 100)),
-        (51, 52, mk_ov("текст", _frame_icon("text"), 130)), (53, 54, mk_ov("стиль", _styles(), 130)), (55, 57, mk_ov("кнопка", _frame_icon("button"), 130)),
-        (59, 62, mk_ov("15 минут", _frame_icon("timer"), 118)),
-    ]:
-        f0, f1 = sp(a, b); OVL.append((fn, f0, f1))
+def _setup_ov(): pass          # центральные слова и иконки убраны по просьбе
 _setup_ov()
 INC = Image.open(f"{CL}/skrin_dohoda").convert("RGB"); S_INC = Src(INC)
 def scene_income_s(img, t, d):
-    cx, cy, Z = keyval([(0, 353, 235, 1.0), (0.3 * d, 353, 235, 1.0), (0.75 * d, 440, 213, 2.4)], t)
+    cx, cy, Z = keyval([(0, 353, 235, 1.0), (d, 353, 245, 1.06)], t)
     img.paste(S_INC.render(cx, cy, Z), (0, 0))
-    a0, a1 = 0.25 * d, 0.8 * d; u = _sm((t - a0) / max(a1 - a0, 1e-6)); ex, ey, rx, ry = 440, 212, 72, 30
-    ang = -np.pi / 2 + 2.05 * np.pi * u; pts = [S_INC.T(ex + rx * np.cos(th), ey + ry * np.sin(th), cx, cy, Z) for th in np.linspace(-np.pi / 2, ang, max(2, int(60 * u) + 2))]
+    a0, a1 = 0.3 * d, 0.7 * d; u = _sm((t - a0) / max(a1 - a0, 1e-6))
     if u > 0.01:
-        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(ov).line(pts, fill=(255, 70, 60, 235), width=9, joint="curve"); img.alpha_composite(ov)
-    px, py = (pts[-1] if u > 0.01 else S_INC.T(*keyval([(0, 640, 380), (a0, ex, ey - ry)], t), cx, cy, Z)); draw_cursor(img, px, py)
-    mput(img, mtext("С ТЕЛЕФОНА", 70, (255, 226, 150, 255), 6, (0, 0, 0, 255)), 540, 1640, _eb((t - 0.5 * d) / 0.3), min(1, max(0, (t - 0.5 * d) / 0.2)))
+        x0, y0 = S_INC.T(392, 238, cx, cy, Z); x1, y1 = S_INC.T(392 + 100 * u, 238, cx, cy, Z)
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(ov).line([(x0, y0), (x1, y1)], fill=(255, 70, 60, 240), width=9); img.alpha_composite(ov)
 MOTION.update({"income_s": scene_income_s})
 
 # ----------------------------------------------------------------------- 7. наложение, динамика, звук, экспорт
@@ -1220,7 +1206,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс21_v5.mp4"
+final = f"{OUT}/рилс21_v6.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(f"{CL}/{bl.get('afile', bl['file'])}", bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
