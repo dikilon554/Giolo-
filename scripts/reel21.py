@@ -273,7 +273,7 @@ WHITE, GREEN = (255, 255, 255, 255), (60, 220, 110, 255)
 
 # субтитры: (слова от, до, текст)
 KEYS = {"деньги", "миллионы", "15", "минут", "сам", "выплаты", "просмотры", "бесплатный", "промокоды", "доступ"}
-EXCL = set(range(58, 67))                   # на готовом ролике его субтитры, наши выключены
+EXCL = set(range(58, 68))                   # на готовом ролике его субтитры, наши выключены
 PROPER = {"YouTube", "ChatGPT", "Forge", "Vision"}
 REPL = {"forgevision": "Forge Vision"}
 MERGE = {39: (39, 40, "Forge Vision")}
@@ -1206,7 +1206,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс21_v7.mp4"
+final = f"{OUT}/рилс21_v8.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(f"{CL}/{bl.get('afile', bl['file'])}", bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
