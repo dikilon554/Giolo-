@@ -226,6 +226,37 @@ def build_hourglass():
     return objs, dict(rot=(math.radians(6), 0, math.radians(15)), lens=70)
 
 
+def build_hero():
+    """Фигура героя (голова + плечи куполом), чёрный глянец, оранжевая звезда на груди — «главный герой канала»."""
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=0.4, location=(0, 0, 0.72))
+    head = bpy.context.active_object; head.data.materials.append(mat_black()); bpy.ops.object.shade_smooth()
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=96, v_segments=48, radius=1.0)
+    bmesh.ops.scale(bm, vec=(0.95, 0.55, 0.75), verts=bm.verts)
+    cut = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0),
+                                 plane_no=(0, 0, 1), clear_inner=True)
+    edges = [e for e in cut['geom_cut'] if isinstance(e, bmesh.types.BMEdge)]
+    bmesh.ops.edgeloop_fill(bm, edges=edges)
+    bmesh.ops.translate(bm, vec=(0, 0, -0.55), verts=bm.verts)
+    me = bpy.data.meshes.new('body'); bm.to_mesh(me); bm.free()
+    body = bpy.data.objects.new('body', me); bpy.context.scene.collection.objects.link(body)
+    body.data.materials.append(mat_black())
+    bpy.context.view_layer.objects.active = body; body.select_set(True); bpy.ops.object.shade_smooth()
+    # звезда на груди
+    bm = bmesh.new(); pts = []
+    for k in range(10):
+        r = 0.2 if k % 2 == 0 else 0.085; a2 = math.pi / 2 + k * math.pi / 5
+        pts.append(bm.verts.new((r * math.cos(a2), 0, r * math.sin(a2))))
+    f = bm.faces.new(pts)
+    ext = bmesh.ops.extrude_face_region(bm, geom=[f])
+    bmesh.ops.translate(bm, vec=(0, -0.06, 0), verts=[v for v in ext['geom'] if isinstance(v, bmesh.types.BMVert)])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.translate(bm, vec=(0, -0.5, -0.12), verts=bm.verts)
+    me = bpy.data.meshes.new('star'); bm.to_mesh(me); bm.free()
+    star = bpy.data.objects.new('star', me); bpy.context.scene.collection.objects.link(star)
+    bevel(star, 0.012, 3); star.data.materials.append(mat_orange())
+    return [head, body, star], dict(rot=(math.radians(6), 0, math.radians(-20)))
+
 if __name__ == '__main__':
     for name in sys.argv[1:]:
         reset()
