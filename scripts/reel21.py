@@ -133,7 +133,7 @@ blocks = [  # слова: индексы avatar_prosto.words.json
     ("clip", bd(56, 57), bd(58, 59), {"file": "video_20261201_164532.mp4", "ss": 9.6, "end": 10.8, "speed": "auto", "cy": 1700}),
     ("clip", bd(58, 59), bd(67, 68), {"file": "VID_20261201_165132_245.mp4", "ss": 31.0, "end": 36.5, "speed": "auto", "cy": 1700, "full": True}),
     ("clip", bd(67, 68), bd(72, 73), {"file": "рилс_шукура", "ss": 22.7, "end": 24.6, "speed": "auto", "cy": 1700, "vf_extra": BOX, "full": True}),
-    ("motion", bd(72, 73), bd(80, 81), {"scene": "income_s", "cy": 1760, "full": True}),
+    ("motion", bd(72, 73), bd(80, 81), {"scene": "income_p", "cy": 1760, "full": True}),
     ("avatar", bd(80, 81), bd(89, 90), {"zoom": 1.0, "name": "gift", "cy": 1700}),
     ("demo", bd(89, 90), TOTAL, {"cy": 1856, "full": True}),
 ]
@@ -1132,6 +1132,17 @@ def scene_income_s(img, t, d):
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(ov).line([(x0, y0), (x1, y1)], fill=(255, 70, 60, 240), width=9); img.alpha_composite(ov)
 MOTION.update({"income_s": scene_income_s})
 
+
+S_INP = Src(Image.open(f"{CL}/income_phone.jpg").convert("RGB"))
+def scene_income_p(img, t, d):
+    cx, cy, Z = keyval([(0, 293, 431, 1.0), (d, 293, 431, 1.05)], t)
+    img.paste(S_INP.render(cx, cy, Z), (0, 0))
+    a0, a1 = 0.3 * d, 0.7 * d; u = _sm((t - a0) / max(a1 - a0, 1e-6))
+    if u > 0.01:
+        x0, y0 = S_INP.T(108, 354, cx, cy, Z); x1, y1 = S_INP.T(108 + 182 * u, 354, cx, cy, Z)
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(ov).line([(x0, y0), (x1, y1)], fill=(255, 70, 60, 240), width=9); img.alpha_composite(ov)
+MOTION.update({"income_p": scene_income_p})
+
 # ----------------------------------------------------------------------- 7. наложение, динамика, звук, экспорт
 vid = f"{OUT}/video_noaudio.mp4"
 dur = NEW_TOTAL / FPS
@@ -1206,7 +1217,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс21_v8.mp4"
+final = f"{OUT}/рилс21_v9.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(f"{CL}/{bl.get('afile', bl['file'])}", bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
