@@ -110,21 +110,33 @@ print(f"якорей времени: {len(XX)}")
 # ----------------------------------------------------------------------- 4. раскладка блоков (по новому времени)
 bd = lambda a, b: (eT(a) + sT(b)) / 2                    # граница между фразами = середина паузы
 # аватар останавливается: на этих границах вставлен блок (аватар молчит, идёт вставка со звуком)
-HOLDL = [(bd(66, 67), 100)]             # аватар останавливается на «ролик готов»: готовый ролик 4 с без звука
+HOLDL = []                                   # остановок аватара нет: голос идёт поверх видео
 NEW_TOTAL += sum(n for _, n in HOLDL)
 def new_f(t): return new_f0(t) + sum(n for H, n in HOLDL if H < t - 1e-6)
 LEAD = 3
 BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
 BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
 BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
+BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
+BLUR = "split[ba][bb];[bb]crop=1080:190:0:1215,boxblur=45:3[bl];[ba][bl]overlay=0:1215"          # размываем вшитые субтитры Рима
 blocks = [  # слова: индексы avatar_prosto.words.json
-    ("avatar", 0.0, bd(37, 38), {"zoom": 1.0, "name": "a1", "cy": 1700}),
+    ("avatar", 0.0, bd(4, 5), {"zoom": 1.0, "name": "a1", "cy": 1700}),
+    ("clip", bd(4, 5), bd(11, 12), {"file": "VID_20261201_165132_245.mp4", "ss": 8.0, "end": 12.5, "speed": "auto", "cy": 1700, "vf_extra": BLUR}),
+    ("clip", bd(11, 12), bd(14, 15), {"file": "ЗАХОД В ЮТУБ", "ss": 0.0, "speed": "auto", "cy": 1700}),
+    ("clip", bd(14, 15), bd(23, 24), {"file": "VID_20261201_165132_245.mp4", "ss": 14.0, "end": 20.0, "speed": "auto", "cy": 1700, "vf_extra": BLUR}),
+    ("clip", bd(23, 24), bd(27, 28), {"file": "ЗАХОД В CHATGPT", "ss": 0.0, "speed": "auto", "cy": 1700}),
+    ("clip", bd(27, 28), bd(35, 36), {"file": "video_20261201_164418.mp4", "ss": 0.0, "speed": "auto", "cy": 1700}),
+    ("clip", bd(35, 36), bd(37, 38), {"file": "video_20261201_164436.mp4", "ss": 0.0, "speed": "auto", "cy": 1700}),
     ("clip", bd(37, 38), bd(41, 42), {"file": "рилс_шукура", "ss": 12.46, "end": 14.4, "speed": "auto", "cy": 1700, "vf_extra": BOX, "full": True}),
-    ("avatar", bd(41, 42), bd(66, 67), {"zoom": 1.0, "name": "a2", "cy": 1700}),
-    ("clip", None, None, {"hold": 4.0, "file": "VID_20261201_165132_245.mp4", "ss": 0.5, "end": 4.5, "speed": 1.0, "cy": 1700, "full": True}),
-    ("clip", bd(66, 67), bd(72, 73), {"file": "рилс_шукура", "ss": 22.7, "end": 24.6, "speed": "auto", "cy": 1700, "vf_extra": BOX, "full": True}),
+    ("avatar", bd(41, 42), bd(46, 47), {"zoom": 1.0, "name": "a2", "cy": 1700}),
+    ("clip", bd(46, 47), bd(49, 50), {"file": "VID_20261201_165132_245.mp4", "ss": 24.0, "end": 27.0, "speed": "auto", "cy": 1700, "vf_extra": BLUR}),
+    ("clip", bd(49, 50), bd(53, 54), {"file": "video_20261201_164532.mp4", "ss": 0.3, "end": 2.3, "speed": "auto", "cy": 1700}),
+    ("clip", bd(53, 54), bd(56, 57), {"file": "video_20261201_164532.mp4", "ss": 6.8, "end": 8.0, "speed": "auto", "cy": 1700}),
+    ("clip", bd(56, 57), bd(58, 59), {"file": "video_20261201_164532.mp4", "ss": 9.6, "end": 10.8, "speed": "auto", "cy": 1700}),
+    ("clip", bd(58, 59), bd(67, 68), {"file": "VID_20261201_165132_245.mp4", "ss": 31.0, "end": 36.5, "speed": "auto", "cy": 1700, "vf_extra": BLUR}),
+    ("clip", bd(67, 68), bd(72, 73), {"file": "рилс_шукура", "ss": 22.7, "end": 24.6, "speed": "auto", "cy": 1700, "vf_extra": BOX, "full": True}),
     ("motion", bd(72, 73), bd(80, 81), {"scene": "income_s", "cy": 1760, "full": True}),
-    ("avatar", bd(80, 81), bd(89, 90), {"zoom": 1.0, "name": "gift", "cy": 1700}),
+    ("clip", bd(80, 81), bd(89, 90), {"file": "VID_20261201_165132_245.mp4", "ss": 40.0, "end": 49.0, "speed": "auto", "cy": 1700, "vf_extra": BLUR, "name": "gift"}),
     ("demo", bd(89, 90), TOTAL, {"cy": 1856, "full": True}),
 ]
 WINS = []
@@ -447,7 +459,7 @@ def paste_center(img, lyr, cx, cy):
 def frame_overlay(f):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     cur = next((bl for bl in B if bl["f0"] <= f < bl["f1"]), None)
-    if cur is not None and cur["kind"] == "avatar" and cur.get("name") == "gift":          # плашка подарков на аватаре
+    if cur is not None and cur.get("name") == "gift":          # плашка подарков на аватаре
         e = (f - cur["f0"]) / FPS; sc = 1 + 0.12 * (1 - min(e / 0.16, 1)) ** 2
         hh = gift_plate if sc <= 1.001 else gift_plate.resize((int(gift_plate.size[0] * sc), int(gift_plate.size[1] * sc)), Image.LANCZOS)
         img.alpha_composite(faded(hh, max(0.0, card_alpha(f, cur["f0"], cur["f1"]))), ((W - hh.size[0]) // 2, HOOK_Y))
@@ -1208,7 +1220,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс21_v2.mp4"
+final = f"{OUT}/рилс21_v5.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(f"{CL}/{bl.get('afile', bl['file'])}", bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
