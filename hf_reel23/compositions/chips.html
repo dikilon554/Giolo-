@@ -1,0 +1,50 @@
+<template>
+  <html data-composition-variables='[{"id":"tl","type":"string","label":"Заголовок","default":""},{"id":"tk","type":"string","label":"Ключ","default":"БЕЗ"},{"id":"c1","type":"string","label":"Карточка 1","default":"А"},{"id":"c2","type":"string","label":"Карточка 2","default":"Б"},{"id":"s1","type":"string","label":"Подпись 1","default":""},{"id":"s2","type":"string","label":"Подпись 2","default":""},{"id":"i1","type":"string","label":"Иконка 1","default":"✕"},{"id":"i2","type":"string","label":"Иконка 2","default":"✕"},{"id":"t1","type":"number","label":"Старт 1","default":0.3},{"id":"t2","type":"number","label":"Старт 2","default":0.8},{"id":"dur","type":"number","label":"Длина","default":4}]'></html>
+  <style>
+    @font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+    @font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "MnpX", sans-serif;
+      background: radial-gradient(circle at 50% 42%, #14310b 0%, #0b140a 38%, #070907 75%); perspective: 1400px; }
+    #root .dot { position: absolute; border-radius: 50%; background: #b6ff3c; filter: blur(1.2px); }
+    #root .ttl { position: absolute; left: 0; right: 0; top: 330px; display: flex; justify-content: center; align-items: center; gap: 18px;
+      font-weight: 800; font-size: 60px; color: #fff; white-space: nowrap; }
+    #root .ttl b { background: #bdff32; color: #0a1006; padding: 6px 24px 8px; border-radius: 16px; font-weight: 800; }
+    #root .card { position: absolute; left: 90px; width: 900px; height: 330px; border-radius: 52px; overflow: hidden;
+      background: linear-gradient(150deg, rgba(52,64,44,.96) 0%, rgba(20,26,18,.98) 55%, rgba(12,16,11,.98) 100%);
+      border: 3px solid rgba(190,255,50,.75);
+      box-shadow: 0 40px 70px rgba(0,0,0,.65), 0 0 55px rgba(170,255,50,.28), inset 0 2px 0 rgba(255,255,255,.28), inset 0 -26px 50px rgba(0,0,0,.45), inset 0 0 40px rgba(170,255,50,.10);
+      transform-style: preserve-3d; opacity: 0; }
+    #root .card .big { position: absolute; left: 60px; top: 70px; font-weight: 800; font-size: 78px; color: #fff; white-space: nowrap; text-shadow: 0 4px 14px rgba(0,0,0,.5); }
+    #root .card .sub { position: absolute; left: 62px; top: 200px; font-weight: 600; font-size: 40px; color: #a8c27d; white-space: nowrap; }
+    #root .card .ic { position: absolute; right: 56px; top: 90px; width: 150px; height: 150px; border-radius: 40px; background: #bdff32; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 110px; color: #0a1006; box-shadow: 0 0 40px rgba(190,255,50,.55); }
+    #root .card .sheen { position: absolute; top: -40%; bottom: -40%; width: 160px; left: -260px; transform: rotate(18deg);
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.34), rgba(255,255,255,0)); }
+    #root .card .gl { position: absolute; left: 0; right: 0; top: 0; height: 46%; background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0)); border-radius: 52px 52px 0 0; }
+  </style>
+  <div id="root" data-composition-id="chips" data-width="1080" data-height="1920">
+    <div id="chips-dots"></div>
+    <div class="ttl" id="chips-ttl"><span data-var-text="tl"></span><b data-var-text="tk"></b></div>
+    <div class="card" id="chips-c1" style="top:640px"><div class="gl"></div><div class="big" data-var-text="c1"></div><div class="sub" data-var-text="s1"></div><div class="ic" data-var-text="i1"></div><div class="sheen"></div></div>
+    <div class="card" id="chips-c2" style="top:1050px"><div class="gl"></div><div class="big" data-var-text="c2"></div><div class="sub" data-var-text="s2"></div><div class="ic" data-var-text="i2"></div><div class="sheen"></div></div>
+  </div>
+  <script>
+    const V = window.__hyperframes.getVariables(); const D = V.dur;
+    const tl = gsap.timeline({ paused: true });
+    const dots = document.getElementById("chips-dots");
+    for (let i = 0; i < 40; i++) {
+      const d = document.createElement("div"); d.className = "dot";
+      const s = 2 + ((i * 37) % 5); d.style.cssText = `width:${s}px;height:${s}px;left:${(i * 197) % 1080}px;top:${(i * 311) % 1920}px;opacity:${0.25 + ((i * 13) % 6) / 12}`;
+      dots.appendChild(d);
+      tl.fromTo(d, { y: 0 }, { y: -(120 + (i * 29) % 260), duration: D, ease: "none" }, 0);
+    }
+    tl.fromTo("#chips-ttl", { opacity: 0, y: -30, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 0);
+    [["#chips-c1", V.t1], ["#chips-c2", V.t2]].forEach(([id, t0], k) => {
+      tl.fromTo(id, { opacity: 0, z: -700, rotationY: 38, rotationX: 14, y: 90, transformOrigin: "50% 50%" },
+        { opacity: 1, z: 0, rotationY: k ? 5 : -5, rotationX: 4, y: 0, duration: 0.5, ease: "power3.out" }, t0);
+      tl.to(id, { y: -10, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, t0 + 0.5);
+      tl.fromTo(id + " .sheen", { x: 0 }, { x: 1300, duration: 0.7, ease: "power2.inOut" }, t0 + 0.3);
+    });
+    window.__timelines["chips"] = tl;
+  </script>
+</template>
