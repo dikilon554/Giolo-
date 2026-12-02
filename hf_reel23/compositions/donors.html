@@ -18,16 +18,20 @@
     <div class="don" id="donors-d1" style="top:330px"><img src="assets/don1.jpg"/></div>
     <div class="don" id="donors-d2" style="top:780px"><img src="assets/don2.jpg"/></div>
     <div class="don" id="donors-d3" style="top:1230px"><img src="assets/don3.jpg"/></div>
-    <div class="big" id="donors-b">
-      <div class="im"><img src="assets/th1_c.jpg"/></div>
-      <div class="tt">The New American Housing Crisis Has Landed</div>
-      <div class="vw">▷ 2,4 млн · 2 мес. назад</div>
+    <div class="big" id="donors-a">
+      <div class="im"><img src="assets/th2_c.jpg"/></div><div class="tt">Brace For Impact.</div><div class="vw">▷ 2 млн · 8 мес. назад</div>
       <svg class="mk" viewBox="0 0 900 800">
-        <ellipse id="donors-mv" cx="112" cy="610" rx="112" ry="27" pathLength="1"/>
-        <path id="donors-mt" d="M34 176 C140 186 260 180 410 182" pathLength="1"/>
-        <path id="donors-mn" d="M26 576 C250 584 560 580 832 574" pathLength="1"/>
-        <rect id="donors-mp" x="6" y="6" width="888" height="494" rx="24" pathLength="1"/>
+        <ellipse id="donors-av" cx="86" cy="610" rx="86" ry="27" pathLength="1"/>
+        <path id="donors-at" d="M640 188 C700 196 770 192 842 186" pathLength="1"/>
       </svg>
+    </div>
+    <div class="big" id="donors-b">
+      <div class="im"><img src="assets/th7_c.jpg"/></div><div class="tt">The World's Safest Market Is Breaking</div><div class="vw">▷ 1,8 млн · 3 мес. назад</div>
+      <svg class="mk" viewBox="0 0 900 800"><path id="donors-bn" d="M26 576 C200 584 480 580 744 574" pathLength="1"/></svg>
+    </div>
+    <div class="big" id="donors-c">
+      <div class="im"><img src="assets/th1_c.jpg"/></div><div class="tt">The New American Housing Crisis Has Landed</div><div class="vw">▷ 2,4 млн · 2 мес. назад</div>
+      <svg class="mk" viewBox="0 0 900 800"><rect id="donors-cp" x="6" y="6" width="888" height="494" rx="24" pathLength="1"/></svg>
     </div>
   </div>
   <script>
@@ -39,12 +43,18 @@
       tl.fromTo(id, { opacity: 0, y: -240, rotation: k % 2 ? 3 : -3 }, { opacity: 1, y: 0, rotation: 0, duration: 0.5, ease: "power3.out" }, t0);
       tl.to(id, { opacity: 0, y: -120, scale: 0.94, duration: 0.3, ease: "power2.in" }, stackEnd + 0.1 + k * 0.05);
     });
-    tl.fromTo("#donors-b", { opacity: 0, y: 420, rotation: 2 }, { opacity: 1, y: 0, rotation: 0, duration: 0.45, ease: "power3.out" }, stackEnd + 0.35);
-    tl.to("#donors-mv", { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, V.wm);
-    tl.to("#donors-mv", { opacity: 0, duration: 0.2 }, V.w1 - 0.2);
-    tl.to("#donors-mt", { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, V.w1);
-    tl.to("#donors-mn", { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, V.w2);
-    tl.to("#donors-mp", { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, V.w3);
+    const enter = (id, t0) => tl.fromTo(id, { opacity: 0, y: 420, rotation: 2 }, { opacity: 1, y: 0, rotation: 0, duration: 0.4, ease: "power3.out" }, t0);
+    const leave = (id, t0) => tl.to(id, { opacity: 0, y: -320, duration: 0.3, ease: "power2.in" }, t0);
+    enter("#donors-a", stackEnd + 0.35);
+    tl.to("#donors-av", { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, V.wm);
+    tl.to("#donors-av", { opacity: 0, duration: 0.2 }, V.w1 - 0.15);
+    tl.to("#donors-at", { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, V.w1);
+    leave("#donors-a", V.w2 - 0.25);
+    enter("#donors-b", V.w2 - 0.05);
+    tl.to("#donors-bn", { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, V.w2 + 0.3);
+    leave("#donors-b", V.w3 - 0.25);
+    enter("#donors-c", V.w3 - 0.05);
+    tl.to("#donors-cp", { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, V.w3 + 0.3);
     window.__timelines["donors"] = tl;
   </script>
 </template>
