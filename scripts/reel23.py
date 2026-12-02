@@ -126,7 +126,7 @@ blocks = [  # слова: индексы avatar_bez_kamery.words.json
     ("clip", sT(23) - 0.05, sT(33) - 0.45, {"file": f"{C3}/VID_20261202_144342_792.mp4", "speed": "auto", "cy": 1760, "crop": "crop=720:640:0:230", "full": True}),
     ("clip", sT(33) - 0.45, bd(34, 35), {"file": f"{C3}/VID_20261202_144346_227.mp4", "speed": 1.0, "cy": 1760, "crop": "crop=720:900:0:180", "full": True}),
     ("clip", bd(34, 35), bd(40, 41), {"file": f"{C3}/VID_20261202_143803_572.mp4", "ss": 0.3, "end": 3.2, "speed": "auto", "cy": 1760, "full": True}),
-    ("clip", bd(40, 41), bd(48, 49), {"file": f"{C3}/VID_20261202_143803_572.mp4", "ss": 4.0, "end": 8.2, "speed": "auto", "cy": 1760, "full": True}),
+    ("clip", bd(40, 41), bd(48, 49), {"file": f"{HFO}/e_machine.mp4", "speed": 1.0, "cy": 1760, "full": True}),
     ("clip", bd(48, 49), bd(52, 53), {"file": f"{HFO}/b_limits.mp4", "speed": 1.0, "cy": 1760, "full": True}),
     ("clip", bd(52, 53), bd(59, 60), {"file": f"{C3}/VID_20261202_143806_681.mp4", "speed": "auto", "cy": 1760, "full": True}),
     ("clip", bd(59, 60), sT(63) - 0.05, {"file": f"{HFO}/c_timer.mp4", "speed": 1.0, "cy": 1760, "full": True}),
@@ -177,7 +177,7 @@ for bl in B:
         bl["note"] = f"клип {d_eff:.2f} с, с {bl.get('ss', 0.0):.2f}, нужно {need:.2f} с -> x{bl['speed']:.3f}" + (" +стоп-кадр" if ratio / bl["speed"] < 0.995 else "")
     print(f"  {bl['kind']:7} {bl['f0']:4}-{bl['f1']:4} ({bl['f0']/FPS:5.2f}-{bl['f1']/FPS:5.2f} с) {bl.get('note','')} {bl.get('file','')[-12:]}")
 
-_names = {1: "a_chips", 6: "b_limits", 8: "c_timer", 10: "d_upload"}
+_names = {1: "a_chips", 5: "e_machine", 6: "b_limits", 8: "c_timer", 10: "d_upload"}
 _plan = {"fps": FPS, "scenes": {n: {"dur": (B[i]["f1"] - B[i]["f0"]) / FPS, "t0": B[i]["f0"] / FPS} for i, n in _names.items()},
          "words": {str(k): (new_f(sT(k)) - B[8]["f0"]) / FPS for k in (60, 61, 62, 63)}, "words_b": {str(k): (new_f(sT(k)) - B[6]["f0"]) / FPS for k in (49, 50, 51, 52)}, "words_a": {str(k): (new_f(sT(k)) - B[1]["f0"]) / FPS for k in (12, 13, 17, 18, 19, 20)}}
 json.dump(_plan, open(f"{ROOT}/hf_reel23/plan.json", "w"), ensure_ascii=False, indent=1)
@@ -1359,7 +1359,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс23_v3.mp4"
+final = f"{OUT}/рилс23_v4.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(f"{CL}/{bl.get('afile', bl['file'])}", bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
