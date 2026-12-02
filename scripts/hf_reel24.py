@@ -14,7 +14,7 @@ def index(comp, dur, v):
 g, s_, t_, l_ = sc["k_donors"], sc["g_studio"], sc["h_timer"], sc["i_limits"]; c_ = sc["j_channel"]
 jobs = [
  ("j_channel", "channel", c_["dur"], {"dur": c_["dur"], "v1": max(0.3, W["6"] + 0.2), "v2": max(0.8, W["6"] + 0.9), "v3": max(1.3, W["6"] + 1.5), "circ": max(3.0, W["20"] - 0.1)}),
- ("k_donors", "donors", g["dur"], {"dur": g["dur"], "w1": max(1.5, W["37"] - 0.1), "w2": max(2.0, W["38"] - 0.1), "w3": max(2.5, W["40"] - 0.1)}),
+ ("k_donors", "donors", g["dur"], {"dur": g["dur"], "wm": max(2.0, W["35"] - 0.15), "w1": max(2.6, W["37"] - 0.1), "w2": max(3.2, W["38"] - 0.1), "w3": max(3.8, W["40"] - 0.1)}),
  ("g_studio", "studio", s_["dur"], {"dur": s_["dur"], "t1": W["64"] - 0.1, "t2": W["65"] - 0.1, "t3": W["67"] - 0.1}),
  ("h_timer", "timer", t_["dur"], {"tl": "НА ОДИН РОЛИК", "t1": 9, "t2": 9, "t3": 9, "cards": 0, "ct": max(0.5, t_["dur"] - 0.7), "dur": t_["dur"]}),
  ("i_limits", "chips", l_["dur"], {"tl": "", "tk": "", "c1": "БЕЗ ТОКЕНОВ", "c2": "БЕЗЛИМИТ", "s1": "", "s2": "", "i1": "✕", "i2": "∞", "t1": 0.1, "t2": max(0.9, W["100"] - 0.2), "dur": l_["dur"]}),

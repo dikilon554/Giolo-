@@ -178,7 +178,7 @@ for bl in B:
 _names = {1: "j_channel", 2: "k_donors", 4: "g_studio", 7: "h_timer", 8: "i_limits"}
 _wo = lambda bi, ks: {str(k): (new_f(sT(k)) - B[bi]["f0"]) / FPS for k in ks}
 _plan = {"fps": FPS, "scenes": {n: {"dur": (B[i]["f1"] - B[i]["f0"]) / FPS, "t0": B[i]["f0"] / FPS} for i, n in _names.items()},
-         "words": {**_wo(1, (6, 13, 14, 20, 21, 28)), **_wo(2, (37, 38, 40)), **_wo(4, (55, 64, 65, 67)), **_wo(8, (97, 99, 100))}}
+         "words": {**_wo(1, (6, 13, 14, 20, 21, 28)), **_wo(2, (35, 37, 38, 40)), **_wo(4, (55, 64, 65, 67)), **_wo(8, (97, 99, 100))}}
 json.dump(_plan, open(f"{ROOT}/hf_reel23/plan24.json", "w"), ensure_ascii=False, indent=1)
 if os.environ.get("PLAN"): sys.exit("план записан")
 DEMO = f"{CL}/СТА ПОД РИЛСЫ"; DEMO_D = 4.082
@@ -1375,7 +1375,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс24_v3.mp4"
+final = f"{OUT}/рилс24_v5.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(f"{CL}/{bl.get('afile', bl['file'])}", bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]

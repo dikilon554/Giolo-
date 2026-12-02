@@ -15,7 +15,7 @@
   </style>
   <div id="root" data-composition-id="channel" data-width="1080" data-height="1920">
     <div class="head" id="channel-head"><img src="assets/ch_head.jpg"/></div>
-    <div class="row" id="channel-r1" style="top:600px"><img src="assets/th1_c.jpg"/><div class="tt">The New American Housing Crisis Has Landed</div><div class="vw">▷ 2,4 млн · 2 мес. назад</div>
+    <div class="row" id="channel-r1" style="top:600px;z-index:5"><img src="assets/th1_c.jpg"/><div class="tt">The New American Housing Crisis Has Landed</div><div class="vw">▷ 2,4 млн · 2 мес. назад</div>
       <div class="circ"><svg viewBox="0 0 230 84"><path id="channel-circ" d="M30 52 C20 20 90 6 150 8 C205 10 228 30 214 54 C198 80 110 82 62 76 C30 72 8 56 22 34" fill="none" stroke="#ff2a22" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>
     <div class="row" id="channel-r2" style="top:910px"><img src="assets/th2_c.jpg"/><div class="tt">Brace For Impact.</div><div class="vw">▷ 2 млн · 8 мес. назад</div></div>
     <div class="row" id="channel-r3" style="top:1220px"><img src="assets/th7_c.jpg"/><div class="tt">The World's Safest Market Is Breaking</div><div class="vw">▷ 1,8 млн · 3 мес. назад</div></div>
@@ -27,8 +27,9 @@
     [["#channel-r1", V.v1], ["#channel-r2", V.v2], ["#channel-r3", V.v3]].forEach(([id, t0]) => {
       tl.fromTo(id, { opacity: 0, x: 700, rotation: 4 }, { opacity: 1, x: 0, rotation: 0, duration: 0.5, ease: "power3.out" }, t0);
     });
-    tl.to("#channel-r2, #channel-r3", { opacity: 0.25, duration: 0.4, ease: "power2.inOut" }, V.circ - 0.4);
-    tl.to("#channel-r1", { y: 120, scale: 1.08, duration: 0.5, ease: "power2.inOut" }, V.circ - 0.4);
+    tl.to("#channel-r2, #channel-r3", { opacity: 0, x: 120, duration: 0.3, ease: "power2.in" }, V.circ - 0.6);
+    tl.to("#channel-head", { opacity: 0.35, duration: 0.3 }, V.circ - 0.6);
+    tl.to("#channel-r1", { y: 190, scale: 1.1, duration: 0.5, ease: "power2.inOut" }, V.circ - 0.5);
     tl.to("#channel-circ", { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, V.circ);
     window.__timelines["channel"] = tl;
   </script>
