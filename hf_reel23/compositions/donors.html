@@ -1,0 +1,40 @@
+<template>
+  <html data-composition-variables='[{"id":"dur","type":"number","label":"Длина","default":7},{"id":"w1","type":"number","label":"Темы","default":3},{"id":"w2","type":"number","label":"Названия","default":4},{"id":"w3","type":"number","label":"Превью","default":5}]'></html>
+  <style>
+    @font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+    @font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "MnpX", sans-serif; background: #f6f6f3; }
+    #root .don { position: absolute; left: 90px; width: 900px; height: 410px; border-radius: 24px; overflow: hidden; opacity: 0; background: #0f0f0f; box-shadow: 0 26px 50px rgba(0,0,0,.35), 0 4px 10px rgba(0,0,0,.25); }
+    #root .don img { width: 100%; height: 100%; object-fit: cover; }
+    #root .big { position: absolute; left: 90px; width: 900px; top: 470px; border-radius: 28px; overflow: hidden; opacity: 0; background: #0f0f0f; box-shadow: 0 30px 60px rgba(0,0,0,.4); }
+    #root .big img { display: block; width: 100%; height: 506px; object-fit: cover; }
+    #root .big .tt { padding: 22px 28px 4px; font-weight: 800; font-size: 44px; color: #fff; line-height: 1.15; }
+    #root .big .vw { padding: 4px 28px 26px; font-weight: 600; font-size: 40px; color: #aaa; position: relative; }
+    #root .big .vw span { position: relative; display: inline-block; }
+    #root .big svg { position: absolute; left: 14px; top: -16px; width: 250px; height: 80px; overflow: visible; }
+  </style>
+  <div id="root" data-composition-id="donors" data-width="1080" data-height="1920">
+    <div class="don" id="donors-d1" style="top:330px"><img src="assets/don1.jpg"/></div>
+    <div class="don" id="donors-d2" style="top:780px"><img src="assets/don2.jpg"/></div>
+    <div class="don" id="donors-d3" style="top:1230px"><img src="assets/don3.jpg"/></div>
+    <div class="big" id="donors-b1"><img src="assets/th2_c.jpg"/><div class="tt">Brace For Impact.</div><div class="vw"><span>▷ 2 млн</span> · 8 мес. назад<svg viewBox="0 0 250 80"><path class="cc" d="M30 46 C18 16 90 4 150 6 C214 8 244 28 228 52 C210 76 110 78 56 72 C26 68 6 52 20 30" fill="none" stroke="#ff2a22" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>
+    <div class="big" id="donors-b2"><img src="assets/th7_c.jpg"/><div class="tt">The World's Safest Market Is Breaking</div><div class="vw"><span>▷ 1,8 млн</span> · 3 мес. назад<svg viewBox="0 0 250 80"><path class="cc" d="M30 46 C18 16 90 4 150 6 C214 8 244 28 228 52 C210 76 110 78 56 72 C26 68 6 52 20 30" fill="none" stroke="#ff2a22" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>
+    <div class="big" id="donors-b3"><img src="assets/th1_c.jpg"/><div class="tt">The New American Housing Crisis Has Landed</div><div class="vw"><span>▷ 2,4 млн</span> · 2 мес. назад<svg viewBox="0 0 250 80"><path class="cc" d="M30 46 C18 16 90 4 150 6 C214 8 244 28 228 52 C210 76 110 78 56 72 C26 68 6 52 20 30" fill="none" stroke="#ff2a22" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>
+  </div>
+  <script>
+    const V = window.__hyperframes.getVariables(); const D = V.dur;
+    const tl = gsap.timeline({ paused: true });
+    const stackEnd = Math.max(1.4, V.w1 - 0.6);
+    ["#donors-d1", "#donors-d2", "#donors-d3"].forEach((id, k) => {
+      const t0 = 0.1 + k * Math.min(0.45, stackEnd / 3);
+      tl.fromTo(id, { opacity: 0, y: -240, rotation: k % 2 ? 3 : -3 }, { opacity: 1, y: 0, rotation: 0, duration: 0.5, ease: "power3.out" }, t0);
+      tl.to(id, { opacity: 0, y: -120, scale: 0.94, duration: 0.3, ease: "power2.in" }, stackEnd + 0.15 + k * 0.05);
+    });
+    [["#donors-b1", V.w1, V.w2], ["#donors-b2", V.w2, V.w3], ["#donors-b3", V.w3, D + 1]].forEach(([id, t0, t1], k) => {
+      tl.fromTo(id, { opacity: 0, y: 380, rotation: 2 }, { opacity: 1, y: 0, rotation: 0, duration: 0.45, ease: "power3.out" }, t0);
+      tl.to(id + " .cc", { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, t0 + 0.35);
+      if (k < 2) tl.to(id, { opacity: 0, y: -300, duration: 0.3, ease: "power2.in" }, t1 - 0.05);
+    });
+    window.__timelines["donors"] = tl;
+  </script>
+</template>

@@ -1,0 +1,35 @@
+<template>
+  <html data-composition-variables='[{"id":"dur","type":"number","label":"Длина","default":8},{"id":"v1","type":"number","label":"Видео 1","default":0.5},{"id":"v2","type":"number","label":"Видео 2","default":1.0},{"id":"v3","type":"number","label":"Видео 3","default":1.5},{"id":"circ","type":"number","label":"Кружок","default":5}]'></html>
+  <style>
+    @font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+    @font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "MnpX", sans-serif; background: #0f0f0f; }
+    #root .head { position: absolute; left: 40px; top: 190px; width: 1000px; height: 322px; opacity: 0; }
+    #root .head img { width: 100%; height: 100%; }
+    #root .row { position: absolute; left: 40px; width: 1000px; height: 280px; border-radius: 28px; opacity: 0; background: #181818; box-shadow: 0 24px 50px rgba(0,0,0,.6); overflow: hidden; }
+    #root .row img { position: absolute; left: 20px; top: 20px; width: 440px; height: 240px; border-radius: 20px; object-fit: cover; }
+    #root .row .tt { position: absolute; left: 490px; top: 32px; width: 480px; font-weight: 800; font-size: 40px; line-height: 1.15; color: #fff; }
+    #root .row .vw { position: absolute; left: 490px; top: 200px; font-weight: 600; font-size: 38px; color: #aaa; white-space: nowrap; }
+    #root .circ { position: absolute; left: 464px; top: 184px; width: 230px; height: 84px; }
+    #root .circ svg { width: 100%; height: 100%; overflow: visible; }
+  </style>
+  <div id="root" data-composition-id="channel" data-width="1080" data-height="1920">
+    <div class="head" id="channel-head"><img src="assets/ch_head.jpg"/></div>
+    <div class="row" id="channel-r1" style="top:600px"><img src="assets/th1_c.jpg"/><div class="tt">The New American Housing Crisis Has Landed</div><div class="vw">▷ 2,4 млн · 2 мес. назад</div>
+      <div class="circ"><svg viewBox="0 0 230 84"><path id="channel-circ" d="M30 52 C20 20 90 6 150 8 C205 10 228 30 214 54 C198 80 110 82 62 76 C30 72 8 56 22 34" fill="none" stroke="#ff2a22" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>
+    <div class="row" id="channel-r2" style="top:910px"><img src="assets/th2_c.jpg"/><div class="tt">Brace For Impact.</div><div class="vw">▷ 2 млн · 8 мес. назад</div></div>
+    <div class="row" id="channel-r3" style="top:1220px"><img src="assets/th7_c.jpg"/><div class="tt">The World's Safest Market Is Breaking</div><div class="vw">▷ 1,8 млн · 3 мес. назад</div></div>
+  </div>
+  <script>
+    const V = window.__hyperframes.getVariables(); const D = V.dur;
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#channel-head", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0);
+    [["#channel-r1", V.v1], ["#channel-r2", V.v2], ["#channel-r3", V.v3]].forEach(([id, t0]) => {
+      tl.fromTo(id, { opacity: 0, x: 700, rotation: 4 }, { opacity: 1, x: 0, rotation: 0, duration: 0.5, ease: "power3.out" }, t0);
+    });
+    tl.to("#channel-r2, #channel-r3", { opacity: 0.25, duration: 0.4, ease: "power2.inOut" }, V.circ - 0.4);
+    tl.to("#channel-r1", { y: 120, scale: 1.08, duration: 0.5, ease: "power2.inOut" }, V.circ - 0.4);
+    tl.to("#channel-circ", { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, V.circ);
+    window.__timelines["channel"] = tl;
+  </script>
+</template>

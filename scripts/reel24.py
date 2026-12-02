@@ -122,9 +122,8 @@ BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
 BLUR = "split[ba][bb];[bb]crop=1080:190:0:1215,boxblur=45:3[bl];[ba][bl]overlay=0:1215"          # размываем вшитые субтитры Рима
 blocks = [  # слова: индексы avatar_finance.words.json
     ("avatar", 0.0, bd(5, 6), {"zoom": 1.0, "name": "a0", "cy": 1700}),
-    ("motion", bd(5, 6), bd(13, 14), {"scene": "fin1", "cy": 1760, "full": True}),
-    ("motion", bd(13, 14), bd(28, 29), {"scene": "fin2", "cy": 1760, "full": True}),
-    ("clip", bd(28, 29), bd(42, 43), {"file": f"{HFO}/f_grid.mp4", "speed": 1.0, "cy": 1760, "full": True}),
+    ("clip", bd(5, 6), bd(28, 29), {"file": f"{HFO}/j_channel.mp4", "speed": 1.0, "cy": 1760, "full": True}),
+    ("clip", bd(28, 29), bd(42, 43), {"file": f"{HFO}/k_donors.mp4", "speed": 1.0, "cy": 1760, "full": True}),
     ("clip", bd(42, 43), bd(50, 51), {"file": f"{CL}/video_115800.mp4", "ss": 0.0, "speed": "auto", "cy": 1760, "crop": "crop=2160:1200:0:1100", "full": True}),
     ("clip", bd(50, 51), bd(68, 69), {"file": f"{HFO}/g_studio.mp4", "speed": 1.0, "cy": 1760, "full": True}),
     ("clip", bd(68, 69), bd(78, 79), {"file": f"{CL}/video_120044.mp4", "ss": 5.0, "end": 8.54, "speed": "auto", "cy": 1760, "crop": "crop=2160:3840:0:0", "full": True}),
@@ -176,10 +175,10 @@ for bl in B:
         bl["note"] = f"клип {d_eff:.2f} с, с {bl.get('ss', 0.0):.2f}, нужно {need:.2f} с -> x{bl['speed']:.3f}" + (" +стоп-кадр" if ratio / bl["speed"] < 0.995 else "")
     print(f"  {bl['kind']:7} {bl['f0']:4}-{bl['f1']:4} ({bl['f0']/FPS:5.2f}-{bl['f1']/FPS:5.2f} с) {bl.get('note','')} {bl.get('file','')[-12:]}")
 
-_names = {3: "f_grid", 5: "g_studio", 8: "h_timer", 9: "i_limits"}
+_names = {1: "j_channel", 2: "k_donors", 4: "g_studio", 7: "h_timer", 8: "i_limits"}
 _wo = lambda bi, ks: {str(k): (new_f(sT(k)) - B[bi]["f0"]) / FPS for k in ks}
 _plan = {"fps": FPS, "scenes": {n: {"dur": (B[i]["f1"] - B[i]["f0"]) / FPS, "t0": B[i]["f0"] / FPS} for i, n in _names.items()},
-         "words": {**_wo(3, (37, 38, 40)), **_wo(5, (55, 64, 65, 67)), **_wo(9, (97, 99, 100))}}
+         "words": {**_wo(1, (6, 13, 14, 20, 21, 28)), **_wo(2, (37, 38, 40)), **_wo(4, (55, 64, 65, 67)), **_wo(8, (97, 99, 100))}}
 json.dump(_plan, open(f"{ROOT}/hf_reel23/plan24.json", "w"), ensure_ascii=False, indent=1)
 if os.environ.get("PLAN"): sys.exit("план записан")
 DEMO = f"{CL}/СТА ПОД РИЛСЫ"; DEMO_D = 4.082
@@ -1376,7 +1375,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс24_v2.mp4"
+final = f"{OUT}/рилс24_v3.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(f"{CL}/{bl.get('afile', bl['file'])}", bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
