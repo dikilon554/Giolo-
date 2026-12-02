@@ -1,5 +1,5 @@
 <template>
-  <html data-composition-variables='[{"id":"t1","type":"number","label":"Картинка","default":1.0},{"id":"t2","type":"number","label":"Озвучка","default":1.76},{"id":"t3","type":"number","label":"Монтаж","default":2.4},{"id":"dur","type":"number","label":"Длина","default":3.5}]'></html>
+  <html data-composition-variables='[{"id":"t1","type":"number","label":"Картинка","default":1.0},{"id":"t2","type":"number","label":"Озвучка","default":1.76},{"id":"t3","type":"number","label":"Монтаж","default":2.4},{"id":"dur","type":"number","label":"Длина","default":3.5},{"id":"cards","type":"number","label":"Карточки","default":1},{"id":"ct","type":"number","label":"Счётчик, с","default":0.8}]'></html>
   <style>
     @font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
     @font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
@@ -44,11 +44,11 @@
     tl.fromTo("#timer-ttl", { opacity: 0, y: -30, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 0);
     tl.fromTo("#timer-ring", { opacity: 0, z: -600, rotationX: 20, scale: 0.9 }, { opacity: 1, z: 0, rotationX: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 0.05);
     const st = { v: 0 };
-    tl.to(st, { v: 900, duration: 0.8, ease: "power2.out", onUpdate() {
+    tl.to(st, { v: 900, duration: V.ct, ease: "power2.out", onUpdate() {
       const s = Math.round(st.v); document.getElementById("timer-num").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
       document.getElementById("timer-arc").setAttribute("stroke-dashoffset", String(1420 * (1 - st.v / 900))); } }, 0.15);
-    tl.fromTo("#timer-ring", { scale: 1 }, { scale: 1.06, duration: 0.18, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0.95);
-    [["#timer-c1", V.t1], ["#timer-c2", V.t2], ["#timer-c3", V.t3]].forEach(([id, t0], k) => {
+    tl.fromTo("#timer-ring", { scale: 1 }, { scale: 1.06, duration: 0.18, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0.15 + V.ct);
+    (V.cards ? [["#timer-c1", V.t1], ["#timer-c2", V.t2], ["#timer-c3", V.t3]] : []).forEach(([id, t0], k) => {
       tl.fromTo(id, { opacity: 0, z: -600, rotationY: [30, -30, 30][k], rotationX: 12, y: 80 }, { opacity: 1, z: 0, rotationY: [-3, 3, -3][k], rotationX: 3, y: 0, duration: 0.45, ease: "power3.out" }, t0);
       tl.fromTo(id + " .sheen", { x: 0 }, { x: 1200, duration: 0.65, ease: "power2.inOut" }, t0 + 0.25);
     });

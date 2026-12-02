@@ -14,7 +14,8 @@ def index(comp, dur, vars_):
 jobs = [
  ("a_chips", "chips", sc["a_chips"]["dur"], {"tl": "ПОЧТИ БЕЗ ", "tk": "ТВОЕГО УЧАСТИЯ", "c1": "БЕЗ КАМЕРЫ", "c2": "БЕЗ МОНТАЖА", "s1": "снимать не нужно", "s2": "монтировать не нужно", "i1": "✕", "i2": "✕", "t1": 0.15, "t2": max(0.9, wa["18"] - 0.5), "dur": sc["a_chips"]["dur"]}),
  ("b_limits", "chips", sc["b_limits"]["dur"], {"tl": "", "tk": "БЕЗЛИМИТ", "c1": "БЕЗ ЛИМИТОВ", "c2": "БЕЗ ТОКЕНОВ", "s1": "", "s2": "", "i1": "∞", "i2": "✕", "t1": 0.0, "t2": max(0.3, wb["51"] - 0.2), "dur": sc["b_limits"]["dur"]}),
- ("c_timer", "timer", sc["c_timer"]["dur"], {"t1": wt["63"] - 0.1, "t2": wt["64"] - 0.1, "t3": wt["66"] - 0.1, "dur": sc["c_timer"]["dur"]}),
+ ("c_timer", "timer", sc["c_timer"]["dur"], {"t1": 9, "t2": 9, "t3": 9, "cards": 0, "ct": max(0.45, sc["c_timer"]["dur"] - 0.55), "dur": sc["c_timer"]["dur"]}),
+ ("d_upload", "upload", sc["d_upload"]["dur"], {"dur": sc["d_upload"]["dur"]}),
 ]
 only = sys.argv[1:]
 for name, comp, dur, v in jobs:
