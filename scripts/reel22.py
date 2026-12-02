@@ -128,10 +128,9 @@ blocks = [  # слова: индексы avatar_tokens.words.json
     ("motion", bd(34, 35), bd(45, 46), {"scene": "sum", "cy": 1760, "full": True}),
     ("clip", bd(45, 46), bd(50, 51), {"file": "рилс_шукура", "ss": 12.46, "end": 14.4, "speed": "auto", "cy": 1700, "vf_extra": BOX, "full": True}),
     ("motion", bd(50, 51), bd(59, 60), {"scene": "checks", "cy": 1760, "full": True}),
-    ("clip", bd(59, 60), bd(64, 65), {"file": "svid_124110.mp4", "ss": 3.0, "end": 5.4, "speed": "auto", "cy": 1760, "crop": "crop=636:832:322:0", "plate": True}),
+    ("clip", bd(59, 60), bd(64, 65), {"file": "long_ideas.mp4", "ss": 78.3, "end": 79.8, "speed": "auto", "cy": 1760, "crop": "crop=720:540:30:0", "full": True}),
     ("motion", bd(64, 65), bd(75, 76), {"scene": "features", "cy": 1760, "full": True}),
-    ("motion", bd(75, 76), bd(90, 91), {"scene": "timer", "cy": 1760, "full": True}),
-    ("clip", bd(90, 91), bd(96, 97), {"file": "VID_20261130_162228_355.mp4", "ss": 43.0, "end": 46.0, "speed": "auto", "cy": 1700, "full": True}),
+    ("motion", bd(75, 76), bd(96, 97), {"scene": "timer", "cy": 1760, "full": True}),
     ("motion", bd(96, 97), bd(102, 103), {"scene": "income_p", "cy": 1760, "full": True}),
     ("avatar", bd(102, 103), bd(112, 113), {"zoom": 1.0, "name": "gift", "cy": 1700}),
     ("demo", bd(112, 113), TOTAL, {"cy": 1856, "full": True}),
@@ -272,7 +271,7 @@ WHITE, GREEN = (255, 255, 255, 255), (60, 220, 110, 255)
 
 # субтитры: (слова от, до, текст)
 KEYS = {"хватит", "переплачивать", "120", "95", "299", "500", "токенов", "лимитов", "15", "бесплатный", "промокоды", "доступ"}
-EXCL = set(range(91, 97))                    # на готовом ролике его субтитры, наши выключены
+EXCL = set()                    # на готовом ролике его субтитры, наши выключены
 PROPER = {"YouTube", "ChatGPT", "Forge Vision", "ElevenLabs"}
 REPL = {"mejourney": "Midjourney", "рановый": "Runway", "-канал": "канал"}
 MERGE = {29: (29, 30, "ElevenLabs"), 49: (49, 50, "Forge Vision")}
@@ -1163,7 +1162,8 @@ def _panel(w, h, r=46):
     c.paste(_gradimg(w, h, (34, 34, 40), (14, 14, 17)), (0, 0), m); bm = Image.new("L", (w, h), 0); ImageDraw.Draw(bm).rounded_rectangle([0, 0, w - 1, h - 1], r, outline=255, width=4); c.paste(_gradimg(w, h), (0, 0), bm); return c
 def svc_card(i, price_val, gauge, w=900, h=300):
     name, plan, price, label = SVC[i]; c = _panel(w, h); d = ImageDraw.Draw(c)
-    c.alpha_composite(mtext(label, 30, GOLDT), (40, 32)); c.alpha_composite(mtext(name, 64, (255, 255, 255, 255)), (40, 82)); c.alpha_composite(mtext(plan + " · кредиты", 34, (190, 175, 130, 255)), (40, 176))
+    ls = int(h * 0.50); lg = Image.open(f"{CL}/logos/{name.lower()}.png").convert("RGBA").resize((ls, ls), Image.LANCZOS); c.alpha_composite(lg, (36, (h - 54 - ls) // 2 + 8)); tx = 36 + ls + 28
+    c.alpha_composite(mtext(label, 28, GOLDT), (tx, 30)); c.alpha_composite(mtext(name, 54, (255, 255, 255, 255)), (tx, 76)); c.alpha_composite(mtext(plan + " · кредиты", 30, (190, 175, 130, 255)), (tx, 160))
     pr = mtext("— $" if price_val is None else f"${int(price_val)}", 96, (255, 226, 150, 255)); c.alpha_composite(pr, (w - 60 - pr.width, 52))
     sm = mtext("/мес", 36, (190, 175, 130, 255)); c.alpha_composite(sm, (w - 60 - sm.width, 52 + pr.height + 10))
     d.rounded_rectangle([40, h - 54, w - 40, h - 30], 12, fill=(60, 56, 44, 255))
@@ -1319,7 +1319,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс22_v2.mp4"
+final = f"{OUT}/рилс22_v3.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(f"{CL}/{bl.get('afile', bl['file'])}", bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
