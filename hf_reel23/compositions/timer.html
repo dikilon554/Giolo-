@@ -1,5 +1,5 @@
 <template>
-  <html data-composition-variables='[{"id":"t1","type":"number","label":"Картинка","default":1.0},{"id":"t2","type":"number","label":"Озвучка","default":1.76},{"id":"t3","type":"number","label":"Монтаж","default":2.4},{"id":"dur","type":"number","label":"Длина","default":3.5},{"id":"cards","type":"number","label":"Карточки","default":1},{"id":"ct","type":"number","label":"Счётчик, с","default":0.8}]'></html>
+  <html data-composition-variables='[{"id":"t1","type":"number","label":"Картинка","default":1.0},{"id":"t2","type":"number","label":"Озвучка","default":1.76},{"id":"t3","type":"number","label":"Монтаж","default":2.4},{"id":"dur","type":"number","label":"Длина","default":3.5},{"id":"tl","type":"string","label":"Левый текст","default":"ЧЕРЕЗ"},{"id":"cards","type":"number","label":"Карточки","default":1},{"id":"ct","type":"number","label":"Счётчик, с","default":0.8}]'></html>
   <style>
     @font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
     @font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
@@ -21,7 +21,7 @@
   </style>
   <div id="root" data-composition-id="timer" data-width="1080" data-height="1920">
     <div id="timer-dots"></div>
-    <div class="ttl" id="timer-ttl"><span>ЧЕРЕЗ</span><b>15 МИНУТ</b></div>
+    <div class="ttl" id="timer-ttl"><span data-var-text="tl">ЧЕРЕЗ</span><b>15 МИНУТ</b></div>
     <div class="ring" id="timer-ring">
       <svg viewBox="0 0 540 540" width="540" height="540"><defs><linearGradient id="timer-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4ff5a"/><stop offset="1" stop-color="#62be0e"/></linearGradient></defs>
         <circle cx="270" cy="270" r="226" fill="rgba(10,16,8,.55)" stroke="rgba(60,84,36,.9)" stroke-width="34"/>

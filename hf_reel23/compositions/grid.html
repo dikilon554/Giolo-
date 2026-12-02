@@ -1,0 +1,50 @@
+<template>
+  <html data-composition-variables='[{"id":"dur","type":"number","label":"Длина","default":6},{"id":"w1","type":"number","label":"Темы","default":2},{"id":"w2","type":"number","label":"Названия","default":3},{"id":"w3","type":"number","label":"Превью","default":4}]'></html>
+  <style>
+    @font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "MnpX", sans-serif;
+      background: radial-gradient(circle at 50% 45%, #17380c 0%, #0b140a 42%, #070907 80%); perspective: 1600px; }
+    #root .dot { position: absolute; border-radius: 50%; background: #b6ff3c; filter: blur(1.2px); }
+    #root .ttl { position: absolute; left: 0; right: 0; top: 230px; display: flex; flex-direction: column; align-items: center; gap: 14px; font-weight: 800; font-size: 58px; color: #fff; white-space: nowrap; }
+    #root .ttl b { background: #bdff32; color: #0a1006; padding: 6px 28px 8px; border-radius: 18px; font-size: 70px; }
+    #root .th { position: absolute; width: 450px; height: 253px; border-radius: 28px; overflow: hidden; opacity: 0; transform-style: preserve-3d; border: 3px solid rgba(190,255,50,.7);
+      box-shadow: 0 30px 55px rgba(0,0,0,.65), 0 0 40px rgba(170,255,50,.25), inset 0 0 0 2px rgba(255,255,255,.12); background: #000; }
+    #root .th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #root .th .sheen { position: absolute; top: -40%; bottom: -40%; width: 110px; left: -200px; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.3), rgba(255,255,255,0)); }
+    #root .chip { position: absolute; top: 1480px; height: 120px; padding: 0 34px; border-radius: 60px; display: flex; align-items: center; font-weight: 800; font-size: 50px; color: #fff; opacity: 0; white-space: nowrap;
+      background: linear-gradient(150deg, rgba(52,64,44,.96), rgba(16,22,14,.98)); border: 3px solid rgba(190,255,50,.8); box-shadow: 0 24px 44px rgba(0,0,0,.6), 0 0 40px rgba(170,255,50,.32), inset 0 2px 0 rgba(255,255,255,.28); }
+  </style>
+  <div id="root" data-composition-id="grid" data-width="1080" data-height="1920">
+    <div id="grid-dots"></div>
+    <div class="ttl" id="grid-ttl"><span>ИЗУЧАЮТ КАНАЛЫ</span><b>С МИЛЛИОНАМИ</b></div>
+    <div class="th" id="grid-t1" style="left:60px;top:470px"><img src="assets/th1.jpg"/><div class="sheen"></div></div>
+    <div class="th" id="grid-t2" style="left:570px;top:470px"><img src="assets/th3.jpg"/><div class="sheen"></div></div>
+    <div class="th" id="grid-t3" style="left:60px;top:770px"><img src="assets/th5.jpg"/><div class="sheen"></div></div>
+    <div class="th" id="grid-t4" style="left:570px;top:770px"><img src="assets/th2.jpg"/><div class="sheen"></div></div>
+    <div class="th" id="grid-t5" style="left:60px;top:1070px"><img src="assets/th4.jpg"/><div class="sheen"></div></div>
+    <div class="th" id="grid-t6" style="left:570px;top:1070px"><img src="assets/th6.jpg"/><div class="sheen"></div></div>
+    <div class="chip" id="grid-c1" style="left:80px">ТЕМЫ</div>
+    <div class="chip" id="grid-c2" style="left:300px">НАЗВАНИЯ</div>
+    <div class="chip" id="grid-c3" style="left:640px">ПРЕВЬЮ</div>
+  </div>
+  <script>
+    const V = window.__hyperframes.getVariables(); const D = V.dur;
+    const tl = gsap.timeline({ paused: true });
+    const dots = document.getElementById("grid-dots");
+    for (let i = 0; i < 40; i++) {
+      const d = document.createElement("div"); d.className = "dot"; const s = 2 + ((i * 37) % 5);
+      d.style.cssText = `width:${s}px;height:${s}px;left:${(i * 197) % 1080}px;top:${(i * 311) % 1920}px;opacity:${0.25 + ((i * 13) % 6) / 12}`;
+      dots.appendChild(d); tl.fromTo(d, { y: 0 }, { y: -(120 + (i * 29) % 260), duration: D, ease: "none" }, 0);
+    }
+    tl.fromTo("#grid-ttl", { opacity: 0, y: -30, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 0);
+    for (let k = 1; k <= 6; k++) {
+      const t0 = 0.15 + (k - 1) * Math.min(0.32, (D - 2.6) / 6);
+      tl.fromTo("#grid-t" + k, { opacity: 0, z: -700, rotationY: k % 2 ? 30 : -30, rotationX: 14, y: 70 }, { opacity: 1, z: 0, rotationY: k % 2 ? -3 : 3, rotationX: 2, y: 0, duration: 0.45, ease: "power3.out" }, t0);
+      tl.fromTo("#grid-t" + k + " .sheen", { x: 0 }, { x: 700, duration: 0.6, ease: "power2.inOut" }, t0 + 0.3);
+    }
+    [["#grid-c1", V.w1], ["#grid-c2", V.w2], ["#grid-c3", V.w3]].forEach(([id, t0]) => {
+      tl.fromTo(id, { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, t0);
+    });
+    window.__timelines["grid"] = tl;
+  </script>
+</template>
