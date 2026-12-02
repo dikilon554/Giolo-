@@ -128,7 +128,7 @@ blocks = [  # слова: индексы avatar_tokens.words.json
     ("motion", bd(34, 35), bd(45, 46), {"scene": "sum", "cy": 1760, "full": True}),
     ("clip", bd(45, 46), bd(50, 51), {"file": "рилс_шукура", "ss": 12.46, "end": 14.4, "speed": "auto", "cy": 1700, "vf_extra": BOX, "full": True}),
     ("motion", bd(50, 51), bd(59, 60), {"scene": "checks", "cy": 1760, "full": True}),
-    ("clip", bd(59, 60), bd(64, 65), {"file": "long_ideas.mp4", "ss": 78.3, "end": 79.8, "speed": "auto", "cy": 1760, "crop": "crop=720:540:30:0", "full": True}),
+    ("motion", bd(59, 60), bd(64, 65), {"scene": "tariffs", "cy": 1760, "full": True}),
     ("motion", bd(64, 65), bd(75, 76), {"scene": "features", "cy": 1760, "full": True}),
     ("motion", bd(75, 76), bd(96, 97), {"scene": "timer", "cy": 1760, "full": True}),
     ("motion", bd(96, 97), bd(102, 103), {"scene": "income_p", "cy": 1760, "full": True}),
@@ -830,7 +830,7 @@ def scene_studio_views(img, t, d): scene_studio(img, t, d, "views")
 MOTION.update({"studio_rev": scene_studio_rev, "studio_views": scene_studio_views})
 
 # --- «Команда»: дорогой тёмный моушн с золотом, анимированные линейные иконки, звуковые эффекты
-GOLD_A, GOLD_B = (255, 226, 150), (196, 144, 52)
+GOLD_A, GOLD_B = (190, 255, 50), (98, 190, 14)
 _tb = _lb if "_lb" in globals() else B[0]
 T2 = [0.5, 1.0, 1.5, 2.0]
 def _gradimg(w, h, c0=GOLD_A, c1=GOLD_B):
@@ -875,12 +875,12 @@ def _card_body(label):
     bm = Image.new("L", (CW, CH), 0); ImageDraw.Draw(bm).rounded_rectangle([0, 0, CW - 1, CH - 1], 48, outline=255, width=4)
     bg = _gradimg(CW, CH); body.paste(bg, (0, 0), bm)
     tl = Image.new("L", (CW, CH), 0); ImageDraw.Draw(tl).rounded_rectangle([14, 10, CW - 15, 120], 40, fill=26); body.paste(Image.new("RGBA", (CW, CH), (255, 255, 255, 255)), (0, 0), tl)
-    tx = mtext(label, 50, (255, 236, 190, 255)); body.alpha_composite(tx, ((CW - tx.width) // 2, 420))
+    tx = mtext(label, 50, (236, 255, 205, 255)); body.alpha_composite(tx, ((CW - tx.width) // 2, 420))
     out = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); out.alpha_composite(glow); out.alpha_composite(body, (pad, pad)); return out, m, pad
 TEAM2 = [("artist", "ХУДОЖНИК"), ("anim", "АНИМАТОР"), ("voice", "ДИКТОР"), ("edit", "МОНТАЖЁР")]
 _CB = [_card_body(lbl) for _, lbl in TEAM2]
 _dk = np.zeros((H, W, 3), np.float32); _yy_, _xx_ = np.mgrid[0:H, 0:W]
-_r2 = ((_xx_ - 540) ** 2 + (_yy_ - 760) ** 2) / (760.0 ** 2); _dk[:] = np.array([9, 9, 12]) + np.array([34, 24, 6]) * np.exp(-_r2 * 1.6)[..., None]
+_r2 = ((_xx_ - 540) ** 2 + (_yy_ - 760) ** 2) / (760.0 ** 2); _dk[:] = np.array([8, 10, 8]) + np.array([14, 36, 4]) * np.exp(-_r2 * 1.6)[..., None]
 _vig = 1 - 0.35 * (((_xx_ - 540) / 540.0) ** 2 + ((_yy_ - 960) / 960.0) ** 2); _dk *= _vig[..., None]
 DARKBG = Image.fromarray(np.clip(_dk, 0, 255).astype(np.uint8)).convert("RGBA")
 _prt = np.random.default_rng(7); PART = [(float(_prt.uniform(0, W)), float(_prt.uniform(0, H)), float(_prt.uniform(2, 6)), float(_prt.uniform(18, 50)), float(_prt.uniform(0, 6.28))) for _ in range(46)]
@@ -888,7 +888,7 @@ POS2 = [(300, 760), (780, 760), (300, 1300), (780, 1300)]
 def scene_team2(img, t, d):
     img.paste(DARKBG, (0, 0)); ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
     for (x, y, r, sp, ph) in PART:
-        yy = (y - sp * t) % H; a = int(90 + 70 * np.sin(t * 2 + ph)); od.ellipse([x - r, yy - r, x + r, yy + r], fill=(240, 200, 110, a))
+        yy = (y - sp * t) % H; a = int(90 + 70 * np.sin(t * 2 + ph)); od.ellipse([x - r, yy - r, x + r, yy + r], fill=(170, 255, 60, a))
     ov = ov.filter(ImageFilter.GaussianBlur(1.2)); img.alpha_composite(ov)
     ta = mtext("ВМЕСТО ТЕБЯ РАБОТАЕТ", 56, (232, 190, 90, 255)); mput(img, ta, 540, 250, _eb(t / 0.35), min(1, t / 0.25))
     tb = mtext("ЦЕЛАЯ КОМАНДА", 90, (255, 255, 255, 255)); mput(img, tb, 540, 370, _eb((t - 0.12) / 0.4), min(1, max(0, (t - 0.12) / 0.25)))
@@ -908,7 +908,7 @@ MOTION.update({"team2": scene_team2})
 def scene_views2(img, t, d):
     img.paste(DARKBG, (0, 0)); ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
     for (x, y, r, sp, ph) in PART:
-        yy = (y - sp * t) % H; a = int(90 + 70 * np.sin(t * 2 + ph)); od.ellipse([x - r, yy - r, x + r, yy + r], fill=(240, 200, 110, a))
+        yy = (y - sp * t) % H; a = int(90 + 70 * np.sin(t * 2 + ph)); od.ellipse([x - r, yy - r, x + r, yy + r], fill=(170, 255, 60, a))
     img.alpha_composite(ov.filter(ImageFilter.GaussianBlur(1.2)))
     mput(img, mtext("ПРОСМОТРЫ", 56, (232, 190, 90, 255)), 540, 250, _eb(t / 0.3), min(1, t / 0.2)); mput(img, mtext("РАСТУТ КАЖДЫЙ ДЕНЬ", 68, (255, 255, 255, 255)), 540, 365, _eb((t - 0.1) / 0.35), min(1, max(0, (t - 0.1) / 0.2)))
     cw, ch = 900, 720; u = _sm(t / max(d * 0.82, 0.1)); ss = 2
@@ -946,12 +946,12 @@ def _row_card(name, title, n, tl):
         else: lines.append(line); line = wd
     lines.append(line)
     for k, ln in enumerate(lines[:3]): d.text((410, 34 + 38 * k), ln, font=ft, fill=(235, 235, 235, 255))
-    v = int(round(n * _eo(tl / 0.9))); num = mtext(str(v), 74, (255, 226, 150, 255)); card.alpha_composite(num, (410, 160 - num.height // 2 + 20)); card.alpha_composite(mtext("просмотров", 34, (190, 170, 120, 255)), (410 + num.width + 16, 178))
+    v = int(round(n * _eo(tl / 0.9))); num = mtext(str(v), 74, (214, 255, 90, 255)); card.alpha_composite(num, (410, 160 - num.height // 2 + 20)); card.alpha_composite(mtext("просмотров", 34, (190, 170, 120, 255)), (410 + num.width + 16, 178))
     return card
 def scene_list2(img, t, d):
     img.paste(DARKBG, (0, 0)); ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
     for (x, y, r, sp, ph) in PART:
-        yy = (y - sp * t) % H; a = int(90 + 70 * np.sin(t * 2 + ph)); od.ellipse([x - r, yy - r, x + r, yy + r], fill=(240, 200, 110, a))
+        yy = (y - sp * t) % H; a = int(90 + 70 * np.sin(t * 2 + ph)); od.ellipse([x - r, yy - r, x + r, yy + r], fill=(170, 255, 60, a))
     img.alpha_composite(ov.filter(ImageFilter.GaussianBlur(1.2)))
     mput(img, mtext("ПЕРВЫЕ РОЛИКИ", 56, (232, 190, 90, 255)), 540, 250, _eb(t / 0.3), min(1, t / 0.2)); mput(img, mtext("ПОЧТИ БЕЗ ПРОСМОТРОВ", 58, (255, 255, 255, 255)), 540, 365, _eb((t - 0.1) / 0.35), min(1, max(0, (t - 0.1) / 0.2)))
     for i, ((name, title, n, _), t0) in enumerate(zip(LIST20, LT)):
@@ -961,7 +961,7 @@ def scene_list2(img, t, d):
 def scene_jump2(img, t, d):
     img.paste(DARKBG, (0, 0)); ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
     for (x, y, r, sp, ph) in PART:
-        yy = (y - sp * t) % H; a = int(90 + 70 * np.sin(t * 2 + ph)); od.ellipse([x - r, yy - r, x + r, yy + r], fill=(240, 200, 110, a))
+        yy = (y - sp * t) % H; a = int(90 + 70 * np.sin(t * 2 + ph)); od.ellipse([x - r, yy - r, x + r, yy + r], fill=(170, 255, 60, a))
     img.alpha_composite(ov.filter(ImageFilter.GaussianBlur(1.2)))
     mput(img, mtext("ЕСЛИ ВЫКЛАДЫВАТЬ КАЖДЫЙ ДЕНЬ", 40, (232, 190, 90, 255)), 540, 250, _eb(t / 0.3), min(1, t / 0.2)); mput(img, mtext("КАНАЛ ВЫСТРЕЛИТ", 84, (255, 255, 255, 255)), 540, 365, _eb((t - 0.1) / 0.35), min(1, max(0, (t - 0.1) / 0.2)))
     cw, ch = 900, 720; u = _sm(t / max(d * 0.85, 0.1)); ss = 2
@@ -984,7 +984,7 @@ def scene_jump2(img, t, d):
 def scene_income2(img, t, d):
     img.paste(DARKBG, (0, 0)); ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
     for (x, y, r, sp, ph) in PART:
-        yy = (y - sp * t) % H; a = int(90 + 70 * np.sin(t * 2 + ph)); od.ellipse([x - r, yy - r, x + r, yy + r], fill=(240, 200, 110, a))
+        yy = (y - sp * t) % H; a = int(90 + 70 * np.sin(t * 2 + ph)); od.ellipse([x - r, yy - r, x + r, yy + r], fill=(170, 255, 60, a))
     img.alpha_composite(ov.filter(ImageFilter.GaussianBlur(1.2)))
     mput(img, mtext("ВЫКЛАДЫВАЕШЬ КАЖДЫЙ ДЕНЬ", 44, (232, 190, 90, 255)), 540, 250, _eb(t / 0.3), min(1, t / 0.2)); mput(img, mtext("ВЫПЛАТЫ РАСТУТ", 84, (255, 255, 255, 255)), 540, 365, _eb((t - 0.1) / 0.35), min(1, max(0, (t - 0.1) / 0.2)))
     cw, ch = 900, 720; u = _sm(t / max(d * 0.85, 0.1)); ss = 2
@@ -1001,14 +1001,14 @@ def scene_income2(img, t, d):
         ln = Image.new("L", (cw * ss, ch * ss), 0); ImageDraw.Draw(ln).line([(x * ss, y * ss) for x, y in pts], fill=255, width=13 * ss, joint="curve"); ln = ln.resize((cw, ch), Image.LANCZOS)
         lg = _gradimg(cw, ch); lg.putalpha(ln); card.alpha_composite(lg)
         ex, ey = pts[-1]; pr = 22 + 6 * np.sin(t * 9); gd.ellipse([ex - pr - 14, ey - pr - 14, ex + pr + 14, ey + pr + 14], fill=(255, 200, 90, 60)); gd.ellipse([ex - 16, ey - 16, ex + 16, ey + 16], fill=(255, 245, 210, 255), outline=(232, 190, 90, 255), width=5)
-    gd.ellipse([40, 30, 150, 140], outline=(232, 190, 90, 255), width=7); gd.text((95, 87), "$", font=fnt(70), fill=(255, 226, 150, 255), anchor="mm")
+    gd.ellipse([40, 30, 150, 140], outline=(232, 190, 90, 255), width=7); gd.text((95, 87), "$", font=fnt(70), fill=(214, 255, 90, 255), anchor="mm")
     mput(img, card, 540, 1010 + (1 - min(_eb((t - 0.15) / 0.5), 1.0)) * 140, 0.85 + 0.15 * min(_eb((t - 0.15) / 0.5), 1.0), min(1.0, max(0, (t - 0.15) / 0.2)))
 MOTION.update({"list2": scene_list2, "jump2": scene_jump2, "income2": scene_income2})
 
 def scene_two2(img, t, d):
     img.paste(DARKBG, (0, 0)); ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
     for (x, y, r, sp, ph) in PART:
-        yy = (y - sp * t) % H; a = int(90 + 70 * np.sin(t * 2 + ph)); od.ellipse([x - r, yy - r, x + r, yy + r], fill=(240, 200, 110, a))
+        yy = (y - sp * t) % H; a = int(90 + 70 * np.sin(t * 2 + ph)); od.ellipse([x - r, yy - r, x + r, yy + r], fill=(170, 255, 60, a))
     img.alpha_composite(ov.filter(ImageFilter.GaussianBlur(1.2)))
     f0 = _two["f0"]; T_two = (new_f(sT(42)) - f0) / FPS - 0.05; T_real = (new_f(sT(48)) - f0) / FPS - 0.05; T_old = (new_f(sT(54)) - f0) / FPS - 0.05
     GOLD = (232, 190, 90, 255); WH = (255, 255, 255, 255)
@@ -1022,7 +1022,7 @@ def scene_two2(img, t, d):
         for k in range(2):
             tk = tt - 0.15 - 0.35 * k
             if tk > 0:
-                c = panel(400, 430); ic = icon_gold("anim", tk, 230); c.alpha_composite(ic, (85, 40)); c.alpha_composite(mtext("РОЛИК", 54, (255, 236, 190, 255)), (200 - mtext("РОЛИК", 54, (255, 236, 190, 255)).width // 2, 305)); c.alpha_composite(mtext(f"{k + 1}", 70, GOLD), (170, 345)) if False else None
+                c = panel(400, 430); ic = icon_gold("anim", tk, 230); c.alpha_composite(ic, (85, 40)); c.alpha_composite(mtext("РОЛИК", 54, (236, 255, 205, 255)), (200 - mtext("РОЛИК", 54, (236, 255, 205, 255)).width // 2, 305)); c.alpha_composite(mtext(f"{k + 1}", 70, GOLD), (170, 345)) if False else None
                 mput(img, c, 330 + 420 * k, 880, 0.8 + 0.2 * min(_eb(tk / 0.5), 1.0), min(1.0, tk / 0.18))
         if tt > 1.0: mput(img, mtext("× 2", 150, GOLD), 540, 1250, _eb((tt - 1.0) / 0.4))
     elif t < T_old:
@@ -1112,7 +1112,7 @@ def _typing(sz=300):
     def f(t):
         c = Image.new("RGBA", (860, 150), (0, 0, 0, 0)); m = Image.new("L", (860, 150), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, 859, 149], 60, fill=255)
         c.paste(_gradimg(860, 150, (34, 34, 40), (14, 14, 17)), (0, 0), m); bm = Image.new("L", (860, 150), 0); ImageDraw.Draw(bm).rounded_rectangle([0, 0, 859, 149], 60, outline=255, width=5); c.paste(_gradimg(860, 150), (0, 0), bm)
-        txt = "напиши сценарий"; n = int(len(txt) * min(1, t / 0.9)); d = ImageDraw.Draw(c); d.text((50, 75), txt[:n] + ("|" if int(t * 3) % 2 == 0 else ""), font=fnt(56), fill=(255, 236, 190, 255), anchor="lm")
+        txt = "напиши сценарий"; n = int(len(txt) * min(1, t / 0.9)); d = ImageDraw.Draw(c); d.text((50, 75), txt[:n] + ("|" if int(t * 3) % 2 == 0 else ""), font=fnt(56), fill=(236, 255, 205, 255), anchor="lm")
         return c
     return f
 def _styles(sz=300):
@@ -1121,11 +1121,11 @@ def _styles(sz=300):
         tiles = [sg.crop((x0, y0, x0 + 380, y0 + 267)).resize((150, 105)) for (x0, y0) in [(644, 494), (1039, 494), (644, 794), (1039, 794)]]
         for i, tl in enumerate(tiles):
             tm = Image.new("L", tl.size, 0); ImageDraw.Draw(tm).rounded_rectangle([0, 0, tl.width - 1, tl.height - 1], 16, fill=255); c.paste(tl, (10 + (i % 2) * 190, 20 + (i // 2) * 135), tm)
-        sel = int(t * 3) % 4; x0 = 10 + (sel % 2) * 190; y0 = 20 + (sel // 2) * 135; ImageDraw.Draw(c).rounded_rectangle([x0 - 4, y0 - 4, x0 + 154, y0 + 109], 20, outline=(255, 214, 90, 255), width=7); return c
+        sel = int(t * 3) % 4; x0 = 10 + (sel % 2) * 190; y0 = 20 + (sel // 2) * 135; ImageDraw.Draw(c).rounded_rectangle([x0 - 4, y0 - 4, x0 + 154, y0 + 109], 20, outline=(190, 255, 50, 255), width=7); return c
     return f
 def _eye_count(t):
     c = Image.new("RGBA", (520, 300), (0, 0, 0, 0)); ic = _gm(190, "eye"); c.alpha_composite(ic, (0, 55))
-    n = int(900 * min(1, t / 1.0) ** 1.5); c.alpha_composite(mtext(f"{n}", 120, (255, 226, 150, 255), 4, (0, 0, 0, 255)), (220, 75)); return c
+    n = int(900 * min(1, t / 1.0) ** 1.5); c.alpha_composite(mtext(f"{n}", 120, (214, 255, 90, 255), 4, (0, 0, 0, 255)), (220, 75)); return c
 def _setup_ov(): pass          # центральные слова и иконки убраны по просьбе
 _setup_ov()
 INC = Image.open(f"{CL}/skrin_dohoda").convert("RGB"); S_INC = Src(INC)
@@ -1151,11 +1151,11 @@ MOTION.update({"income_p": scene_income_p})
 
 # --- рилс 22: сервисы, цены, сумма, свёртка, иконки, таймер и сетка
 SVC = [("Midjourney", "Mega", 120, "КАРТИНКИ"), ("Runway", "Max", 95, "ВИДЕО"), ("ElevenLabs", "Scale", 299, "ОЗВУЧКА")]
-GOLDT = (232, 190, 90, 255); CREAM = (255, 236, 190, 255)
+GOLDT = (190, 255, 50, 255); CREAM = (236, 255, 205, 255)
 def _dark(img, t):
     img.paste(DARKBG, (0, 0)); ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
     for (x, y, r, sp, ph) in PART:
-        yy = (y - sp * t) % H; a = int(90 + 70 * np.sin(t * 2 + ph)); od.ellipse([x - r, yy - r, x + r, yy + r], fill=(240, 200, 110, a))
+        yy = (y - sp * t) % H; a = int(90 + 70 * np.sin(t * 2 + ph)); od.ellipse([x - r, yy - r, x + r, yy + r], fill=(170, 255, 60, a))
     img.alpha_composite(ov.filter(ImageFilter.GaussianBlur(1.2)))
 def _panel(w, h, r=46):
     c = Image.new("RGBA", (w, h), (0, 0, 0, 0)); m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], r, fill=255)
@@ -1163,15 +1163,15 @@ def _panel(w, h, r=46):
 def svc_card(i, price_val, gauge, w=900, h=300):
     name, plan, price, label = SVC[i]; c = _panel(w, h); d = ImageDraw.Draw(c)
     ls = int(h * 0.50); lg = Image.open(f"{CL}/logos/{name.lower()}.png").convert("RGBA").resize((ls, ls), Image.LANCZOS); c.alpha_composite(lg, (36, (h - 54 - ls) // 2 + 8)); tx = 36 + ls + 28
-    c.alpha_composite(mtext(label, 28, GOLDT), (tx, 30)); c.alpha_composite(mtext(name, 54, (255, 255, 255, 255)), (tx, 76)); c.alpha_composite(mtext(plan + " · кредиты", 30, (190, 175, 130, 255)), (tx, 160))
-    pr = mtext("— $" if price_val is None else f"${int(price_val)}", 96, (255, 226, 150, 255)); c.alpha_composite(pr, (w - 60 - pr.width, 52))
-    sm = mtext("/мес", 36, (190, 175, 130, 255)); c.alpha_composite(sm, (w - 60 - sm.width, 52 + pr.height + 10))
-    d.rounded_rectangle([40, h - 54, w - 40, h - 30], 12, fill=(60, 56, 44, 255))
+    c.alpha_composite(mtext(label, 28, GOLDT), (tx, 30)); c.alpha_composite(mtext(name, 54, (255, 255, 255, 255)), (tx, 76)); c.alpha_composite(mtext(plan + " · кредиты", 30, (165, 195, 125, 255)), (tx, 160))
+    pr = mtext("— $" if price_val is None else f"${int(price_val)}", 96, (214, 255, 90, 255)); c.alpha_composite(pr, (w - 60 - pr.width, 52))
+    sm = mtext("/мес", 36, (165, 195, 125, 255)); c.alpha_composite(sm, (w - 60 - sm.width, 52 + pr.height + 10))
+    d.rounded_rectangle([40, h - 54, w - 40, h - 30], 12, fill=(38, 52, 28, 255))
     if gauge > 0.01: d.rounded_rectangle([40, h - 54, 40 + int((w - 80) * gauge), h - 30], 12, fill=GOLDT)
     return c
 def mk_prices(upto):
     def fn(img, t, d):
-        _dark(img, t); mput(img, mtext("ТРИ СЕРВИСА НА ОДИН РОЛИК", 48, GOLDT), 540, 250, _eb(t / 0.3), min(1, t / 0.2))
+        _dark(img, t); title2(img, "ТРИ СЕРВИСА НА ", "ОДИН РОЛИК", 250, t, 46)
         for i in range(3):
             y = 560 + i * 390
             if upto < 0:
@@ -1186,10 +1186,10 @@ def mk_prices(upto):
             mput(img, svc_card(i, pv, 1.0), 540, y, sc, al)
     return fn
 def scene_sum(img, t, d):
-    _dark(img, t); mput(img, mtext("ВСЕГО В МЕСЯЦ", 52, GOLDT), 540, 230, _eb(t / 0.3), min(1, t / 0.2))
+    _dark(img, t); title2(img, "ВСЕГО ", "В МЕСЯЦ", 230, t, 52)
     gauge = max(0.0, 1 - _sm((t - 0.3) / max(d * 0.65, 0.1)))
     for i in range(3): mput(img, svc_card(i, SVC[i][2], gauge, 880, 270), 540, 500 + i * 320, 0.92)
-    tot = int(514 * _eo(t / max(d * 0.6, 0.1))); mput(img, mtext(f"${tot}/мес", 140, (255, 226, 150, 255), 8, (0, 0, 0, 255)), 540, 1560, _eb((t - 0.2) / 0.4))
+    tot = int(514 * _eo(t / max(d * 0.6, 0.1))); mput(img, mtext(f"${tot}/мес", 140, (214, 255, 90, 255), 8, (0, 0, 0, 255)), 540, 1560, _eb((t - 0.2) / 0.4))
 _cb = next((b_ for b_ in B if b_.get("scene") == "checks"), B[0])
 CK = [max(1.0, (new_f(sT(i)) - _cb["f0"]) / FPS - 0.05) for i in (51, 52, 53, 54, 56)]
 CKL = ["КАРТИНКА", "АНИМАЦИЯ", "ОЗВУЧКА", "СУБТИТРЫ", "МОНТАЖ"]
@@ -1213,13 +1213,13 @@ FEAT = [("SHORTS И ДЛИННЫЕ РОЛИКИ", "play", 65), ("РАЗНЫЕ Г
 _fb = next((b_ for b_ in B if b_.get("scene") == "features"), B[0])
 FT = [max(0.3, (new_f(sT(i)) - _fb["f0"]) / FPS - 0.05) for (_, _, i) in FEAT]
 def scene_features(img, t, d):
-    _dark(img, t); mput(img, mtext("ВСЁ В ОДНОЙ ПРОГРАММЕ", 52, GOLDT), 540, 250, _eb(t / 0.3), min(1, t / 0.2))
+    _dark(img, t); title2(img, "ВСЁ В ", "ОДНОЙ ПРОГРАММЕ", 250, t, 50)
     for k, (lab, kind, _) in enumerate(FEAT):
         tl = t - FT[k]
         if tl < 0: continue
         c = _panel(900, 280); ic = _gm(190, "play") if kind == "play" else (icon_gold("voice", tl, 190) if kind == "voice" else _globe(190)); c.alpha_composite(ic, (40, 45))
         words = lab.split(" "); half = (len(words) + 1) // 2; l1 = " ".join(words[:half]); l2 = " ".join(words[half:])
-        c.alpha_composite(mtext(l1, 48, (255, 255, 255, 255)), (270, 78)); c.alpha_composite(mtext(l2, 48, (255, 236, 190, 255)), (270, 150))
+        c.alpha_composite(mtext(l1, 48, (255, 255, 255, 255)), (270, 78)); c.alpha_composite(mtext(l2, 48, (236, 255, 205, 255)), (270, 150))
         mput(img, c, 540, 620 + k * 360, 0.85 + 0.15 * min(_eb(tl / 0.4), 1.0), min(1.0, tl / 0.18))
 GRID = []
 for _k in ["e1", "e2", "e3", "r1", "r2", "r3", "h1", "h2", "h3"]:
@@ -1227,13 +1227,13 @@ for _k in ["e1", "e2", "e3", "r1", "r2", "r3", "h1", "h2", "h3"]:
     _m = Image.new("L", _im.size, 0); ImageDraw.Draw(_m).rounded_rectangle([0, 0, _im.width - 1, _im.height - 1], 22, fill=255); _o = _im.convert("RGBA"); _o.putalpha(_m); GRID.append(_o)
 def _ring(frac, label, sz=520):
     s_ = 2; N = sz * s_; im = Image.new("RGBA", (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(im); b = 24 * s_
-    d.ellipse([b, b, N - b, N - b], outline=(70, 62, 44, 255), width=26 * s_); g = _gradimg(N, N); mk = Image.new("L", (N, N), 0)
+    d.ellipse([b, b, N - b, N - b], outline=(40, 56, 26, 255), width=26 * s_); g = _gradimg(N, N); mk = Image.new("L", (N, N), 0)
     if frac > 0.003: ImageDraw.Draw(mk).arc([b, b, N - b, N - b], -90, -90 + 360 * frac, fill=255, width=26 * s_)
-    g.putalpha(mk); im.alpha_composite(g); im = im.resize((sz, sz), Image.LANCZOS); im.alpha_composite(mtext(label, 110, (255, 236, 190, 255)), ((sz - mtext(label, 110, (255, 236, 190, 255)).width) // 2, sz // 2 - 55)); return im
+    g.putalpha(mk); im.alpha_composite(g); im = im.resize((sz, sz), Image.LANCZOS); im.alpha_composite(mtext(label, 110, (236, 255, 205, 255)), ((sz - mtext(label, 110, (236, 255, 205, 255)).width) // 2, sz // 2 - 55)); return im
 def scene_timer(img, t, d):
     _dark(img, t); T1 = 0.45 * d; v = 15 * _eo(t / max(T1 * 0.9, 0.1)); mm = int(v); ss = int((v - mm) * 60)
     u = _sm((t - T1) / 0.3); ring = _ring(min(1.0, v / 15), f"{mm:02d}:{ss:02d}")
-    mput(img, mtext("НА ОДИН РОЛИК", 50, GOLDT), 540, 250, _eb(t / 0.3), min(1, t / 0.2))
+    title2(img, "НА ", "ОДИН РОЛИК", 250, t, 50)
     mput(img, ring, 540, 900 + (390 - 900) * u, 1.0 - 0.58 * u)
     if v >= 14.9: mput(img, mtext("15 МИНУТ", 80, (255, 255, 255, 255)), 540, 1250 - 650 * u, _eb((t - T1 * 0.9) / 0.3))
     if t > T1:
@@ -1242,7 +1242,42 @@ def scene_timer(img, t, d):
             if tk < 0: continue
             x = 540 + (k % 3 - 1) * 280; y = 850 + (k // 3) * 300
             mput(img, tl_, x, y, 0.7 + 0.3 * min(_eb(tk / 0.3), 1.0), min(1.0, tk / 0.12))
-        mput(img, mtext("ЗА ВЕЧЕР — ДО ДЕСЯТКА", 60, GOLDT), 540, 1640, _eb((t - T1 - 0.9) / 0.4), min(1.0, max(0, (t - T1 - 0.9) / 0.2)))
+        title2(img, "ЗА ВЕЧЕР — ", "ДО ДЕСЯТКА", 1640, t - T1 - 0.9, 52)
+def title2(img, left, key, y, t, sz=52):
+    LI = (10, 16, 6, 255); WH = (255, 255, 255, 255)
+    a = mtext(left, sz, WH); b = mtext(key, sz, LI); pad = 22; bw = b.width + 2 * pad; bh = int(sz * 1.5)
+    tot = a.width + 18 + bw
+    k = min(1.0, 1000.0 / tot)
+    c = Image.new("RGBA", (tot + 10, bh + 10), (0, 0, 0, 0)); cd = ImageDraw.Draw(c)
+    c.alpha_composite(a, (0, (bh - a.height) // 2 + 5)); x0 = a.width + 18
+    cd.rounded_rectangle([x0, 5, x0 + bw, 5 + bh], 14, fill=(190, 255, 50, 255)); c.alpha_composite(b, (x0 + pad, (bh - b.height) // 2 + 5))
+    mput(img, c, 540, y, k * (0.9 + 0.1 * min(_eb(max(t, 0) / 0.3), 1.0)), min(1.0, max(0.0, t / 0.2)))
+def _inf(sz, col=(190, 255, 50, 255), wd=0.11):
+    s_ = 3; N = sz * s_; im = Image.new("RGBA", (N, N // 2 + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(im); a = N * 0.46
+    pts = [(N / 2 + a * np.cos(u) / (1 + np.sin(u) ** 2), (N // 2 + 20) / 2 + a * np.sin(u) * np.cos(u) / (1 + np.sin(u) ** 2)) for u in np.linspace(0, 2 * np.pi, 240)]
+    d.line(pts + [pts[0]], fill=col, width=int(N * wd), joint="curve")
+    return im.resize((sz, (N // 2 + 20) // s_), Image.LANCZOS)
+def tcard(kind, t, w=880, h=300):
+    c = _panel(w, h); d = ImageDraw.Draw(c); LI = (10, 16, 6, 255); WH = (255, 255, 255, 255)
+    if kind == "max":
+        m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], 46, fill=255); c = Image.new("RGBA", (w, h), (0, 0, 0, 0)); c.paste(_gradimg(w, h, (206, 255, 70), (150, 225, 30)), (0, 0), m); fg, sub = LI, LI
+    else: fg, sub = WH, (165, 195, 125, 255)
+    nm = {"starter": "STARTER", "pro": "PRO", "max": "MAX"}[kind]
+    c.alpha_composite(mtext(nm, 52, fg), (50, 34))
+    if kind == "starter":
+        c.alpha_composite(mtext("50 фото / час", 60, WH), (50, 118))
+        c.alpha_composite(mtext("1 200+", 96, (190, 255, 50, 255)), (w - 70 - mtext("1 200+", 96, GOLDT).width, 70)); c.alpha_composite(mtext("фото в сутки", 34, sub), (w - 70 - mtext("фото в сутки", 34, sub).width, 190))
+    else:
+        c.alpha_composite(mtext("фото без счётчиков", 40, sub), (50, 210))
+        ic = _inf(230, LI if kind == "max" else (190, 255, 50, 255)); c.alpha_composite(ic, (w - 80 - ic.width, (h - ic.height) // 2 - 10))
+    return c
+def scene_tariffs(img, t, d):
+    _dark(img, t); title2(img, "БЕЗЛИМИТ ", "НА ВСЁ", 330, t, 66)
+    for i, kind in enumerate(["starter", "pro", "max"]):
+        tl = t - (0.10 + 0.40 * i)
+        if tl < 0: continue
+        mput(img, tcard(kind, tl), 540, 700 + i * 360, 0.88 + 0.12 * min(_eb(tl / 0.3), 1.0), min(1.0, tl / 0.12))
+MOTION.update({"tariffs": scene_tariffs})
 MOTION.update({"p_none": mk_prices(-1), "p0": mk_prices(0), "p1": mk_prices(1), "p2": mk_prices(2), "sum": scene_sum, "checks": scene_checks, "features": scene_features, "timer": scene_timer})
 
 # ----------------------------------------------------------------------- 7. наложение, динамика, звук, экспорт
@@ -1319,7 +1354,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс22_v3.mp4"
+final = f"{OUT}/рилс22_v4.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(f"{CL}/{bl.get('afile', bl['file'])}", bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
