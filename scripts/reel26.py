@@ -111,9 +111,10 @@ print(f"якорей времени: {len(XX)}")
 # ----------------------------------------------------------------------- 4. раскладка блоков (по новому времени)
 bd = lambda a, b: (eT(a) + sT(b)) / 2                    # граница между фразами = середина паузы
 # аватар останавливается: на этих границах вставлен блок (аватар молчит, идёт вставка со звуком)
-HOLDL = []                                   # остановок аватара нет: голос идёт поверх видео
+HOLDL = []                                   # остановки аватара: готовый мультик с английской озвучкой (ниже, после bd)
 NEW_TOTAL += sum(n for _, n in HOLDL)
 def new_f(t): return new_f0(t) + sum(n for H, n in HOLDL if H < t - 1e-6)
+HOLDL += [(bd(80, 81), 100), (bd(80, 81), 100)]; NEW_TOTAL += 200
 LEAD = 3
 BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
 BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
@@ -130,8 +131,9 @@ blocks = [  # слова: индексы avatar_multiki.words.json
     ("clip", bd(48, 49), bd(61, 62), {"file": f"{C3}/video_20261203_183522.mp4", "ss": 1.7, "end": 7.2, "speed": 1.0, "cy": 1760, "crop": "crop=2160:3840:0:0", "full": True}),
     ("clip", bd(61, 62), bd(67, 68), {"file": f"{HFO}/o_nodraw.mp4", "speed": 1.0, "cy": 1760, "full": True}),
     ("clip", bd(67, 68), bd(70, 71), {"file": f"{HFO}/p_timer.mp4", "speed": 1.0, "cy": 1760, "full": True}),
-    ("clip", bd(70, 71), (bd(70, 71) + bd(80, 81)) / 2, {"file": READY, "ss": 7.0, "speed": 1.0, "cy": 1760, "full": True}),
-    ("clip", (bd(70, 71) + bd(80, 81)) / 2, bd(80, 81), {"file": READY, "ss": 12.7, "speed": 1.0, "cy": 1760, "full": True}),
+    ("clip", bd(70, 71), bd(80, 81), {"file": READY, "ss": 0.8, "speed": 1.0, "cy": 1760, "full": True}),
+    ("clip", 0, 0, {"file": READY, "ss": 5.8, "speed": 1.0, "hold": 4.0, "audio": True, "afile": f"{C3}/ozvuchka_gotovogo.mp3", "ass": 5.8, "cy": 1760, "full": True}),
+    ("clip", 0, 0, {"file": READY, "ss": 18.0, "speed": 1.0, "hold": 4.0, "audio": True, "afile": f"{C3}/ozvuchka_gotovogo.mp3", "ass": 18.3, "cy": 1760, "full": True}),
     ("avatar", bd(80, 81), bd(97, 98), {"zoom": 1.0, "name": "gift", "cy": 1700}),
     ("demo", bd(97, 98), TOTAL, {"cy": 1856, "full": True}),
 ]
@@ -1383,10 +1385,10 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс26_v6.mp4"
+final = f"{OUT}/рилс26_v7.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
-segs = [(f"{CL}/{bl.get('afile', bl['file'])}", bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
+segs = [(os.path.join(CL, bl.get('afile', bl['file'])), bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
 cin, cf_ = [], []
 for k_, (pth, ss_, t0_, d_, sp_) in enumerate(segs):
     cin += ["-i", pth]

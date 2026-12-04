@@ -13,7 +13,7 @@ def index(comp, dur, v):
 <script>const tl=gsap.timeline({{paused:true}});window.__timelines["main"]=tl;tl.seek(0);</script></body></html>'''
 m, n, o, t = sc["m_map"], sc["n_nocam"], sc["o_nodraw"], sc["p_timer"]
 jobs = [
- ("m_map", "map", m["dur"], {"dur": m["dur"], "wEn": max(2.4, W["27"] - 0.1)}),
+ ("m_map", "globe", m["dur"], {"dur": m["dur"], "wEn": max(2.4, W["27"] - 0.1)}),
  ("n_nocam", "nocam", n["dur"], {"dur": n["dur"], "t1": max(1.0, W["44"] - 0.1), "t2": max(1.5, W["46"] - 0.1), "t3": max(2.0, W["48"] - 0.1)}),
  ("o_nodraw", "chips", o["dur"], {"tl": "", "tk": "", "c1": "НЕ РИСОВАТЬ", "c2": "НЕ МОНТИРОВАТЬ", "s1": "", "s2": "", "i1": "✕", "i2": "✕", "t1": 0.05, "t2": max(0.7, W["64"] - 0.15), "dur": o["dur"]}),
  ("p_timer", "timer", t["dur"], {"tl": "ЧЕРЕЗ", "t1": 9, "t2": 9, "t3": 9, "cards": 0, "ct": max(0.4, t["dur"] - 0.6), "dur": t["dur"]}),
