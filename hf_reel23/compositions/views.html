@@ -1,0 +1,30 @@
+<template>
+  <html data-composition-variables='[{"id": "dur", "type": "number", "label": "dur", "default": 3}, {"id": "tN", "type": "number", "label": "tN", "default": 0.8}]'></html>
+  <style>
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "MnpX", sans-serif; background: radial-gradient(circle at 50% 42%, #17380c 0%, #0b140a 46%, #070907 84%); perspective: 1600px; }
+#root .dot { position: absolute; border-radius: 50%; background: #b6ff3c; filter: blur(1.2px); }
+#root .ttl { position: absolute; left: 0; right: 0; top: 250px; display: flex; flex-direction: column; align-items: center; gap: 14px; font-weight: 800; font-size: 58px; color: #fff; white-space: nowrap; }
+#root .ttl b { background: #bdff32; color: #0a1006; padding: 6px 28px 8px; border-radius: 18px; font-size: 70px; }
+#root .glass { background: linear-gradient(150deg, rgba(52,64,44,.96) 0%, rgba(20,26,18,.98) 60%, rgba(12,16,11,.98) 100%); border: 3px solid rgba(190,255,50,.8); box-shadow: 0 30px 55px rgba(0,0,0,.65), 0 0 45px rgba(170,255,50,.28), inset 0 2px 0 rgba(255,255,255,.28), inset 0 -20px 40px rgba(0,0,0,.45), inset 0 0 34px rgba(170,255,50,.10); }
+#root .sheen { position: absolute; top: -40%; bottom: -40%; width: 140px; left: -240px; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.34), rgba(255,255,255,0)); }
+#root .chip { position: absolute; left: 0; right: 0; display: flex; justify-content: center; opacity: 0; }
+#root .chip b { background: #bdff32; color: #0a1006; padding: 6px 30px 10px; border-radius: 22px; font-weight: 800; font-size: 64px; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+#root #vw-card { position: absolute; left: 90px; top: 360px; width: 900px; height: 508px; border-radius: 40px; overflow: hidden; opacity: 0; } #root #vw-card img { width: 100%; height: 100%; object-fit: cover; }
+#root .numrow { position: absolute; left: 0; right: 0; top: 1000px; text-align: center; opacity: 0; } #root .num { font-weight: 800; font-size: 190px; line-height: 1; color: #bdff32; letter-spacing: -4px; white-space: nowrap; text-shadow: 0 0 60px rgba(170,255,50,.45); } #root .lab { font-weight: 800; font-size: 96px; color: #fff; letter-spacing: 6px; margin-top: 10px; }</style>
+  <div id="root" data-composition-id="views" data-width="1080" data-height="1920"><div id="views-dots"></div><div class="ttl" id="vw-ttl"><span>ОДИН ИЗ НИХ НАБРАЛ</span></div>
+<div class="glass" id="vw-card"><img src="assets/day_t.jpg"/><div class="sheen"></div></div>
+<div class="numrow" id="vw-nr"><div class="num" id="vw-num">0</div><div class="lab">ПРОСМОТРОВ</div></div></div>
+  <script>
+    const V = window.__hyperframes.getVariables(); const tl = gsap.timeline({ paused: true });
+    const D = V.dur; const dots = document.getElementById("views-dots");
+for (let i = 0; i < 40; i++) { const d = document.createElement("div"); d.className = "dot"; const s = 2 + ((i * 37) % 5); d.style.cssText = `width:${s}px;height:${s}px;left:${(i * 197) % 1080}px;top:${(i * 311) % 1920}px;opacity:${0.25 + ((i * 13) % 6) / 12}`; dots.appendChild(d); tl.fromTo(d, { y: 0 }, { y: -(120 + (i * 29) % 260), duration: D, ease: "none" }, 0); }
+    tl.fromTo("#vw-ttl", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 0);
+tl.fromTo("#vw-card", { opacity: 0, z: -700, rotationY: 30, rotationX: 12, y: 80 }, { opacity: 1, z: 0, rotationY: -3, rotationX: 2, y: 0, duration: 0.55, ease: "power3.out" }, 0.05);
+tl.fromTo("#vw-card .sheen", { x: 0 }, { x: 1100, duration: 0.7, ease: "power2.inOut" }, 0.45);
+tl.fromTo("#vw-nr", { opacity: 0, y: 50, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, V.tN - 0.1);
+const n = { v: 0 }; tl.to(n, { v: 5000000, duration: Math.max(0.6, D - V.tN - 0.3), ease: "power2.out", onUpdate() { document.getElementById("vw-num").textContent = Math.round(n.v).toLocaleString("ru-RU").replace(/\u00a0| /g, " "); } }, V.tN);
+    window.__timelines["views"] = tl;
+  </script>
+</template>

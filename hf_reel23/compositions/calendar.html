@@ -1,0 +1,32 @@
+<template>
+  <html data-composition-variables='[{"id": "dur", "type": "number", "label": "dur", "default": 6}, {"id": "t0", "type": "number", "label": "t0", "default": 1.5}, {"id": "t1", "type": "number", "label": "t1", "default": 2.7}, {"id": "t2", "type": "number", "label": "t2", "default": 4}]'></html>
+  <style>
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "MnpX", sans-serif; background: radial-gradient(circle at 50% 42%, #17380c 0%, #0b140a 46%, #070907 84%); perspective: 1600px; }
+#root .dot { position: absolute; border-radius: 50%; background: #b6ff3c; filter: blur(1.2px); }
+#root .ttl { position: absolute; left: 0; right: 0; top: 250px; display: flex; flex-direction: column; align-items: center; gap: 14px; font-weight: 800; font-size: 58px; color: #fff; white-space: nowrap; }
+#root .ttl b { background: #bdff32; color: #0a1006; padding: 6px 28px 8px; border-radius: 18px; font-size: 70px; }
+#root .glass { background: linear-gradient(150deg, rgba(52,64,44,.96) 0%, rgba(20,26,18,.98) 60%, rgba(12,16,11,.98) 100%); border: 3px solid rgba(190,255,50,.8); box-shadow: 0 30px 55px rgba(0,0,0,.65), 0 0 45px rgba(170,255,50,.28), inset 0 2px 0 rgba(255,255,255,.28), inset 0 -20px 40px rgba(0,0,0,.45), inset 0 0 34px rgba(170,255,50,.10); }
+#root .sheen { position: absolute; top: -40%; bottom: -40%; width: 140px; left: -240px; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.34), rgba(255,255,255,0)); }
+#root .chip { position: absolute; left: 0; right: 0; display: flex; justify-content: center; opacity: 0; }
+#root .chip b { background: #bdff32; color: #0a1006; padding: 6px 30px 10px; border-radius: 22px; font-weight: 800; font-size: 64px; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+#root #cal-steps { position: absolute; left: 0; right: 0; top: 480px; display: flex; justify-content: center; align-items: center; gap: 22px; } #root .stp { padding: 12px 30px 14px; border-radius: 40px; font-weight: 800; font-size: 46px; color: rgba(255,255,255,.55); border: 3px solid rgba(190,255,50,.35); background: rgba(14,20,12,.8); white-space: nowrap; } #root .stp.on { color: #0a1006; background: #bdff32; border-color: #bdff32; } #root .arr { font-weight: 800; font-size: 54px; color: #bdff32; }
+#root .cd { position: absolute; left: 90px; width: 900px; height: 280px; border-radius: 52px; overflow: hidden; opacity: 0; transform-style: preserve-3d; } #root .ico { position: absolute; left: 50px; top: 78px; width: 124px; height: 124px; } #root .ct { position: absolute; left: 220px; top: 60px; font-weight: 800; font-size: 62px; color: #fff; white-space: nowrap; } #root .cs { position: absolute; left: 222px; top: 160px; font-weight: 800; font-size: 44px; color: #bdff32; letter-spacing: 3px; }</style>
+  <div id="root" data-composition-id="calendar" data-width="1080" data-height="1920"><div id="calendar-dots"></div><div class="ttl" id="cal-ttl"><span>КАЖДЫЙ ДЕНЬ —</span><b>НОВАЯ ПРОБЛЕМА</b></div><div id="cal-steps"><div class="stp" id="cal-s0">ДЕНЬ 1</div><div class="arr">→</div><div class="stp" id="cal-s1">ДЕНЬ 7</div><div class="arr">→</div><div class="stp" id="cal-s2">ДЕНЬ 30</div></div><div class="cd glass" id="cal-c0" style="top:620px"><div class="ico"><svg viewBox="0 0 120 120" width="120" height="120" fill="none" stroke="#bdff32" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="64" r="38"/><circle cx="60" cy="64" r="20"/><path d="M14 20 L14 52 M22 20 L22 52 M30 20 L30 52 M14 36 L30 36 M14 52 L30 52 M18 52 L18 98 M26 52 L26 98 M104 20 L104 98 M104 20 Q86 40 98 58" /></svg></div><div class="ct">ЗАКОНЧИЛАСЬ ЕДА</div><div class="cs">ДЕНЬ 1</div><div class="sheen"></div></div><div class="cd glass" id="cal-c1" style="top:950px"><div class="ico"><svg viewBox="0 0 120 120" width="120" height="120" fill="none" stroke="#bdff32" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="12" width="64" height="98" rx="6"/><path d="M28 12 L60 40 L50 62 L68 80 L56 110"/><circle cx="80" cy="64" r="4" fill="#bdff32"/></svg></div><div class="ct">СЛОМАЛАСЬ ДВЕРЬ</div><div class="cs">ДЕНЬ 7</div><div class="sheen"></div></div><div class="cd glass" id="cal-c2" style="top:1280px"><div class="ico"><svg viewBox="0 0 120 120" width="120" height="120" fill="none" stroke="#bdff32" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M40 70 L40 34 Q40 24 50 24 Q60 24 60 34 L60 52 L60 28 Q60 18 70 18 Q80 18 80 28 L80 56 L80 38 Q80 30 88 30 Q96 30 96 40 L96 82 Q96 108 66 108 Q46 108 36 90 L22 66 Q18 58 26 56 Q34 54 40 62"/><path d="M8 40 L16 44 M10 22 L20 30 M12 58 L20 56"/></svg></div><div class="ct">КТО-ТО СТУЧИТСЯ</div><div class="cs">ДЕНЬ 30</div><div class="sheen"></div></div></div>
+  <script>
+    const V = window.__hyperframes.getVariables(); const tl = gsap.timeline({ paused: true });
+    const D = V.dur; const dots = document.getElementById("calendar-dots");
+for (let i = 0; i < 40; i++) { const d = document.createElement("div"); d.className = "dot"; const s = 2 + ((i * 37) % 5); d.style.cssText = `width:${s}px;height:${s}px;left:${(i * 197) % 1080}px;top:${(i * 311) % 1920}px;opacity:${0.25 + ((i * 13) % 6) / 12}`; dots.appendChild(d); tl.fromTo(d, { y: 0 }, { y: -(120 + (i * 29) % 260), duration: D, ease: "none" }, 0); }
+    tl.fromTo("#cal-ttl", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 0);
+tl.fromTo("#cal-steps", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3 }, 0.15);
+const T = [V.t0, V.t1, V.t2];
+T.forEach((t0, k) => {
+  tl.fromTo("#cal-c" + k, { opacity: 0, z: -600, rotationY: k % 2 ? -26 : 26, rotationX: 12, y: 80 }, { opacity: 1, z: 0, rotationY: k % 2 ? 3 : -3, rotationX: 3, y: 0, duration: 0.45, ease: "power3.out" }, t0);
+  tl.fromTo("#cal-c" + k + " .sheen", { x: 0 }, { x: 1200, duration: 0.65, ease: "power2.inOut" }, t0 + 0.25);
+  tl.call(() => document.getElementById("cal-s" + k).classList.add("on"), null, t0);
+  tl.call(() => document.getElementById("cal-s" + k).classList.remove("on"), null, k < 2 ? T[k + 1] : D + 5);
+});
+    window.__timelines["calendar"] = tl;
+  </script>
+</template>

@@ -1,0 +1,34 @@
+<template>
+  <html data-composition-variables='[{"id": "dur", "type": "number", "label": "dur", "default": 9}, {"id": "tL", "type": "number", "label": "tL", "default": 2.5}, {"id": "tR", "type": "number", "label": "tR", "default": 4}, {"id": "tQ", "type": "number", "label": "tQ", "default": 7}]'></html>
+  <style>
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "MnpX", sans-serif; background: radial-gradient(circle at 50% 42%, #17380c 0%, #0b140a 46%, #070907 84%); perspective: 1600px; }
+#root .dot { position: absolute; border-radius: 50%; background: #b6ff3c; filter: blur(1.2px); }
+#root .ttl { position: absolute; left: 0; right: 0; top: 250px; display: flex; flex-direction: column; align-items: center; gap: 14px; font-weight: 800; font-size: 58px; color: #fff; white-space: nowrap; }
+#root .ttl b { background: #bdff32; color: #0a1006; padding: 6px 28px 8px; border-radius: 18px; font-size: 70px; }
+#root .glass { background: linear-gradient(150deg, rgba(52,64,44,.96) 0%, rgba(20,26,18,.98) 60%, rgba(12,16,11,.98) 100%); border: 3px solid rgba(190,255,50,.8); box-shadow: 0 30px 55px rgba(0,0,0,.65), 0 0 45px rgba(170,255,50,.28), inset 0 2px 0 rgba(255,255,255,.28), inset 0 -20px 40px rgba(0,0,0,.45), inset 0 0 34px rgba(170,255,50,.10); }
+#root .sheen { position: absolute; top: -40%; bottom: -40%; width: 140px; left: -240px; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.34), rgba(255,255,255,0)); }
+#root .chip { position: absolute; left: 0; right: 0; display: flex; justify-content: center; opacity: 0; }
+#root .chip b { background: #bdff32; color: #0a1006; padding: 6px 30px 10px; border-radius: 22px; font-weight: 800; font-size: 64px; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+#root #sp-wrap { position: absolute; left: 60px; top: 480px; width: 960px; height: 541px; } #root .half { position: absolute; top: 0; width: 474px; height: 541px; overflow: hidden; border-radius: 34px; opacity: 0; } #root #sp-l { left: 0; } #root #sp-r { right: 0; } #root .half .im { position: absolute; top: 0; height: 541px; width: 960px; background-image: url(assets/day_t.jpg); background-size: 960px 541px; } #root #sp-r .im { left: -486px; } #root #sp-l .im { left: 0; }
+#root .lbl { position: absolute; top: 1090px; width: 480px; text-align: center; opacity: 0; } #root #sp-ll { left: 60px; } #root #sp-rl { right: 60px; } #root .lbl b { display: inline-block; white-space: nowrap; font-weight: 800; font-size: 76px; color: #0a1006; background: #bdff32; padding: 6px 34px 12px; border-radius: 26px; box-shadow: 0 20px 40px rgba(0,0,0,.4); }</style>
+  <div id="root" data-composition-id="split" data-width="1080" data-height="1920"><div id="split-dots"></div><div class="ttl" id="sp-ttl"><span>НА ПРЕВЬЮ ВСЕГДА</span><b>ОДНО И ТО ЖЕ</b></div>
+<div id="sp-wrap"><div class="half glass" id="sp-l"><div class="im" style="background-position: 0 0"></div></div><div class="half glass" id="sp-r"><div class="im" style="background-position: 100% 0"></div></div></div>
+<div class="lbl" id="sp-ll"><b>ДЕНЬ 1</b></div><div class="lbl" id="sp-rl"><b>ДЕНЬ 30</b></div>
+<div class="chip" id="sp-q" style="top:1480px"><b>ЧТО БЫЛО МЕЖДУ НИМИ?</b></div></div>
+  <script>
+    const V = window.__hyperframes.getVariables(); const tl = gsap.timeline({ paused: true });
+    const D = V.dur; const dots = document.getElementById("split-dots");
+for (let i = 0; i < 40; i++) { const d = document.createElement("div"); d.className = "dot"; const s = 2 + ((i * 37) % 5); d.style.cssText = `width:${s}px;height:${s}px;left:${(i * 197) % 1080}px;top:${(i * 311) % 1920}px;opacity:${0.25 + ((i * 13) % 6) / 12}`; dots.appendChild(d); tl.fromTo(d, { y: 0 }, { y: -(120 + (i * 29) % 260), duration: D, ease: "none" }, 0); }
+    tl.fromTo("#sp-ttl", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 0);
+tl.fromTo("#sp-l", { opacity: 0, x: 0 }, { opacity: 1, duration: 0.01 }, 0.1); tl.fromTo("#sp-r", { opacity: 0, x: 0 }, { opacity: 1, duration: 0.01 }, 0.1);
+tl.fromTo("#sp-wrap", { opacity: 0, z: -700, rotationX: 14, y: 80 }, { opacity: 1, z: 0, rotationX: 2, y: 0, duration: 0.55, ease: "power3.out" }, 0.1);
+tl.to("#sp-l", { x: -12, rotation: -2, duration: 0.4, ease: "power2.out" }, V.tL - 0.2); tl.to("#sp-r", { x: 12, rotation: 2, duration: 0.4, ease: "power2.out" }, V.tL - 0.2);
+tl.fromTo("#sp-ll", { opacity: 0, scale: 0.6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, V.tL);
+tl.fromTo("#sp-rl", { opacity: 0, scale: 0.6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, V.tR);
+tl.to("#sp-l", { x: -60, rotation: -4, duration: 0.5, ease: "power2.inOut" }, V.tQ - 0.2); tl.to("#sp-r", { x: 60, rotation: 4, duration: 0.5, ease: "power2.inOut" }, V.tQ - 0.2);
+tl.fromTo("#sp-q", { opacity: 0, scale: 0.7, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, V.tQ);
+    window.__timelines["split"] = tl;
+  </script>
+</template>
