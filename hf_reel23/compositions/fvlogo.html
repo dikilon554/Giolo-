@@ -11,15 +11,15 @@
 #root .sheen { position: absolute; top: -40%; bottom: -40%; width: 140px; left: -240px; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.34), rgba(255,255,255,0)); }
 #root .chip { position: absolute; left: 0; right: 0; display: flex; justify-content: center; opacity: 0; }
 #root .chip b { background: #bdff32; color: #0a1006; padding: 6px 30px 10px; border-radius: 22px; font-weight: 800; font-size: 64px; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
-#root .logo { position: absolute; left: 300px; top: 430px; width: 480px; height: 480px; opacity: 0; filter: drop-shadow(0 0 40px rgba(190,255,50,.35)); } #root .logo img { width: 100%; height: 100%; } #root .nm { position: absolute; left: 0; right: 0; top: 900px; text-align: center; font-weight: 800; font-size: 100px; color: #fff; opacity: 0; }</style>
+#root .logo { position: absolute; left: 340px; top: 170px; width: 400px; height: 400px; opacity: 0; filter: drop-shadow(0 0 40px rgba(190,255,50,.35)); } #root .logo img { width: 100%; height: 100%; } #root .nm { position: absolute; left: 0; right: 0; top: 540px; text-align: center; font-weight: 800; font-size: 90px; color: #fff; opacity: 0; }</style>
   <div id="root" data-composition-id="fvlogo" data-width="1080" data-height="1920"><div id="fvlogo-dots"></div><div class="logo" id="fl-logo"><img src="assets/fv_logo.png"/></div><div class="nm" id="fl-nm">Forge Vision</div>
-<div class="chip" id="fl-c1" style="top:1110px"><b>ЛЮБЫЕ РОЛИКИ</b></div><div class="chip" id="fl-c2" style="top:1250px"><b>ПАЧКАМИ</b></div></div>
+<div class="chip" id="fl-c1" style="top:650px"><b>ЦЕЛАЯ СТУДИЯ</b></div><div class="chip" id="fl-c2" style="top:770px"><b>В ОДНОЙ ПРОГРАММЕ</b></div></div>
   <script>
     const V = window.__hyperframes.getVariables(); const tl = gsap.timeline({ paused: true });
     const D = V.dur; const dots = document.getElementById("fvlogo-dots");
 for (let i = 0; i < 40; i++) { const d = document.createElement("div"); d.className = "dot"; const s = 2 + ((i * 37) % 5); d.style.cssText = `width:${s}px;height:${s}px;left:${(i * 197) % 1080}px;top:${(i * 311) % 1920}px;opacity:${0.25 + ((i * 13) % 6) / 12}`; dots.appendChild(d); tl.fromTo(d, { y: 0 }, { y: -(120 + (i * 29) % 260), duration: D, ease: "none" }, 0); }
     tl.fromTo("#fl-logo", { opacity: 0, z: -800, rotationY: 60, scale: 0.8 }, { opacity: 1, z: 0, rotationY: 0, scale: 1, duration: 0.7, ease: "power3.out" }, 0.05);
-tl.to("#fl-logo", { y: -12, duration: 1.8, ease: "sine.inOut", yoyo: true, repeat: 4 }, 0.8);
+tl.to("#fl-logo", { y: -10, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 4 }, 0.8);
 tl.fromTo("#fl-nm", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.8)" }, 0.35);
 tl.fromTo("#fl-c1", { opacity: 0, scale: 0.6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, V.tC);
 tl.fromTo("#fl-c2", { opacity: 0, scale: 0.6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, V.tC + 0.35);
