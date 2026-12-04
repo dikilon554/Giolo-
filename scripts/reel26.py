@@ -123,12 +123,11 @@ BLUR = "split[ba][bb];[bb]crop=1080:190:0:1215,boxblur=45:3[bl];[ba][bl]overlay=
 READY = f"{C3}/forge_vision_ready.mp4"
 blocks = [  # слова: индексы avatar_multiki.words.json
     ("avatar", 0.0, bd(2, 3), {"zoom": 1.0, "name": "a0", "cy": 1700}),
-    ("clip", bd(2, 3), bd(6, 7), {"file": f"{C3}/video_20261203_180447.mp4", "ss": 0.3, "speed": "auto", "cy": 1760, "full": True, "circle": {"x": 215, "y": 1100, "rx": 235, "ry": 40, "t0": 0.35, "dur": 0.45}}),
+    ("clip", bd(2, 3), bd(6, 7), {"file": f"{C3}/video_20261203_180447.mp4", "ss": 0.3, "speed": "auto", "cy": 1760, "full": True}),
     ("clip", bd(6, 7), bd(15, 16), {"file": f"{C3}/video_20261203_182642.mp4", "ss": 0.6, "speed": "auto", "cy": 1760, "full": True}),
     ("clip", bd(15, 16), bd(27, 28), {"file": f"{HFO}/m_map.mp4", "speed": 1.0, "cy": 1760, "full": True}),
     ("clip", bd(27, 28), bd(48, 49), {"file": f"{HFO}/n_nocam.mp4", "speed": 1.0, "cy": 1760, "full": True}),
-    ("clip", bd(48, 49), bd(52, 53), {"file": f"{CL}/video_120044.mp4", "ss": 3.2, "end": 5.0, "speed": "auto", "cy": 1760, "crop": "crop=2160:3840:0:0", "full": True}),
-    ("clip", bd(52, 53), bd(61, 62), {"file": f"{CL}/video_120044.mp4", "ss": 5.2, "end": 8.54, "speed": "auto", "cy": 1760, "crop": "crop=2160:3840:0:0", "full": True}),
+    ("clip", bd(48, 49), bd(61, 62), {"file": f"{CL}/VID_20261201_155613_451.mp4", "ss": 2.7, "end": 6.8, "speed": "auto", "cy": 1760, "full": True}),
     ("clip", bd(61, 62), bd(67, 68), {"file": f"{HFO}/o_nodraw.mp4", "speed": 1.0, "cy": 1760, "full": True}),
     ("clip", bd(67, 68), bd(70, 71), {"file": f"{HFO}/p_timer.mp4", "speed": 1.0, "cy": 1760, "full": True}),
     ("clip", bd(70, 71), (bd(70, 71) + bd(80, 81)) / 2, {"file": READY, "ss": 7.0, "speed": 1.0, "cy": 1760, "full": True}),
@@ -178,10 +177,10 @@ for bl in B:
         bl["note"] = f"клип {d_eff:.2f} с, с {bl.get('ss', 0.0):.2f}, нужно {need:.2f} с -> x{bl['speed']:.3f}" + (" +стоп-кадр" if ratio / bl["speed"] < 0.995 else "")
     print(f"  {bl['kind']:7} {bl['f0']:4}-{bl['f1']:4} ({bl['f0']/FPS:5.2f}-{bl['f1']/FPS:5.2f} с) {bl.get('note','')} {bl.get('file','')[-12:]}")
 
-_names = {3: "m_map", 4: "n_nocam", 7: "o_nodraw", 8: "p_timer"}
+_names = {3: "m_map", 4: "n_nocam", 6: "o_nodraw", 7: "p_timer"}
 _wo = lambda bi, ks: {str(k): (new_f(sT(k)) - B[bi]["f0"]) / FPS for k in ks}
 _plan = {"fps": FPS, "scenes": {n: {"dur": (B[i]["f1"] - B[i]["f0"]) / FPS, "t0": B[i]["f0"] / FPS} for i, n in _names.items()},
-         "words": {**_wo(3, (19, 22, 27)), **_wo(4, (36, 44, 46, 48)), **_wo(7, (62, 64))}}
+         "words": {**_wo(3, (19, 22, 27)), **_wo(4, (36, 44, 46, 48)), **_wo(6, (62, 64))}}
 json.dump(_plan, open(f"{ROOT}/hf_reel23/plan26.json", "w"), ensure_ascii=False, indent=1)
 if os.environ.get("PLAN"): sys.exit("план записан")
 DEMO = f"{CL}/СТА ПОД РИЛСЫ"; DEMO_D = 4.082
@@ -1384,7 +1383,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс26_v4.mp4"
+final = f"{OUT}/рилс26_v5.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(f"{CL}/{bl.get('afile', bl['file'])}", bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
