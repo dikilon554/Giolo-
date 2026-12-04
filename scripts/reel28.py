@@ -126,7 +126,7 @@ _mid = lambda a, b: (a + b) / 2
 SH = "crop=900:832:380:0"; SHT = "crop=636:832:322:0"
 blocks = [  # слова: индексы avatar_5shagov.words.json
     ("avatar", 0.0, bd(9, 10), {"zoom": 1.0, "name": "a0", "cy": 1700}),
-    ("clip", bd(9, 10), bd(22, 23), {"file": f"{C3}/video_173434.mp4", "speed": "auto", "cy": 1760, "full": True, "stepno": (1, "НАХОДИШЬ ВИРУСНОЕ ВИДЕО", 10)}),
+    ("clip", bd(9, 10), bd(22, 23), {"file": f"{C3}/video_173434.mp4", "speed": "auto", "minspeed": 0.5, "cy": 1760, "full": True, "stepno": (1, "НАХОДИШЬ ВИРУСНОЕ ВИДЕО", 10)}),
     ("clip", bd(22, 23), bd(29, 30), {"file": f"{C3}/platit_utub.mp4", "ss": 0.5, "speed": "auto", "cy": 1760, "full": True, "stepno": (1, "НАХОДИШЬ ВИРУСНОЕ ВИДЕО", 10), "ptext": ("ЗА 1 МЛН ПРОСМОТРОВ", 28, 410)}),
     ("readyh", bd(29, 30), sT(39) - 0.15, {"file": f"{C3}/SVID_174101.mp4", "speed": "auto", "cy": 1760, "crop": SH, "full": True, "stepno": (2, "ПРОСИШЬ СЦЕНАРИЙ", 30)}),
     ("readyh", sT(39) - 0.15, bd(40, 41), {"file": f"{C3}/SVID_174147.mp4", "ss": 1.6, "speed": "auto", "cy": 1760, "crop": SH, "full": True, "stepno": (2, "ПРОСИШЬ СЦЕНАРИЙ", 30)}),
@@ -156,7 +156,7 @@ for bl in B:
         if bl.get("ss") == "end": bl["ss"] = max(0.0, d - need - 0.02)
         d_eff = bl.get("end") or d
         avail = d_eff - bl.get("ss", 0.0); ratio = avail / need
-        if bl.get("speed") == "auto": bl["speed"] = min(1.0, max(0.8, ratio))
+        if bl.get("speed") == "auto": bl["speed"] = min(1.0, max(bl.get("minspeed", 0.8), ratio))
         bl["note"] = f"клип {d_eff:.2f} с, с {bl.get('ss', 0.0):.2f}, нужно {need:.2f} с -> x{bl['speed']:.3f}" + (" +стоп-кадр" if ratio / bl["speed"] < 0.995 else "")
     print(f"  {bl['kind']:7} {bl['f0']:4}-{bl['f1']:4} ({bl['f0']/FPS:5.2f}-{bl['f1']/FPS:5.2f} с) {bl.get('note','')} {bl.get('scene','')}{bl.get('file','')[-12:]}")
 
@@ -178,7 +178,7 @@ for bl in B:
         if bl.get("ss") == "end": bl["ss"] = max(0.0, d - need - 0.02)
         d_eff = bl.get("end") or d
         avail = d_eff - bl.get("ss", 0.0); ratio = avail / need
-        if bl.get("speed") == "auto": bl["speed"] = min(1.0, max(0.8, ratio))
+        if bl.get("speed") == "auto": bl["speed"] = min(1.0, max(bl.get("minspeed", 0.8), ratio))
         bl["note"] = f"клип {d_eff:.2f} с, с {bl.get('ss', 0.0):.2f}, нужно {need:.2f} с -> x{bl['speed']:.3f}" + (" +стоп-кадр" if ratio / bl["speed"] < 0.995 else "")
     print(f"  {bl['kind']:7} {bl['f0']:4}-{bl['f1']:4} ({bl['f0']/FPS:5.2f}-{bl['f1']/FPS:5.2f} с) {bl.get('note','')} {bl.get('file','')[-12:]}")
 
@@ -459,7 +459,9 @@ def draw_watch(img, f):
 _lpc = {}
 def lime_plate(t):
     if t not in _lpc:
-        f = fnt(88); w_ = int(f.getlength(t)) + 80; h_ = 150; im = Image.new("RGBA", (w_ + 40, h_ + 60), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        _fs = 88
+        while fnt(_fs).getlength(t) > 900: _fs -= 4
+        f = fnt(_fs); w_ = int(f.getlength(t)) + 80; h_ = 150; im = Image.new("RGBA", (w_ + 40, h_ + 60), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
         sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle([20, 34, w_ + 20, h_ + 34], 36, fill=(0, 0, 0, 150)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)))
         d.rounded_rectangle([20, 20, w_ + 20, h_ + 20], 36, fill=(190, 255, 50, 255)); d.text((20 + w_ / 2, 20 + h_ / 2 + 4), t, font=f, fill=(10, 16, 6, 255), anchor="mm")
         _lpc[t] = im
@@ -472,16 +474,27 @@ def top_pill():
         d.rounded_rectangle([10, 10, w_ + 10, h_ + 10], 42, fill=(190, 255, 50, 255)); d.text((10 + 40, 10 + h_ / 2 + 2), t, font=f, fill=(10, 16, 6, 255), anchor="lm"); im.alpha_composite(em, (10 + 40 + int(f.getlength(t)) + 14, 10 + (h_ - em.height) // 2))
         _tp["k"] = im
     return _tp["k"]
-_sc_c = {}
-def step_card(n, label):
-    if (n, label) not in _sc_c:
-        f = fnt(52); w_ = int(f.getlength(label)) + 190 + 60; h_ = 124
-        im = Image.new("RGBA", (w_ + 30, h_ + 50), (0, 0, 0, 0)); sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle([15, 30, w_ + 15, h_ + 30], 62, fill=(0, 0, 0, 170)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
-        d = ImageDraw.Draw(im); d.rounded_rectangle([15, 15, w_ + 15, h_ + 15], 62, fill=(14, 20, 12, 238), outline=(190, 255, 50, 255), width=4)
-        d.ellipse([15 + 12, 15 + 12, 15 + 12 + h_ - 24, 15 + 12 + h_ - 24], fill=(190, 255, 50, 255)); d.text((15 + 12 + (h_ - 24) / 2, 15 + h_ / 2 + 2), str(n), font=fnt(76), fill=(10, 16, 6, 255), anchor="mm")
-        d.text((15 + h_ + 14, 15 + h_ / 2 + 2), label, font=f, fill=(255, 255, 255, 255), anchor="lm")
-        _sc_c[(n, label)] = im
-    return _sc_c[(n, label)]
+_sb = {}
+def step_bar(n, pop):
+    k = (n, pop)
+    if k not in _sb:
+        S = 3; R = 46; gap = 190; x0 = (W - gap * 4) // 2; im = Image.new("RGBA", (W * S, 150 * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im); cy = 75 * S
+        for i in range(4):
+            xa, xb = (x0 + gap * i + R) * S, (x0 + gap * (i + 1) - R) * S
+            d.line([(xa, cy), (xb, cy)], fill=(190, 255, 50, 255) if (i + 1) < n or n > 5 else (70, 90, 50, 255), width=8 * S)
+        for i in range(5):
+            cx = (x0 + gap * i) * S; num = i + 1; r = int(R * S * (pop if num == n else 1.0))
+            if num < n or n > 5: col, ring = (190, 255, 50, 255), None
+            elif num == n: col, ring = (190, 255, 50, 255), (190, 255, 50, 90)
+            else: col, ring = (16, 22, 14, 235), None
+            if ring: d.ellipse([cx - r - 12 * S, cy - r - 12 * S, cx + r + 12 * S, cy + r + 12 * S], fill=ring)
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col, outline=(190, 255, 50, 255) if num <= n or n > 5 else (90, 110, 70, 255), width=5 * S)
+            if num < n or n > 5:
+                d.line([(cx - 20 * S, cy + 2 * S), (cx - 6 * S, cy + 16 * S), (cx + 22 * S, cy - 16 * S)], fill=(10, 16, 6, 255), width=10 * S, joint="curve")
+            else:
+                d.text((cx, cy + 2 * S), str(num), font=fnt(int(54 * S * (pop if num == n else 1.0))), fill=(10, 16, 6, 255) if num == n else (130, 150, 110, 255), anchor="mm")
+        _sb[k] = im.resize((W, 150), Image.LANCZOS)
+    return _sb[k]
 def faded(im, al):
     a = np.array(im); a[..., 3] = (a[..., 3] * al).astype(np.uint8); return Image.fromarray(a)
 
@@ -505,12 +518,13 @@ def frame_overlay(f):
         hh = red_plate if sc <= 1.001 else red_plate.resize((int(red_plate.size[0] * sc), int(red_plate.size[1] * sc)), Image.LANCZOS)
         img.alpha_composite(hh, ((W - hh.size[0]) // 2, HOOK_Y))
     img.alpha_composite(top_pill(), ((W - top_pill().size[0]) // 2, 62))
-    if cur is not None and cur.get("stepno"):
-        _n, _lb, _wi = cur["stepno"]; _t0 = new_f(sT(_wi)) - 3; e = (f - _t0) / FPS
-        if e >= 0:
-            _lyr = step_card(_n, _lb); _sc = 1 + 0.18 * (1 - min(e / 0.18, 1)) ** 2
-            if _sc > 1.001: _lyr = _lyr.resize((int(_lyr.size[0] * _sc), int(_lyr.size[1] * _sc)), Image.LANCZOS)
-            img.alpha_composite(_lyr, ((W - _lyr.size[0]) // 2, 205))
+    if cur is not None and (cur.get("stepno") or cur.get("name") == "a0"):
+        _n = cur["stepno"][0] if cur.get("stepno") else 0; _e = 9.0
+        if cur.get("stepno"): _e = (f - (new_f(sT(cur["stepno"][2])) - 3)) / FPS
+        _pop = 1 + 0.25 * (1 - min(max(_e, 0) / 0.2, 1)) ** 2 if _n and _e < 0.2 else 1.0
+        img.alpha_composite(step_bar(_n, round(_pop, 2)), (0, 182))
+        if cur.get("stepno") and _e >= -0.05:
+            _lb = text_layer([[(cur["stepno"][1], (255, 255, 255, 255))]], 58, 7, width=W); img.alpha_composite(faded(_lb.crop((0, 0, W, 58 + 40 + 24)), min(1.0, max(0.0, _e / 0.15 + 0.3))), (0, 322))
     if cur is not None and cur.get("ptext"):
         _pt, _wi = cur["ptext"][:2]; _py = cur["ptext"][2] if len(cur["ptext"]) > 2 else 300; _t0 = new_f(sT(_wi)) - 4; e = (f - _t0) / FPS
         if e >= 0 and f < cur["f1"] - 3:
@@ -1446,7 +1460,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс28_v4.mp4"
+final = f"{OUT}/рилс28_v5.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(os.path.join(CL, bl.get('afile', bl['file'])), bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]

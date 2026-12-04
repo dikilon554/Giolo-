@@ -132,8 +132,8 @@ const n = { v: 0 }; tl.to(n, { v: 75, duration: Math.max(0.5, D - V.tN - 0.4), e
     return wrap("channel27", [var("dur", 3), var("tN", 0.6)], body, script, css)
 def fvlogo_html():
     body = '''<div class="logo" id="fl-logo"><img src="assets/fv_logo.png"/></div><div class="nm" id="fl-nm">Forge Vision</div>
-<div class="chip" id="fl-c1" style="top:1010px"><b>ЛЮБЫЕ РОЛИКИ</b></div><div class="chip" id="fl-c2" style="top:1150px"><b>ПАЧКАМИ</b></div>'''
-    css = '''#root .logo { position: absolute; left: 300px; top: 330px; width: 480px; height: 480px; opacity: 0; filter: drop-shadow(0 0 40px rgba(190,255,50,.35)); } #root .logo img { width: 100%; height: 100%; } #root .nm { position: absolute; left: 0; right: 0; top: 800px; text-align: center; font-weight: 800; font-size: 100px; color: #fff; opacity: 0; }'''
+<div class="chip" id="fl-c1" style="top:1110px"><b>ЛЮБЫЕ РОЛИКИ</b></div><div class="chip" id="fl-c2" style="top:1250px"><b>ПАЧКАМИ</b></div>'''
+    css = '''#root .logo { position: absolute; left: 300px; top: 430px; width: 480px; height: 480px; opacity: 0; filter: drop-shadow(0 0 40px rgba(190,255,50,.35)); } #root .logo img { width: 100%; height: 100%; } #root .nm { position: absolute; left: 0; right: 0; top: 900px; text-align: center; font-weight: 800; font-size: 100px; color: #fff; opacity: 0; }'''
     script = '''tl.fromTo("#fl-logo", { opacity: 0, z: -800, rotationY: 60, scale: 0.8 }, { opacity: 1, z: 0, rotationY: 0, scale: 1, duration: 0.7, ease: "power3.out" }, 0.05);
 tl.to("#fl-logo", { y: -12, duration: 1.8, ease: "sine.inOut", yoyo: true, repeat: 4 }, 0.8);
 tl.fromTo("#fl-nm", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.8)" }, 0.35);
