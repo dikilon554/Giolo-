@@ -39,16 +39,24 @@ def scroll_html():
         cards = "".join(f'<div class="card"><img src="assets/{IMGS[(c + 3 * k) % 27]}.jpg"/></div>' for k in list(range(9)) + list(range(9)))
         cols += f'<div class="col" id="sc-c{c}" style="left:{25 + c * 350}px">{cards}</div>'
     body = f'''<div id="sc-wall">{cols}</div><div id="sc-dim"></div>
+<div class="glass" id="sc-ch"><img src="assets/ch27.jpg"/><div class="sheen"></div></div>
 <div class="numbox glass" id="sc-box"><div class="num" id="sc-num">0</div><div class="lab" id="sc-lab">ВИДЕО</div></div>
 <div class="chip" id="sc-plate" style="top:300px"><b>БЕЗ ЛИЦА</b></div>
 <div class="chip" id="sc-ser" style="top:300px"><b id="sc-sert"></b></div>'''
     css = '''#root #sc-wall { position: absolute; inset: 0; opacity: 0; } #root .col { position: absolute; top: 0; width: 330px; } #root .card { width: 330px; height: 186px; margin-bottom: 26px; border-radius: 22px; overflow: hidden; border: 3px solid rgba(190,255,50,.7); box-shadow: 0 14px 28px rgba(0,0,0,.55); background: #000; } #root .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#root #sc-ch { position: absolute; left: 50px; top: 760px; width: 980px; height: 364px; border-radius: 42px; overflow: hidden; opacity: 0; background: #000; } #root #sc-ch img { width: 100%; height: 100%; object-fit: cover; }
 #root #sc-dim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,9,7,.15) 0%, rgba(7,9,7,.78) 40%, rgba(7,9,7,.15) 100%); opacity: 0; }
 #root .numbox { position: absolute; left: 140px; right: 140px; top: 640px; height: 600px; border-radius: 70px; display: none; flex-direction: column; align-items: center; justify-content: center; background: rgba(8,12,7,.82); }
 #root .num { font-weight: 800; font-size: 380px; line-height: 1; color: #bdff32; letter-spacing: -10px; text-shadow: 0 0 60px rgba(170,255,50,.45); } #root .lab { font-weight: 800; font-size: 96px; color: #fff; letter-spacing: 6px; }'''
     script = '''const COL = [[470, 0], [610, 300], [540, 120]]; const LOOP = 9 * 212; const ids = ["sc-c0", "sc-c1", "sc-c2"].map(i => document.getElementById(i));
 const st = { t: 0 }; const place = () => ids.forEach((e, i) => { const y = -(((COL[i][0] * st.t + COL[i][1]) % LOOP)); e.style.transform = "translateY(" + y + "px)"; }); place();
-tl.fromTo("#sc-wall", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0);
+tl.fromTo("#sc-wall", { opacity: 0 }, { opacity: V.mode === 0 ? 0.3 : 1, duration: 0.2 }, 0);
+if (V.mode === 0) {
+  tl.fromTo("#sc-ch", { opacity: 0, z: -700, rotationY: 28, rotationX: 10, y: 90 }, { opacity: 1, z: 0, rotationY: -2, rotationX: 2, y: 0, duration: 0.55, ease: "power3.out" }, 0.05);
+  tl.fromTo("#sc-ch .sheen", { x: 0 }, { x: 1100, duration: 0.7, ease: "power2.inOut" }, 0.4);
+  tl.to("#sc-ch", { opacity: 0, y: -160, scale: 0.9, duration: 0.35, ease: "power2.in" }, V.tN - 0.65);
+  tl.to("#sc-wall", { opacity: 1, duration: 0.35 }, V.tN - 0.65);
+}
 tl.fromTo(st, { t: 0 }, { t: D, duration: D, ease: "none", onUpdate: place }, 0);
 if (V.mode === 0) {
   tl.fromTo("#sc-plate", { opacity: 0, scale: 0.6, y: -30 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, V.tP);
