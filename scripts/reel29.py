@@ -114,7 +114,7 @@ bd = lambda a, b: (eT(a) + sT(b)) / 2                    # граница меж
 HOLDL = []                                   # остановки аватара: готовый мультик с английской озвучкой (ниже, после bd)
 NEW_TOTAL += sum(n for _, n in HOLDL)
 def new_f(t): return new_f0(t) + sum(n for H, n in HOLDL if H < t - 1e-6)
-HOLDL += [(bd(80, 81), 75), (sT(33) - 0.06, 45)]; NEW_TOTAL += 120
+HOLDL += [(bd(80, 81), 51), (sT(33) - 0.06, 45)]; NEW_TOTAL += 96
 LEAD = 3
 BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
 BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
@@ -142,8 +142,8 @@ blocks = [  # слова: индексы avatar_shpargalka.words.json
     ("clip", W0(65, 0.08), W0(72, 0.08), HFB("feat", "f29_feat", (65, 66, 67, 69), bar=3)),
     ("readyh", W0(72, 0.08), W0(76, 0.1), T(file=f"{C3}/VID_194059_893.mp4", ss=0.9, crop=SHT, full=True, bar=3, ptext=("ВСТАВЛЯЕШЬ ТЕКСТ", 74, 440), minspeed=1.0)),
     ("readyh", W0(76, 0.1), sT(79) - 0.1, T(file=f"{C3}/VID_194059_893.mp4", ss=4.5, crop=SHT, full=True, bar=3, ptext=("15 МИНУТ", 77, 440), minspeed=1.0)),
-    ("clip", sT(79) - 0.1, bd(80, 81), {"file": f"{C3}/VID_201042.mp4", "ss": 0.0, "speed": 1.0, "cy": 1760, "full": True, "bar": 4}),
-    ("clip", 0, 0, {"file": f"{C3}/VID_201042.mp4", "ss": (new_f(bd(80, 81)) - new_f(sT(79) - 0.1)) / FPS, "speed": 1.0, "hold": 3.0, "cy": 1760, "full": True, "bar": 4}),
+    ("clip", sT(79) - 0.1, bd(80, 81), {"file": f"{C3}/VID_201042.mp4", "ss": 3.75, "speed": 0.8, "cy": 1760, "full": True, "bar": 4}),
+    ("clip", 0, 0, {"file": f"{C3}/VID_201042.mp4", "ss": 3.75 + 0.8 * (new_f(bd(80, 81)) - new_f(sT(79) - 0.1)) / FPS, "speed": 0.8, "hold": 2.04, "cy": 1760, "full": True, "bar": 4}),
     ("avatar", bd(81, 82), bd(98, 99), {"zoom": 1.0, "name": "gift", "cy": 1700}),
     ("demo", bd(98, 99), TOTAL, {"cy": 1856, "full": True}),
 ]
@@ -1519,7 +1519,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс29_v13.mp4"
+final = f"{OUT}/рилс29_v14.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(os.path.join(CL, bl.get('afile', bl['file'])), bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
