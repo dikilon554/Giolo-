@@ -1,0 +1,24 @@
+<template>
+  <html data-composition-variables='[{"id": "dur", "type": "number", "label": "dur", "default": 2.5}]'></html>
+  <style>
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "MnpX", sans-serif; background: radial-gradient(circle at 50% 42%, #17380c 0%, #0b140a 46%, #070907 84%); perspective: 1600px; }
+#root .dot { position: absolute; border-radius: 50%; background: #b6ff3c; filter: blur(1.2px); }
+#root .ttl { position: absolute; left: 0; right: 0; top: 250px; display: flex; flex-direction: column; align-items: center; gap: 14px; font-weight: 800; font-size: 58px; color: #fff; white-space: nowrap; }
+#root .ttl b { background: #bdff32; color: #0a1006; padding: 6px 28px 8px; border-radius: 18px; font-size: 70px; }
+#root .glass { background: linear-gradient(150deg, rgba(52,64,44,.96) 0%, rgba(20,26,18,.98) 60%, rgba(12,16,11,.98) 100%); border: 3px solid rgba(190,255,50,.8); box-shadow: 0 30px 55px rgba(0,0,0,.65), 0 0 45px rgba(170,255,50,.28), inset 0 2px 0 rgba(255,255,255,.28), inset 0 -20px 40px rgba(0,0,0,.45), inset 0 0 34px rgba(170,255,50,.10); }
+#root .sheen { position: absolute; top: -40%; bottom: -40%; width: 140px; left: -240px; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.34), rgba(255,255,255,0)); }
+#root .chip { position: absolute; left: 0; right: 0; display: flex; justify-content: center; opacity: 0; }
+#root .chip b { background: #bdff32; color: #0a1006; padding: 6px 30px 10px; border-radius: 22px; font-weight: 800; font-size: 64px; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+#root #sh-track { position: absolute; left: 90px; top: 0; width: 900px; transform-style: preserve-3d; } #root .scd { width: 900px; margin-bottom: 40px; border-radius: 36px; overflow: hidden; border: 3px solid rgba(190,255,50,.75); box-shadow: 0 30px 60px rgba(0,0,0,.6), 0 0 40px rgba(170,255,50,.25); background: #000; } #root .scd img { display: block; width: 100%; }</style>
+  <div id="root" data-composition-id="shots" data-width="1080" data-height="1920"><div id="shots-dots"></div><div id="sh-track"><div class="scd"><img src="assets/shot1.jpg"/></div><div class="scd"><img src="assets/shot2.jpg"/></div><div class="scd"><img src="assets/shot3.jpg"/></div><div class="scd"><img src="assets/shot1.jpg"/></div><div class="scd"><img src="assets/shot2.jpg"/></div><div class="scd"><img src="assets/shot3.jpg"/></div><div class="scd"><img src="assets/shot1.jpg"/></div><div class="scd"><img src="assets/shot2.jpg"/></div><div class="scd"><img src="assets/shot3.jpg"/></div></div></div>
+  <script>
+    const V = window.__hyperframes.getVariables(); const tl = gsap.timeline({ paused: true });
+    const D = V.dur; const dots = document.getElementById("shots-dots");
+for (let i = 0; i < 40; i++) { const d = document.createElement("div"); d.className = "dot"; const s = 2 + ((i * 37) % 5); d.style.cssText = `width:${s}px;height:${s}px;left:${(i * 197) % 1080}px;top:${(i * 311) % 1920}px;opacity:${0.25 + ((i * 13) % 6) / 12}`; dots.appendChild(d); tl.fromTo(d, { y: 0 }, { y: -(120 + (i * 29) % 260), duration: D, ease: "none" }, 0); }
+    tl.fromTo("#sh-track", { y: 1500, rotationX: 14, rotationZ: -3, opacity: 0 }, { y: -2500, rotationX: 8, rotationZ: 2, opacity: 1, duration: D, ease: "power1.inOut" }, 0);
+tl.to("#sh-track", { opacity: 1, duration: 0.01 }, 0.2);
+    window.__timelines["shots"] = tl;
+  </script>
+</template>

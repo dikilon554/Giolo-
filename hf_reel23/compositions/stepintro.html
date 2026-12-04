@@ -1,0 +1,36 @@
+<template>
+  <html data-composition-variables='[{"id": "dur", "type": "number", "label": "dur", "default": 3}, {"id": "n", "type": "number", "label": "n", "default": 1}, {"id": "title", "type": "string", "label": "title", "default": ""}, {"id": "sub", "type": "string", "label": "sub", "default": ""}]'></html>
+  <style>
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "MnpX", sans-serif; background: radial-gradient(circle at 50% 42%, #17380c 0%, #0b140a 46%, #070907 84%); perspective: 1600px; }
+#root .dot { position: absolute; border-radius: 50%; background: #b6ff3c; filter: blur(1.2px); }
+#root .ttl { position: absolute; left: 0; right: 0; top: 250px; display: flex; flex-direction: column; align-items: center; gap: 14px; font-weight: 800; font-size: 58px; color: #fff; white-space: nowrap; }
+#root .ttl b { background: #bdff32; color: #0a1006; padding: 6px 28px 8px; border-radius: 18px; font-size: 70px; }
+#root .glass { background: linear-gradient(150deg, rgba(52,64,44,.96) 0%, rgba(20,26,18,.98) 60%, rgba(12,16,11,.98) 100%); border: 3px solid rgba(190,255,50,.8); box-shadow: 0 30px 55px rgba(0,0,0,.65), 0 0 45px rgba(170,255,50,.28), inset 0 2px 0 rgba(255,255,255,.28), inset 0 -20px 40px rgba(0,0,0,.45), inset 0 0 34px rgba(170,255,50,.10); }
+#root .sheen { position: absolute; top: -40%; bottom: -40%; width: 140px; left: -240px; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.34), rgba(255,255,255,0)); }
+#root .chip { position: absolute; left: 0; right: 0; display: flex; justify-content: center; opacity: 0; }
+#root .chip b { background: #bdff32; color: #0a1006; padding: 6px 30px 10px; border-radius: 22px; font-weight: 800; font-size: 64px; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+#root .orb { position: absolute; left: 330px; top: 330px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e6ff7a, #8fe010 70%); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 90px rgba(190,255,50,.55), inset 0 -20px 40px rgba(0,0,0,.18); opacity: 0; }
+#root .orb .no { font-weight: 800; font-size: 270px; color: #0a1006; line-height: 1; } #root .orb .ring { position: absolute; inset: -14px; border-radius: 50%; border: 6px solid rgba(190,255,50,.8); opacity: 0; }
+#root #si-card { position: absolute; left: 90px; top: 870px; width: 900px; height: 360px; border-radius: 56px; overflow: hidden; opacity: 0; transform-style: preserve-3d; }
+#root .icw { position: absolute; left: 50px; top: 80px; width: 200px; height: 200px; } #root .icw img { position: absolute; inset: 0; width: 200px; height: 200px; border-radius: 48px; object-fit: cover; display: none; }
+#root .tx { position: absolute; left: 300px; top: 0; bottom: 0; right: 30px; display: flex; flex-direction: column; justify-content: center; gap: 12px; } #root .st { font-weight: 800; font-size: 44px; color: #bdff32; letter-spacing: 4px; } #root .tt { font-weight: 800; font-size: 64px; color: #fff; line-height: 1.05; }</style>
+  <div id="root" data-composition-id="stepintro" data-width="1080" data-height="1920"><div id="stepintro-dots"></div><div class="orb" id="si-orb"><div class="ring" id="si-ring"></div><div class="no" id="si-no">1</div></div>
+<div class="glass" id="si-card"><div class="icw"><img id="si-i1" src="assets/logo_youtube.jpg"/><img id="si-i2" src="assets/ic_gpt.jpg"/><img id="si-i3" src="assets/fv_logo.png"/></div>
+<div class="tx"><div class="st">ШАГ <span id="si-n">1</span></div><div class="tt" data-var-text="title"></div></div><div class="sheen"></div></div>
+<div class="chip" id="si-sub" style="top:1350px"><b data-var-text="sub"></b></div></div>
+  <script>
+    const V = window.__hyperframes.getVariables(); const tl = gsap.timeline({ paused: true });
+    const D = V.dur; const dots = document.getElementById("stepintro-dots");
+for (let i = 0; i < 40; i++) { const d = document.createElement("div"); d.className = "dot"; const s = 2 + ((i * 37) % 5); d.style.cssText = `width:${s}px;height:${s}px;left:${(i * 197) % 1080}px;top:${(i * 311) % 1920}px;opacity:${0.25 + ((i * 13) % 6) / 12}`; dots.appendChild(d); tl.fromTo(d, { y: 0 }, { y: -(120 + (i * 29) % 260), duration: D, ease: "none" }, 0); }
+    document.getElementById("si-no").textContent = V.n; document.getElementById("si-n").textContent = V.n; document.getElementById("si-i" + V.n).style.display = "block";
+tl.fromTo("#si-orb", { opacity: 0, scale: 0.2, rotation: -40 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.55, ease: "back.out(1.8)" }, 0.02);
+tl.fromTo("#si-ring", { opacity: 0.9, scale: 0.9 }, { opacity: 0, scale: 1.5, duration: 0.8, ease: "power2.out" }, 0.4);
+tl.to("#si-orb", { y: -14, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0.6);
+tl.fromTo("#si-card", { opacity: 0, z: -600, rotationY: 28, rotationX: 10, y: 90 }, { opacity: 1, z: 0, rotationY: -3, rotationX: 3, y: 0, duration: 0.5, ease: "power3.out" }, 0.3);
+tl.fromTo("#si-card .sheen", { x: 0 }, { x: 1100, duration: 0.7, ease: "power2.inOut" }, 0.65);
+tl.fromTo("#si-sub", { opacity: 0, scale: 0.6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, 0.9);
+    window.__timelines["stepintro"] = tl;
+  </script>
+</template>

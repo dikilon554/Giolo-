@@ -124,18 +124,23 @@ BLUR = "split[ba][bb];[bb]crop=1080:190:0:1215,boxblur=45:3[bl];[ba][bl]overlay=
 READY = f"{C28}/gotovy_fv_raw.mp4"
 SHT = "crop=636:832:322:0"
 T = lambda **k: dict(speed="auto", cy=1760, **k)
+W0 = lambda i, d=0.08: sT(i) - d
+HFB = lambda name, f, ws=(), **k: {"file": f"{HFO}/{f}.mp4", "speed": 1.0, "cy": 1760, "full": True, "hf": 1, "hfname": name, "hfw": list(ws), **k}
 blocks = [  # слова: индексы avatar_shpargalka.words.json
-    ("avatar", 0.0, bd(11, 12), {"zoom": 1.0, "name": "a0", "cy": 1700}),
-    ("clip", bd(11, 12), bd(19, 20), {"file": f"{HFO}/f29_income.mp4", "speed": 1.0, "cy": 1760, "full": True}),
-    ("clip", bd(19, 20), bd(19, 20) + 1.3, T(file=f"{C3}/zahod_yt.mp4", full=True, minspeed=0.5)),
-    ("readyh", bd(19, 20) + 1.3, bd(32, 33), T(file=f"{C3}/yt29.mp4", ss=0.0, crop="crop=960:834:160:0", full=True)),
-    ("clip", bd(32, 33), bd(32, 33) + 1.5, T(file=f"{C3}/zahod_gpt.mp4", ss=0.6, full=True)),
-    ("readyh", bd(32, 33) + 1.5, sT(47) - 1.2, T(file=f"{C3}/VID_194059_841.mp4", crop="crop=780:832:250:0", full=True)),
-    ("readyh", sT(47) - 1.2, bd(49, 50), T(file=f"{C3}/VID_194058_979.mp4", ss=1.9, crop="crop=1280:832:0:0", full=True)),
-    ("clip", bd(49, 50), bd(64, 65), {"file": f"{HFO}/f29_logo.mp4", "speed": 1.0, "cy": 1760, "full": True}),
-    ("clip", bd(64, 65), bd(72, 73), {"file": f"{HFO}/f29_feat.mp4", "speed": 1.0, "cy": 1760, "full": True}),
-    ("readyh", bd(72, 73), sT(79) - 0.1, T(file=f"{C3}/VID_194059_893.mp4", crop=SHT, full=True)),
-    ("clip", 0, 0, {"file": f"{C3}/VID_201042.mp4", "ss": 0.0, "speed": 1.0, "hold": 6.2, "audio": True, "afile": f"{C3}/VID_201042.mp4", "ass": 0.0, "cy": 1760, "full": True}),
+    ("avatar", 0.0, W0(12, 0.1), {"zoom": 1.0, "name": "a0", "cy": 1700}),
+    ("clip", W0(12, 0.1), W0(20, 0.06), HFB("income", "f29_income", (15, 16))),
+    ("clip", W0(20, 0.06), W0(25, 0.1), HFB("s1", "f29_s1", (), bar=1)),
+    ("clip", W0(25, 0.1), W0(28, 0.08), T(file=f"{C3}/zahod_yt.mp4", ss=0.0, full=True, minspeed=0.4, bar=1)),
+    ("clip", W0(28, 0.08), W0(33, 0.06), HFB("shots", "f29_shots", (31,), bar=1, ptext=("МИЛЛИОНЫ ПРОСМОТРОВ", 31, 440))),
+    ("clip", W0(33, 0.06), W0(39, 0.1), HFB("s2", "f29_s2", (), bar=2)),
+    ("clip", W0(39, 0.1), W0(42, 0.08), T(file=f"{C3}/zahod_gpt.mp4", ss=0.8, full=True, bar=2)),
+    ("readyh", W0(42, 0.08), W0(47, 0.08), T(file=f"{C3}/VID_194059_841.mp4", crop="crop=780:832:250:0", full=True, bar=2)),
+    ("readyh", W0(47, 0.08), W0(50, 0.1), T(file=f"{C3}/VID_194058_979.mp4", ss=1.9, crop="crop=1280:832:0:0", full=True, bar=2, ptext=("КОПИРУЕШЬ ТЕКСТ", 47, 440))),
+    ("clip", W0(50, 0.1), W0(57, 0.1), HFB("s3", "f29_s3", (), bar=3)),
+    ("clip", W0(57, 0.1), W0(65, 0.08), HFB("logo", "f29_logo", (58, 61), bar=3)),
+    ("clip", W0(65, 0.08), W0(72, 0.08), HFB("feat", "f29_feat", (65, 66, 67, 69), bar=3)),
+    ("readyh", W0(72, 0.08), sT(79) - 0.1, T(file=f"{C3}/VID_194059_893.mp4", crop=SHT, full=True, bar=3, ptext=("ВСТАВЛЯЕШЬ ТЕКСТ", 74, 440))),
+    ("clip", 0, 0, {"file": f"{C3}/VID_201042.mp4", "ss": 0.0, "speed": 1.0, "hold": 6.2, "audio": True, "afile": f"{C3}/VID_201042.mp4", "ass": 0.0, "cy": 1760, "full": True, "bar": 4}),
     ("avatar", bd(81, 82), bd(98, 99), {"zoom": 1.0, "name": "gift", "cy": 1700}),
     ("demo", bd(98, 99), TOTAL, {"cy": 1856, "full": True}),
 ]
@@ -181,10 +186,9 @@ for bl in B:
         bl["note"] = f"клип {d_eff:.2f} с, с {bl.get('ss', 0.0):.2f}, нужно {need:.2f} с -> x{bl['speed']:.3f}" + (" +стоп-кадр" if ratio / bl["speed"] < 0.995 else "")
     print(f"  {bl['kind']:7} {bl['f0']:4}-{bl['f1']:4} ({bl['f0']/FPS:5.2f}-{bl['f1']/FPS:5.2f} с) {bl.get('note','')} {bl.get('file','')[-12:]}")
 
-_names = {1: "f29_income", 7: "f29_logo", 8: "f29_feat"}
 _wo = lambda bi, ks: {str(k): (new_f(sT(k)) - B[bi]["f0"]) / FPS for k in ks}
-_plan = {"fps": FPS, "scenes": {n: {"dur": (B[i]["f1"] - B[i]["f0"]) / FPS, "t0": B[i]["f0"] / FPS} for i, n in _names.items()},
-         "words": {"f29_income": _wo(1, (15, 16)), "f29_logo": _wo(7, (58, 59, 62)), "f29_feat": _wo(8, (65, 66, 67, 69))}}
+_plan = {"fps": FPS, "scenes": {bl["hfname"]: {"dur": (bl["f1"] - bl["f0"]) / FPS, "t0": bl["f0"] / FPS} for bl in B if bl.get("hfname")},
+         "words": {bl["hfname"]: _wo(i_, bl["hfw"]) for i_, bl in enumerate(B) if bl.get("hfname")}}
 json.dump(_plan, open(f"{ROOT}/hf_reel23/plan29.json", "w"), ensure_ascii=False, indent=1)
 if os.environ.get("PLAN"): sys.exit("план записан")
 DEMO = f"{CL}/СТА ПОД РИЛСЫ"; DEMO_D = 4.082
@@ -529,6 +533,25 @@ def shp_card(n, pop):
         im.alpha_composite(row, (50 - (row.width - (w_ - 60)) // 2, y0 + 10 - (row.height - 140) // 2))
         if on and done: pass
     _shc[k] = im; return im
+_sb3 = {}
+def step_bar3(n, pop):
+    k = (n, pop)
+    if k not in _sb3:
+        S = 3; R = 46; gap = 270; x0 = (W - gap * 2) // 2; im = Image.new("RGBA", (W * S, 150 * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im); cy = 75 * S
+        for i in range(2):
+            xa, xb = (x0 + gap * i + R) * S, (x0 + gap * (i + 1) - R) * S
+            d.line([(xa, cy), (xb, cy)], fill=(190, 255, 50, 255) if (i + 1) < n or n > 3 else (70, 90, 50, 255), width=8 * S)
+        for i in range(3):
+            cx = (x0 + gap * i) * S; num = i + 1; r = int(R * S * (pop if num == n else 1.0))
+            if num < n or n > 3: col, ring = (190, 255, 50, 255), None
+            elif num == n: col, ring = (190, 255, 50, 255), (190, 255, 50, 90)
+            else: col, ring = (16, 22, 14, 235), None
+            if ring: d.ellipse([cx - r - 12 * S, cy - r - 12 * S, cx + r + 12 * S, cy + r + 12 * S], fill=ring)
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col, outline=(190, 255, 50, 255) if num <= n or n > 3 else (90, 110, 70, 255), width=5 * S)
+            if num < n or n > 3: d.line([(cx - 20 * S, cy + 2 * S), (cx - 6 * S, cy + 16 * S), (cx + 22 * S, cy - 16 * S)], fill=(10, 16, 6, 255), width=10 * S, joint="curve")
+            else: d.text((cx, cy + 2 * S), str(num), font=fnt(int(54 * S * (pop if num == n else 1.0))), fill=(10, 16, 6, 255) if num == n else (130, 150, 110, 255), anchor="mm")
+        _sb3[k] = im.resize((W, 150), Image.LANCZOS)
+    return _sb3[k]
 def faded(im, al):
     a = np.array(im); a[..., 3] = (a[..., 3] * al).astype(np.uint8); return Image.fromarray(a)
 
@@ -552,6 +575,12 @@ def frame_overlay(f):
         hh = red_plate if sc <= 1.001 else red_plate.resize((int(red_plate.size[0] * sc), int(red_plate.size[1] * sc)), Image.LANCZOS)
         img.alpha_composite(hh, ((W - hh.size[0]) // 2, HOOK_Y))
     img.alpha_composite(top_pill(), ((W - top_pill().size[0]) // 2, 62))
+    if cur is not None and cur.get("bar") is not None and not cur.get("name"):
+        _n = cur["bar"]; _w0 = {1: 20, 2: 33, 3: 50}.get(_n); _e = (f - (new_f(sT(_w0)) - 3)) / FPS if _w0 else 9.0
+        _pop = 1 + 0.25 * (1 - min(max(_e, 0) / 0.2, 1)) ** 2 if _w0 and _e < 0.2 else 1.0
+        img.alpha_composite(step_bar3(_n, round(_pop, 2)), (0, 182))
+        if not cur.get("hf") and _n in (1, 2, 3):
+            _lb = text_layer([[({1: "ЧТО ЗАЛЕТАЕТ", 2: "ИДЕЯ И СЦЕНАРИЙ", 3: "ГОТОВЫЙ РОЛИК"}[_n], (255, 255, 255, 255))]], 58, 7, width=W); img.alpha_composite(_lb.crop((0, 0, W, 58 + 40 + 24)), (0, 322))
     if cur is not None and cur.get("ptext"):
         _pt, _wi = cur["ptext"][:2]; _py = cur["ptext"][2] if len(cur["ptext"]) > 2 else 300; _t0 = new_f(sT(_wi)) - 4; e = (f - _t0) / FPS
         if e >= 0 and f < cur["f1"] - 3:
@@ -1170,11 +1199,12 @@ def _ev(name, evs):
         elif _kind == "chip": _put(_whoosh(0.22, 700, 5200, _rg), _at - 0.02, 0.4); _put(_tick(1568.0, 0.18), _at + 0.12, 0.4)
         else: _put(_tick(1760.0, 0.35), _at, 0.5); _put(_tick(880.0, 0.3), _at + 0.07, 0.3)
 _w = _PW
-_ev("f29_income", [(0.05, "card"), (max(0.7, _w["f29_income"]["16"] - 0.1), "num")])
-_ev("f29_logo", [(0.05, "card"), (max(1.0, _w["f29_logo"]["62"] - 0.1), "chip")])
-_ev("f29_feat", [(max(0.05, _w["f29_feat"]["65"] - 0.1), "chip"), (max(0.05, _w["f29_feat"]["66"] - 0.1), "chip"), (max(0.05, _w["f29_feat"]["67"] - 0.1), "chip"), (max(0.05, _w["f29_feat"]["69"] - 0.1), "chip")])
-for _rr, _wi in ((1, 25), (2, 39), (3, 57)):
-    _tt = (new_f(sT(_wi)) - 3) / FPS; _put(_whoosh(0.26, 600, 5000, _rg), _tt - 0.02, 0.5); _put(_tick(1568.0, 0.2), _tt + 0.14, 0.45)
+_w = _PW
+_ev("income", [(0.05, "card"), (max(0.7, _w["income"]["16"] - 0.1), "num")])
+for _nm in ("s1", "s2", "s3"): _ev(_nm, [(0.05, "card")])
+_ev("shots", [(0.05, "card"), (0.9, "chip"), (1.7, "chip")])
+_ev("logo", [(max(0.05, _w["logo"]["58"] - 0.1), "card"), (max(0.2, _w["logo"]["61"] - 0.1), "chip")])
+_ev("feat", [(max(0.05, _w["feat"][k_] - 0.1), "chip") for k_ in ("65", "66", "67", "69")])
 for _bb in B:
     if _bb.get("ptext"): _put(_whoosh(0.22, 700, 5200, _rg), (new_f(sT(_bb["ptext"][1])) - 4) / FPS - 0.02, 0.4); _put(_tick(1568.0, 0.18), (new_f(sT(_bb["ptext"][1])) - 4) / FPS + 0.12, 0.4)
 import wave as _wf
@@ -1485,7 +1515,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс29_v7.mp4"
+final = f"{OUT}/рилс29_v9.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(os.path.join(CL, bl.get('afile', bl['file'])), bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
