@@ -29,7 +29,7 @@
     <div class="card" id="chips-c2" style="top:1050px"><div class="gl"></div><div class="big" data-var-text="c2"></div><div class="sub" data-var-text="s2"></div><div class="ic" data-var-text="i2"></div><div class="sheen"></div></div>
   </div>
   <script>
-    const V = window.__hyperframes.getVariables(); const D = V.dur; if (!V.tk) document.getElementById("chips-ttl").style.display = "none";
+    const fitBig = () => document.querySelectorAll("#root .big").forEach(e => { if (e.textContent.length > 11) e.style.fontSize = Math.floor(78 * 11 / e.textContent.length + 6) + "px"; }); const V = window.__hyperframes.getVariables(); fitBig(); const D = V.dur; if (!V.tk) document.getElementById("chips-ttl").style.display = "none";
     const tl = gsap.timeline({ paused: true });
     const dots = document.getElementById("chips-dots");
     for (let i = 0; i < 40; i++) {

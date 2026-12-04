@@ -1,0 +1,59 @@
+<template>
+  <html data-composition-variables='[{"id":"dur","type":"number","label":"Длина","default":4.6},{"id":"wEn","type":"number","label":"Английский","default":3.4}]'></html>
+  <style>
+    @font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "MnpX", sans-serif; background: radial-gradient(circle at 50% 45%, #14310b 0%, #0b140a 44%, #070907 82%); }
+    #root .ttl { position: absolute; left: 0; right: 0; top: 390px; display: flex; flex-direction: column; align-items: center; gap: 14px; font-weight: 800; font-size: 58px; color: #fff; white-space: nowrap; }
+    #root .ttl b { background: #bdff32; color: #0a1006; padding: 6px 28px 8px; border-radius: 18px; font-size: 70px; }
+    #root #map-land { position: absolute; left: 40px; top: 800px; width: 1000px; height: 420px; }
+    #root .vp { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #d4ff5a; box-shadow: 0 0 22px 8px rgba(190,255,50,.65); opacity: 0; }
+    #root .rg { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 4px solid rgba(190,255,50,.8); opacity: 0; }
+    #root .en { position: absolute; left: 0; right: 0; top: 1370px; display: flex; justify-content: center; opacity: 0; }
+    #root .en div { display: flex; align-items: center; gap: 22px; padding: 22px 46px; border-radius: 64px; font-weight: 800; font-size: 64px; color: #fff; white-space: nowrap;
+      background: linear-gradient(150deg, rgba(52,64,44,.96), rgba(16,22,14,.98)); border: 3px solid rgba(190,255,50,.8); box-shadow: 0 24px 44px rgba(0,0,0,.6), 0 0 44px rgba(170,255,50,.34), inset 0 2px 0 rgba(255,255,255,.28); }
+    #root .en b { background: #bdff32; color: #0a1006; padding: 2px 20px 4px; border-radius: 14px; }
+  </style>
+  <div id="root" data-composition-id="map" data-width="1080" data-height="1920">
+    <div class="ttl" id="map-ttl"><span>ЗРИТЕЛИ ИЗ</span><b>РАЗНЫХ СТРАН</b></div>
+    <canvas id="map-land" width="1000" height="420"></canvas>
+    <div id="map-pts"></div>
+    <div class="en" id="map-en"><div>ОЗВУЧКА <b>EN</b> ENGLISH</div></div>
+  </div>
+  <script>
+    const V = window.__hyperframes.getVariables(); const D = V.dur;
+    const X0 = 40, Y0 = 800, MW = 1000, MH = 420, LON0 = -170, LON1 = 190, LAT1 = 78, LAT0 = -56;
+    const px = (lon) => X0 + (lon - LON0) / (LON1 - LON0) * MW;
+    const py = (lat) => Y0 + (LAT1 - lat) / (LAT1 - LAT0) * MH;
+    const POLY = [
+      [[-168,66],[-160,70],[-140,70],[-120,72],[-95,73],[-80,73],[-62,67],[-55,52],[-66,45],[-70,42],[-76,35],[-81,25],[-83,29],[-90,29],[-97,26],[-97,20],[-87,21],[-83,10],[-78,8],[-80,8],[-92,15],[-105,20],[-110,24],[-117,32],[-124,40],[-125,48],[-135,58],[-150,60],[-165,60]],
+      [[-55,60],[-45,60],[-20,70],[-18,80],[-40,83],[-65,80],[-72,76]],
+      [[-80,8],[-72,12],[-62,10],[-50,0],[-35,-6],[-38,-15],[-48,-26],[-58,-38],[-65,-42],[-68,-52],[-73,-52],[-75,-40],[-71,-18],[-81,-5]],
+      [[-10,36],[-9,43],[-1,47],[-5,48],[2,51],[8,54],[10,57],[12,56],[20,55],[24,60],[30,60],[32,66],[40,67],[50,68],[70,73],[100,77],[115,74],[140,72],[170,70],[180,66],[165,60],[160,52],[155,58],[142,59],[135,43],[129,35],[125,40],[122,30],[110,20],[105,10],[103,2],[98,8],[98,16],[92,22],[88,22],[80,15],[77,8],[72,20],[67,25],[57,25],[56,27],[48,30],[50,26],[52,24],[56,24],[58,22],[52,16],[44,12],[38,20],[34,28],[35,33],[30,36],[27,38],[26,40],[23,40],[20,40],[18,40],[14,42],[12,44],[8,44],[3,43],[-5,36]],
+      [[-17,21],[-10,30],[-5,36],[10,37],[11,33],[20,32],[32,31],[34,28],[43,12],[51,12],[44,2],[40,-4],[40,-15],[35,-24],[32,-29],[20,-35],[17,-30],[12,-17],[14,-10],[9,-1],[9,4],[-8,4],[-17,14]],
+      [[114,-22],[122,-18],[131,-12],[137,-12],[142,-10],[146,-19],[153,-26],[150,-37],[141,-38],[135,-35],[131,-31],[115,-34]],
+      [[-10,51],[-5,50],[2,51],[0,58],[-6,58],[-10,54]],
+      [[130,31],[135,34],[141,38],[142,44],[140,41],[133,36]],
+      [[95,5],[105,-6],[115,-8],[109,-1],[100,2]]
+    ];
+    const inPoly = (x, y, p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const xi = p[i][0], yi = p[i][1], xj = p[j][0], yj = p[j][1]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) c = !c; } return c; };
+    const cv = document.getElementById("map-land"), cx = cv.getContext("2d");
+    for (let lat = LAT1; lat >= LAT0; lat -= 2.4) for (let lon = LON0; lon <= LON1; lon += 2.4) {
+      if (POLY.some(p => inPoly(lon, lat, p))) { cx.fillStyle = "rgba(150,210,60,.55)"; cx.beginPath(); cx.arc(px(lon) - X0, py(lat) - Y0, 3.4, 0, 6.2832); cx.fill(); }
+    }
+    const CITIES = [[40.7,-74],[34,-118],[19.4,-99],[-23.5,-46.6],[4.7,-74],[51.5,-0.1],[48.9,2.3],[52.5,13.4],[41,29],[30,31],[6.5,3.4],[-26,28],[55.7,37.6],[25.2,55.3],[19,72.8],[28.6,77.2],[1.3,103.8],[35.7,139.7],[37.5,127],[-33.9,151.2]];
+    const wrap = document.getElementById("map-pts");
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#map-ttl", { opacity: 0, y: -30, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 0);
+    tl.fromTo("#map-land", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out", transformOrigin: "50% 50%" }, 0.05);
+    const span = Math.max(1.2, V.wEn - 0.4);
+    CITIES.forEach(([la, lo], i) => {
+      const e = document.createElement("div"); e.className = "vp"; e.style.left = px(lo) + "px"; e.style.top = py(la) + "px"; e.id = "map-v" + i; wrap.appendChild(e);
+      const r = document.createElement("div"); r.className = "rg"; r.style.left = px(lo) + "px"; r.style.top = py(la) + "px"; r.id = "map-r" + i; wrap.appendChild(r);
+      const t0 = 0.45 + i * (span / CITIES.length);
+      tl.fromTo("#map-v" + i, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, t0);
+      tl.fromTo("#map-r" + i, { opacity: 0.9, scale: 0.6 }, { opacity: 0, scale: 3.4, duration: 0.7, ease: "power2.out" }, t0);
+    });
+    tl.fromTo("#map-en", { opacity: 0, scale: 0.7, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, V.wEn);
+    window.__timelines["map"] = tl;
+  </script>
+</template>
