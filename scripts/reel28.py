@@ -132,7 +132,7 @@ blocks = [  # слова: индексы avatar_5shagov.words.json
     ("readyh", sT(39) - 0.15, bd(40, 41), {"file": f"{C3}/SVID_174147.mp4", "ss": 1.6, "speed": "auto", "cy": 1760, "crop": SH, "full": True, "stepno": (2, "ПРОСИШЬ СЦЕНАРИЙ", 30)}),
     ("clip", bd(40, 41), bd(53, 54), {"file": f"{HFO}/y_fvlogo.mp4", "speed": 1.0, "cy": 1760, "full": True, "stepno": (3, "ВСТАВЛЯЕШЬ ТЕКСТ", 41)}),
     ("readyh", bd(53, 54), bd(56, 57), {"file": f"{C3}/SVID_174522.mp4", "speed": "auto", "cy": 1760, "crop": SHT, "full": True, "stepno": (3, "ВСТАВЛЯЕШЬ ТЕКСТ", 41)}),
-    ("readyh", bd(56, 57), bd(64, 65), {"file": f"{C3}/SVID_174550.mp4", "speed": "auto", "cy": 1760, "crop": SHT, "full": True, "stepno": (4, "ВЫБИРАЕШЬ СТИЛЬ", 57)}),
+    ("readyh", bd(56, 57), bd(64, 65), {"file": f"{C3}/SVID_174550.mp4", "ss": 2.6, "speed": "auto", "cy": 1760, "crop": "crop=636:532:322:300", "full": True, "stepno": (4, "ВЫБИРАЕШЬ СТИЛЬ", 57)}),
     ("clip", bd(64, 65), sT(69) - 0.05, {"file": f"{HFO}/z_timer.mp4", "speed": 1.0, "cy": 1760, "full": True, "stepno": (5, "ЧЕРЕЗ 15 МИНУТ", 65)}),
     ("clip", sT(69) - 0.05, _mid(sT(69) - 0.05, bd(78, 79)), {"file": READY, "ss": RS[0], "speed": 1.0, "cy": 1760, "full": True, "stepno": (5, "ЧЕРЕЗ 15 МИНУТ", 65)}),
     ("clip", _mid(sT(69) - 0.05, bd(78, 79)), bd(78, 79), {"file": READY, "ss": RS[1], "speed": 1.0, "cy": 1760, "full": True, "stepno": (5, "ЧЕРЕЗ 15 МИНУТ", 65)}),
@@ -1460,7 +1460,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс28_v5.mp4"
+final = f"{OUT}/рилс28_v6.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(os.path.join(CL, bl.get('afile', bl['file'])), bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
