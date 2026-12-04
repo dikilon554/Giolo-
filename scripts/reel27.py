@@ -1093,6 +1093,26 @@ def _put(arr, at, g=1.0):
 for _n, (_fn, _a, _b) in enumerate(OVL): _put(_whoosh(0.3, 500 + 40 * _n, 4200, _rg), _a / FPS - 0.04, 0.35); _put(_tick(1318.0 * (1.0 + 0.04 * (_n % 4)), 0.22), _a / FPS + 0.1, 0.4)
 for _bb in B:
     if _bb["kind"] == "motion": _put(_whoosh(0.35, 400, 4000, _rg), _bb["f0"] / FPS - 0.02, 0.4); _put(_tick(1318.0, 0.22), _bb["f0"] / FPS + 0.25, 0.45)
+# звуки вылета карточек/плашек/цифр на сценах HyperFrames (моменты те же, что в hf_reel27.py)
+_pl = json.load(open(f"{ROOT}/hf_reel23/plan27.json")); _PW = _pl["words"]
+def _ev(name, evs):
+    _t0 = _pl["scenes"][name]["t0"]
+    for _k, (_dt, _kind) in enumerate(evs):
+        _at = _t0 + max(_dt, 0.0)
+        if _kind == "card": _put(_whoosh(0.34, 450 + 30 * _k, 4200, _rg), _at - 0.03, 0.5); _put(_tick(1318.0 * (1 + 0.05 * (_k % 4)), 0.22), _at + 0.28, 0.45)
+        elif _kind == "chip": _put(_whoosh(0.22, 700, 5200, _rg), _at - 0.02, 0.4); _put(_tick(1568.0, 0.18), _at + 0.12, 0.4)
+        else: _put(_tick(1760.0, 0.35), _at, 0.5); _put(_tick(880.0, 0.3), _at + 0.07, 0.3)
+_w = _PW
+_ev("q_scroll1", [(0.0, "card"), (max(1.0, _w["q_scroll1"]["5"] - 0.05), "chip"), (max(2.0, _w["q_scroll1"]["10"] - 0.05) - 0.2, "card"), (max(2.0, _w["q_scroll1"]["10"] - 0.05) + 0.1, "num")])
+_ev("r_views", [(0.05, "card"), (max(0.7, _w["r_views"]["17"] - 0.1) - 0.1, "chip"), (max(0.7, _w["r_views"]["17"] - 0.1) + 0.3, "num")])
+_ev("s_calendar", [(max(0.5, _w["s_calendar"]["34"]), "card"), (max(1.2, _w["s_calendar"]["39"] - 0.1), "card"), (max(2.0, _w["s_calendar"]["43"] - 0.1), "card")])
+_ev("t_split", [(0.1, "card"), (max(1.5, _w["t_split"]["54"]), "chip"), (max(2.5, _w["t_split"]["57"]), "chip"), (max(4.0, _w["t_split"]["64"] - 0.1), "chip")])
+_ev("u_channel", [(0.05, "card"), (max(0.5, _w["u_channel"]["72"] - 0.2) - 0.1, "chip"), (max(0.5, _w["u_channel"]["72"] - 0.2) + 0.3, "num")])
+_ev("v_fvlogo", [(0.05, "card"), (max(1.5, _w["v_fvlogo"]["99"] - 0.1), "chip"), (max(1.5, _w["v_fvlogo"]["99"] - 0.1) + 0.35, "chip")])
+_ev("w_timer", [(0.05, "card"), (0.95, "num")])
+_ev("x_scroll2", [(0.15, "chip")])
+for _bb in B:
+    if _bb.get("ptext"): _put(_whoosh(0.22, 700, 5200, _rg), (new_f(sT(_bb["ptext"][1])) - 4) / FPS - 0.02, 0.4); _put(_tick(1568.0, 0.18), (new_f(sT(_bb["ptext"][1])) - 4) / FPS + 0.12, 0.4)
 import wave as _wf
 with _wf.open(SFX, "wb") as _f_:
     _f_.setnchannels(2); _f_.setsampwidth(2); _f_.setframerate(44100); _f_.writeframes((np.stack([_fx, _fx], 1) * 0.6 * 32767).clip(-32767, 32767).astype("<i2").tobytes())
@@ -1401,7 +1421,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс27_v2.mp4"
+final = f"{OUT}/рилс27_v3.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(os.path.join(CL, bl.get('afile', bl['file'])), bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
