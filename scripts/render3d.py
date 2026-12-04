@@ -111,7 +111,8 @@ def mat_glass():
 def frame_and_render(objs, name, rot=(math.radians(12), math.radians(-22), 0), lens=85):
     root = bpy.data.objects.new('root', None); bpy.context.scene.collection.objects.link(root)
     for o in objs:
-        o.parent = root
+        if o.parent is None:  # вложенные части (дротик в мишени и т.п.) оставляем у своего родителя
+            o.parent = root
     root.rotation_euler = Euler(rot)
     bpy.context.view_layer.update()
     pts = [o.matrix_world @ Vector(c) for o in objs if o.type in ('MESH', 'FONT', 'CURVE') for c in o.bound_box]
@@ -256,6 +257,45 @@ def build_hero():
     star = bpy.data.objects.new('star', me); bpy.context.scene.collection.objects.link(star)
     bevel(star, 0.012, 3); star.data.materials.append(mat_orange())
     return [head, body, star], dict(rot=(math.radians(6), 0, math.radians(-20)))
+
+
+def build_target():
+    """Мишень с дротиком (выбор ниши, «попасть в цель»): красно-белые кольца, тёмный край, дротик."""
+    objs = []
+    rings = [(1.0, YT_RED), (0.8, WHITE), (0.6, YT_RED), (0.4, WHITE), (0.2, YT_RED)]
+    for i, (r, col) in enumerate(rings):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=128, radius=r, depth=0.16 + i * 0.012, location=(0, 0, 0))
+        c = bpy.context.active_object; bevel(c, 0.012, 3)
+        c.data.materials.append(mat_color(col, rough=0.3, coat=0.6, name=f'ring{i}')); bpy.ops.object.shade_smooth()
+        objs.append(c)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=128, radius=1.06, depth=0.16, location=(0, 0, -0.04))
+    rim = bpy.context.active_object; bevel(rim, 0.03, 4); rim.data.materials.append(mat_black()); bpy.ops.object.shade_smooth()
+    objs.append(rim)
+    # дротик: стержень + наконечник + оперение, воткнут в центр под углом
+    dart = []
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.035, depth=0.9, location=(0, 0, 0.55))
+    shaft = bpy.context.active_object; shaft.data.materials.append(mat_black()); dart.append(shaft)
+    bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=0.035, radius2=0.0, depth=0.18, location=(0, 0, 0.05), rotation=(math.pi, 0, 0))
+    tip = bpy.context.active_object; tip.data.materials.append(mat_color(WHITE, rough=0.15, metal=1.0, name='steel')); dart.append(tip)
+    for k in range(3):
+        a = k * 2 * math.pi / 3
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0.07 * math.cos(a), 0.07 * math.sin(a), 0.92))
+        f = bpy.context.active_object; f.scale = (0.14, 0.01, 0.22); f.rotation_euler = (0, 0, a)
+        f.data.materials.append(mat_orange()); dart.append(f)
+    for o in dart:
+        bpy.context.view_layer.objects.active = o; o.select_set(True)
+    holder = bpy.data.objects.new('dart', None); bpy.context.scene.collection.objects.link(holder)
+    for o in dart:
+        o.parent = holder
+    holder.location = (0.05, 0.03, 0.08); holder.rotation_euler = (math.radians(-28), math.radians(32), 0)
+    group = objs + dart
+    root = bpy.data.objects.new('tgt', None); bpy.context.scene.collection.objects.link(root)
+    for o in objs:
+        o.parent = root
+    holder.parent = root
+    root.rotation_euler = (math.radians(90), 0, 0)  # лицом к камере
+    return group + [root], dict(rot=(math.radians(-8), 0, math.radians(-26)))
+
 
 if __name__ == '__main__':
     for name in sys.argv[1:]:
