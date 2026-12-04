@@ -135,11 +135,12 @@ blocks = [  # слова: индексы avatar_shpargalka.words.json
     ("clip", W0(33, 0.06), W0(39, 0.1), HFB("s2", "f29_s2", (), bar=2)),
     ("clip", W0(39, 0.1), W0(42, 0.08), T(file=f"{C3}/zahod_gpt.mp4", ss=0.8, full=True, bar=2)),
     ("readyh", W0(42, 0.08), W0(47, 0.08), T(file=f"{C3}/VID_194059_841.mp4", crop="crop=780:832:250:0", full=True, bar=2)),
-    ("readyh", W0(47, 0.08), W0(50, 0.1), T(file=f"{C3}/VID_194058_979.mp4", ss=1.9, crop="crop=1280:832:0:0", full=True, bar=2, ptext=("КОПИРУЕШЬ ТЕКСТ", 47, 440))),
+    ("readyh", W0(47, 0.08), W0(50, 0.1), T(file=f"{C3}/VID_194058_979.mp4", ss=0.9, crop="crop=1280:832:0:0", full=True, bar=2, ptext=("КОПИРУЕШЬ ТЕКСТ", 47, 440))),
     ("clip", W0(50, 0.1), W0(57, 0.1), HFB("s3", "f29_s3", (), bar=3)),
     ("clip", W0(57, 0.1), W0(65, 0.08), HFB("logo", "f29_logo", (58, 61), bar=3)),
     ("clip", W0(65, 0.08), W0(72, 0.08), HFB("feat", "f29_feat", (65, 66, 67, 69), bar=3)),
-    ("readyh", W0(72, 0.08), sT(79) - 0.1, T(file=f"{C3}/VID_194059_893.mp4", crop=SHT, full=True, bar=3, ptext=("ВСТАВЛЯЕШЬ ТЕКСТ", 74, 440))),
+    ("readyh", W0(72, 0.08), W0(76, 0.1), T(file=f"{C3}/VID_194059_893.mp4", ss=0.9, crop=SHT, full=True, bar=3, ptext=("ВСТАВЛЯЕШЬ ТЕКСТ", 74, 440), minspeed=1.0)),
+    ("readyh", W0(76, 0.1), sT(79) - 0.1, T(file=f"{C3}/VID_194059_893.mp4", ss=4.5, crop=SHT, full=True, bar=3, ptext=("15 МИНУТ", 77, 440), minspeed=1.0)),
     ("clip", 0, 0, {"file": f"{C3}/VID_201042.mp4", "ss": 0.0, "speed": 1.0, "hold": 6.2, "audio": True, "afile": f"{C3}/VID_201042.mp4", "ass": 0.0, "cy": 1760, "full": True, "bar": 4}),
     ("avatar", bd(81, 82), bd(98, 99), {"zoom": 1.0, "name": "gift", "cy": 1700}),
     ("demo", bd(98, 99), TOTAL, {"cy": 1856, "full": True}),
@@ -1200,6 +1201,7 @@ def _ev(name, evs):
         else: _put(_tick(1760.0, 0.35), _at, 0.5); _put(_tick(880.0, 0.3), _at + 0.07, 0.3)
 _w = _PW
 _w = _PW
+_put(_whoosh(0.4, 400, 4500, _rg), (new_f(sT(79)) - 3) / FPS - 0.05, 0.55); _put(_tick(1568.0, 0.3), (new_f(sT(79)) - 3) / FPS + 0.25, 0.5)
 _ev("income", [(0.05, "card"), (max(0.7, _w["income"]["16"] - 0.1), "num")])
 for _nm in ("s1", "s2", "s3"): _ev(_nm, [(0.05, "card")])
 _ev("shots", [(0.05, "card"), (0.9, "chip"), (1.7, "chip")])
@@ -1515,7 +1517,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс29_v9.mp4"
+final = f"{OUT}/рилс29_v10.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(os.path.join(CL, bl.get('afile', bl['file'])), bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
