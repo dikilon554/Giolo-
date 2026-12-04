@@ -1,0 +1,55 @@
+<template>
+  <style>
+    @font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "MnpX", sans-serif; background: radial-gradient(circle at 50% 42%, #17380c 0%, #0b140a 46%, #070907 84%); perspective: 1600px; }
+    #root .dot { position: absolute; border-radius: 50%; background: rgba(190,255,50,.30); }
+    #root .th { position: absolute; width: 520px; height: 292px; border-radius: 26px; overflow: hidden; background: #10140e; border: 3px solid rgba(190,255,50,.85); box-shadow: 0 30px 60px rgba(0,0,0,.65), 0 0 40px rgba(170,255,50,.30); opacity: 0; transform-style: preserve-3d; }
+    #root .th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #root .big { position: absolute; left: 0; right: 0; top: 270px; text-align: center; font-weight: 800; font-size: 420px; line-height: 1; color: #bdff32; opacity: 0; letter-spacing: -12px; }
+    #root .sub { position: absolute; left: 0; right: 0; top: 700px; text-align: center; font-weight: 800; font-size: 96px; color: #bdff32; opacity: 0; letter-spacing: 4px; }
+    #root .plate { position: absolute; left: 0; right: 0; top: 330px; display: flex; justify-content: center; opacity: 0; }
+    #root .plate b { background: #bdff32; color: #0a1006; font-size: 92px; padding: 8px 40px 14px; border-radius: 26px; font-weight: 800; box-shadow: 0 20px 40px rgba(0,0,0,.25); }
+    #root .cap { position: absolute; left: 0; right: 0; top: 1640px; text-align: center; font-weight: 800; font-size: 86px; color: #ffffff; -webkit-text-stroke: 0; text-shadow: 0 0 0 #000000; opacity: 0; }
+    #root .cap.k { color: #bdff32; }
+  </style>
+  <div id="root" data-composition-id="demob" data-width="1080" data-height="1920">
+    <div id="demob-dots"></div>
+    <div class="plate" id="demob-plate"><b>БЕЗ ЛИЦА</b></div>
+    <div id="demob-ths"></div>
+    <div class="big" id="demob-big">0</div>
+    <div class="sub" id="demob-sub">ВИДЕО</div>
+    <div id="demob-caps"></div>
+  </div>
+  <script>
+    const WORDS = [["Один", 0.15, 0], ["парень", 0.75, 0], ["запустил", 0.95, 0], ["ютуб-канал", 1.45, 0], ["без", 2.05, 0], ["лица", 2.15, 1], ["и", 2.6, 0], ["выложил", 2.75, 0], ["всего", 3.15, 0], ["35", 3.45, 1], ["видео", 3.95, 0]];
+    const IM = ["z1","z2","z3","z4","z5","z6","z10","z11","z12"];
+    const tl = gsap.timeline({ paused: true });
+    const dots = document.getElementById("demob-dots");
+    for (let i = 0; i < 36; i++) { const d = document.createElement("div"); d.className = "dot"; const s = 10 + ((i * 53) % 34); d.style.cssText = `width:${s}px;height:${s}px;left:${(i * 211) % 1080}px;top:${(i * 347) % 1920}px`; dots.appendChild(d); tl.fromTo(d, { y: 0 }, { y: -(100 + (i * 37) % 240), duration: 5.3, ease: "none" }, 0); }
+    const ths = document.getElementById("demob-ths");
+    // веер: 5 карточек
+    const FAN = [[-250, 50, -14], [-125, -5, -7], [0, -40, 0], [125, -5, 7], [250, 50, 14]];
+    for (let i = 0; i < 9; i++) { const e = document.createElement("div"); e.className = "th"; e.id = "demob-t" + i; e.innerHTML = `<img src="assets/${IM[i]}.jpg"/>`; e.style.left = "280px"; e.style.top = "820px"; ths.appendChild(e); }
+    const GRID = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) GRID.push([(c - 1) * 340, 1080 + r * 190 - 966]);
+    for (let i = 0; i < 9; i++) {
+      const id = "#demob-t" + i;
+      if (i < 5) {
+        const [fx, fy, fr] = FAN[i];
+        tl.fromTo(id, { opacity: 0, x: 0, y: 700, rotation: 0, scale: 0.6 }, { opacity: 1, x: fx, y: fy, rotation: fr, scale: 1, duration: 0.7, ease: "back.out(1.4)" }, 0.1 + i * 0.16);
+        tl.to(id, { x: GRID[i][0], y: GRID[i][1], rotation: 0, scale: 0.6, duration: 0.55, ease: "power3.inOut" }, 3.2);
+      } else {
+        tl.fromTo(id, { opacity: 0, x: GRID[i][0], y: GRID[i][1] + 300, rotation: 0, scale: 0.4 }, { opacity: 1, y: GRID[i][1], scale: 0.6, duration: 0.5, ease: "back.out(1.6)" }, 3.35 + (i - 5) * 0.08);
+      }
+    }
+    tl.fromTo("#demob-plate", { opacity: 0, scale: 0.6, y: -30 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, 2.1);
+    tl.to("#demob-plate", { opacity: 0, y: -40, duration: 0.25 }, 3.1);
+    tl.fromTo("#demob-big", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 3.4);
+    const st = { v: 0 }; const bigEl = document.getElementById("demob-big");
+    tl.to(st, { v: 35, duration: 0.6, ease: "power2.out", onUpdate() { bigEl.textContent = String(Math.round(st.v)); } }, 3.4);
+    tl.fromTo("#demob-sub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 3.95);
+    const caps = document.getElementById("demob-caps");
+    WORDS.forEach(([w, t0, k], i) => { const e = document.createElement("div"); e.className = "cap" + (k ? " k" : ""); e.textContent = w; caps.appendChild(e); const t1 = i + 1 < WORDS.length ? WORDS[i + 1][1] : 5.3;
+      tl.set(e, { opacity: 1 }, t0); tl.set(e, { opacity: 0 }, t1 - 0.001); });
+    window.__timelines["demob"] = tl;
+  </script>
+</template>
