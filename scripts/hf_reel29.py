@@ -132,8 +132,8 @@ const n = { v: 0 }; tl.to(n, { v: 75, duration: Math.max(0.5, D - V.tN - 0.4), e
     return wrap("channel27", [var("dur", 3), var("tN", 0.6)], body, script, css)
 def fvlogo_html():
     body = '''<div class="logo" id="fl-logo"><img src="assets/fv_logo.png"/></div><div class="nm" id="fl-nm">Forge Vision</div>
-<div class="chip" id="fl-c1" style="top:650px"><b>ЦЕЛАЯ СТУДИЯ</b></div><div class="chip" id="fl-c2" style="top:770px"><b>В ОДНОЙ ПРОГРАММЕ</b></div>'''
-    css = '''#root .logo { position: absolute; left: 340px; top: 170px; width: 400px; height: 400px; opacity: 0; filter: drop-shadow(0 0 40px rgba(190,255,50,.35)); } #root .logo img { width: 100%; height: 100%; } #root .nm { position: absolute; left: 0; right: 0; top: 540px; text-align: center; font-weight: 800; font-size: 90px; color: #fff; opacity: 0; }'''
+<div class="chip" id="fl-c1" style="top:990px"><b>ЦЕЛАЯ СТУДИЯ</b></div><div class="chip" id="fl-c2" style="top:1110px"><b>В ОДНОЙ ПРОГРАММЕ</b></div>'''
+    css = '''#root .logo { position: absolute; left: 340px; top: 480px; width: 400px; height: 400px; opacity: 0; filter: drop-shadow(0 0 40px rgba(190,255,50,.35)); } #root .logo img { width: 100%; height: 100%; } #root .nm { position: absolute; left: 0; right: 0; top: 850px; text-align: center; font-weight: 800; font-size: 90px; color: #fff; opacity: 0; }'''
     script = '''tl.fromTo("#fl-logo", { opacity: 0, z: -800, rotationY: 60, scale: 0.8 }, { opacity: 1, z: 0, rotationY: 0, scale: 1, duration: 0.7, ease: "power3.out" }, 0.05);
 tl.to("#fl-logo", { y: -10, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 4 }, 0.8);
 tl.fromTo("#fl-nm", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.8)" }, 0.35);
@@ -142,14 +142,26 @@ tl.fromTo("#fl-c2", { opacity: 0, scale: 0.6, y: 40 }, { opacity: 1, scale: 1, y
     return wrap("fvlogo", [var("dur", 5), var("tC", 2.5)], body, script, css)
 def feat4_html():
     labs = ["КАРТИНКА", "ОЗВУЧКА", "СУБТИТРЫ", "МОНТАЖ"]
-    body = "".join(f'<div class="ft glass" id="ft-{i}" style="left:{70 + (i % 2) * 470}px;top:{250 + (i // 2) * 270}px"><div class="ck"><svg width="60" height="60" viewBox="0 0 80 80"><path d="M14 42 L33 60 L67 20" fill="none" stroke="#0a1006" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="lb">{labs[i]}</div><div class="sheen"></div></div>' for i in range(4))
+    body = "".join(f'<div class="ft glass" id="ft-{i}" style="left:{70 + (i % 2) * 470}px;top:{690 + (i // 2) * 270}px"><div class="ck"><svg width="60" height="60" viewBox="0 0 80 80"><path d="M14 42 L33 60 L67 20" fill="none" stroke="#0a1006" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="lb">{labs[i]}</div><div class="sheen"></div></div>' for i in range(4))
     css = '''#root .ft { position: absolute; width: 440px; height: 220px; border-radius: 44px; overflow: hidden; opacity: 0; transform-style: preserve-3d; } #root .ck { position: absolute; left: 36px; top: 70px; width: 80px; height: 80px; border-radius: 24px; background: #bdff32; display: flex; align-items: center; justify-content: center; } #root .lb { position: absolute; left: 140px; top: 0; bottom: 0; display: flex; align-items: center; font-weight: 800; font-size: 50px; color: #fff; white-space: nowrap; }'''
     script = '''[V.t1, V.t2, V.t3, V.t4].forEach((t0, k) => {
   tl.fromTo("#ft-" + k, { opacity: 0, z: -600, rotationY: k % 2 ? -28 : 28, rotationX: 12, y: 70 }, { opacity: 1, z: 0, rotationY: k % 2 ? 3 : -3, rotationX: 3, y: 0, duration: 0.45, ease: "power3.out" }, t0);
   tl.fromTo("#ft-" + k + " .sheen", { x: 0 }, { x: 800, duration: 0.6, ease: "power2.inOut" }, t0 + 0.25);
 });'''
     return wrap("feat4", [var("dur", 4), var("t1", 0.1), var("t2", 0.8), var("t3", 1.5), var("t4", 2.5)], body, script, css)
-GEN = {"feat4": feat4_html, "scroll": scroll_html, "views": views_html, "calendar": calendar_html, "split": split_html, "channel27": channel_html, "fvlogo": fvlogo_html}
+def income_html():
+    body = '''<div class="ttl" id="in-ttl"><span>ТАКИЕ ДЕНЬГИ</span></div>
+<div class="glass" id="in-card"><img src="assets/inc28.jpg"/><div class="sheen"></div></div>
+<div class="numrow" id="in-nr"><div class="lab">РАСЧЁТНЫЙ ДОХОД</div><div class="num" id="in-num">$0</div></div>'''
+    css = '''#root #in-card { position: absolute; left: 50px; top: 400px; width: 980px; height: 405px; border-radius: 40px; overflow: hidden; opacity: 0; background: #000; } #root #in-card img { width: 100%; height: 100%; object-fit: cover; }
+#root .numrow { position: absolute; left: 0; right: 0; top: 930px; text-align: center; opacity: 0; } #root .lab { font-weight: 800; font-size: 70px; color: #fff; letter-spacing: 5px; } #root .num { font-weight: 800; font-size: 178px; line-height: 1.1; color: #bdff32; letter-spacing: -4px; white-space: nowrap; text-shadow: 0 0 60px rgba(170,255,50,.45); }'''
+    script = '''tl.fromTo("#in-ttl", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 0);
+tl.fromTo("#in-card", { opacity: 0, z: -700, rotationY: 26, rotationX: 10, y: 80 }, { opacity: 1, z: 0, rotationY: -2, rotationX: 2, y: 0, duration: 0.55, ease: "power3.out" }, 0.05);
+tl.fromTo("#in-card .sheen", { x: 0 }, { x: 1100, duration: 0.7, ease: "power2.inOut" }, 0.4);
+tl.fromTo("#in-nr", { opacity: 0, y: 50, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, V.tN - 0.1);
+const n = { v: 0 }; tl.to(n, { v: 3428.76, duration: Math.max(0.6, D - V.tN - 0.2), ease: "power2.out", onUpdate() { document.getElementById("in-num").textContent = "$" + n.v.toFixed(2).replace(".", ",").replace(/\\B(?=(\\d{3})+(?!\\d))/g, " "); } }, V.tN);'''
+    return wrap("income", [var("dur", 4.3), var("tN", 1.0)], body, script, css)
+GEN = {"income": income_html, "feat4": feat4_html, "scroll": scroll_html, "views": views_html, "calendar": calendar_html, "split": split_html, "channel27": channel_html, "fvlogo": fvlogo_html}
 def index(cid, dur, v):
     return f'''<!doctype html><html lang="ru"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
@@ -159,6 +171,7 @@ def index(cid, dur, v):
 <script>const tl=gsap.timeline({{paused:true}});window.__timelines["main"]=tl;tl.seek(0);</script></body></html>'''
 r_ = lambda n, k: W[n][k]
 jobs = [
+ ("f29_income", "income", {"dur": SC["f29_income"]["dur"], "tN": max(0.6, W["f29_income"]["16"] - 0.15)}),
  ("f29_logo", "fvlogo", {"dur": SC["f29_logo"]["dur"], "tC": max(1.0, W["f29_logo"]["62"] - 0.1)}),
  ("f29_feat", "feat4", {"dur": SC["f29_feat"]["dur"], "t1": max(0.05, W["f29_feat"]["65"] - 0.1), "t2": max(0.4, W["f29_feat"]["66"] - 0.1), "t3": max(0.8, W["f29_feat"]["67"] - 0.1), "t4": max(1.2, W["f29_feat"]["69"] - 0.1)}),
 ]
