@@ -114,7 +114,7 @@ bd = lambda a, b: (eT(a) + sT(b)) / 2                    # граница меж
 HOLDL = []                                   # остановки аватара: готовый мультик с английской озвучкой (ниже, после bd)
 NEW_TOTAL += sum(n for _, n in HOLDL)
 def new_f(t): return new_f0(t) + sum(n for H, n in HOLDL if H < t - 1e-6)
-HOLDL += [(bd(80, 81), 75)]; NEW_TOTAL += 75
+HOLDL += [(bd(80, 81), 75), (sT(33) - 0.06, 45)]; NEW_TOTAL += 120
 LEAD = 3
 BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
 BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
@@ -131,7 +131,8 @@ blocks = [  # слова: индексы avatar_shpargalka.words.json
     ("clip", W0(12, 0.1), W0(20, 0.06), HFB("income", "f29_income", (15, 16))),
     ("clip", W0(20, 0.06), W0(25, 0.1), HFB("s1", "f29_s1", (), bar=1)),
     ("clip", W0(25, 0.1), W0(28, 0.08), T(file=f"{C3}/zahod_yt.mp4", ss=0.0, full=True, minspeed=0.4, bar=1)),
-    ("clip", W0(28, 0.08), W0(33, 0.06), HFB("shots", "f29_shots", (31,), bar=1, ptext=("МИЛЛИОНЫ ПРОСМОТРОВ", 31, 440))),
+    ("clip", W0(28, 0.08), W0(33, 0.06), HFB("viral", "f29_viral", (31,), bar=1, hfextra=1.8)),
+    ("clip", 0, 0, {"file": f"{HFO}/f29_viral.mp4", "ss": (new_f(W0(33, 0.06)) - new_f(W0(28, 0.08))) / FPS, "speed": 1.0, "hold": 1.8, "cy": 1760, "full": True, "hf": 1, "bar": 1}),
     ("clip", W0(33, 0.06), W0(39, 0.1), HFB("s2", "f29_s2", (), bar=2)),
     ("clip", W0(39, 0.1), W0(42, 0.08), T(file=f"{C3}/zahod_gpt.mp4", ss=0.8, full=True, bar=2)),
     ("readyh", W0(42, 0.08), W0(47, 0.08), T(file=f"{C3}/VID_194059_841.mp4", crop="crop=780:832:250:0", full=True, bar=2)),
@@ -189,7 +190,7 @@ for bl in B:
     print(f"  {bl['kind']:7} {bl['f0']:4}-{bl['f1']:4} ({bl['f0']/FPS:5.2f}-{bl['f1']/FPS:5.2f} с) {bl.get('note','')} {bl.get('file','')[-12:]}")
 
 _wo = lambda bi, ks: {str(k): (new_f(sT(k)) - B[bi]["f0"]) / FPS for k in ks}
-_plan = {"fps": FPS, "scenes": {bl["hfname"]: {"dur": (bl["f1"] - bl["f0"]) / FPS, "t0": bl["f0"] / FPS} for bl in B if bl.get("hfname")},
+_plan = {"fps": FPS, "scenes": {bl["hfname"]: {"dur": (bl["f1"] - bl["f0"]) / FPS + bl.get("hfextra", 0), "t0": bl["f0"] / FPS} for bl in B if bl.get("hfname")},
          "words": {bl["hfname"]: _wo(i_, bl["hfw"]) for i_, bl in enumerate(B) if bl.get("hfname")}}
 json.dump(_plan, open(f"{ROOT}/hf_reel23/plan29.json", "w"), ensure_ascii=False, indent=1)
 if os.environ.get("PLAN"): sys.exit("план записан")
@@ -1205,7 +1206,7 @@ _w = _PW
 _put(_whoosh(0.4, 400, 4500, _rg), (new_f(sT(79)) - 3) / FPS - 0.05, 0.55); _put(_tick(1568.0, 0.3), (new_f(sT(79)) - 3) / FPS + 0.25, 0.5)
 _ev("income", [(0.05, "card"), (max(0.7, _w["income"]["16"] - 0.1), "num")])
 for _nm in ("s1", "s2", "s3"): _ev(_nm, [(0.05, "card")])
-_ev("shots", [(0.05, "card"), (0.9, "chip"), (1.7, "chip")])
+_ev("viral", [(0.05 + k_ * 0.28, "chip") for k_ in range(6)] + [(max(1.9, _pl["scenes"]["viral"]["dur"] - 1.6), "num")])
 _ev("logo", [(max(0.05, _w["logo"]["58"] - 0.1), "card"), (max(0.2, _w["logo"]["61"] - 0.1), "chip")])
 _ev("feat", [(max(0.05, _w["feat"][k_] - 0.1), "chip") for k_ in ("65", "66", "67", "69")])
 for _bb in B:
@@ -1518,7 +1519,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс29_v11.mp4"
+final = f"{OUT}/рилс29_v13.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(os.path.join(CL, bl.get('afile', bl['file'])), bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]

@@ -158,22 +158,22 @@ tl.fromTo("#si-card", { opacity: 0, z: -600, rotationY: 28, rotationX: 10, y: 90
 tl.fromTo("#si-card .sheen", { x: 0 }, { x: 1100, duration: 0.7, ease: "power2.inOut" }, 0.65);
 tl.fromTo("#si-sub", { opacity: 0, scale: 0.6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, 0.9);'''
     return wrap("stepintro", [var("dur", 3), var("n", 1), {"id": "title", "type": "string", "label": "title", "default": ""}, {"id": "sub", "type": "string", "label": "sub", "default": ""}], body, script, css)
-def shots_html():
-    seq = [("shot1", 586), ("shot2", 586), ("shot3", 297)] * 3
-    body = '<div id="sh-track">' + "".join(f'<div class="scd"><img src="assets/{n}.jpg"/></div>' for n, _ in seq) + '</div>'
-    css = '''#root #sh-track { position: absolute; left: 90px; top: 0; width: 900px; transform-style: preserve-3d; } #root .scd { width: 900px; margin-bottom: 40px; border-radius: 36px; overflow: hidden; border: 3px solid rgba(190,255,50,.75); box-shadow: 0 30px 60px rgba(0,0,0,.6), 0 0 40px rgba(170,255,50,.25); background: #000; } #root .scd img { display: block; width: 100%; }'''
-    script = '''tl.fromTo("#sh-track", { y: 1500, rotationX: 14, rotationZ: -3, opacity: 0 }, { y: -2500, rotationX: 8, rotationZ: 2, opacity: 1, duration: D, ease: "power1.inOut" }, 0);
-tl.to("#sh-track", { opacity: 1, duration: 0.01 }, 0.2);'''
-    return wrap("shots", [var("dur", 2.5)], body, script, css)
-def feat4_html():
-    labs = ["КАРТИНКА", "ОЗВУЧКА", "СУБТИТРЫ", "МОНТАЖ"]
-    body = "".join(f'<div class="ft glass" id="ft-{i}" style="left:{70 + (i % 2) * 470}px;top:{690 + (i // 2) * 270}px"><div class="ck"><svg width="60" height="60" viewBox="0 0 80 80"><path d="M14 42 L33 60 L67 20" fill="none" stroke="#0a1006" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="lb">{labs[i]}</div><div class="sheen"></div></div>' for i in range(4))
-    css = '''#root .ft { position: absolute; width: 440px; height: 220px; border-radius: 44px; overflow: hidden; opacity: 0; transform-style: preserve-3d; } #root .ck { position: absolute; left: 36px; top: 70px; width: 80px; height: 80px; border-radius: 24px; background: #bdff32; display: flex; align-items: center; justify-content: center; } #root .lb { position: absolute; left: 140px; top: 0; bottom: 0; display: flex; align-items: center; font-weight: 800; font-size: 50px; color: #fff; white-space: nowrap; }'''
-    script = '''[V.t1, V.t2, V.t3, V.t4].forEach((t0, k) => {
-  tl.fromTo("#ft-" + k, { opacity: 0, z: -600, rotationY: k % 2 ? -28 : 28, rotationX: 12, y: 70 }, { opacity: 1, z: 0, rotationY: k % 2 ? 3 : -3, rotationX: 3, y: 0, duration: 0.45, ease: "power3.out" }, t0);
-  tl.fromTo("#ft-" + k + " .sheen", { x: 0 }, { x: 800, duration: 0.6, ease: "power2.inOut" }, t0 + 0.25);
-});'''
-    return wrap("feat4", [var("dur", 4), var("t1", 0.1), var("t2", 0.8), var("t3", 1.5), var("t4", 2.5)], body, script, css)
+def viral_html():
+    V6 = ["4,7 МЛН", "1,4 МЛН", "708 ТЫС", "561 ТЫС", "426 ТЫС", "396 ТЫС"]
+    body = "".join(f'<div class="vc" id="vc{i}" style="left:{40 + (i % 2) * 510}px;top:{430 + (i // 2) * 410}px"><div class="vim"><img src="assets/vir{i + 1}.jpg"/></div><div class="vb" id="vb{i}">▷ {V6[i]}</div></div>' for i in range(6))
+    body += '<div class="ttl2" id="vr-t">ВИРУСНЫЕ РОЛИКИ</div>'
+    css = '''#root .ttl2 { position: absolute; left: 0; right: 0; top: 360px; text-align: center; font-weight: 800; font-size: 54px; color: #bdff32; letter-spacing: 4px; opacity: 0; }
+#root .vc { position: absolute; width: 500px; opacity: 0; transform-style: preserve-3d; } #root .vim { width: 500px; height: 384px; border-radius: 30px; overflow: hidden; border: 3px solid rgba(190,255,50,.75); box-shadow: 0 26px 50px rgba(0,0,0,.65), 0 0 36px rgba(170,255,50,.25); background: #000; } #root .vim img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#root .vb { position: absolute; right: 14px; bottom: -26px; padding: 8px 26px 12px; border-radius: 22px; background: #bdff32; color: #0a1006; font-weight: 800; font-size: 56px; white-space: nowrap; box-shadow: 0 16px 34px rgba(0,0,0,.5), 0 0 30px rgba(190,255,50,.5); transform-origin: 100% 100%; opacity: 0; }'''
+    script = '''tl.fromTo("#vr-t", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 0);
+for (let i = 0; i < 6; i++) {
+  const t0 = 0.05 + i * 0.28;
+  tl.fromTo("#vc" + i, { opacity: 0, y: 900, rotation: i % 2 ? 6 : -6, scale: 0.9 }, { opacity: 1, y: 0, rotation: 0, scale: 1, duration: 0.55, ease: "power3.out" }, t0);
+  tl.fromTo("#vb" + i, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, t0 + 0.5);
+  tl.to("#vb" + i, { scale: 1.18, duration: 0.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, V.tA + i * 0.22);
+}
+'''
+    return wrap("viral", [var("dur", 3.6), var("tA", 2.2)], body, script, css)
 def income_html():
     body = '''<div class="ttl" id="in-ttl"><span>ТАКИЕ ДЕНЬГИ</span></div>
 <div class="glass" id="in-card"><img src="assets/inc28.jpg"/><div class="sheen"></div></div>
@@ -186,7 +186,16 @@ tl.fromTo("#in-card .sheen", { x: 0 }, { x: 1100, duration: 0.7, ease: "power2.i
 tl.fromTo("#in-nr", { opacity: 0, y: 50, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, V.tN - 0.1);
 const n = { v: 0 }; tl.to(n, { v: 3428.76, duration: Math.max(0.6, D - V.tN - 0.2), ease: "power2.out", onUpdate() { document.getElementById("in-num").textContent = "$" + n.v.toFixed(2).replace(".", ",").replace(/\\B(?=(\\d{3})+(?!\\d))/g, " "); } }, V.tN);'''
     return wrap("income", [var("dur", 4.3), var("tN", 1.0)], body, script, css)
-GEN = {"stepintro": stepintro_html, "shots": shots_html, "income": income_html, "feat4": feat4_html, "scroll": scroll_html, "views": views_html, "calendar": calendar_html, "split": split_html, "channel27": channel_html, "fvlogo": fvlogo_html}
+def feat4_html():
+    labs = ["КАРТИНКА", "ОЗВУЧКА", "СУБТИТРЫ", "МОНТАЖ"]
+    body = "".join(f'<div class="ft glass" id="ft-{i}" style="left:{70 + (i % 2) * 470}px;top:{690 + (i // 2) * 270}px"><div class="ck"><svg width="60" height="60" viewBox="0 0 80 80"><path d="M14 42 L33 60 L67 20" fill="none" stroke="#0a1006" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="lb">{labs[i]}</div><div class="sheen"></div></div>' for i in range(4))
+    css = '''#root .ft { position: absolute; width: 440px; height: 220px; border-radius: 44px; overflow: hidden; opacity: 0; transform-style: preserve-3d; } #root .ck { position: absolute; left: 36px; top: 70px; width: 80px; height: 80px; border-radius: 24px; background: #bdff32; display: flex; align-items: center; justify-content: center; } #root .lb { position: absolute; left: 140px; top: 0; bottom: 0; display: flex; align-items: center; font-weight: 800; font-size: 50px; color: #fff; white-space: nowrap; }'''
+    script = '''[V.t1, V.t2, V.t3, V.t4].forEach((t0, k) => {
+  tl.fromTo("#ft-" + k, { opacity: 0, z: -600, rotationY: k % 2 ? -28 : 28, rotationX: 12, y: 70 }, { opacity: 1, z: 0, rotationY: k % 2 ? 3 : -3, rotationX: 3, y: 0, duration: 0.45, ease: "power3.out" }, t0);
+  tl.fromTo("#ft-" + k + " .sheen", { x: 0 }, { x: 800, duration: 0.6, ease: "power2.inOut" }, t0 + 0.25);
+});'''
+    return wrap("feat4", [var("dur", 4), var("t1", 0.1), var("t2", 0.8), var("t3", 1.5), var("t4", 2.5)], body, script, css)
+GEN = {"viral": viral_html, "stepintro": stepintro_html, "income": income_html, "feat4": feat4_html, "scroll": scroll_html, "views": views_html, "calendar": calendar_html, "split": split_html, "channel27": channel_html, "fvlogo": fvlogo_html}
 def index(cid, dur, v):
     return f'''<!doctype html><html lang="ru"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
@@ -199,7 +208,7 @@ S3 = {1: ("ЧТО ЗАЛЕТАЕТ", "смотрим, что собирает м
 jobs = [
  ("income", "f29_income", "income", {"dur": SC["income"]["dur"], "tN": max(0.6, W["income"]["16"] - 0.15)}),
  ("s1", "f29_s1", "stepintro", {"dur": SC["s1"]["dur"], "n": 1, "title": S3[1][0], "sub": S3[1][1]}),
- ("shots", "f29_shots", "shots", {"dur": SC["shots"]["dur"]}),
+ ("viral", "f29_viral", "viral", {"dur": SC["viral"]["dur"], "tA": max(1.9, SC["viral"]["dur"] - 1.6)}),
  ("s2", "f29_s2", "stepintro", {"dur": SC["s2"]["dur"], "n": 2, "title": S3[2][0], "sub": S3[2][1]}),
  ("s3", "f29_s3", "stepintro", {"dur": SC["s3"]["dur"], "n": 3, "title": S3[3][0], "sub": S3[3][1]}),
  ("logo", "f29_logo", "fvlogo", {"dur": SC["logo"]["dur"], "tL": max(0.05, W["logo"]["58"] - 0.1), "tC": max(0.5, W["logo"]["61"] - 0.1)}),

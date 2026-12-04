@@ -1,0 +1,32 @@
+<template>
+  <html data-composition-variables='[{"id": "dur", "type": "number", "label": "dur", "default": 3.6}, {"id": "tA", "type": "number", "label": "tA", "default": 2.2}]'></html>
+  <style>
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "MnpX", sans-serif; background: radial-gradient(circle at 50% 42%, #17380c 0%, #0b140a 46%, #070907 84%); perspective: 1600px; }
+#root .dot { position: absolute; border-radius: 50%; background: #b6ff3c; filter: blur(1.2px); }
+#root .ttl { position: absolute; left: 0; right: 0; top: 250px; display: flex; flex-direction: column; align-items: center; gap: 14px; font-weight: 800; font-size: 58px; color: #fff; white-space: nowrap; }
+#root .ttl b { background: #bdff32; color: #0a1006; padding: 6px 28px 8px; border-radius: 18px; font-size: 70px; }
+#root .glass { background: linear-gradient(150deg, rgba(52,64,44,.96) 0%, rgba(20,26,18,.98) 60%, rgba(12,16,11,.98) 100%); border: 3px solid rgba(190,255,50,.8); box-shadow: 0 30px 55px rgba(0,0,0,.65), 0 0 45px rgba(170,255,50,.28), inset 0 2px 0 rgba(255,255,255,.28), inset 0 -20px 40px rgba(0,0,0,.45), inset 0 0 34px rgba(170,255,50,.10); }
+#root .sheen { position: absolute; top: -40%; bottom: -40%; width: 140px; left: -240px; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.34), rgba(255,255,255,0)); }
+#root .chip { position: absolute; left: 0; right: 0; display: flex; justify-content: center; opacity: 0; }
+#root .chip b { background: #bdff32; color: #0a1006; padding: 6px 30px 10px; border-radius: 22px; font-weight: 800; font-size: 64px; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+#root .ttl2 { position: absolute; left: 0; right: 0; top: 360px; text-align: center; font-weight: 800; font-size: 54px; color: #bdff32; letter-spacing: 4px; opacity: 0; }
+#root .vc { position: absolute; width: 500px; opacity: 0; transform-style: preserve-3d; } #root .vim { width: 500px; height: 384px; border-radius: 30px; overflow: hidden; border: 3px solid rgba(190,255,50,.75); box-shadow: 0 26px 50px rgba(0,0,0,.65), 0 0 36px rgba(170,255,50,.25); background: #000; } #root .vim img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#root .vb { position: absolute; right: 14px; bottom: -26px; padding: 8px 26px 12px; border-radius: 22px; background: #bdff32; color: #0a1006; font-weight: 800; font-size: 56px; white-space: nowrap; box-shadow: 0 16px 34px rgba(0,0,0,.5), 0 0 30px rgba(190,255,50,.5); transform-origin: 100% 100%; opacity: 0; }</style>
+  <div id="root" data-composition-id="viral" data-width="1080" data-height="1920"><div id="viral-dots"></div><div class="vc" id="vc0" style="left:40px;top:430px"><div class="vim"><img src="assets/vir1.jpg"/></div><div class="vb" id="vb0">▷ 4,7 МЛН</div></div><div class="vc" id="vc1" style="left:550px;top:430px"><div class="vim"><img src="assets/vir2.jpg"/></div><div class="vb" id="vb1">▷ 1,4 МЛН</div></div><div class="vc" id="vc2" style="left:40px;top:840px"><div class="vim"><img src="assets/vir3.jpg"/></div><div class="vb" id="vb2">▷ 708 ТЫС</div></div><div class="vc" id="vc3" style="left:550px;top:840px"><div class="vim"><img src="assets/vir4.jpg"/></div><div class="vb" id="vb3">▷ 561 ТЫС</div></div><div class="vc" id="vc4" style="left:40px;top:1250px"><div class="vim"><img src="assets/vir5.jpg"/></div><div class="vb" id="vb4">▷ 426 ТЫС</div></div><div class="vc" id="vc5" style="left:550px;top:1250px"><div class="vim"><img src="assets/vir6.jpg"/></div><div class="vb" id="vb5">▷ 396 ТЫС</div></div><div class="ttl2" id="vr-t">ВИРУСНЫЕ РОЛИКИ</div></div>
+  <script>
+    const V = window.__hyperframes.getVariables(); const tl = gsap.timeline({ paused: true });
+    const D = V.dur; const dots = document.getElementById("viral-dots");
+for (let i = 0; i < 40; i++) { const d = document.createElement("div"); d.className = "dot"; const s = 2 + ((i * 37) % 5); d.style.cssText = `width:${s}px;height:${s}px;left:${(i * 197) % 1080}px;top:${(i * 311) % 1920}px;opacity:${0.25 + ((i * 13) % 6) / 12}`; dots.appendChild(d); tl.fromTo(d, { y: 0 }, { y: -(120 + (i * 29) % 260), duration: D, ease: "none" }, 0); }
+    tl.fromTo("#vr-t", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 0);
+for (let i = 0; i < 6; i++) {
+  const t0 = 0.05 + i * 0.28;
+  tl.fromTo("#vc" + i, { opacity: 0, y: 900, rotation: i % 2 ? 6 : -6, scale: 0.9 }, { opacity: 1, y: 0, rotation: 0, scale: 1, duration: 0.55, ease: "power3.out" }, t0);
+  tl.fromTo("#vb" + i, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, t0 + 0.5);
+  tl.to("#vb" + i, { scale: 1.18, duration: 0.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, V.tA + i * 0.22);
+}
+
+    window.__timelines["viral"] = tl;
+  </script>
+</template>
