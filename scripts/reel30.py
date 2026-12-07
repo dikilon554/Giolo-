@@ -123,19 +123,19 @@ BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
 BLUR = "split[ba][bb];[bb]crop=1080:190:0:1215,boxblur=45:3[bl];[ba][bl]overlay=0:1215"          # размываем вшитые субтитры Рима
 READY = f"{C3}/ref/VID_20261207_191540_357.mp4"
 W0 = lambda i, d=0.08: sT(i) - d
-HFB = lambda name, f, ws=(), **k: {"file": f"{HFO}/{f}.mp4", "speed": 1.0, "cy": 1600, "full": True, "hf": 1, "hfname": name, "hfw": list(ws), **k}
-BND = lambda f, crop, ss=0.0, minspeed=0.8, **k: dict(file=f, crop=crop, ss=ss, speed="auto", minspeed=minspeed, cy=1600, full=True, band=True, **k)
-RDY = lambda ss, **k: dict(file=READY, ss=ss, speed=1.0, cy=1600, full=True, crop="crop=720:707:0:200", band=True, **k)
+HFB = lambda name, f, ws=(), **k: {"file": f"{HFO}/{f}.mp4", "speed": 1.0, "cy": 1560, "full": True, "hf": 1, "hfname": name, "hfw": list(ws), **k}
+BND = lambda f, crop, ss=0.0, minspeed=0.8, **k: dict(file=f, crop=crop, ss=ss, speed="auto", minspeed=minspeed, cy=1560, full=True, band=True, **k)
+RDY = lambda ss, **k: dict(file=READY, ss=ss, speed=1.0, cy=1560, full=True, crop="crop=720:1280:0:0", band=True, **k)
 blocks = [  # слова: индексы avatar (VID_..._998)
-    ("avatar", 0.0, W0(30, 0.1), {"zoom": 1.0, "name": "a0", "cy": 1600}),
-    ("clip", W0(30, 0.1), W0(35, 0.1), BND(f"{C3}/zahod_yt.mp4", "crop=720:707:0:150", ss=0.0, minspeed=0.4, lab="ЗАХОДИШЬ НА YOUTUBE")),
-    ("clip", W0(35, 0.1), W0(38, 0.1), BND(f"{C3}/ref/video_20261207_185604.mp4", "crop=2160:2118:0:350", ss=0.3, lab="ВИРУСНОЕ ВИДЕО")),
-    ("clip", W0(38, 0.1), W0(43, 0.06), BND(f"{C3}/ref/video_20261207_185604.mp4", "crop=2160:2118:0:900", ss=4.4, lab="СКОЛЬКО ПРОСМОТРОВ", cnt=(30451911, 42, "просмотров"))),
-    ("clip", W0(43, 0.06), W0(51, 0.1), BND(f"{C28}/platit_utub.mp4", "crop=2160:2118:0:500", ss=0.6, lab="СКОЛЬКО ПЛАТИТ YOUTUBE", pill=("ОТ $1 000 ДО $15 000+", 49, "за 1 млн просмотров"))),
-    ("clip", W0(51, 0.1), W0(55, 0.1), BND(f"{C3}/zahod_gpt.mp4", "crop=720:707:0:150", ss=0.6, minspeed=0.8, lab="ОТКРЫВАЕШЬ ЧАТ GPT")),
-    ("clip", W0(55, 0.1), W0(64, 0.1), BND(f"{C3}/ref/VID_20261207_191540_149.mp4", "crop=850:833:215:0", ss=0.0, lab="ПРОСИШЬ СЦЕНАРИЙ")),
-    ("clip", W0(64, 0.1), W0(65, 0.08), BND(f"{C3}/ref/VID_20261207_191539_905.mp4", "crop=850:833:215:0", ss=1.0, lab="КОПИРУЕШЬ", pill=("СКОПИРОВАНО", 64, ""))),
-    ("clip", 0, 0, {**BND(f"{C3}/ref/VID_20261207_191539_905.mp4", "crop=850:833:215:0", ss=1.72, lab="КОПИРУЕШЬ"), "speed": 1.0, "hold": 1.4}),
+    ("avatar", 0.0, W0(30, 0.1), {"zoom": 1.0, "name": "a0", "cy": 1560}),
+    ("clip", W0(30, 0.1), W0(35, 0.1), BND(f"{C3}/zahod_yt.mp4", "crop=720:1280:0:0", ss=0.0, minspeed=0.4, lab="ЗАХОДИШЬ НА YOUTUBE")),
+    ("clip", W0(35, 0.1), W0(38, 0.1), BND(f"{C3}/ref/video_20261207_185604.mp4", "crop=2160:3840:0:0", ss=0.3, lab="ВИРУСНОЕ ВИДЕО")),
+    ("clip", W0(38, 0.1), W0(43, 0.06), BND(f"{C3}/ref/video_20261207_185604.mp4", "crop=1620:2880:270:700", ss=4.4, lab="СКОЛЬКО ПРОСМОТРОВ", cnt=(30451911, 42, "просмотров"))),
+    ("clip", W0(43, 0.06), W0(51, 0.1), BND(f"{C28}/platit_utub.mp4", "crop=1620:2880:270:300", ss=0.6, lab="СКОЛЬКО ПЛАТИТ YOUTUBE", pill=("ОТ $1 000 ДО $15 000+", 49, "за 1 млн просмотров"))),
+    ("clip", W0(51, 0.1), W0(55, 0.1), BND(f"{C3}/zahod_gpt.mp4", "crop=720:1280:0:0", ss=0.6, minspeed=0.8, lab="ОТКРЫВАЕШЬ ЧАТ GPT")),
+    ("clip", W0(55, 0.1), W0(64, 0.1), BND(f"{C3}/ref/VID_20261207_191540_149.mp4", "crop=760:832:260:0", ss=0.0, fit=True, lab="ПРОСИШЬ СЦЕНАРИЙ")),
+    ("clip", W0(64, 0.1), W0(65, 0.08), BND(f"{C3}/ref/VID_20261207_191539_905.mp4", "crop=760:832:260:0", ss=1.0, fit=True, lab="КОПИРУЕШЬ", pill=("СКОПИРОВАНО", 64, ""))),
+    ("clip", 0, 0, {**BND(f"{C3}/ref/VID_20261207_191539_905.mp4", "crop=760:832:260:0", ss=1.72, fit=True, lab="КОПИРУЕШЬ"), "speed": 1.0, "hold": 1.4}),
     ("clip", W0(65, 0.08), W0(79, 0.08), HFB("logo", "f30_logo", (68, 78))),
     ("clip", W0(79, 0.08), W0(81, 0.1), BND(f"{C3}/ref/VID_20261207_191539_658.mp4", "crop=636:832:322:0", ss=0.8, fit=True, lab="ВСТАВЛЯЕШЬ ТЕКСТ")),
     ("clip", W0(81, 0.1), W0(85, 0.06), BND(f"{C3}/ref/VID_20261207_191539_658.mp4", "crop=636:832:322:0", ss=3.0, fit=True, lab="ВЫБИРАЕШЬ СТИЛЬ")),
@@ -143,7 +143,7 @@ blocks = [  # слова: индексы avatar (VID_..._998)
     ("clip", W0(88, 0.0), W0(89, 0.1), RDY(3.0)),
     ("clip", 0, 0, {**RDY(3.4), "hold": 3.0}),
     ("clip", W0(89, 0.1), W0(100, 0.1), HFB("upload", "f30_upload", (90, 93, 99))),
-    ("avatar", W0(100, 0.1), bd(116, 117), {"zoom": 1.0, "name": "gift", "cy": 1600}),
+    ("avatar", W0(100, 0.1), bd(116, 117), {"zoom": 1.0, "name": "gift", "cy": 1560}),
     ("demo", bd(116, 117), TOTAL, {"cy": 1856, "full": True}),
 ]
 WINS = []
@@ -206,7 +206,7 @@ inputs, parts = ["-i", base_v], []
 for i, bl in enumerate(B):
     n = bl["f1"] - bl["f0"]
     if bl["kind"] == "avatar":
-        parts.append(f"[0:v]trim=start_frame={srcf(bl['f0'])}:end_frame={srcf(bl['f1'])},setpts=PTS-STARTPTS,{GRADE},crop=1080:1060:0:300,pad={W}:{H}:0:330:color=black,setsar=1[v{i}]")
+        parts.append(f"[0:v]trim=start_frame={srcf(bl['f0'])}:end_frame={srcf(bl['f1'])},setpts=PTS-STARTPTS,{GRADE},setsar=1[v{i}]")
     elif bl["kind"] == "motion":
         parts.append(f"color=c=0xf0f4fb:s={W}x{H}:r={FPS}:d={n / FPS + 0.2:.3f},trim=end_frame={n},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[v{i}]")
     elif bl["kind"] == "hold3d":                     # аватар остановлен: замороженный последний кадр
@@ -230,8 +230,8 @@ for i, bl in enumerate(B):
                      f"scale=-2:{H}:flags=lanczos,crop={W}:{H}:x='(in_w-{W})*(0.27+0.30*(3*pow(min(t/{n / FPS:.3f},1),2)-2*pow(min(t/{n / FPS:.3f},1),3)))':y=0,format=yuv420p,setsar=1[v{i}]")
     elif bl.get("band"):
         k = len(inputs) // 2; inputs += ["-i", bl["file"]]
-        _fit = (f"scale=-2:1060:flags=lanczos,pad=1080:1060:(ow-iw)/2:0:color=0x0b140a," if bl.get("fit") else "scale=1080:1060:flags=lanczos,")
-        parts.append(f"[{k}:v]trim=start={bl.get('ss', 0)},setpts=(PTS-STARTPTS)/{bl.get('speed', 1.0)},fps={FPS},tpad=stop_mode=clone:stop_duration=3,trim=end_frame={n},setpts=PTS-STARTPTS,{bl['crop']},eq=contrast=1.06:saturation=1.08,unsharp=5:5:0.8,{_fit}pad={W}:{H}:0:330:color=black,format=yuv420p,setsar=1[v{i}]")
+        _fit = (f"scale=1080:-2:flags=lanczos,pad={W}:{H}:0:(oh-ih)/2:color=black," if bl.get("fit") else f"scale={W}:{H}:flags=lanczos,")
+        parts.append(f"[{k}:v]trim=start={bl.get('ss', 0)},setpts=(PTS-STARTPTS)/{bl.get('speed', 1.0)},fps={FPS},tpad=stop_mode=clone:stop_duration=3,trim=end_frame={n},setpts=PTS-STARTPTS,{bl['crop']},eq=contrast=1.06:saturation=1.08,unsharp=5:5:0.8,{_fit}format=yuv420p,setsar=1[v{i}]")
     else:
         k = len(inputs) // 2; inputs += ["-i", os.path.join(CL, bl['file'])]
         _cs = run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=color_space", "-of", "csv=p=0", os.path.join(CL, bl['file'])]).stdout.strip()
@@ -297,28 +297,32 @@ REPL = {"ютуб": "YouTube", "gpt": "GPT", "forgevision": "Forge Vision", "ree
 MERGE = {68: (68, 69, "Forge Vision")}
 cap_img = {}
 YEL = (255, 214, 10, 255)
-caps = []                                              # [f0, f1, текст, жёлтый?]
+caps = []                                              # [f0, f1, текст, False]: фразы по 2-3 слова, белые, как у конкурента
+_ph, _ph_f0, _ph_last = [], None, None
+def _flush():
+    global _ph, _ph_f0, _ph_last
+    if _ph:
+        caps.append([_ph_f0, max(new_f(eT(_ph_last)), _ph_f0 + 3), " ".join(_ph), False])
+    _ph, _ph_f0, _ph_last = [], None, None
 i = 0
 while i < len(words):
-    i1, txt = i, re.sub(r"[.,?!«»]", "", words[i]["word"]).strip()
-    if i in MERGE: _, i1, txt = MERGE[i]; i1 = i1
+    i1, raw = i, words[i]["word"]; txt = re.sub(r"[.,?!«»]", "", raw).strip()
+    if i in MERGE: _, i1, txt = MERGE[i]
     if not txt or i in EXCL: i += 1; continue
-    key = txt.lower() in KEYS
     show = txt if txt in PROPER else REPL.get(txt.lower(), txt.lower())
-    f0 = new_f(sT(i)); last = i1 if i in MERGE else i
-    nxt = i1 + 1
-    f1 = new_f(sT(nxt)) if (nxt < len(words) and sT(nxt) - eT(last) < 0.3) else new_f(eT(last))
-    caps.append([f0, max(f1, f0 + 2), show, key])
+    if _ph and (sT(i) - eT(_ph_last) > 0.45 or len(_ph) >= 3): _flush()
+    if not _ph: _ph_f0 = new_f(sT(i))
+    _ph.append(show); _ph_last = i1
+    if re.search(r"[.?!,]$", words[i1]["word"].strip()): _flush()
     i = i1 + 1
+_flush()
 for a_, b_ in zip(caps, caps[1:]):
     if a_[1] > b_[0]: a_[1] = b_[0]
 caps.sort(key=lambda c: c[0])
-for _c in caps:
-    if _c[1] - _c[0] > int(1.3 * FPS): _c[1] = _c[0] + int(0.6 * FPS)
 text_layer_cache = {}
 for _, _, t, k in caps:
     if (t, k) not in text_layer_cache:
-        lyr = text_layer([[(t, YEL if k else (255, 255, 255, 255))]], 84, 8, width=W); text_layer_cache[(t, k)] = lyr.crop((0, 0, W, 84 + 40 + 24))
+        lyr = text_layer([[(t, (255, 255, 255, 255))]], 54, 6, width=W); text_layer_cache[(t, k)] = lyr.crop((0, 0, W, 54 + 40 + 24))
 cta_txt = "Демо-доступ — ссылка в шапке профиля"
 _fz = 52
 while fnt(_fz).getlength(cta_txt) > 960: _fz -= 2
@@ -592,16 +596,16 @@ def frame_overlay(f):
         img.alpha_composite(hh, ((W - hh.size[0]) // 2, HOOK_Y))
     if cur is not None and cur.get("band") and not cur.get("hf"):
         _e0 = (f - cur["f0"]) / FPS
-        _bd = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(_bd).rounded_rectangle([6, 336, W - 7, 1384], 38, outline=(190, 255, 50, 230), width=6); img.alpha_composite(_bd)
+        
         if cur.get("lab") and _e0 >= 0.05:
             _lyr = lime_plate(cur["lab"]); _sc = 1 + 0.15 * (1 - min((_e0 - 0.05) / 0.18, 1)) ** 2
             if _sc > 1.001: _lyr = _lyr.resize((int(_lyr.size[0] * _sc), int(_lyr.size[1] * _sc)), Image.LANCZOS)
-            img.alpha_composite(_lyr, ((W - _lyr.size[0]) // 2, 360))
+            img.alpha_composite(_lyr, ((W - _lyr.size[0]) // 2, 300))
         if cur.get("cnt"):
             _v, _wi, _lb = cur["cnt"]; _t0 = (new_f(sT(_wi)) - cur["f0"]) / FPS - 0.6; _u = min(1.0, max(0.0, (_e0 - max(_t0, 0.2)) / 0.9))
             if _e0 >= max(_t0, 0.2) - 0.05:
-                _num = f"{int(_v * (1 - (1 - _u) ** 3)):,}".replace(",", " "); _ly = text_layer([[(_num, (190, 255, 50, 255))]], 120, 10, width=W); img.alpha_composite(_ly.crop((0, 0, W, 120 + 40 + 24)), (0, 1150))
-                _l2 = text_layer([[(_lb.upper(), (255, 255, 255, 255))]], 56, 7, width=W); img.alpha_composite(_l2.crop((0, 0, W, 56 + 40 + 24)), (0, 1270))
+                _num = f"{int(_v * (1 - (1 - _u) ** 3)):,}".replace(",", " "); _ly = text_layer([[(_num, (190, 255, 50, 255))]], 120, 10, width=W); img.alpha_composite(_ly.crop((0, 0, W, 120 + 40 + 24)), (0, 1180))
+                _l2 = text_layer([[(_lb.upper(), (255, 255, 255, 255))]], 56, 7, width=W); img.alpha_composite(_l2.crop((0, 0, W, 56 + 40 + 24)), (0, 1310))
         if cur.get("pill"):
             _tx, _wi, _sub = cur["pill"]; _t0 = (new_f(sT(_wi)) - cur["f0"]) / FPS - 0.2
             if _e0 >= max(_t0, 0.3):
@@ -640,7 +644,7 @@ def frame_overlay(f):
     draw_watch(img, f)
     for f0, f1, t, k in caps:
         if f0 <= f < f1:
-            e = (f - f0) / FPS; sc = 1 + 0.18 * (1 - min(e / 0.10, 1)) ** 2
+            e = (f - f0) / FPS; sc = 1 + 0.06 * (1 - min(e / 0.10, 1)) ** 2
             lyr = text_layer_cache[(t, k)]
             if sc > 1.001: lyr = lyr.resize((int(W * sc), int(lyr.size[1] * sc)), Image.LANCZOS)
             paste_center(img, lyr, W // 2, cy_for(f))
@@ -1544,7 +1548,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс30_v4.mp4"
+final = f"{OUT}/рилс30_v5.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(os.path.join(CL, bl.get('afile', bl['file'])), bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
