@@ -1,0 +1,30 @@
+<template>
+  <html data-composition-variables='[{"id": "dur", "type": "number", "label": "dur", "default": 4}, {"id": "t47", "type": "number", "label": "t47", "default": 0.5}, {"id": "t49", "type": "number", "label": "t49", "default": 1.8}]'></html>
+  <style>
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "MnpX", sans-serif; background: #000; }
+#root .band { position: absolute; left: 0; top: 330px; width: 1080px; height: 1060px; overflow: hidden; background: radial-gradient(circle at 50% 45%, #16340c 0%, #0b150a 52%, #060806 100%); perspective: 1500px; }
+#root .dot { position: absolute; border-radius: 50%; background: #b6ff3c; filter: blur(1.2px); }
+#root .glass { background: linear-gradient(150deg, rgba(52,64,44,.96) 0%, rgba(20,26,18,.98) 60%, rgba(12,16,11,.98) 100%); border: 3px solid rgba(190,255,50,.8); box-shadow: 0 30px 55px rgba(0,0,0,.65), 0 0 45px rgba(170,255,50,.28), inset 0 2px 0 rgba(255,255,255,.28), inset 0 -20px 40px rgba(0,0,0,.45), inset 0 0 34px rgba(170,255,50,.10); }
+#root .sheen { position: absolute; top: -40%; bottom: -40%; width: 140px; left: -240px; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.34), rgba(255,255,255,0)); }
+#root .abs { position: absolute; opacity: 0; transform-style: preserve-3d; }
+#root .chip { position: absolute; left: 0; right: 0; display: flex; justify-content: center; opacity: 0; }
+#root .chip b { background: #bdff32; color: #0a1006; padding: 6px 30px 10px; border-radius: 22px; font-weight: 800; font-size: 60px; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+#root .big { font-weight: 800; color: #bdff32; text-shadow: 0 0 50px rgba(170,255,50,.4); white-space: nowrap; }
+#root .cap { font-weight: 800; color: #fff; }
+</style>
+  <div id="root" data-composition-id="pay" data-width="1080" data-height="1920"><div class="band"><div id="pay-dots"></div><div class="abs" id="pay-t" style="left:0;right:0;top:70px;text-align:center"><div class="cap" style="font-size:60px">СКОЛЬКО ПЛАТИТ</div><div style="display:inline-block;margin-top:12px;background:#bdff32;color:#0a1006;font-weight:800;font-size:84px;padding:6px 36px 12px;border-radius:24px">YOUTUBE</div></div>
+<div class="abs glass" id="pay-c" style="left:70px;top:380px;width:940px;height:560px;border-radius:56px;overflow:hidden"><div class="cap" style="position:absolute;left:0;right:0;top:44px;text-align:center;font-size:48px;color:#a8c27d">ЗА 1 000 000 ПРОСМОТРОВ</div><div style="position:absolute;left:0;right:0;top:140px;text-align:center"><span class="cap" style="font-size:60px;color:#a8c27d">от </span><span class="big" id="pay-a" style="font-size:150px">$0</span></div><div style="position:absolute;left:0;right:0;top:330px;text-align:center"><span class="cap" style="font-size:60px;color:#a8c27d">до </span><span class="big" id="pay-b" style="font-size:150px">$0</span></div><div class="sheen"></div></div></div></div>
+  <script>
+    const V = window.__hyperframes.getVariables(); const tl = gsap.timeline({ paused: true });
+    const D = V.dur; const dots = document.getElementById("pay-dots");
+for (let i = 0; i < 34; i++) { const d = document.createElement("div"); d.className = "dot"; const s = 2 + ((i * 37) % 5); d.style.cssText = `width:${s}px;height:${s}px;left:${(i * 197) % 1080}px;top:${(i * 311) % 1060}px;opacity:${0.25 + ((i * 13) % 6) / 12}`; dots.appendChild(d); tl.fromTo(d, { y: 0 }, { y: -(120 + (i * 29) % 260), duration: D, ease: "none" }, 0); }
+    tl.fromTo("#pay-t", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, V.t47 - 0.4 > 0 ? 0.05 : 0.05);
+tl.fromTo("#pay-c", { opacity: 0, z: -600, rotationY: 26, rotationX: 10, y: 90 }, { opacity: 1, z: 0, rotationY: -2, rotationX: 2, y: 0, duration: 0.5, ease: "power3.out" }, Math.max(0.2, V.t49 - 0.9));tl.fromTo("#pay-c .sheen", { x: 0 }, { x: 1200, duration: 0.65, ease: "power2.inOut" }, Math.max(0.5, V.t49 - 0.5));
+const a = { v: 0 }, b = { v: 0 }; const fa = (x) => "$" + Math.round(x).toLocaleString("ru-RU").replace(/\u00a0| /g, " ");
+tl.to(a, { v: 1000, duration: 0.9, ease: "power2.out", onUpdate() { document.getElementById("pay-a").textContent = fa(a.v); } }, V.t49);
+tl.to(b, { v: 15000, duration: 1.1, ease: "power2.out", onUpdate() { document.getElementById("pay-b").textContent = fa(b.v) + "+"; } }, V.t49 + 0.2);
+    window.__timelines["pay"] = tl;
+  </script>
+</template>

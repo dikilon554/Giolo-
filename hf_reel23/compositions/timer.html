@@ -1,57 +1,28 @@
 <template>
-  <html data-composition-variables='[{"id":"t1","type":"number","label":"Картинка","default":1.0},{"id":"t2","type":"number","label":"Озвучка","default":1.76},{"id":"t3","type":"number","label":"Монтаж","default":2.4},{"id":"dur","type":"number","label":"Длина","default":3.5},{"id":"tl","type":"string","label":"Левый текст","default":"ЧЕРЕЗ"},{"id":"cards","type":"number","label":"Карточки","default":1},{"id":"ct","type":"number","label":"Счётчик, с","default":0.8}]'></html>
+  <html data-composition-variables='[{"id": "dur", "type": "number", "label": "dur", "default": 2}]'></html>
   <style>
-    @font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
-    @font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
-    #root { position: absolute; inset: 0; overflow: hidden; font-family: "MnpX", sans-serif;
-      background: radial-gradient(circle at 50% 36%, #17380c 0%, #0b140a 40%, #070907 78%); perspective: 1400px; }
-    #root .dot { position: absolute; border-radius: 50%; background: #b6ff3c; filter: blur(1.2px); }
-    #root .ttl { position: absolute; left: 0; right: 0; top: 430px; display: flex; justify-content: center; align-items: center; gap: 18px; font-weight: 800; font-size: 60px; color: #fff; white-space: nowrap; }
-    #root .ttl b { background: #bdff32; color: #0a1006; padding: 6px 24px 8px; border-radius: 16px; }
-    #root .ring { position: absolute; left: 270px; top: 580px; width: 540px; height: 540px; transform-style: preserve-3d; }
-    #root .ring svg { position: absolute; inset: 0; filter: drop-shadow(0 0 26px rgba(170,255,50,.45)); }
-    #root .ring .num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 150px; color: #fff; text-shadow: 0 6px 20px rgba(0,0,0,.6); }
-    #root .card { position: absolute; left: 110px; width: 860px; height: 170px; border-radius: 44px; overflow: hidden; opacity: 0;
-      background: linear-gradient(150deg, rgba(52,64,44,.96) 0%, rgba(20,26,18,.98) 60%, rgba(12,16,11,.98) 100%); border: 3px solid rgba(190,255,50,.75);
-      box-shadow: 0 30px 55px rgba(0,0,0,.65), 0 0 45px rgba(170,255,50,.28), inset 0 2px 0 rgba(255,255,255,.28), inset 0 -20px 40px rgba(0,0,0,.45), inset 0 0 34px rgba(170,255,50,.10); transform-style: preserve-3d; }
-    #root .card .lb { position: absolute; left: 190px; top: 0; bottom: 0; display: flex; align-items: center; font-weight: 800; font-size: 74px; color: #fff; white-space: nowrap; }
-    #root .card .ck { position: absolute; left: 40px; top: 25px; width: 120px; height: 120px; border-radius: 34px; background: #bdff32; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 34px rgba(190,255,50,.55); }
-    #root .card .sheen { position: absolute; top: -40%; bottom: -40%; width: 140px; left: -240px; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.34), rgba(255,255,255,0)); }
-    #root .card .gl { position: absolute; left: 0; right: 0; top: 0; height: 46%; background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0)); }
-  </style>
-  <div id="root" data-composition-id="timer" data-width="1080" data-height="1920">
-    <div id="timer-dots"></div>
-    <div class="ttl" id="timer-ttl"><span data-var-text="tl">ЧЕРЕЗ</span><b>15 МИНУТ</b></div>
-    <div class="ring" id="timer-ring">
-      <svg viewBox="0 0 540 540" width="540" height="540"><defs><linearGradient id="timer-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4ff5a"/><stop offset="1" stop-color="#62be0e"/></linearGradient></defs>
-        <circle cx="270" cy="270" r="226" fill="rgba(10,16,8,.55)" stroke="rgba(60,84,36,.9)" stroke-width="34"/>
-        <circle id="timer-arc" cx="270" cy="270" r="226" fill="none" stroke="url(#timer-g)" stroke-width="34" stroke-linecap="round" transform="rotate(-90 270 270)" stroke-dasharray="1420" stroke-dashoffset="1420"/></svg>
-      <div class="num" id="timer-num">00:00</div>
-    </div>
-    <div class="card" id="timer-c1" style="top:1010px"><div class="gl"></div><div class="ck"><svg width="80" height="80" viewBox="0 0 80 80"><path d="M14 42 L33 60 L67 20" fill="none" stroke="#0a1006" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="lb">КАРТИНКА</div><div class="sheen"></div></div>
-    <div class="card" id="timer-c2" style="top:1220px"><div class="gl"></div><div class="ck"><svg width="80" height="80" viewBox="0 0 80 80"><path d="M14 42 L33 60 L67 20" fill="none" stroke="#0a1006" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="lb">ОЗВУЧКА</div><div class="sheen"></div></div>
-    <div class="card" id="timer-c3" style="top:1430px"><div class="gl"></div><div class="ck"><svg width="80" height="80" viewBox="0 0 80 80"><path d="M14 42 L33 60 L67 20" fill="none" stroke="#0a1006" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="lb">МОНТАЖ</div><div class="sheen"></div></div>
-  </div>
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "MnpX", sans-serif; background: #000; }
+#root .band { position: absolute; left: 0; top: 330px; width: 1080px; height: 1060px; overflow: hidden; background: radial-gradient(circle at 50% 45%, #16340c 0%, #0b150a 52%, #060806 100%); perspective: 1500px; }
+#root .dot { position: absolute; border-radius: 50%; background: #b6ff3c; filter: blur(1.2px); }
+#root .glass { background: linear-gradient(150deg, rgba(52,64,44,.96) 0%, rgba(20,26,18,.98) 60%, rgba(12,16,11,.98) 100%); border: 3px solid rgba(190,255,50,.8); box-shadow: 0 30px 55px rgba(0,0,0,.65), 0 0 45px rgba(170,255,50,.28), inset 0 2px 0 rgba(255,255,255,.28), inset 0 -20px 40px rgba(0,0,0,.45), inset 0 0 34px rgba(170,255,50,.10); }
+#root .sheen { position: absolute; top: -40%; bottom: -40%; width: 140px; left: -240px; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.34), rgba(255,255,255,0)); }
+#root .abs { position: absolute; opacity: 0; transform-style: preserve-3d; }
+#root .chip { position: absolute; left: 0; right: 0; display: flex; justify-content: center; opacity: 0; }
+#root .chip b { background: #bdff32; color: #0a1006; padding: 6px 30px 10px; border-radius: 22px; font-weight: 800; font-size: 60px; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+#root .big { font-weight: 800; color: #bdff32; text-shadow: 0 0 50px rgba(170,255,50,.4); white-space: nowrap; }
+#root .cap { font-weight: 800; color: #fff; }
+</style>
+  <div id="root" data-composition-id="timer" data-width="1080" data-height="1920"><div class="band"><div id="timer-dots"></div><div class="abs" id="tm-ring" style="left:240px;top:60px;width:600px;height:600px"><svg viewBox="0 0 600 600" width="600" height="600" style="filter:drop-shadow(0 0 28px rgba(170,255,50,.5))"><defs><linearGradient id="tmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4ff5a"/><stop offset="1" stop-color="#62be0e"/></linearGradient></defs><circle cx="300" cy="300" r="252" fill="rgba(10,16,8,.55)" stroke="rgba(60,84,36,.9)" stroke-width="36"/><circle id="tm-arc" cx="300" cy="300" r="252" fill="none" stroke="url(#tmg)" stroke-width="36" stroke-linecap="round" transform="rotate(-90 300 300)" stroke-dasharray="1583" stroke-dashoffset="1583"/></svg><div class="cap" id="tm-num" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:170px">00:00</div></div>
+<div class="chip" id="tm-c" style="top:740px"><b>РОЛИК ГОТОВ</b></div></div></div>
   <script>
-    const V = window.__hyperframes.getVariables(); const D = V.dur;
-    const tl = gsap.timeline({ paused: true });
-    const dots = document.getElementById("timer-dots");
-    for (let i = 0; i < 40; i++) {
-      const d = document.createElement("div"); d.className = "dot"; const s = 2 + ((i * 37) % 5);
-      d.style.cssText = `width:${s}px;height:${s}px;left:${(i * 197) % 1080}px;top:${(i * 311) % 1920}px;opacity:${0.25 + ((i * 13) % 6) / 12}`;
-      dots.appendChild(d); tl.fromTo(d, { y: 0 }, { y: -(120 + (i * 29) % 260), duration: D, ease: "none" }, 0);
-    }
-    tl.fromTo("#timer-ttl", { opacity: 0, y: -30, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 0);
-    tl.fromTo("#timer-ring", { opacity: 0, z: -600, rotationX: 20, scale: 0.9 }, { opacity: 1, z: 0, rotationX: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 0.05);
-    const st = { v: 0 };
-    tl.to(st, { v: 900, duration: V.ct, ease: "power2.out", onUpdate() {
-      const s = Math.round(st.v); document.getElementById("timer-num").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
-      document.getElementById("timer-arc").setAttribute("stroke-dashoffset", String(1420 * (1 - st.v / 900))); } }, 0.15);
-    tl.fromTo("#timer-ring", { scale: 1 }, { scale: 1.06, duration: 0.18, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0.15 + V.ct);
-    (V.cards ? [["#timer-c1", V.t1], ["#timer-c2", V.t2], ["#timer-c3", V.t3]] : []).forEach(([id, t0], k) => {
-      tl.fromTo(id, { opacity: 0, z: -600, rotationY: [30, -30, 30][k], rotationX: 12, y: 80 }, { opacity: 1, z: 0, rotationY: [-3, 3, -3][k], rotationX: 3, y: 0, duration: 0.45, ease: "power3.out" }, t0);
-      tl.fromTo(id + " .sheen", { x: 0 }, { x: 1200, duration: 0.65, ease: "power2.inOut" }, t0 + 0.25);
-    });
+    const V = window.__hyperframes.getVariables(); const tl = gsap.timeline({ paused: true });
+    const D = V.dur; const dots = document.getElementById("timer-dots");
+for (let i = 0; i < 34; i++) { const d = document.createElement("div"); d.className = "dot"; const s = 2 + ((i * 37) % 5); d.style.cssText = `width:${s}px;height:${s}px;left:${(i * 197) % 1080}px;top:${(i * 311) % 1060}px;opacity:${0.25 + ((i * 13) % 6) / 12}`; dots.appendChild(d); tl.fromTo(d, { y: 0 }, { y: -(120 + (i * 29) % 260), duration: D, ease: "none" }, 0); }
+    tl.fromTo("#tm-ring", { opacity: 0, z: -600, rotationX: 20, scale: 0.9 }, { opacity: 1, z: 0, rotationX: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 0.02);
+const st = { v: 0 }; tl.to(st, { v: 900, duration: Math.max(0.5, D - 0.7), ease: "power2.out", onUpdate() { const s = Math.round(st.v); document.getElementById("tm-num").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); document.getElementById("tm-arc").setAttribute("stroke-dashoffset", String(1583 * (1 - st.v / 900))); } }, 0.12);
+tl.fromTo("#tm-c", { opacity: 0, scale: 0.6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, Math.max(0.5, D - 0.5));
     window.__timelines["timer"] = tl;
   </script>
 </template>

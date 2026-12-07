@@ -1,0 +1,35 @@
+<template>
+  <html data-composition-variables='[{"id": "dur", "type": "number", "label": "dur", "default": 6}, {"id": "t32", "type": "number", "label": "t32", "default": 0.1}, {"id": "t36", "type": "number", "label": "t36", "default": 1.2}, {"id": "t42", "type": "number", "label": "t42", "default": 3.4}]'></html>
+  <style>
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "MnpX", sans-serif; background: #000; }
+#root .band { position: absolute; left: 0; top: 330px; width: 1080px; height: 1060px; overflow: hidden; background: radial-gradient(circle at 50% 45%, #16340c 0%, #0b150a 52%, #060806 100%); perspective: 1500px; }
+#root .dot { position: absolute; border-radius: 50%; background: #b6ff3c; filter: blur(1.2px); }
+#root .glass { background: linear-gradient(150deg, rgba(52,64,44,.96) 0%, rgba(20,26,18,.98) 60%, rgba(12,16,11,.98) 100%); border: 3px solid rgba(190,255,50,.8); box-shadow: 0 30px 55px rgba(0,0,0,.65), 0 0 45px rgba(170,255,50,.28), inset 0 2px 0 rgba(255,255,255,.28), inset 0 -20px 40px rgba(0,0,0,.45), inset 0 0 34px rgba(170,255,50,.10); }
+#root .sheen { position: absolute; top: -40%; bottom: -40%; width: 140px; left: -240px; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.34), rgba(255,255,255,0)); }
+#root .abs { position: absolute; opacity: 0; transform-style: preserve-3d; }
+#root .chip { position: absolute; left: 0; right: 0; display: flex; justify-content: center; opacity: 0; }
+#root .chip b { background: #bdff32; color: #0a1006; padding: 6px 30px 10px; border-radius: 22px; font-weight: 800; font-size: 60px; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+#root .big { font-weight: 800; color: #bdff32; text-shadow: 0 0 50px rgba(170,255,50,.4); white-space: nowrap; }
+#root .cap { font-weight: 800; color: #fff; }
+</style>
+  <div id="root" data-composition-id="yt" data-width="1080" data-height="1920"><div class="band"><div id="yt-dots"></div><div class="abs glass" id="yt-win" style="left:70px;top:40px;width:940px;height:150px;border-radius:40px;overflow:hidden"><img src="assets/logo_youtube.jpg" style="position:absolute;left:30px;top:28px;width:94px;height:94px;border-radius:24px"/><div style="position:absolute;left:150px;top:36px;font-weight:800;font-size:64px;color:#fff;line-height:78px">YouTube</div><div style="position:absolute;right:30px;top:35px;width:300px;height:80px;border-radius:40px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25)"></div><div class="sheen"></div></div>
+<div class="abs glass" id="yt-r0" style="left:70px;top:230px;width:940px;height:220px;border-radius:34px;overflow:hidden"><img src="assets/vir1.jpg" style="position:absolute;left:14px;top:14px;width:330px;height:192px;border-radius:22px;object-fit:cover"/><div class="big" style="position:absolute;left:370px;top:56px;font-size:70px">4,7 МЛН</div><div class="cap" style="position:absolute;left:372px;top:140px;font-size:38px;color:#a8c27d">просмотров</div></div>
+<div class="abs glass" id="yt-r1" style="left:70px;top:480px;width:940px;height:220px;border-radius:34px;overflow:hidden"><img src="assets/vir2.jpg" style="position:absolute;left:14px;top:14px;width:330px;height:192px;border-radius:22px;object-fit:cover"/><div class="big" style="position:absolute;left:370px;top:56px;font-size:70px">1,4 МЛН</div><div class="cap" style="position:absolute;left:372px;top:140px;font-size:38px;color:#a8c27d">просмотров</div></div>
+<div class="abs glass" id="yt-r2" style="left:70px;top:730px;width:940px;height:220px;border-radius:34px;overflow:hidden"><img src="assets/vir3.jpg" style="position:absolute;left:14px;top:14px;width:330px;height:192px;border-radius:22px;object-fit:cover"/><div class="big" style="position:absolute;left:370px;top:56px;font-size:70px">708 ТЫС</div><div class="cap" style="position:absolute;left:372px;top:140px;font-size:38px;color:#a8c27d">просмотров</div></div>
+<div class="abs glass" id="yt-big" style="left:90px;top:30px;width:900px;height:1000px;border-radius:46px;overflow:hidden"><img src="assets/ab_thumb.jpg" style="position:absolute;left:30px;top:30px;width:520px;height:876px;border-radius:30px;object-fit:cover"/><div style="position:absolute;left:570px;top:60px;width:320px"><div class="cap" style="font-size:44px;color:#a8c27d;line-height:1.2">вирусное видео</div></div><div class="big" id="yt-num" style="position:absolute;left:570px;top:380px;font-size:52px;line-height:1.05">0</div><div class="cap" style="position:absolute;left:570px;top:470px;font-size:42px">просмотров</div><div class="sheen"></div></div></div></div>
+  <script>
+    const V = window.__hyperframes.getVariables(); const tl = gsap.timeline({ paused: true });
+    const D = V.dur; const dots = document.getElementById("yt-dots");
+for (let i = 0; i < 34; i++) { const d = document.createElement("div"); d.className = "dot"; const s = 2 + ((i * 37) % 5); d.style.cssText = `width:${s}px;height:${s}px;left:${(i * 197) % 1080}px;top:${(i * 311) % 1060}px;opacity:${0.25 + ((i * 13) % 6) / 12}`; dots.appendChild(d); tl.fromTo(d, { y: 0 }, { y: -(120 + (i * 29) % 260), duration: D, ease: "none" }, 0); }
+    tl.fromTo("#yt-win", { opacity: 0, z: -600, rotationY: 26, rotationX: 10, y: 90 }, { opacity: 1, z: 0, rotationY: -2, rotationX: 2, y: 0, duration: 0.5, ease: "power3.out" }, V.t32);tl.fromTo("#yt-win .sheen", { x: 0 }, { x: 1200, duration: 0.65, ease: "power2.inOut" }, V.t32 + 0.3);
+for (let i = 0; i < 3; i++) tl.fromTo("#yt-r" + i, { opacity: 0, y: 700, rotation: i % 2 ? 4 : -4 }, { opacity: 1, y: 0, rotation: 0, duration: 0.5, ease: "power3.out" }, V.t36 + i * 0.22);
+const tC = Math.max(V.t36 + 1.1, V.t42 - 0.6);
+tl.to("#yt-win, #yt-r0, #yt-r1, #yt-r2", { opacity: 0, y: -80, duration: 0.3, ease: "power2.in" }, tC);
+tl.fromTo("#yt-big", { opacity: 0, z: -600, rotationY: -26, rotationX: 10, y: 80 }, { opacity: 1, z: 0, rotationY: 2, rotationX: 2, y: 0, duration: 0.5, ease: "power3.out" }, tC + 0.15);
+tl.fromTo("#yt-big .sheen", { x: 0 }, { x: 1200, duration: 0.65, ease: "power2.inOut" }, tC + 0.5);
+const n = { v: 0 }; tl.to(n, { v: 30451911, duration: Math.max(0.6, D - V.t42 - 0.1), ease: "power2.out", onUpdate() { document.getElementById("yt-num").textContent = Math.round(n.v).toLocaleString("ru-RU").replace(/\u00a0| /g, " "); } }, V.t42);
+    window.__timelines["yt"] = tl;
+  </script>
+</template>

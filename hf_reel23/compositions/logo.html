@@ -1,0 +1,31 @@
+<template>
+  <html data-composition-variables='[{"id": "dur", "type": "number", "label": "dur", "default": 6}, {"id": "t68", "type": "number", "label": "t68", "default": 0.1}, {"id": "t78", "type": "number", "label": "t78", "default": 4.5}]'></html>
+  <style>
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "MnpX", sans-serif; background: #000; }
+#root .band { position: absolute; left: 0; top: 330px; width: 1080px; height: 1060px; overflow: hidden; background: radial-gradient(circle at 50% 45%, #16340c 0%, #0b150a 52%, #060806 100%); perspective: 1500px; }
+#root .dot { position: absolute; border-radius: 50%; background: #b6ff3c; filter: blur(1.2px); }
+#root .glass { background: linear-gradient(150deg, rgba(52,64,44,.96) 0%, rgba(20,26,18,.98) 60%, rgba(12,16,11,.98) 100%); border: 3px solid rgba(190,255,50,.8); box-shadow: 0 30px 55px rgba(0,0,0,.65), 0 0 45px rgba(170,255,50,.28), inset 0 2px 0 rgba(255,255,255,.28), inset 0 -20px 40px rgba(0,0,0,.45), inset 0 0 34px rgba(170,255,50,.10); }
+#root .sheen { position: absolute; top: -40%; bottom: -40%; width: 140px; left: -240px; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.34), rgba(255,255,255,0)); }
+#root .abs { position: absolute; opacity: 0; transform-style: preserve-3d; }
+#root .chip { position: absolute; left: 0; right: 0; display: flex; justify-content: center; opacity: 0; }
+#root .chip b { background: #bdff32; color: #0a1006; padding: 6px 30px 10px; border-radius: 22px; font-weight: 800; font-size: 60px; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+#root .big { font-weight: 800; color: #bdff32; text-shadow: 0 0 50px rgba(170,255,50,.4); white-space: nowrap; }
+#root .cap { font-weight: 800; color: #fff; }
+</style>
+  <div id="root" data-composition-id="logo" data-width="1080" data-height="1920"><div class="band"><div id="logo-dots"></div><div class="abs" id="fl-logo" style="left:330px;top:70px;width:420px;height:420px;filter:drop-shadow(0 0 40px rgba(190,255,50,.35))"><img src="assets/fv_logo.png" style="width:100%;height:100%"/></div>
+<div class="abs cap" id="fl-nm" style="left:0;right:0;top:520px;text-align:center;font-size:96px">Forge Vision</div>
+<div class="chip" id="fl-c1" style="top:700px"><b>ЛЮБЫЕ РОЛИКИ</b></div><div class="chip" id="fl-c2" style="top:820px"><b>ПАЧКАМИ</b></div></div></div>
+  <script>
+    const V = window.__hyperframes.getVariables(); const tl = gsap.timeline({ paused: true });
+    const D = V.dur; const dots = document.getElementById("logo-dots");
+for (let i = 0; i < 34; i++) { const d = document.createElement("div"); d.className = "dot"; const s = 2 + ((i * 37) % 5); d.style.cssText = `width:${s}px;height:${s}px;left:${(i * 197) % 1080}px;top:${(i * 311) % 1060}px;opacity:${0.25 + ((i * 13) % 6) / 12}`; dots.appendChild(d); tl.fromTo(d, { y: 0 }, { y: -(120 + (i * 29) % 260), duration: D, ease: "none" }, 0); }
+    tl.fromTo("#fl-logo", { opacity: 0, z: -800, rotationY: 60, scale: 0.8 }, { opacity: 1, z: 0, rotationY: 0, scale: 1, duration: 0.7, ease: "power3.out" }, 0.05);
+tl.to("#fl-logo", { y: -10, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 6 }, 0.8);
+tl.fromTo("#fl-nm", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.8)" }, V.t68 - 0.05);
+tl.fromTo("#fl-c1", { opacity: 0, scale: 0.6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, Math.max(V.t68 + 1.4, V.t78 - 0.7));
+tl.fromTo("#fl-c2", { opacity: 0, scale: 0.6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, V.t78 - 0.1);
+    window.__timelines["logo"] = tl;
+  </script>
+</template>

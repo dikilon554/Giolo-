@@ -1,0 +1,37 @@
+<template>
+  <html data-composition-variables='[{"id": "dur", "type": "number", "label": "dur", "default": 5}, {"id": "t52", "type": "number", "label": "t52", "default": 0.1}, {"id": "t55", "type": "number", "label": "t55", "default": 1.4}, {"id": "t57", "type": "number", "label": "t57", "default": 2.0}, {"id": "t64", "type": "number", "label": "t64", "default": 4.5}]'></html>
+  <style>
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "MnpX", sans-serif; background: #000; }
+#root .band { position: absolute; left: 0; top: 330px; width: 1080px; height: 1060px; overflow: hidden; background: radial-gradient(circle at 50% 45%, #16340c 0%, #0b150a 52%, #060806 100%); perspective: 1500px; }
+#root .dot { position: absolute; border-radius: 50%; background: #b6ff3c; filter: blur(1.2px); }
+#root .glass { background: linear-gradient(150deg, rgba(52,64,44,.96) 0%, rgba(20,26,18,.98) 60%, rgba(12,16,11,.98) 100%); border: 3px solid rgba(190,255,50,.8); box-shadow: 0 30px 55px rgba(0,0,0,.65), 0 0 45px rgba(170,255,50,.28), inset 0 2px 0 rgba(255,255,255,.28), inset 0 -20px 40px rgba(0,0,0,.45), inset 0 0 34px rgba(170,255,50,.10); }
+#root .sheen { position: absolute; top: -40%; bottom: -40%; width: 140px; left: -240px; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.34), rgba(255,255,255,0)); }
+#root .abs { position: absolute; opacity: 0; transform-style: preserve-3d; }
+#root .chip { position: absolute; left: 0; right: 0; display: flex; justify-content: center; opacity: 0; }
+#root .chip b { background: #bdff32; color: #0a1006; padding: 6px 30px 10px; border-radius: 22px; font-weight: 800; font-size: 60px; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+#root .big { font-weight: 800; color: #bdff32; text-shadow: 0 0 50px rgba(170,255,50,.4); white-space: nowrap; }
+#root .cap { font-weight: 800; color: #fff; }
+#root .ln { background: transparent; padding: 2px 4px; border-radius: 6px; box-decoration-break: clone; }</style>
+  <div id="root" data-composition-id="gpt" data-width="1080" data-height="1920"><div class="band"><div id="gpt-dots"></div><div class="abs glass" id="gp-w" style="left:50px;top:30px;width:980px;height:1000px;border-radius:50px;overflow:hidden">
+<img src="assets/ic_gpt.jpg" style="position:absolute;left:36px;top:30px;width:96px;height:96px;border-radius:26px"/><div class="cap" style="position:absolute;left:156px;top:40px;font-size:62px">ChatGPT</div>
+<div id="gp-u" style="position:absolute;right:36px;top:170px;width:700px;border-radius:36px;background:#2b4f9e;padding:26px 32px"><div class="cap" id="gp-ut" style="font-size:44px;line-height:1.25;min-height:55px"></div></div>
+<div id="gp-a" style="position:absolute;left:36px;right:36px;top:430px;height:430px;border-radius:30px;background:rgba(255,255,255,.06);opacity:0;padding:26px 30px;overflow:hidden">
+<div class="cap" style="font-size:36px;line-height:1.35;color:#d8e6c4"><span class="ln">Ты можешь увернуться почти от чего угодно.</span><br/><span class="ln">Но твой мозг не умеет выключать эту</span><br/><span class="ln">способность. Представь, обычный разговор</span><br/><span class="ln">превращается в бесконечное ожидание.</span><br/><span class="ln">Ты бы согласился жить с такой реакцией?</span></div></div>
+<div id="gp-btn" style="position:absolute;right:50px;top:890px;padding:14px 36px 18px;border-radius:40px;background:#bdff32;color:#0a1006;font-weight:800;font-size:50px;box-shadow:0 20px 40px rgba(0,0,0,.5);opacity:0">Копировать</div><div class="sheen"></div></div></div></div>
+  <script>
+    const V = window.__hyperframes.getVariables(); const tl = gsap.timeline({ paused: true });
+    const D = V.dur; const dots = document.getElementById("gpt-dots");
+for (let i = 0; i < 34; i++) { const d = document.createElement("div"); d.className = "dot"; const s = 2 + ((i * 37) % 5); d.style.cssText = `width:${s}px;height:${s}px;left:${(i * 197) % 1080}px;top:${(i * 311) % 1060}px;opacity:${0.25 + ((i * 13) % 6) / 12}`; dots.appendChild(d); tl.fromTo(d, { y: 0 }, { y: -(120 + (i * 29) % 260), duration: D, ease: "none" }, 0); }
+    tl.fromTo("#gp-w", { opacity: 0, z: -600, rotationY: 26, rotationX: 10, y: 90 }, { opacity: 1, z: 0, rotationY: -2, rotationX: 2, y: 0, duration: 0.5, ease: "power3.out" }, V.t52);tl.fromTo("#gp-w .sheen", { x: 0 }, { x: 1200, duration: 0.65, ease: "power2.inOut" }, V.t52 + 0.3);
+const txt = "Напиши сценарий для минутного ролика на эту тему"; const st = { n: 0 }; const tT = V.t55;
+tl.to(st, { n: txt.length, duration: Math.max(0.8, V.t64 - 0.9 - tT), ease: "none", onUpdate() { document.getElementById("gp-ut").textContent = txt.slice(0, Math.round(st.n)); } }, tT);
+tl.fromTo("#gp-a", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, V.t64 - 0.85);
+tl.fromTo(".ln", { backgroundColor: "rgba(0,0,0,0)" }, { backgroundColor: "rgba(120,170,255,.55)", duration: 0.12, stagger: 0.07, ease: "none" }, V.t64 - 0.4);
+tl.fromTo("#gp-btn", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, V.t64 - 0.3);
+tl.to("#gp-btn", { scale: 0.88, duration: 0.08, yoyo: true, repeat: 1 }, V.t64 + 0.15);
+tl.call(() => { document.getElementById("gp-btn").textContent = "Скопировано ✓"; }, null, V.t64 + 0.25);
+    window.__timelines["gpt"] = tl;
+  </script>
+</template>
