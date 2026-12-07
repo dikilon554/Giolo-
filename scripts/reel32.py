@@ -138,7 +138,7 @@ blocks = [  # слова: индексы avatar (Не ходи на работу
     ("clip", W0(55, 0.1), W0(66, 0.1), BND(f"{C3}/s200.mp4", SHT, ss=0.8, fit=True)),
     ("clip", W0(66, 0.1), W0(69, 0.1), HFB("timer", "f32_timer", (66, 68))),
     ("clip", W0(69, 0.1), bd(76, 77), dict(file=READY, ss=0.0, speed=1.0, cy=1560, full=True, crop="crop=1080:1920:0:0", band=True)),
-    ("clip", 0, 0, dict(file=READY, ss=0.0, speed=1.0, cy=1560, full=True, crop="crop=1080:1920:0:0", band=True, hold=2.4, hold_cont=(69, 76))),
+    ("clip", 0, 0, dict(file=READY, ss=0.0, speed=1.0, cy=1560, full=True, crop="crop=1080:1920:0:0", band=True, hold=2.4, hold_cont=(69, 76), audio=True)),
     ("clip", bd(76, 77), W0(82, 0.05), dict(file="/home/user/Giolo-/исходники/рилс20/рилс_шукура", ss=23.0, end=24.3, speed="auto", minspeed=0.8, cy=1560, full=True, vf_extra="split[ba][bb];[bb]crop=1080:230:0:1420,boxblur=50:3[bl];[ba][bl]overlay=0:1420")),
     ("clip", W0(82, 0.05), W0(90, 0.1), HFB("world2", "f32_world2", (87,))),
     ("clip", W0(90, 0.1), bd(98, 99), HFB("income", "f32_income", (93, 98), hfextra=2.2)),
@@ -589,11 +589,16 @@ def paste_center(img, lyr, cx, cy):
     img.alpha_composite(lyr, (cx - lyr.size[0] // 2, cy - lyr.size[1] // 2))
 
 
+GIFT_F = new_f(sT(105)) - 2          # плашка «Промокоды…» только со слова «раздают промокоды»
+_hb = next(bl for bl in B if bl.get("hfname") == "income" and bl.get("hold") or (bl.get("hold") and bl.get("hfhold")))
+for _c in caps:
+    if _c[2] == "вот такие выплаты": _c[1] = _hb["f1"]          # субтитр держим на паузе аватара
+
 def frame_overlay(f):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     cur = next((bl for bl in B if bl["f0"] <= f < bl["f1"]), None)
-    if cur is not None and cur.get("name") == "gift":          # плашка подарков на аватаре
-        e = (f - cur["f0"]) / FPS; sc = 1 + 0.12 * (1 - min(e / 0.16, 1)) ** 2
+    if cur is not None and cur.get("name") == "gift" and f >= GIFT_F:          # плашка подарков на аватаре
+        e = (f - GIFT_F) / FPS; sc = 1 + 0.12 * (1 - min(e / 0.16, 1)) ** 2
         hh = gift_plate if sc <= 1.001 else gift_plate.resize((int(gift_plate.size[0] * sc), int(gift_plate.size[1] * sc)), Image.LANCZOS)
         img.alpha_composite(faded(hh, max(0.0, card_alpha(f, cur["f0"], cur["f1"]))), ((W - hh.size[0]) // 2, HOOK_Y))
     if cur is not None and cur.get("name") == "a1":                      # красная плашка на хуке
@@ -619,7 +624,7 @@ def frame_overlay(f):
                 if _sc > 1.001: _lyr = _lyr.resize((int(_lyr.size[0] * _sc), int(_lyr.size[1] * _sc)), Image.LANCZOS)
                 img.alpha_composite(_lyr, ((W - _lyr.size[0]) // 2, 1190))
                 if _sub: _l2 = text_layer([[(_sub, (255, 255, 255, 255))]], 50, 7, width=W); img.alpha_composite(_l2.crop((0, 0, W, 50 + 40 + 24)), (0, 1340))
-    if not (cur is not None and cur.get("name") == "gift") and not (cur is not None and cur["kind"] == "demo"):
+    if not (cur is not None and cur.get("name") == "gift" and f >= GIFT_F) and not (cur is not None and cur["kind"] == "demo"):
         _tp2 = top_plate(1 if f >= new_f(sT(17)) - 2 else 0); img.alpha_composite(_tp2, ((W - _tp2.size[0]) // 2, 90))
     if cur is not None and cur.get("ptext"):
         _pt, _wi = cur["ptext"][:2]; _py = cur["ptext"][2] if len(cur["ptext"]) > 2 else 300; _t0 = new_f(sT(_wi)) - 4; e = (f - _t0) / FPS
@@ -1557,7 +1562,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс32_v1.mp4"
+final = f"{OUT}/рилс32_v2.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(os.path.join(CL, bl.get('afile', bl['file'])), bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
