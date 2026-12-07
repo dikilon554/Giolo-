@@ -114,7 +114,7 @@ bd = lambda a, b: (eT(a) + sT(b)) / 2                    # граница меж
 HOLDL = []                                   # остановки аватара: готовый мультик с английской озвучкой (ниже, после bd)
 NEW_TOTAL += sum(n for _, n in HOLDL)
 def new_f(t): return new_f0(t) + sum(n for H, n in HOLDL if H < t - 1e-6)
-HOLDL += [(bd(76, 77), 60), (bd(98, 99), 55)]; NEW_TOTAL += 115
+HOLDL += [(bd(76, 77), 60)]; NEW_TOTAL += 60
 LEAD = 3
 BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
 BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
@@ -141,8 +141,7 @@ blocks = [  # слова: индексы avatar (Не ходи на работу
     ("clip", 0, 0, dict(file=READY, ss=0.0, speed=1.0, cy=1560, full=True, crop="crop=1080:1920:0:0", band=True, hold=2.4, hold_cont=(69, 76), audio=True)),
     ("clip", bd(76, 77), W0(82, 0.05), dict(file="/home/user/Giolo-/исходники/рилс20/рилс_шукура", ss=23.0, end=24.3, speed="auto", minspeed=0.8, cy=1560, full=True, vf_extra="split[ba][bb];[bb]crop=1080:230:0:1420,boxblur=50:3[bl];[ba][bl]overlay=0:1420")),
     ("clip", W0(82, 0.05), W0(90, 0.1), HFB("world2", "f32_world2", (87,))),
-    ("clip", W0(90, 0.1), bd(98, 99), HFB("income", "f32_income", (93, 98), hfextra=2.2)),
-    ("clip", 0, 0, HFB("income_h", "f32_income", (), hold=2.2, hold_cont=(90, 98), hfhold=1)),
+    ("clip", W0(90, 0.1), bd(98, 99), HFB("income", "f32_income", (93, 98))),
     ("avatar", bd(98, 99), bd(115, 116), {"zoom": 1.0, "name": "gift", "cy": 1560}),
     ("demo", bd(115, 116), TOTAL, {"cy": 1856, "full": True}),
 ]
@@ -590,9 +589,6 @@ def paste_center(img, lyr, cx, cy):
 
 
 GIFT_F = new_f(sT(105)) - 2          # плашка «Промокоды…» только со слова «раздают промокоды»
-_hb = next(bl for bl in B if bl.get("hfname") == "income" and bl.get("hold") or (bl.get("hold") and bl.get("hfhold")))
-for _c in caps:
-    if _c[2] == "вот такие выплаты": _c[1] = _hb["f1"]          # субтитр держим на паузе аватара
 
 def frame_overlay(f):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -1562,7 +1558,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс32_v2.mp4"
+final = f"{OUT}/рилс32_v3.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(os.path.join(CL, bl.get('afile', bl['file'])), bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]

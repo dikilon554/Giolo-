@@ -159,14 +159,10 @@ def world_html(cid="world"):
     t = t.replace('{"id":"wEn","type":"number","label":"Английский","default":3.4}', '{"id":"wEn","type":"number","label":"Английский","default":3.4},{"id":"l0","type":"number","label":"l0","default":-2}')
     return t
 def income_html():
-    body = '''<div class="abs cap" id="in-t" style="left:0;right:0;top:20px;text-align:center;font-size:58px">ВОТ ТАКИЕ <span style="background:#bdff32;color:#0a1006;padding:4px 26px 8px;border-radius:20px">ВЫПЛАТЫ</span></div>
-<div class="abs glass" id="in-c" style="left:50px;top:170px;width:980px;height:470px;border-radius:44px;overflow:hidden"><img src="assets/dohod32.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/><div class="sheen"></div></div>
-<div class="abs" id="in-n" style="left:0;right:0;top:700px;text-align:center"><div class="cap" style="font-size:54px;color:#a8c27d;letter-spacing:4px">РАСЧЁТНЫЙ ДОХОД</div><div class="big" id="in-v" style="font-size:150px;line-height:1.1">$0</div></div>'''
-    script = f'''tl.fromTo("#in-t", {{ opacity: 0, y: -30 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }}, 0.05);
-{POP("#in-c", "0.1")}{SHEEN("#in-c", "0.45")}
-tl.fromTo("#in-n", {{ opacity: 0, y: 40, scale: 0.85 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)" }}, Math.max(0.3, V.tC - 0.15));
-const n = {{ v: 0 }}; tl.to(n, {{ v: 1893.41, duration: Math.max(0.8, D - V.tC - 0.5), ease: "power2.out", onUpdate() {{ document.getElementById("in-v").textContent = "$" + n.v.toFixed(2).replace(".", ",").replace(/\\B(?=(\\d{{3}})+(?!\\d))/g, " "); }} }}, V.tC);
-tl.fromTo("#in-v", {{ scale: 1.12 }}, {{ scale: 1, duration: 0.3, ease: "power2.out" }}, D - 0.5);'''
+    body = '''<div class="abs glass" id="in-c" style="left:40px;top:250px;width:1000px;height:461px;border-radius:36px;overflow:hidden"><img src="assets/dohod32.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+<svg viewBox="0 0 1280 590" style="position:absolute;inset:0;width:100%;height:100%"><ellipse id="in-o" cx="650" cy="522" rx="112" ry="42" fill="none" stroke="#ff2b2b" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-3 650 522)"/></svg></div>'''
+    script = f'''{POP("#in-c", "0.1")}
+tl.to("#in-o", {{ strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }}, Math.max(0.3, V.tC));'''
     return wrap("income", [var("dur", 4), var("tC", 0.6)], body, script)
 GEN = {"work": work_html, "world": lambda: world_html("world"), "world2": lambda: world_html("world2"), "income": income_html, "money": money_html, "yt": yt_html, "pay": pay_html, "gpt": gpt_html, "logo": fvlogo_html, "flow": flow_html, "timer": timer_html, "upload": upload_html}
 def index(cid, dur, v):
