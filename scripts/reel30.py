@@ -128,17 +128,17 @@ BND = lambda f, crop, ss=0.0, minspeed=0.8, **k: dict(file=f, crop=crop, ss=ss, 
 RDY = lambda ss, **k: dict(file=READY, ss=ss, speed=1.0, cy=1560, full=True, crop="crop=720:1280:0:0", band=True, **k)
 blocks = [  # слова: индексы avatar (VID_..._998)
     ("avatar", 0.0, W0(30, 0.1), {"zoom": 1.0, "name": "a0", "cy": 1560}),
-    ("clip", W0(30, 0.1), W0(35, 0.1), BND(f"{C3}/zahod_yt.mp4", "crop=720:1280:0:0", ss=0.0, minspeed=0.4, lab="ЗАХОДИШЬ НА YOUTUBE")),
-    ("clip", W0(35, 0.1), W0(38, 0.1), BND(f"{C3}/ref/video_20261207_185604.mp4", "crop=2160:3840:0:0", ss=0.3, lab="ВИРУСНОЕ ВИДЕО")),
-    ("clip", W0(38, 0.1), W0(43, 0.06), BND(f"{C3}/ref/video_20261207_185604.mp4", "crop=1620:2880:270:700", ss=4.4, lab="СКОЛЬКО ПРОСМОТРОВ", cnt=(30451911, 42, "просмотров"))),
-    ("clip", W0(43, 0.06), W0(51, 0.1), BND(f"{C28}/platit_utub.mp4", "crop=1620:2880:270:300", ss=0.6, lab="СКОЛЬКО ПЛАТИТ YOUTUBE", pill=("ОТ $1 000 ДО $15 000+", 49, "за 1 млн просмотров"))),
-    ("clip", W0(51, 0.1), W0(55, 0.1), BND(f"{C3}/zahod_gpt.mp4", "crop=720:1280:0:0", ss=0.6, minspeed=0.8, lab="ОТКРЫВАЕШЬ ЧАТ GPT")),
-    ("clip", W0(55, 0.1), W0(64, 0.1), BND(f"{C3}/ref/VID_20261207_191540_149.mp4", "crop=760:832:260:0", ss=0.0, fit=True, lab="ПРОСИШЬ СЦЕНАРИЙ")),
-    ("clip", W0(64, 0.1), W0(65, 0.08), BND(f"{C3}/ref/VID_20261207_191539_905.mp4", "crop=760:832:260:0", ss=1.0, fit=True, lab="КОПИРУЕШЬ", pill=("СКОПИРОВАНО", 64, ""))),
-    ("clip", 0, 0, {**BND(f"{C3}/ref/VID_20261207_191539_905.mp4", "crop=760:832:260:0", ss=1.72, fit=True, lab="КОПИРУЕШЬ"), "speed": 1.0, "hold": 1.4}),
+    ("clip", W0(30, 0.1), W0(35, 0.1), BND(f"{C3}/zahod_yt.mp4", "crop=720:1280:0:0", ss=0.0, minspeed=0.4)),
+    ("clip", W0(35, 0.1), W0(38, 0.1), BND(f"{C3}/ref/video_20261207_185604.mp4", "crop=2160:3840:0:0", ss=0.3)),
+    ("clip", W0(38, 0.1), W0(43, 0.06), BND(f"{C3}/ref/video_20261207_185604.mp4", "crop=1620:2880:270:700", ss=4.4, cnt=(30451911, 42, "просмотров"))),
+    ("clip", W0(43, 0.06), W0(51, 0.1), BND(f"{C28}/platit_utub.mp4", "crop=1620:2880:270:300", ss=0.6, pill=("ОТ $1 000 ДО $15 000+", 49, "за 1 млн просмотров"))),
+    ("clip", W0(51, 0.1), W0(55, 0.1), BND(f"{C3}/zahod_gpt.mp4", "crop=720:1280:0:0", ss=0.6, minspeed=0.8)),
+    ("clip", W0(55, 0.1), W0(64, 0.1), BND(f"{C3}/ref/VID_20261207_191540_149.mp4", "crop=760:400:400:432", ss=0.0, fit=True)),
+    ("clip", W0(64, 0.1), W0(65, 0.08), BND(f"{C3}/ref/VID_20261207_191539_905.mp4", "crop=980:832:300:0", ss=1.0, fit=True, lab="КОПИРУЕШЬ")),
+    ("clip", 0, 0, {**BND(f"{C3}/ref/VID_20261207_191539_905.mp4", "crop=980:832:300:0", ss=1.72, fit=True, lab="КОПИРУЕШЬ"), "speed": 1.0, "hold": 1.4}),
     ("clip", W0(65, 0.08), W0(79, 0.08), HFB("logo", "f30_logo", (68, 78))),
-    ("clip", W0(79, 0.08), W0(81, 0.1), BND(f"{C3}/ref/VID_20261207_191539_658.mp4", "crop=636:832:322:0", ss=0.8, fit=True, lab="ВСТАВЛЯЕШЬ ТЕКСТ")),
-    ("clip", W0(81, 0.1), W0(85, 0.06), BND(f"{C3}/ref/VID_20261207_191539_658.mp4", "crop=636:832:322:0", ss=3.0, fit=True, lab="ВЫБИРАЕШЬ СТИЛЬ")),
+    ("clip", W0(79, 0.08), W0(81, 0.1), BND(f"{C3}/ref/VID_20261207_191539_658.mp4", "crop=636:832:322:0", ss=0.8, fit=True)),
+    ("clip", W0(81, 0.1), W0(85, 0.06), BND(f"{C3}/ref/VID_20261207_191539_658.mp4", "crop=636:832:322:0", ss=3.0, fit=True)),
     ("clip", W0(85, 0.06), W0(88, 0.0), HFB("timer", "f30_timer", (85, 87))),
     ("clip", W0(88, 0.0), W0(89, 0.1), RDY(3.0)),
     ("clip", 0, 0, {**RDY(3.4), "hold": 3.0}),
@@ -474,11 +474,11 @@ def draw_watch(img, f):
 _lpc = {}
 def lime_plate(t):
     if t not in _lpc:
-        _fs = 88
-        while fnt(_fs).getlength(t) > 900: _fs -= 4
-        f = fnt(_fs); w_ = int(f.getlength(t)) + 80; h_ = 150; im = Image.new("RGBA", (w_ + 40, h_ + 60), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle([20, 34, w_ + 20, h_ + 34], 36, fill=(0, 0, 0, 150)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)))
-        d.rounded_rectangle([20, 20, w_ + 20, h_ + 20], 36, fill=(190, 255, 50, 255)); d.text((20 + w_ / 2, 20 + h_ / 2 + 4), t, font=f, fill=(10, 16, 6, 255), anchor="mm")
+        _fs = 50
+        while fnt(_fs).getlength(t) > 800: _fs -= 4
+        f = fnt(_fs); w_ = int(f.getlength(t)) + 56; h_ = 86; im = Image.new("RGBA", (w_ + 40, h_ + 60), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle([20, 30, w_ + 20, h_ + 30], 43, fill=(0, 0, 0, 150)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12)))
+        d.rounded_rectangle([20, 20, w_ + 20, h_ + 20], 43, fill=(190, 255, 50, 255)); d.text((20 + w_ / 2, 20 + h_ / 2 + 3), t, font=f, fill=(10, 16, 6, 255), anchor="mm")
         _lpc[t] = im
     return _lpc[t]
 _tp = {}
@@ -565,11 +565,11 @@ def step_bar3(n, pop):
 _tpl = {}
 def top_plate(k):
     if k not in _tpl:
-        f = fnt(66); t = "Ролик из текста" if k == 0 else "Сохрани это видео"; em = emoji_img("\U0001F516", 70) if k else None
-        w_ = int(f.getlength(t)) + 100 + (em.width + 16 if em else 0); h_ = 112
-        im = Image.new("RGBA", (w_ + 30, h_ + 30), (0, 0, 0, 0)); sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle([15, 25, w_ + 15, h_ + 25], 56, fill=(0, 0, 0, 150)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
-        d = ImageDraw.Draw(im); d.rounded_rectangle([15, 15, w_ + 15, h_ + 15], 56, fill=(190, 255, 50, 255)); d.text((15 + 50, 15 + h_ / 2 + 3), t, font=f, fill=(10, 16, 6, 255), anchor="lm")
-        if em: im.alpha_composite(em, (15 + 50 + int(f.getlength(t)) + 16, 15 + (h_ - em.height) // 2))
+        f = fnt(44); t = "Ролик из текста" if k == 0 else "Сохрани это видео"; em = emoji_img("\U0001F516", 46) if k else None
+        w_ = int(f.getlength(t)) + 70 + (em.width + 12 if em else 0); h_ = 76
+        im = Image.new("RGBA", (w_ + 30, h_ + 30), (0, 0, 0, 0)); sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle([15, 22, w_ + 15, h_ + 22], 38, fill=(0, 0, 0, 150)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
+        d = ImageDraw.Draw(im); d.rounded_rectangle([15, 15, w_ + 15, h_ + 15], 38, fill=(190, 255, 50, 255)); d.text((15 + 35, 15 + h_ / 2 + 2), t, font=f, fill=(10, 16, 6, 255), anchor="lm")
+        if em: im.alpha_composite(em, (15 + 35 + int(f.getlength(t)) + 12, 15 + (h_ - em.height) // 2))
         _tpl[k] = im
     return _tpl[k]
 def faded(im, al):
@@ -600,7 +600,7 @@ def frame_overlay(f):
         if cur.get("lab") and _e0 >= 0.05:
             _lyr = lime_plate(cur["lab"]); _sc = 1 + 0.15 * (1 - min((_e0 - 0.05) / 0.18, 1)) ** 2
             if _sc > 1.001: _lyr = _lyr.resize((int(_lyr.size[0] * _sc), int(_lyr.size[1] * _sc)), Image.LANCZOS)
-            img.alpha_composite(_lyr, ((W - _lyr.size[0]) // 2, 300))
+            img.alpha_composite(_lyr, ((W - _lyr.size[0]) // 2, 230))
         if cur.get("cnt"):
             _v, _wi, _lb = cur["cnt"]; _t0 = (new_f(sT(_wi)) - cur["f0"]) / FPS - 0.6; _u = min(1.0, max(0.0, (_e0 - max(_t0, 0.2)) / 0.9))
             if _e0 >= max(_t0, 0.2) - 0.05:
@@ -614,7 +614,7 @@ def frame_overlay(f):
                 img.alpha_composite(_lyr, ((W - _lyr.size[0]) // 2, 1190))
                 if _sub: _l2 = text_layer([[(_sub, (255, 255, 255, 255))]], 50, 7, width=W); img.alpha_composite(_l2.crop((0, 0, W, 50 + 40 + 24)), (0, 1340))
     if not (cur is not None and cur.get("name") == "gift") and not (cur is not None and cur["kind"] == "demo"):
-        _tp2 = top_plate(1 if f >= new_f(sT(22)) - 2 else 0); img.alpha_composite(_tp2, ((W - _tp2.size[0]) // 2, 120))
+        _tp2 = top_plate(1 if f >= new_f(sT(22)) - 2 else 0); img.alpha_composite(_tp2, ((W - _tp2.size[0]) // 2, 90))
     if cur is not None and cur.get("ptext"):
         _pt, _wi = cur["ptext"][:2]; _py = cur["ptext"][2] if len(cur["ptext"]) > 2 else 300; _t0 = new_f(sT(_wi)) - 4; e = (f - _t0) / FPS
         if e >= 0 and f < cur["f1"] - 3:
@@ -1548,7 +1548,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс30_v5.mp4"
+final = f"{OUT}/рилс30_v6.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(os.path.join(CL, bl.get('afile', bl['file'])), bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
