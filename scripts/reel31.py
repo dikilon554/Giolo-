@@ -137,7 +137,7 @@ blocks = [  # слова: индексы avatar_a
     ("clip", W0(69, 0.1), W0(72, 0.08), HFB("timer", "f31_timer", (69, 71))),
     ("clip", W0(72, 0.08), bd(80, 81), dict(file=READY, ss=0.4, speed=1.0, cy=1560, full=True, crop="crop=720:1280:0:0", band=True)),
     ("clip", 0, 0, dict(file=READY, ss=0.4 + 0.0, speed=1.0, cy=1560, full=True, crop="crop=720:1280:0:0", band=True, hold=2.4, hold_cont=(72, 80))),
-    ("clip", bd(80, 81), W0(87, 0.05), dict(file="/home/user/Giolo-/исходники/рилс20/рилс_шукура", ss=23.0, end=24.3, speed="auto", minspeed=0.8, cy=1560, full=True, vf_extra="split[ba][bb];[bb]crop=1080:230:0:1420,boxblur=60:4[bl];[ba][bl]overlay=0:1420")),
+    ("clip", bd(80, 81), W0(87, 0.05), dict(file="/home/user/Giolo-/исходники/рилс20/рилс_шукура", ss=23.0, end=24.3, speed="auto", minspeed=0.8, cy=1560, full=True, vf_extra="split[ba][bb];[bb]crop=1080:230:0:1420,boxblur=50:3[bl];[ba][bl]overlay=0:1420")),
     ("clip", W0(87, 0.05), bd(90, 91), HFB("income", "f31_income", (88, 90), hfextra=2.2)),
     ("clip", 0, 0, HFB("income_h", "f31_income", (), hold=2.2, hold_cont=(87, 90), hfhold=1)),
     ("avatar", bd(90, 91), bd(107, 108), {"zoom": 1.0, "name": "gift", "cy": 1560}),
