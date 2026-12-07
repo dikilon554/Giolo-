@@ -297,6 +297,49 @@ def build_target():
     return group + [root], dict(rot=(math.radians(-8), 0, math.radians(-26)))
 
 
+
+BRASS = (0.75, 0.52, 0.2)
+
+
+def build_compass():
+    """Компас (выбор ниши, направление): латунный корпус, светлый циферблат, красно-белая стрелка, стекло."""
+    objs = []
+    bpy.ops.mesh.primitive_cylinder_add(vertices=128, radius=1.0, depth=0.28, location=(0, 0, 0))
+    body = bpy.context.active_object; bevel(body, 0.06, 6)
+    body.data.materials.append(mat_color(BRASS, rough=0.22, metal=1.0, coat=0.3, name='brass')); objs.append(body)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=128, radius=0.86, depth=0.05, location=(0, 0, 0.13))
+    dial = bpy.context.active_object; dial.data.materials.append(mat_color((0.9, 0.88, 0.82), rough=0.5, coat=0.2, name='dial')); objs.append(dial)
+    for k in range(12):  # риски
+        a = k * math.pi / 6; L = 0.16 if k % 3 == 0 else 0.08
+        bpy.ops.mesh.primitive_cube_add(size=1, location=((0.78 - L / 2) * math.cos(a), (0.78 - L / 2) * math.sin(a), 0.165))
+        t = bpy.context.active_object; t.scale = (L, 0.025, 0.01); t.rotation_euler = (0, 0, a)
+        t.data.materials.append(mat_black()); objs.append(t)
+    for sign, col in ((1, YT_RED), (-1, WHITE)):  # стрелка: красная на север, белая на юг
+        bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=0.11, radius2=0.0, depth=0.62, location=(0, sign * 0.31, 0.2),
+                                        rotation=(-sign * math.pi / 2, 0, 0))
+        n = bpy.context.active_object; n.scale = (1, 1, 1); n.data.materials.append(mat_color(col, rough=0.25, coat=0.8, name=f'n{sign}'))
+        objs.append(n)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.06, depth=0.08, location=(0, 0, 0.22))
+    pin = bpy.context.active_object; pin.data.materials.append(mat_color(BRASS, rough=0.2, metal=1.0, name='pin')); objs.append(pin)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.1, minor_radius=0.035, location=(0, 1.06, 0.0), rotation=(0, math.pi / 2, 0))
+    ring = bpy.context.active_object; ring.data.materials.append(mat_color(BRASS, rough=0.22, metal=1.0, name='ring')); objs.append(ring)
+    needle = bpy.data.objects.new('needle', None); bpy.context.scene.collection.objects.link(needle)
+    for o in objs:
+        if o.name.startswith('Cone') or o.name.startswith('Cylinder.0') and o.dimensions.x < 0.2:
+            o.parent = needle
+    needle.rotation_euler = (0, 0, math.radians(-38))  # стрелка наискосок — читается как компас, не часы
+    root = bpy.data.objects.new('cmp', None); bpy.context.scene.collection.objects.link(root)
+    needle.parent = root
+    for o in objs:
+        if o.parent is None:
+            o.parent = root
+    root.rotation_euler = (math.radians(90), 0, math.radians(-25))  # лицом к камере, стрелка наискосок
+    for o in objs:
+        bpy.context.view_layer.objects.active = o; o.select_set(True)
+    bpy.ops.object.shade_smooth()
+    return objs + [needle, root], dict(rot=(math.radians(-12), 0, math.radians(-24)))
+
+
 if __name__ == '__main__':
     for name in sys.argv[1:]:
         reset()
