@@ -131,7 +131,9 @@ tl.to("#up-p", {{ y: -480, opacity: 0.0, duration: 0.4, ease: "power2.in" }}, V.
 tl.fromTo("#up-g", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.25 }}, V.t99 - 0.1);
 {CHIP("#up-vw", "V.t99 + 0.4")}'''
     return wrap("upload", [var("dur", 5), var("t90", 0.1), var("t93", 1.6), var("t99", 3.8)], body, script)
-GEN = {"yt": yt_html, "pay": pay_html, "gpt": gpt_html, "logo": fvlogo_html, "flow": flow_html, "timer": timer_html, "upload": upload_html}
+def money_html():
+    return open(f"{P}/compositions/money30.html", encoding="utf-8").read().replace("money30", "money")
+GEN = {"money": money_html, "yt": yt_html, "pay": pay_html, "gpt": gpt_html, "logo": fvlogo_html, "flow": flow_html, "timer": timer_html, "upload": upload_html}
 def index(cid, dur, v):
     return f'''<!doctype html><html lang="ru"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
@@ -141,6 +143,7 @@ def index(cid, dur, v):
 <script>const tl=gsap.timeline({{paused:true}});window.__timelines["main"]=tl;tl.seek(0);</script></body></html>'''
 g = lambda name, *ks: {f"t{k}": max(0.05, W[name][str(k)] - 0.05) for k in ks}
 jobs = [
+ ("money", {"dur": 5}),
  ("logo", {**g("logo", 68, 78), "dur": SC["logo"]["dur"]}),
  ("timer", {"dur": SC["timer"]["dur"]}),
  ("upload", {**g("upload", 90, 93, 99), "dur": SC["upload"]["dur"]}),
@@ -149,7 +152,7 @@ only = sys.argv[1:]
 for name, v in jobs:
     if only and name not in only: continue
     open(f"{P}/compositions/{name}.html", "w", encoding="utf-8").write(GEN[name]())
-    open(f"{P}/index.html", "w", encoding="utf-8").write(index(name, SC[name]["dur"], v))
+    open(f"{P}/index.html", "w", encoding="utf-8").write(index(name, 5 if name == "money" else SC[name]["dur"], v))
     os.makedirs(f"{P}/out", exist_ok=True)
     r = subprocess.run(["node", CLI, "render", "--output", f"{P}/out/f30_{name}.mp4", "--fps", "25", "--quality", "delivery", "--quiet"], cwd=P, capture_output=True, text=True, timeout=900)
     print(name, "ok" if r.returncode == 0 else "FAIL", (r.stdout + r.stderr)[-500:] if r.returncode else "")

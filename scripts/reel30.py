@@ -114,7 +114,7 @@ bd = lambda a, b: (eT(a) + sT(b)) / 2                    # граница меж
 HOLDL = []                                   # остановки аватара: готовый мультик с английской озвучкой (ниже, после bd)
 NEW_TOTAL += sum(n for _, n in HOLDL)
 def new_f(t): return new_f0(t) + sum(n for H, n in HOLDL if H < t - 1e-6)
-HOLDL += [(sT(89) - 0.1, 75), (sT(65) - 0.08, 35)]; NEW_TOTAL += 110
+HOLDL += [(sT(89) - 0.1, 75), (sT(65) - 0.08, 35), (sT(51) - 0.1, 90)]; NEW_TOTAL += 200
 LEAD = 3
 BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
 BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
@@ -131,7 +131,9 @@ blocks = [  # слова: индексы avatar (VID_..._998)
     ("clip", W0(30, 0.1), W0(35, 0.1), BND(f"{C3}/zahod_yt.mp4", "crop=720:1280:0:0", ss=0.0, minspeed=0.4)),
     ("clip", W0(35, 0.1), W0(38, 0.1), BND(f"{C3}/ref/video_20261207_185604.mp4", "crop=2160:3840:0:0", ss=0.3)),
     ("clip", W0(38, 0.1), W0(43, 0.06), BND(f"{C3}/ref/video_20261207_185604.mp4", "crop=1620:2880:270:700", ss=4.4, cnt=(30451911, 42, "просмотров"))),
-    ("clip", W0(43, 0.06), W0(51, 0.1), BND(f"{C28}/platit_utub.mp4", "crop=1620:2880:270:300", ss=0.6, pill=("ОТ $1 000 ДО $15 000+", 49, "за 1 млн просмотров"))),
+    ("clip", W0(43, 0.06), W0(47, 0.05), BND(f"{C28}/platit_utub.mp4", "crop=1620:2880:270:300", ss=0.6)),
+    ("clip", W0(47, 0.05), W0(51, 0.1), HFB("money", "f30_money", (49,), audio=True, afile=f"{HFO}/f30_money.mp4", ass=0.0, ss=0.0)),
+    ("clip", 0, 0, {"file": f"{HFO}/f30_money.mp4", "ss": (new_f(W0(51, 0.1)) - new_f(W0(47, 0.05))) / FPS, "speed": 1.0, "hold": 3.6, "cy": 1560, "full": True, "hf": 1, "audio": True, "afile": f"{HFO}/f30_money.mp4", "ass": (new_f(W0(51, 0.1)) - new_f(W0(47, 0.05))) / FPS}),
     ("clip", W0(51, 0.1), W0(55, 0.1), BND(f"{C3}/zahod_gpt.mp4", "crop=720:1280:0:0", ss=0.6, minspeed=0.8)),
     ("clip", W0(55, 0.1), W0(64, 0.1), BND(f"{C3}/ref/VID_20261207_191540_149.mp4", "crop=760:400:400:432", ss=0.0, fit=True)),
     ("clip", W0(64, 0.1), W0(65, 0.08), BND(f"{C3}/ref/VID_20261207_191539_905.mp4", "crop=980:832:300:0", ss=1.0, fit=True, lab="КОПИРУЕШЬ")),
@@ -1548,7 +1550,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс30_v6.mp4"
+final = f"{OUT}/рилс30_v7.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(os.path.join(CL, bl.get('afile', bl['file'])), bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
