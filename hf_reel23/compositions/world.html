@@ -1,0 +1,77 @@
+<template>
+  <html data-composition-variables='[{"id":"dur","type":"number","label":"Длина","default":4.3},{"id":"wEn","type":"number","label":"Английский","default":3.4},{"id":"l0","type":"number","label":"l0","default":-2}]'></html>
+  <style>
+    @font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "MnpX", sans-serif; background: radial-gradient(circle at 50% 52%, #17380c 0%, #0b140a 46%, #070907 84%); }
+    #root .ttl { position: absolute; left: 0; right: 0; top: 300px; display: flex; flex-direction: column; align-items: center; gap: 14px; font-weight: 800; font-size: 58px; color: #fff; white-space: nowrap; }
+    #root .ttl b { background: #bdff32; color: #0a1006; padding: 6px 28px 8px; border-radius: 18px; font-size: 70px; }
+    #root #gl-cv { position: absolute; left: 90px; top: 560px; width: 900px; height: 900px; }
+    #root .lb { position: absolute; left: 0; top: 0; opacity: 0; }
+    #root .lb div { transform: translate(-50%, -150%); padding: 10px 24px 12px; border-radius: 40px; font-weight: 800; font-size: 36px; color: #fff; white-space: nowrap; opacity: 0;
+      background: linear-gradient(150deg, rgba(52,64,44,.96), rgba(16,22,14,.98)); border: 3px solid rgba(190,255,50,.85); box-shadow: 0 16px 30px rgba(0,0,0,.6), 0 0 28px rgba(170,255,50,.35), inset 0 2px 0 rgba(255,255,255,.28); }
+    #root .en { position: absolute; left: 0; right: 0; top: 1560px; display: flex; justify-content: center; opacity: 0; }
+    #root .en div { display: flex; align-items: center; gap: 22px; padding: 22px 46px; border-radius: 64px; font-weight: 800; font-size: 64px; color: #fff; white-space: nowrap;
+      background: linear-gradient(150deg, rgba(52,64,44,.96), rgba(16,22,14,.98)); border: 3px solid rgba(190,255,50,.8); box-shadow: 0 24px 44px rgba(0,0,0,.6), 0 0 44px rgba(170,255,50,.34), inset 0 2px 0 rgba(255,255,255,.28); }
+    #root .en b { background: #bdff32; color: #0a1006; padding: 2px 20px 4px; border-radius: 14px; }
+  </style>
+  <div id="root" data-composition-id="world" data-width="1080" data-height="1920">
+    <div class="ttl" id="gl-ttl"><span>ЕГО СМОТРИТ</span><b>ВЕСЬ МИР</b></div>
+    <canvas id="gl-cv" width="900" height="900"></canvas>
+    <div id="gl-lbs"></div>
+    
+  </div>
+  <script>
+    const V = window.__hyperframes.getVariables(); const D = V.dur;
+    const POLY = [
+      [[-168,66],[-160,70],[-140,70],[-120,72],[-95,73],[-80,73],[-62,67],[-55,52],[-66,45],[-70,42],[-76,35],[-81,25],[-83,29],[-90,29],[-97,26],[-97,20],[-87,21],[-83,10],[-78,8],[-80,8],[-92,15],[-105,20],[-110,24],[-117,32],[-124,40],[-125,48],[-135,58],[-150,60],[-165,60]],
+      [[-55,60],[-45,60],[-20,70],[-18,80],[-40,83],[-65,80],[-72,76]],
+      [[-80,8],[-72,12],[-62,10],[-50,0],[-35,-6],[-38,-15],[-48,-26],[-58,-38],[-65,-42],[-68,-52],[-73,-52],[-75,-40],[-71,-18],[-81,-5]],
+      [[-10,36],[-9,43],[-1,47],[-5,48],[2,51],[8,54],[10,57],[12,56],[20,55],[24,60],[30,60],[32,66],[40,67],[50,68],[70,73],[100,77],[115,74],[140,72],[170,70],[180,66],[165,60],[160,52],[155,58],[142,59],[135,43],[129,35],[125,40],[122,30],[110,20],[105,10],[103,2],[98,8],[98,16],[92,22],[88,22],[80,15],[77,8],[72,20],[67,25],[57,25],[56,27],[48,30],[50,26],[52,24],[56,24],[58,22],[52,16],[44,12],[38,20],[34,28],[35,33],[30,36],[27,38],[26,40],[23,40],[20,40],[18,40],[14,42],[12,44],[8,44],[3,43],[-5,36]],
+      [[-17,21],[-10,30],[-5,36],[10,37],[11,33],[20,32],[32,31],[34,28],[43,12],[51,12],[44,2],[40,-4],[40,-15],[35,-24],[32,-29],[20,-35],[17,-30],[12,-17],[14,-10],[9,-1],[9,4],[-8,4],[-17,14]],
+      [[114,-22],[122,-18],[131,-12],[137,-12],[142,-10],[146,-19],[153,-26],[150,-37],[141,-38],[135,-35],[131,-31],[115,-34]],
+      [[-10,51],[-5,50],[2,51],[0,58],[-6,58],[-10,54]],
+      [[130,31],[135,34],[141,38],[142,44],[140,41],[133,36]],
+      [[95,5],[105,-6],[115,-8],[109,-1],[100,2]]
+    ];
+    const inPoly = (x, y, p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const xi = p[i][0], yi = p[i][1], xj = p[j][0], yj = p[j][1]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) c = !c; } return c; };
+    const R = 400, CX = 450, CY = 450, TILT = 0.38, rad = Math.PI / 180;
+    const PTS = [];
+    for (let lat = -80; lat <= 82; lat += 2.6) { const step = 2.6 / Math.max(0.25, Math.cos(lat * rad)); for (let lon = -180; lon < 180; lon += step) if (POLY.some(p => inPoly(lon, lat, p))) PTS.push([lat * rad, lon * rad]); }
+    const GRAT = [];
+    for (let lat = -60; lat <= 60; lat += 30) for (let lon = -180; lon < 180; lon += 3) GRAT.push([lat * rad, lon * rad]);
+    for (let lon = -180; lon < 180; lon += 30) for (let lat = -80; lat <= 80; lat += 3) GRAT.push([lat * rad, lon * rad]);
+    const CITIES = [["США", 40.7, -74], ["Бразилия", -23.5, -46.6], ["Великобритания", 51.5, -0.1], ["Испания", 40.4, -3.7], ["Индия", 28.6, 77.2], ["Япония", 35.7, 139.7], ["Мексика", 19.4, -99], ["Германия", 52.5, 13.4], ["Австралия", -33.9, 151.2], ["Египет", 30, 31]];
+    const proj = (lat, lon, l0) => { const x = Math.cos(lat) * Math.sin(lon - l0), y0 = Math.sin(lat), z0 = Math.cos(lat) * Math.cos(lon - l0); const ct = Math.cos(TILT), st = Math.sin(TILT); const y = y0 * ct - z0 * st, z = y0 * st + z0 * ct; return [CX + R * x, CY - R * y, z]; };
+    const cv = document.getElementById("gl-cv"), cx = cv.getContext("2d");
+    const lbs = document.getElementById("gl-lbs");
+    const LB = CITIES.map(([n], i) => { const o = document.createElement("div"); o.className = "lb"; o.innerHTML = "<div>" + n + "</div>"; lbs.appendChild(o); return o; });
+    const st = { l0: 0 }; const LIT = {}; CITIES.forEach((_, i) => { LIT["c" + i] = 0; });
+    const draw = () => {
+      cx.clearRect(0, 0, 900, 900);
+      const g = cx.createRadialGradient(CX, CY, R * 0.2, CX, CY, R); g.addColorStop(0, "rgba(40,80,20,.35)"); g.addColorStop(1, "rgba(10,20,8,.85)");
+      cx.fillStyle = g; cx.beginPath(); cx.arc(CX, CY, R, 0, 6.2832); cx.fill();
+      cx.strokeStyle = "rgba(190,255,50,.55)"; cx.lineWidth = 4; cx.beginPath(); cx.arc(CX, CY, R, 0, 6.2832); cx.stroke();
+      cx.fillStyle = "rgba(190,255,50,.12)";
+      for (const [la, lo] of GRAT) { const [x, y, z] = proj(la, lo, st.l0); if (z > 0) { cx.fillRect(x - 1, y - 1, 2, 2); } }
+      for (const [la, lo] of PTS) { const [x, y, z] = proj(la, lo, st.l0); if (z > 0.02) { cx.fillStyle = "rgba(170,230,70," + (0.28 + 0.62 * z) + ")"; cx.beginPath(); cx.arc(x, y, 2.2 + 2.2 * z, 0, 6.2832); cx.fill(); } }
+      CITIES.forEach(([n, la, lo], i) => {
+        const k = LIT["c" + i]; const [x, y, z] = proj(la * rad, lo * rad, st.l0); const vis = z > 0.12 ? Math.min(1, (z - 0.12) / 0.25) : 0;
+        if (k > 0.01 && vis > 0) {
+          cx.save(); cx.globalAlpha = vis * Math.min(1, k); const r = 10 + 6 * Math.min(1, k);
+          const gg = cx.createRadialGradient(x, y, 0, x, y, r * 3.2); gg.addColorStop(0, "rgba(214,255,90,.95)"); gg.addColorStop(1, "rgba(190,255,50,0)");
+          cx.fillStyle = gg; cx.beginPath(); cx.arc(x, y, r * 3.2, 0, 6.2832); cx.fill(); cx.fillStyle = "#e8ffa0"; cx.beginPath(); cx.arc(x, y, r * 0.7, 0, 6.2832); cx.fill(); cx.restore();
+        }
+        const o = LB[i]; o.style.left = (90 + x) + "px"; o.style.top = (560 + y) + "px"; o.style.opacity = String([0,1,2,4,5,8].includes(i) ? vis * (k > 0.4 ? 1 : 0) : 0);
+        o.firstChild.style.opacity = String(Math.min(1, k)); o.firstChild.style.transform = "translate(-50%, -150%) scale(" + (0.6 + 0.4 * Math.min(1, k)) + ")";
+      });
+    };
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#gl-ttl", { opacity: 0, y: -30, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 0);
+    tl.fromTo("#gl-cv", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out", transformOrigin: "50% 50%" }, 0.05);
+    tl.fromTo(st, { l0: V.l0 }, { l0: V.l0 + 4.1, duration: D, ease: "none", onUpdate: draw }, 0);
+    const order = [0, 2, 3, 4, 5, 1, 6, 7, 8, 9]; const span = Math.max(1.2, V.wEn - 0.5);
+    order.forEach((ci, k) => { tl.to(LIT, { ["c" + ci]: 1, duration: 0.3, ease: "back.out(2)", onUpdate: draw }, 0.5 + k * (span / order.length)); });
+    draw();
+    window.__timelines["world"] = tl;
+  </script>
+</template>
