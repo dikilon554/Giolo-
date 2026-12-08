@@ -1,5 +1,5 @@
 <template>
-  <html data-composition-variables='[{"id": "dur", "type": "number", "label": "dur", "default": 7.5}]'></html>
+  <html data-composition-variables='[{"id": "dur", "type": "number", "label": "dur", "default": 5}, {"id": "t66", "type": "number", "label": "t66", "default": 0.3}, {"id": "t68", "type": "number", "label": "t68", "default": 1.6}, {"id": "t70", "type": "number", "label": "t70", "default": 3.6}]'></html>
   <style>
 @font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
 @font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
@@ -17,41 +17,41 @@
 #root .glass { background: linear-gradient(155deg, rgba(92,112,72,.98) 0%, rgba(32,42,27,.99) 40%, rgba(14,20,12,.99) 100%); box-shadow: 0 1px 0 #5f8f2c, 0 2px 0 #4f7a25, 0 3px 0 #416620, 0 4px 0 #35541b, 0 5px 0 #2b4516, 0 6px 0 #223711, 0 7px 0 #1a2b0d, 0 8px 0 #121f09, 0 36px 60px rgba(0,0,0,.7), 0 0 54px rgba(170,255,50,.3), inset 0 2px 0 rgba(255,255,255,.42), inset 0 -24px 40px rgba(0,0,0,.45), inset 0 0 40px rgba(170,255,50,.12); }
 #root .glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, rgba(255,255,255,.24) 0%, rgba(255,255,255,0) 38%); pointer-events: none; z-index: 3; }
 #root .chip b { box-shadow: 0 1px 0 #8fcc20, 0 2px 0 #7ab81a, 0 3px 0 #67a015, 0 4px 0 #558811, 0 5px 0 #44700d, 0 6px 0 #355809, 0 22px 36px rgba(0,0,0,.55), 0 0 40px rgba(190,255,50,.42), inset 0 2px 0 rgba(255,255,255,.55); }
+
+#root::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(190,255,50,.16) 2px, transparent 2.5px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(ellipse at 50% 38%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse at 50% 38%, #000 10%, transparent 70%); }
+#root .fl { position: absolute; opacity: 0; background: linear-gradient(180deg, #19290f 0%, #121f0c 100%); border: 2px solid rgba(190,255,50,.30); border-radius: 44px; box-shadow: 0 40px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.07); overflow: hidden; }
+#root .h1 { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 104px; line-height: 1; color: #fff; letter-spacing: -2px; opacity: 0; white-space: nowrap; }
+#root .h1 i { font-style: normal; color: #bdff32; }
+#root .tag { position: absolute; left: 0; right: 0; text-align: center; font-weight: 600; font-size: 30px; letter-spacing: 7px; color: #8fc23a; opacity: 0; }
+#root .lab { font-weight: 800; color: #fff; }
 </style>
-  <div id="root" data-composition-id="fdemo" data-width="1080" data-height="1920"><div class="band"><div id="fdemo-dots"></div><div class="abs glass" id="fd-a" style="left:165px;top:30px;width:750px;height:981px;border-radius:44px;overflow:hidden"><img id="fd1" src="assets/fd1.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1"/><img id="fd2" src="assets/fd2.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0"/><img id="fd5" src="assets/fd5.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0"/>
-<div id="fd-sw" style="position:absolute;left:0;top:92px;width:750px;height:822px;overflow:hidden;opacity:0"><img id="fd-tall" src="assets/fd_tall.jpg" style="position:absolute;left:0;top:0;width:750px;height:4380px"/></div>
-<div id="fd-hd" style="position:absolute;left:0;top:0;width:750px;height:92px;overflow:hidden;opacity:0"><img src="assets/fd1.jpg" style="position:absolute;left:0;top:0;width:750px;height:981px"/></div>
-<div id="fd-ft" style="position:absolute;left:0;top:914px;width:750px;height:67px;overflow:hidden;opacity:0"><img src="assets/fd1.jpg" style="position:absolute;left:0;top:-914px;width:750px;height:981px"/></div>
-<div id="fd-r1" style="position:absolute;left:14px;top:275px;width:722px;height:236px;border:6px solid #bdff32;border-radius:22px;opacity:0;box-shadow:0 0 40px rgba(190,255,50,.7)"></div>
-<div id="fd-r2" style="position:absolute;left:253px;top:357px;width:244px;height:171px;border:6px solid #bdff32;border-radius:18px;opacity:0;box-shadow:0 0 40px rgba(190,255,50,.8)"></div>
-<div id="fd-r3" style="position:absolute;left:0;right:0;bottom:0;height:104px;opacity:0"></div>
-<svg id="fd-cur" viewBox="0 0 24 34" width="64" height="90" style="position:absolute;left:640px;top:760px;opacity:0;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6))"><path d="M2 2 L2 27 L8.5 21 L13 31 L17 29 L12.5 19.5 L21 19.5 Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>
-<div class="sheen"></div></div>
-<div class="chip" id="fd-c1" style="top:-95px"><b>1 · ВСТАВЛЯЕШЬ ТЕКСТ</b></div>
-<div class="chip" id="fd-c2" style="top:-95px"><b>2 · ВЫБИРАЕШЬ СТИЛЬ</b></div>
-<div class="chip" id="fd-c3" style="top:-95px"><b>3 · НАЖИМАЕШЬ «СОЗДАТЬ»</b></div></div></div>
+  <div id="root" data-composition-id="fdemo" data-width="1080" data-height="1920"><div class="band" style="perspective:none"><div id="fdemo-dots"></div><div class="h1" id="fd-h1" style="top:-60px;font-size:76px">Вставляешь текст<i>.</i></div><div class="h1" id="fd-h2" style="top:-60px;font-size:76px">Выбираешь стиль<i>.</i></div><div class="h1" id="fd-h3" style="top:-60px;font-size:76px">Создаёшь ролик<i>.</i></div>
+<div class="fl" id="fd-a" style="left:202px;top:60px;width:675px;height:883px;border-radius:40px"><img id="fd1" src="assets/fd1.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1"/><img id="fd2" src="assets/fd2.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0"/><img id="fd5" src="assets/fd5.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0"/>
+<div id="fd-sw" style="position:absolute;left:0;top:83px;width:675px;height:740px;overflow:hidden;opacity:0"><img id="fd-tall" src="assets/fd_tall.jpg" style="position:absolute;left:0;top:0;width:675px;height:3942px"/></div>
+<div id="fd-hd" style="position:absolute;left:0;top:0;width:675px;height:83px;overflow:hidden;opacity:0"><img src="assets/fd1.jpg" style="position:absolute;left:0;top:0;width:675px;height:883px"/></div>
+<div id="fd-ft" style="position:absolute;left:0;top:823px;width:675px;height:60px;overflow:hidden;opacity:0"><img src="assets/fd1.jpg" style="position:absolute;left:0;top:-823px;width:675px;height:883px"/></div>
+<div id="fd-r1" style="position:absolute;left:12px;top:253px;width:651px;height:204px;border:5px solid #bdff32;border-radius:20px;opacity:0;box-shadow:0 0 30px rgba(190,255,50,.6)"></div>
+<div id="fd-r2" style="position:absolute;left:228px;top:322px;width:219px;height:153px;border:5px solid #bdff32;border-radius:16px;opacity:0;box-shadow:0 0 30px rgba(190,255,50,.7)"></div>
+<div id="fd-r3" style="position:absolute;left:0;right:0;bottom:0;height:60px;opacity:0"></div>
+<svg id="fd-cur" viewBox="0 0 24 34" width="58" height="82" style="position:absolute;left:560px;top:690px;opacity:0;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6))"><path d="M2 2 L2 27 L8.5 21 L13 31 L17 29 L12.5 19.5 L21 19.5 Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg></div></div></div>
   <script>
     const V = window.__hyperframes.getVariables(); const tl = gsap.timeline({ paused: true });
-    const D = V.dur; const dots = document.getElementById("fdemo-dots");
-for (let i = 0; i < 34; i++) { const d = document.createElement("div"); d.className = "dot"; const s = 2 + ((i * 37) % 5); d.style.cssText = `width:${s}px;height:${s}px;left:${(i * 197) % 1080}px;top:${(i * 311) % 1060}px;opacity:${0.25 + ((i * 13) % 6) / 12}`; dots.appendChild(d); tl.fromTo(d, { y: 0 }, { y: -(120 + (i * 29) % 260), duration: D, ease: "none" }, 0); }
-    tl.fromTo("#fd-a", { opacity: 0, z: -600, rotationY: 26, rotationX: 10, y: 90 }, { opacity: 1, z: 0, rotationY: -2, rotationX: 2, y: 0, duration: 0.5, ease: "power3.out" }, 0.05);tl.fromTo("#fd-a .sheen", { x: 0 }, { x: 1200, duration: 0.65, ease: "power2.inOut" }, 0.4);
-tl.fromTo("#fd-c1", { opacity: 0, scale: 0.6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, 0.5);
-tl.to("#fd1", { opacity: 0, duration: 0.25 }, 1.0);tl.to("#fd2", { opacity: 1, duration: 0.25 }, 1.0);
-tl.fromTo("#fd-r1", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, 1.15);tl.to("#fd-r1", { opacity: 0, duration: 0.3 }, 2.3);
-tl.to("#fd-c1", { opacity: 0, y: -30, duration: 0.2 }, 2.4);tl.fromTo("#fd-c2", { opacity: 0, scale: 0.6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, 2.6);
-tl.set("#fd-sw, #fd-hd, #fd-ft", { opacity: 1 }, 2.5);
-tl.fromTo("#fd-tall", { y: 0 }, { y: -3558, duration: 2.0, ease: "power3.out" }, 2.5);
-tl.fromTo("#fd-sw", { filter: "blur(4px)" }, { filter: "blur(0px)", duration: 1.4, ease: "power2.out" }, 2.5);
-tl.fromTo("#fd-cur", { opacity: 0, x: 0, y: 0 }, { opacity: 1, duration: 0.2 }, 4.3);
-tl.to("#fd-cur", { x: -245, y: -304, duration: 0.5, ease: "power2.inOut" }, 4.3);
-tl.to("#fd-cur", { scale: 0.82, duration: 0.1, yoyo: true, repeat: 1, transformOrigin: "0 0" }, 4.85);
-tl.fromTo("#fd-r2", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.4)" }, 4.9);
-tl.to("#fd-cur", { opacity: 0, duration: 0.2 }, 5.5);
-tl.to("#fd-r2", { opacity: 0, duration: 0.3 }, 5.8);
-tl.to("#fd-c2", { opacity: 0, y: -30, duration: 0.2 }, 5.7);tl.fromTo("#fd-c3", { opacity: 0, scale: 0.6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, 5.9);
-tl.set("#fd5", { opacity: 1 }, 6.0);tl.set("#fd-sw, #fd-hd, #fd-ft", { opacity: 0 }, 6.0);
-tl.fromTo("#fd-r3", { opacity: 0 }, { opacity: 1, boxShadow: "inset 0 0 0 8px #bdff32", duration: 0.25 }, 6.1);
-    tl.fromTo(".band", { rotationY: -2.5, rotationX: 1.5, transformOrigin: "50% 50%" }, { rotationY: 2.5, rotationX: -1.5, duration: D, ease: "sine.inOut" }, 0);
+    tl.fromTo("#fd-a", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.05);tl.fromTo("#fd-h1", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.1);
+tl.to("#fd1", { opacity: 0, duration: 0.2 }, V.t66 + 0.25);tl.to("#fd2", { opacity: 1, duration: 0.2 }, V.t66 + 0.25);
+tl.fromTo("#fd-r1", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, V.t66 + 0.4);tl.to("#fd-r1", { opacity: 0, duration: 0.25 }, V.t68 - 0.2);
+tl.to("#fd-h1", { opacity: 0, y: -24, duration: 0.18 }, V.t68 - 0.15);tl.fromTo("#fd-h2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, V.t68 - 0.15 + 0.12);
+tl.set("#fd-sw, #fd-hd, #fd-ft", { opacity: 1 }, V.t68 - 0.05);
+tl.fromTo("#fd-tall", { y: 0 }, { y: -3202, duration: 1.1, ease: "power3.out" }, V.t68 - 0.05);
+tl.fromTo("#fd-sw", { filter: "blur(4px)" }, { filter: "blur(0px)", duration: 0.9, ease: "power2.out" }, V.t68 - 0.05);
+tl.fromTo("#fd-cur", { opacity: 0, x: 0, y: 0 }, { opacity: 1, duration: 0.15 }, V.t68 + 0.5);
+tl.to("#fd-cur", { x: -212, y: -287, duration: 0.4, ease: "power2.inOut" }, V.t68 + 0.5);
+tl.to("#fd-cur", { scale: 0.82, duration: 0.09, yoyo: true, repeat: 1, transformOrigin: "0 0" }, V.t68 + 0.95);
+tl.fromTo("#fd-r2", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2.4)" }, V.t68 + 1.0);
+tl.to("#fd-cur", { opacity: 0, duration: 0.15 }, V.t68 + 1.35);
+tl.to("#fd-h2", { opacity: 0, y: -24, duration: 0.18 }, V.t70 - 0.15);tl.fromTo("#fd-h3", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, V.t70 - 0.15 + 0.12);
+tl.to("#fd-r2", { opacity: 0, duration: 0.2 }, V.t70 + 0.1);
+tl.set("#fd5", { opacity: 1 }, V.t70 + 0.3);tl.set("#fd-sw, #fd-hd, #fd-ft", { opacity: 0 }, V.t70 + 0.3);
+tl.fromTo("#fd-r3", { opacity: 0 }, { opacity: 1, boxShadow: "inset 0 0 0 6px #bdff32", duration: 0.22 }, V.t70 + 0.4);
     window.__timelines["fdemo"] = tl;
   </script>
 </template>

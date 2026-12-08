@@ -1,0 +1,34 @@
+<template>
+  <html data-composition-variables='[{"id": "dur", "type": "number", "label": "dur", "default": 3}, {"id": "t42", "type": "number", "label": "t42", "default": 0.5}]'></html>
+  <style>
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "MnpX", sans-serif; background: radial-gradient(circle at 50% 45%, #1d4710 0%, #0e1b0a 58%, #070a06 100%); }
+#root .band { position: absolute; left: 0; top: 430px; width: 1080px; height: 1060px; overflow: visible; background: none; perspective: 1500px; }
+#root .dot { position: absolute; border-radius: 50%; background: #b6ff3c; filter: blur(1.2px); }
+#root .glass { background: linear-gradient(150deg, rgba(52,64,44,.96) 0%, rgba(20,26,18,.98) 60%, rgba(12,16,11,.98) 100%); border: 3px solid rgba(190,255,50,.8); box-shadow: 0 30px 55px rgba(0,0,0,.65), 0 0 45px rgba(170,255,50,.28), inset 0 2px 0 rgba(255,255,255,.28), inset 0 -20px 40px rgba(0,0,0,.45), inset 0 0 34px rgba(170,255,50,.10); }
+#root .sheen { position: absolute; top: -40%; bottom: -40%; width: 140px; left: -240px; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.34), rgba(255,255,255,0)); }
+#root .abs { position: absolute; opacity: 0; transform-style: preserve-3d; }
+#root .chip { position: absolute; left: 0; right: 0; display: flex; justify-content: center; opacity: 0; }
+#root .chip b { background: #bdff32; color: #0a1006; padding: 6px 30px 10px; border-radius: 22px; font-weight: 800; font-size: 50px; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+#root .big { font-weight: 800; color: #bdff32; text-shadow: 0 0 50px rgba(170,255,50,.4); white-space: nowrap; }
+#root .cap { font-weight: 800; color: #fff; }
+
+#root .glass { background: linear-gradient(155deg, rgba(92,112,72,.98) 0%, rgba(32,42,27,.99) 40%, rgba(14,20,12,.99) 100%); box-shadow: 0 1px 0 #5f8f2c, 0 2px 0 #4f7a25, 0 3px 0 #416620, 0 4px 0 #35541b, 0 5px 0 #2b4516, 0 6px 0 #223711, 0 7px 0 #1a2b0d, 0 8px 0 #121f09, 0 36px 60px rgba(0,0,0,.7), 0 0 54px rgba(170,255,50,.3), inset 0 2px 0 rgba(255,255,255,.42), inset 0 -24px 40px rgba(0,0,0,.45), inset 0 0 40px rgba(170,255,50,.12); }
+#root .glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, rgba(255,255,255,.24) 0%, rgba(255,255,255,0) 38%); pointer-events: none; z-index: 3; }
+#root .chip b { box-shadow: 0 1px 0 #8fcc20, 0 2px 0 #7ab81a, 0 3px 0 #67a015, 0 4px 0 #558811, 0 5px 0 #44700d, 0 6px 0 #355809, 0 22px 36px rgba(0,0,0,.55), 0 0 40px rgba(190,255,50,.42), inset 0 2px 0 rgba(255,255,255,.55); }
+
+#root::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(190,255,50,.16) 2px, transparent 2.5px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(ellipse at 50% 38%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse at 50% 38%, #000 10%, transparent 70%); }
+#root .fl { position: absolute; opacity: 0; background: linear-gradient(180deg, #19290f 0%, #121f0c 100%); border: 2px solid rgba(190,255,50,.30); border-radius: 44px; box-shadow: 0 40px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.07); overflow: hidden; }
+#root .h1 { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 104px; line-height: 1; color: #fff; letter-spacing: -2px; opacity: 0; white-space: nowrap; }
+#root .h1 i { font-style: normal; color: #bdff32; }
+#root .tag { position: absolute; left: 0; right: 0; text-align: center; font-weight: 600; font-size: 30px; letter-spacing: 7px; color: #8fc23a; opacity: 0; }
+#root .lab { font-weight: 800; color: #fff; }
+</style>
+  <div id="root" data-composition-id="anytime" data-width="1080" data-height="1920"><div class="band" style="perspective:none"><div id="anytime-dots"></div><div class="tag" id="a-tag" style="top:30px">02 · ВРЕМЯ</div><div class="h1" id="a-h" style="top:84px">В любое время<i>.</i></div><div class="fl" id="a-c" style="left:90px;top:330px;width:900px;height:410px"><div style="position:absolute;left:60px;right:60px;top:60px;height:8px;border-radius:4px;background:rgba(255,255,255,.12)"></div><div style="position:absolute;left:60px;top:30px;font-weight:600;font-size:30px;color:#8fc23a;letter-spacing:4px">0:00</div><div style="position:absolute;right:60px;top:30px;font-weight:600;font-size:30px;color:#8fc23a;letter-spacing:4px">24:00</div><div id="pl0" style="position:absolute;left:60px;top:150px;width:190px;height:110px;border-radius:55px;background:#bdff32;color:#0a1006;font-weight:800;font-size:48px;display:flex;align-items:center;justify-content:center;opacity:0">утром</div><div id="pl1" style="position:absolute;left:300px;top:150px;width:190px;height:110px;border-radius:55px;background:#bdff32;color:#0a1006;font-weight:800;font-size:48px;display:flex;align-items:center;justify-content:center;opacity:0">в обед</div><div id="pl2" style="position:absolute;left:560px;top:150px;width:280px;height:110px;border-radius:55px;background:#bdff32;color:#0a1006;font-weight:800;font-size:48px;display:flex;align-items:center;justify-content:center;opacity:0">вечером</div><div style="position:absolute;left:60px;right:60px;top:300px;text-align:center;font-weight:800;font-size:46px;color:#fff;opacity:.9">когда удобно тебе</div></div></div></div>
+  <script>
+    const V = window.__hyperframes.getVariables(); const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#a-tag", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.05);tl.fromTo("#a-h", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, Math.max(0.1, V.t42 - 0.2));tl.fromTo("#a-c", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);tl.fromTo("#pl0", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.35 + 0.0);tl.fromTo("#pl1", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.35 + 0.35);tl.fromTo("#pl2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.35 + 0.7);
+    window.__timelines["anytime"] = tl;
+  </script>
+</template>
