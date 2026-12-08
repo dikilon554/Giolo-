@@ -130,7 +130,7 @@ blocks = [  # слова: avatar35 (хук «Зачем ходить на раб
     ("avatar", 0.0, W0(9, 0.1), {"zoom": 1.0, "name": "x0", "cy": 1560}),
     ("clip", W0(9, 0.1), W0(21, 0.1), HFB("grid", "f35_grid", (9,))),
     ("clip", W0(21, 0.1), W0(29, 0.1), HFB("nocam", "f35_nocam", (24, 25, 27, 28))),
-    ("clip", W0(29, 0.1), W0(38, 0.1), dict(file="/home/user/Giolo-/исходники/рилс20/рилс_шукура", ss=19.0, end=23.8, speed="auto", minspeed=0.8, cy=1560, full=True, vf_extra="split[ba][bb];[bb]crop=1080:230:0:1420,boxblur=50:3[bl];[ba][bl]overlay=0:1420")),
+    ("clip", W0(29, 0.1), W0(38, 0.1), dict(file="/home/user/Giolo-/исходники/рилс20/рилс_шукура", ss=15.6, end=18.2, speed="auto", minspeed=0.8, cy=1560, full=True, vf_extra="split[ba][bb];[bb]crop=1080:230:0:1420,boxblur=50:3[bl];[ba][bl]overlay=0:1420")),
     ("clip", W0(38, 0.1), W0(45, 0.1), HFB("anytime", "f35_anytime", (42,))),
     ("clip", W0(45, 0.1), W0(57, 0.1), dict(file="/home/user/Giolo-/исходники/рилс20/рилс_шукура", ss=12.5, end=17.2, speed="auto", minspeed=0.8, cy=1560, full=True, vf_extra="split[ba][bb];[bb]crop=1080:230:0:1420,boxblur=50:3[bl];[ba][bl]overlay=0:1420")),
     ("clip", W0(57, 0.1), W0(66, 0.1), HFB("tiles", "f35_tiles", (59, 62, 63, 65))),
