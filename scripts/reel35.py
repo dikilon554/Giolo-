@@ -128,9 +128,9 @@ BND = lambda f, crop, ss=0.0, minspeed=0.8, **k: dict(file=f, crop=crop, ss=ss, 
 SHT = "crop=636:832:322:0"
 blocks = [  # слова: avatar35 (хук «Зачем ходить на работу с 9 до 5…»)
     ("avatar", 0.0, W0(9, 0.1), {"zoom": 1.0, "name": "x0", "cy": 1560}),
-    ("clip", W0(9, 0.1), W0(21, 0.1), HFB("grid", "f35_grid", (9,))),
+    ("clip", W0(9, 0.1), W0(21, 0.1), HFB("grid", "f35_grid", (12, 19))),
     ("clip", W0(21, 0.1), W0(29, 0.1), HFB("nocam", "f35_nocam", (24, 25, 27, 28))),
-    ("clip", W0(29, 0.1), W0(38, 0.1), dict(file="/home/user/Giolo-/исходники/рилс20/рилс_шукура", ss=15.6, end=18.2, speed="auto", minspeed=0.8, cy=1560, full=True, vf_extra="split[ba][bb];[bb]crop=1080:230:0:1420,boxblur=50:3[bl];[ba][bl]overlay=0:1420")),
+    ("clip", W0(29, 0.1), W0(38, 0.1), HFB("nofilm", "f35_nofilm", (33, 35, 36))),
     ("clip", W0(38, 0.1), W0(45, 0.1), HFB("anytime", "f35_anytime", (42,))),
     ("clip", W0(45, 0.1), W0(57, 0.1), dict(file="/home/user/Giolo-/исходники/рилс20/рилс_шукура", ss=12.5, end=17.2, speed="auto", minspeed=0.8, cy=1560, full=True, vf_extra="split[ba][bb];[bb]crop=1080:230:0:1420,boxblur=50:3[bl];[ba][bl]overlay=0:1420")),
     ("clip", W0(57, 0.1), W0(66, 0.1), HFB("tiles", "f35_tiles", (59, 62, 63, 65))),
@@ -1238,7 +1238,8 @@ def _ev(name, evs):
         else: _put(_tick(1760.0, 0.35), _at, 0.5); _put(_tick(880.0, 0.3), _at + 0.07, 0.3)
 _w = _PW
 _w = _PW
-_ev("grid", [(0.1 + 0.17 * k, "chip") for k in range(0, 12, 2)])
+_ev("grid", [(0.08 + 0.05 * k, "chip") for k in range(0, 10, 3)] + [(_w["grid"]["12"] + 0.15 * k, "num") for k in range(10)] + [(_w["grid"]["19"] + 0.06 * k, "chip") for k in range(0, 10, 3)])
+_ev("nofilm", [(0.15, "card"), (max(0.5, _w["nofilm"]["35"] - 0.5), "card"), (max(0.6, _w["nofilm"]["33"] - 0.1) + 0.2, "chip"), (max(1.4, _w["nofilm"]["36"] - 0.1) + 0.2, "chip"), (max(0.6, _w["nofilm"]["33"] - 0.1), "num"), (max(1.4, _w["nofilm"]["36"] - 0.1), "num")])
 _ev("nocam", [(0.1, "card"), (max(0.5, _w["nocam"]["25"] - 0.05), "chip"), (max(0.9, _w["nocam"]["28"] - 0.1), "chip")])
 _ev("anytime", [(0.1, "card"), (0.35, "chip"), (0.7, "chip"), (1.05, "chip")])
 _ev("tiles", [(0.1, "card")] + [(max(0.5 + 0.4 * i_, _w["tiles"][str(k_)] - 0.05), "chip") for i_, k_ in enumerate((59, 62, 63, 65))])
@@ -1555,7 +1556,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс35_v1.mp4"
+final = f"{OUT}/рилс35_v3.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(os.path.join(CL, bl.get('afile', bl['file'])), bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
