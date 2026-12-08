@@ -136,7 +136,7 @@ blocks = [  # слова: avatar35 (хук «Зачем ходить на раб
     ("clip", W0(57, 0.1), W0(66, 0.1), HFB("tiles", "f35_tiles", (59, 62, 63, 65))),
     ("clip", W0(66, 0.1), W0(74, 0.1), HFB("fdemo", "f35_fdemo", (66, 68, 70))),
     ("clip", W0(74, 0.1), bd(78, 79), dict(file=READY, ss=48.0, speed=1.0, cy=1560, full=True, crop="crop=1280:720:0:0", band=True, fit=True)),
-    ("clip", 0, 0, dict(file=READY, ss=48.0, speed=1.0, cy=1560, full=True, crop="crop=1280:720:0:0", band=True, fit=True, hold=4.6, hold_cont=(74, 78))),
+    ("clip", 0, 0, dict(file=READY, ss=48.0, speed=1.0, cy=1560, full=True, crop="crop=1280:720:0:0", band=True, fit=True, hold=4.6, hold_cont=(74, 78), audio=True)),
     ("clip", bd(78, 79), W0(86, 0.1), HFB("ten", "f35_ten", (80, 84))),
     ("clip", W0(86, 0.1), bd(99, 100), HFB("inc", "f35_inc", (91, 94))),
     ("avatar", bd(99, 100), bd(116, 117), {"zoom": 1.0, "name": "gift", "cy": 1560}),
@@ -1556,7 +1556,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс35_v3.mp4"
+final = f"{OUT}/рилс35_v4.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(os.path.join(CL, bl.get('afile', bl['file'])), bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
