@@ -4,3 +4,4 @@ out
 монтаж_*/
 scripts/tg_config.json
 __pycache__/
+.claude/settings.local.json
