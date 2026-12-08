@@ -145,12 +145,12 @@ def pay_html(cid="pay"):
     script = f'''{POP("#"+cid+"-a", "0.05")}{SHEEN("#"+cid+"-a", "0.4")}
 {DRAW("#"+cid+"-o", "Math.max(0.4, V.t6)", 0.45)}'''
     return wrap(cid, [var("dur", 3), var("t6", 0.8)], body, script)
-def stats_html():
-    body = '''<div class="abs glass" id="st-a" style="left:40px;top:250px;width:1000px;height:461px;border-radius:36px;overflow:hidden"><img src="assets/stat34.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
-<svg viewBox="0 0 1280 590" style="position:absolute;inset:0;width:100%;height:100%"><path id="st-u" d="M26 150 L138 148" stroke="#ff2b2b" stroke-width="8" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div>'''
+def stats_html(cid="stats", d="M26 150 L138 148"):
+    body = f'''<div class="abs glass" id="st-a" style="left:40px;top:250px;width:1000px;height:461px;border-radius:36px;overflow:hidden"><img src="assets/stat34.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+<svg viewBox="0 0 1280 590" style="position:absolute;inset:0;width:100%;height:100%"><path id="st-u" d="{d}" stroke="#ff2b2b" stroke-width="8" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div>'''
     script = f'''{POP("#st-a", "0.05")}
 {DRAW("#st-u", "Math.max(0.3, V.t1)", 0.35)}'''
-    return wrap("stats", [var("dur", 3), var("t1", 0.6), var("t2", 1.6)], body, script)
+    return wrap(cid, [var("dur", 3), var("t1", 0.6), var("t2", 1.6)], body, script)
 def cal_html():
     cells = ""; sc = ""
     for k in range(7):
@@ -168,7 +168,7 @@ def income_html():
     script = f'''{POP("#in-c", "0.1")}
 {DRAW("#in-o", "Math.max(0.3, V.tC)", 0.45)}'''
     return wrap("income", [var("dur", 4), var("tC", 0.6)], body, script)
-GEN = {"pay": pay_html, "pay2": lambda: pay_html("pay2"), "stats": stats_html, "cal": cal_html}
+GEN = {"pay": pay_html, "pay2": lambda: pay_html("pay2"), "stats0": lambda: stats_html("stats0", "M566 549 L728 547"), "stats": stats_html, "cal": cal_html}
 def index(cid, dur, v):
     return f'''<!doctype html><html lang="ru"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
@@ -179,9 +179,8 @@ def index(cid, dur, v):
 g = lambda name, *ks: {f"t{k}": max(0.05, W[name][str(k)] - 0.05) for k in ks}
 def g1(name, *ks): return {f"t{n}": max(0.05, W[name][str(k)] - 0.05) for n, k in enumerate(ks, 1)}
 jobs = [
- ("pay", {"dur": SC["pay"]["dur"], "t6": max(0.4, W["pay"]["6"] - 0.1)}),
+ ("stats0", {"dur": SC["stats0"]["dur"], "t1": max(0.4, W["stats0"]["6"] - 0.1)}),
  ("cal", {"dur": SC["cal"]["dur"], "t1": max(0.3, W["cal"]["75"] - 0.05)}),
- ("stats", {"dur": SC["stats"]["dur"], "t1": max(0.3, W["stats"]["79"] - 0.05)}),
  ("pay2", {"dur": SC["pay2"]["dur"], "t6": max(0.3, W["pay2"]["81"] - 0.1)}),
 ]
 only = sys.argv[1:]
