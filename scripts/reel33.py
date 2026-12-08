@@ -114,7 +114,7 @@ bd = lambda a, b: (eT(a) + sT(b)) / 2                    # граница меж
 HOLDL = []                                   # остановки аватара: готовый мультик с английской озвучкой (ниже, после bd)
 NEW_TOTAL += sum(n for _, n in HOLDL)
 def new_f(t): return new_f0(t) + sum(n for H, n in HOLDL if H < t - 1e-6)
-HOLDL += [(bd(91, 92), 60)]; NEW_TOTAL += 60
+HOLDL += [(bd(91, 92), 110)]; NEW_TOTAL += 110
 LEAD = 3
 BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
 BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
@@ -130,17 +130,16 @@ blocks = [  # слова: avatar33 (хук «Почему канал не рас
     ("avatar", 0.0, W0(13, 0.1), {"zoom": 1.0, "name": "a0", "cy": 1560}),
     ("clip", W0(13, 0.1), W0(20, 0.1), HFB("views", "f33_views", (13, 14, 15, 16, 18, 19))),
     ("avatar", W0(20, 0.1), W0(28, 0.1), {"zoom": 1.0, "name": "a2", "cy": 1560}),
-    ("clip", W0(28, 0.1), W0(40, 0.1), BND(LI, "crop=960:540:0:0", ss=333.0, end=337.0, minspeed=0.8, fit=True)),
+    ("clip", W0(28, 0.1), W0(40, 0.1), HFB("growth", "f33_growth", (31, 39))),
     ("clip", W0(40, 0.1), W0(51, 0.1), HFB("perday", "f33_perday", (45, 47))),
     ("avatar", W0(51, 0.1), W0(59, 0.1), {"zoom": 1.0, "name": "a3", "cy": 1560}),
     ("clip", W0(59, 0.1), W0(70, 0.1), HFB("team", "f33_team", (67, 68))),
-    ("clip", W0(70, 0.1), W0(74, 0.1), HFB("logo", "f33_logo", (71,))),
-    ("clip", W0(74, 0.1), W0(79, 0.1), HFB("timer", "f33_timer", ())),
+    ("clip", W0(70, 0.1), W0(79, 0.1), dict(file="/home/user/Giolo-/исходники/рилс20/рилс_шукура", ss=12.6, end=16.2, speed="auto", minspeed=0.8, cy=1560, full=True, vf_extra="split[ba][bb];[bb]crop=1080:230:0:1420,boxblur=50:3[bl];[ba][bl]overlay=0:1420")),
     ("clip", W0(79, 0.1), W0(81, 0.1), BND(f"{C3}/C608.mp4", SHT, ss=1.0, fit=True)),
     ("clip", W0(81, 0.1), W0(83, 0.1), BND(f"{C3}/C502.mp4", SHT, ss=0.4, fit=True)),
     ("clip", W0(83, 0.1), W0(87, 0.1), BND(f"{C3}/SVID_20261208_111010_1.mp4", SHT, ss=1.3, fit=True)),
     ("clip", W0(87, 0.1), bd(91, 92), dict(file=READY, ss=0.0, speed=1.0, cy=1560, full=True, crop="crop=720:1280:0:0", band=True)),
-    ("clip", 0, 0, dict(file=READY, ss=0.0, speed=1.0, cy=1560, full=True, crop="crop=720:1280:0:0", band=True, hold=2.4, hold_cont=(87, 91), audio=True)),
+    ("clip", 0, 0, dict(file=READY, ss=0.0, speed=1.0, cy=1560, full=True, crop="crop=720:1280:0:0", band=True, hold=4.4, hold_cont=(87, 91))),
     ("clip", bd(91, 92), W0(96, 0.05), dict(file="/home/user/Giolo-/исходники/рилс20/рилс_шукура", ss=23.0, end=24.3, speed="auto", minspeed=0.8, cy=1560, full=True, vf_extra="split[ba][bb];[bb]crop=1080:230:0:1420,boxblur=50:3[bl];[ba][bl]overlay=0:1420")),
     ("clip", W0(96, 0.05), bd(99, 100), HFB("income", "f33_income", (99,))),
     ("avatar", bd(99, 100), bd(116, 117), {"zoom": 1.0, "name": "gift", "cy": 1560}),
@@ -1246,8 +1245,7 @@ _put(_whoosh(0.4, 400, 4500, _rg), (new_f(sT(79)) - 3) / FPS - 0.05, 0.55); _put
 _ev("views", [(max(0.05, _w["views"][str(k)] - 0.1), "card" if k == 13 else "chip") for k in (13, 14, 15, 16, 18, 19)])
 _ev("perday", [(0.05, "card"), (max(0.9, _w["perday"]["47"] - 0.05), "chip")])
 _ev("team", [(0.05, "card"), (max(0.9, _w["team"]["68"] - 0.05), "chip")])
-_ev("logo", [(max(0.05, _w["logo"]["71"] - 0.1), "card"), (max(0.4, _w["logo"]["71"] + 0.6), "chip")])
-_ev("timer", [(0.05, "card"), (0.9, "num")])
+_ev("growth", [(0.05, "card"), (max(0.5, _w["growth"]["31"] - 0.05), "chip"), (max(1.8, _w["growth"]["39"] + 0.1), "chip")])
 _ev("income", [(0.05, "card"), (max(0.8, _w["income"]["99"] - 0.2), "num")])
 for _bb in B:
     if _bb.get("ptext"): _put(_whoosh(0.22, 700, 5200, _rg), (new_f(sT(_bb["ptext"][1])) - 4) / FPS - 0.02, 0.4); _put(_tick(1568.0, 0.18), (new_f(sT(_bb["ptext"][1])) - 4) / FPS + 0.12, 0.4)
@@ -1559,7 +1557,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс33_v1.mp4"
+final = f"{OUT}/рилс33_v2.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(os.path.join(CL, bl.get('afile', bl['file'])), bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]

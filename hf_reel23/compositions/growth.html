@@ -1,0 +1,43 @@
+<template>
+  <html data-composition-variables='[{"id": "dur", "type": "number", "label": "dur", "default": 4}, {"id": "t1", "type": "number", "label": "t1", "default": 0.8}, {"id": "t2", "type": "number", "label": "t2", "default": 3.2}]'></html>
+  <style>
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: "MnpX"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "MnpX", sans-serif; background: radial-gradient(circle at 50% 45%, #1d4710 0%, #0e1b0a 58%, #070a06 100%); }
+#root .band { position: absolute; left: 0; top: 430px; width: 1080px; height: 1060px; overflow: visible; background: none; perspective: 1500px; }
+#root .dot { position: absolute; border-radius: 50%; background: #b6ff3c; filter: blur(1.2px); }
+#root .glass { background: linear-gradient(150deg, rgba(52,64,44,.96) 0%, rgba(20,26,18,.98) 60%, rgba(12,16,11,.98) 100%); border: 3px solid rgba(190,255,50,.8); box-shadow: 0 30px 55px rgba(0,0,0,.65), 0 0 45px rgba(170,255,50,.28), inset 0 2px 0 rgba(255,255,255,.28), inset 0 -20px 40px rgba(0,0,0,.45), inset 0 0 34px rgba(170,255,50,.10); }
+#root .sheen { position: absolute; top: -40%; bottom: -40%; width: 140px; left: -240px; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.34), rgba(255,255,255,0)); }
+#root .abs { position: absolute; opacity: 0; transform-style: preserve-3d; }
+#root .chip { position: absolute; left: 0; right: 0; display: flex; justify-content: center; opacity: 0; }
+#root .chip b { background: #bdff32; color: #0a1006; padding: 6px 30px 10px; border-radius: 22px; font-weight: 800; font-size: 50px; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+#root .big { font-weight: 800; color: #bdff32; text-shadow: 0 0 50px rgba(170,255,50,.4); white-space: nowrap; }
+#root .cap { font-weight: 800; color: #fff; }
+
+#root .glass { background: linear-gradient(155deg, rgba(92,112,72,.98) 0%, rgba(32,42,27,.99) 40%, rgba(14,20,12,.99) 100%); box-shadow: 0 1px 0 #5f8f2c, 0 2px 0 #4f7a25, 0 3px 0 #416620, 0 4px 0 #35541b, 0 5px 0 #2b4516, 0 6px 0 #223711, 0 7px 0 #1a2b0d, 0 8px 0 #121f09, 0 36px 60px rgba(0,0,0,.7), 0 0 54px rgba(170,255,50,.3), inset 0 2px 0 rgba(255,255,255,.42), inset 0 -24px 40px rgba(0,0,0,.45), inset 0 0 40px rgba(170,255,50,.12); }
+#root .glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, rgba(255,255,255,.24) 0%, rgba(255,255,255,0) 38%); pointer-events: none; z-index: 3; }
+#root .chip b { box-shadow: 0 1px 0 #8fcc20, 0 2px 0 #7ab81a, 0 3px 0 #67a015, 0 4px 0 #558811, 0 5px 0 #44700d, 0 6px 0 #355809, 0 22px 36px rgba(0,0,0,.55), 0 0 40px rgba(190,255,50,.42), inset 0 2px 0 rgba(255,255,255,.55); }
+</style>
+  <div id="root" data-composition-id="growth" data-width="1080" data-height="1920"><div class="band"><div id="growth-dots"></div><div class="abs glass" id="gr-a" style="left:70px;top:40px;width:940px;height:600px;border-radius:52px;overflow:hidden">
+<div class="cap" style="position:absolute;left:44px;top:30px;font-size:38px;color:#a8c27d;letter-spacing:3px">ПРОСМОТРЫ КАНАЛА</div>
+<svg viewBox="0 0 940 600" style="position:absolute;inset:0;width:940px;height:600px">
+<g stroke="rgba(190,255,50,.14)" stroke-width="2"><path d="M50 160 H890 M50 260 H890 M50 360 H890 M50 460 H890"/></g>
+<path id="gr-p" d="M60 470 L140 458 L220 462 L300 446 L380 450 L460 432 L540 420 L620 405 L700 380 L770 300 L830 150 L890 60" fill="none" stroke="#bdff32" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="filter:drop-shadow(0 0 18px rgba(190,255,50,.8))"/>
+<circle id="gr-d" cx="890" cy="60" r="20" fill="#e9ffa8" opacity="0" style="filter:drop-shadow(0 0 28px rgba(190,255,50,1))"/>
+<text x="60" y="560" fill="#a8c27d" font-size="30" font-weight="800" font-family="MnpX">ДЕНЬ 1</text><text x="890" y="560" fill="#a8c27d" font-size="30" font-weight="800" text-anchor="end" font-family="MnpX">ДЕНЬ 14</text></svg><div class="sheen"></div></div>
+<div class="chip" id="gr-c1" style="top:700px"><b>КАЖДЫЙ ДЕНЬ — НОВЫЙ РОЛИК</b></div>
+<div class="chip" id="gr-c2" style="top:820px"><b>КАНАЛ ВЫСТРЕЛИТ</b></div></div></div>
+  <script>
+    const V = window.__hyperframes.getVariables(); const tl = gsap.timeline({ paused: true });
+    const D = V.dur; const dots = document.getElementById("growth-dots");
+for (let i = 0; i < 34; i++) { const d = document.createElement("div"); d.className = "dot"; const s = 2 + ((i * 37) % 5); d.style.cssText = `width:${s}px;height:${s}px;left:${(i * 197) % 1080}px;top:${(i * 311) % 1060}px;opacity:${0.25 + ((i * 13) % 6) / 12}`; dots.appendChild(d); tl.fromTo(d, { y: 0 }, { y: -(120 + (i * 29) % 260), duration: D, ease: "none" }, 0); }
+    tl.fromTo("#gr-a", { opacity: 0, z: -600, rotationY: 26, rotationX: 10, y: 90 }, { opacity: 1, z: 0, rotationY: -2, rotationX: 2, y: 0, duration: 0.5, ease: "power3.out" }, 0.05);tl.fromTo("#gr-a .sheen", { x: 0 }, { x: 1200, duration: 0.65, ease: "power2.inOut" }, 0.4);
+tl.to("#gr-p", { strokeDashoffset: 0.22, duration: Math.max(1.4, V.t2 - 0.55), ease: "none" }, 0.35);
+tl.to("#gr-p", { strokeDashoffset: 0, duration: 0.4, ease: "power2.in" }, Math.max(1.75, V.t2 - 0.2));
+tl.fromTo("#gr-d", { opacity: 0, scale: 0.2, transformOrigin: "890px 60px" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, Math.max(1.7, V.t2 + 0.05));
+tl.fromTo("#gr-c1", { opacity: 0, scale: 0.6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, Math.max(0.5, V.t1));
+tl.fromTo("#gr-c2", { opacity: 0, scale: 0.6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, Math.max(1.8, V.t2 + 0.1));
+    tl.fromTo(".band", { rotationY: -2.5, rotationX: 1.5, transformOrigin: "50% 50%" }, { rotationY: 2.5, rotationX: -1.5, duration: D, ease: "sine.inOut" }, 0);
+    window.__timelines["growth"] = tl;
+  </script>
+</template>

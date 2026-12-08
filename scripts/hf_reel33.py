@@ -149,6 +149,23 @@ tl.to("#{cid}-line", {{ strokeDashoffset: 0, duration: 0.35, ease: "power3.out" 
 tl.to("#{cid}-t", {{ opacity: 0.45, duration: 0.3 }}, Math.max(0.55, V.t1 + 0.05));
 {CHIP("#"+cid+"-c", "Math.max(0.9, V.t2)")}'''
     return wrap(cid, [var("dur", 3), var("t1", 1.0), var("t2", 1.6)], body, script)
+def growth_html():
+    body = '''<div class="abs glass" id="gr-a" style="left:70px;top:40px;width:940px;height:600px;border-radius:52px;overflow:hidden">
+<div class="cap" style="position:absolute;left:44px;top:30px;font-size:38px;color:#a8c27d;letter-spacing:3px">ПРОСМОТРЫ КАНАЛА</div>
+<svg viewBox="0 0 940 600" style="position:absolute;inset:0;width:940px;height:600px">
+<g stroke="rgba(190,255,50,.14)" stroke-width="2"><path d="M50 160 H890 M50 260 H890 M50 360 H890 M50 460 H890"/></g>
+<path id="gr-p" d="M60 470 L140 458 L220 462 L300 446 L380 450 L460 432 L540 420 L620 405 L700 380 L770 300 L830 150 L890 60" fill="none" stroke="#bdff32" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="filter:drop-shadow(0 0 18px rgba(190,255,50,.8))"/>
+<circle id="gr-d" cx="890" cy="60" r="20" fill="#e9ffa8" opacity="0" style="filter:drop-shadow(0 0 28px rgba(190,255,50,1))"/>
+<text x="60" y="560" fill="#a8c27d" font-size="30" font-weight="800" font-family="MnpX">ДЕНЬ 1</text><text x="890" y="560" fill="#a8c27d" font-size="30" font-weight="800" text-anchor="end" font-family="MnpX">ДЕНЬ 14</text></svg><div class="sheen"></div></div>
+<div class="chip" id="gr-c1" style="top:700px"><b>КАЖДЫЙ ДЕНЬ — НОВЫЙ РОЛИК</b></div>
+<div class="chip" id="gr-c2" style="top:820px"><b>КАНАЛ ВЫСТРЕЛИТ</b></div>'''
+    script = f'''{POP("#gr-a", "0.05")}{SHEEN("#gr-a", "0.4")}
+tl.to("#gr-p", {{ strokeDashoffset: 0.22, duration: Math.max(1.4, V.t2 - 0.55), ease: "none" }}, 0.35);
+tl.to("#gr-p", {{ strokeDashoffset: 0, duration: 0.4, ease: "power2.in" }}, Math.max(1.75, V.t2 - 0.2));
+tl.fromTo("#gr-d", {{ opacity: 0, scale: 0.2, transformOrigin: "890px 60px" }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }}, Math.max(1.7, V.t2 + 0.05));
+{CHIP("#gr-c1", "Math.max(0.5, V.t1)")}
+{CHIP("#gr-c2", "Math.max(1.8, V.t2 + 0.1)")}'''
+    return wrap("growth", [var("dur", 4), var("t1", 0.8), var("t2", 3.2)], body, script)
 VIEWS = ["1 ТЫС.", "1 ТЫС.", "953", "866", "804", "749"]
 def views_html():
     cards = ""; sc = ""
@@ -165,7 +182,7 @@ def income_html():
     script = f'''{POP("#in-c", "0.1")}
 tl.to("#in-o", {{ strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }}, Math.max(0.3, V.tC));'''
     return wrap("income", [var("dur", 4), var("tC", 0.6)], body, script)
-GEN = {"income": income_html, "logo": fvlogo_html, "timer": timer_html, "views": views_html,
+GEN = {"growth": growth_html, "income": income_html, "logo": fvlogo_html, "timer": timer_html, "views": views_html,
        "perday": lambda: cross_html("perday", "ОДИН ИДЕАЛЬНЫЙ", "1 РОЛИК", 120, "2 РОЛИКА В ДЕНЬ", 56),
        "team": lambda: cross_html("team", "РАНЬШЕ", "7 ДНЕЙ", 150, "+ ЦЕЛАЯ КОМАНДА", 52)}
 def index(cid, dur, v):
@@ -181,8 +198,7 @@ jobs = [
  ("views", {"dur": SC["views"]["dur"], **g1("views", 13, 14, 15, 16, 18, 19)}),
  ("perday", {"dur": SC["perday"]["dur"], **g1("perday", 45, 47)}),
  ("team", {"dur": SC["team"]["dur"], **g1("team", 67, 68)}),
- ("logo", {**g("logo", 71), "t32": max(0.05, W["logo"]["71"] - 0.05), "t36": max(0.5, W["logo"]["71"] + 0.7), "dur": SC["logo"]["dur"]}),
- ("timer", {"dur": SC["timer"]["dur"]}),
+ ("growth", {"dur": SC["growth"]["dur"], **g1("growth", 31, 39)}),
  ("income", {"dur": SC["income"]["dur"], "tC": max(0.5, W["income"]["99"] - 0.4)}),
 ]
 only = sys.argv[1:]
