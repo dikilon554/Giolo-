@@ -152,29 +152,40 @@ def stats_html(cid="stats", d="M26 150 L138 148"):
 {DRAW("#st-u", "Math.max(0.3, V.t1)", 0.35)}'''
     return wrap(cid, [var("dur", 3), var("t1", 0.6), var("t2", 1.6)], body, script)
 def fdemo_html():
-    imgs = "".join(f'<img id="fd{k}" src="assets/fd{k}.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:{1 if k==1 else 0}"/>' for k in range(1, 6))
-    body = f'''<div class="abs glass" id="fd-a" style="left:165px;top:30px;width:750px;height:980px;border-radius:44px;overflow:hidden">{imgs}
+    k = 750 / 636
+    imgs = "".join(f'<img id="fd{n}" src="assets/fd{n}.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:{1 if n==1 else 0}"/>' for n in (1, 2, 5))
+    body = f'''<div class="abs glass" id="fd-a" style="left:165px;top:30px;width:750px;height:981px;border-radius:44px;overflow:hidden">{imgs}
+<div id="fd-sw" style="position:absolute;left:0;top:92px;width:750px;height:822px;overflow:hidden;opacity:0"><img id="fd-tall" src="assets/fd_tall.jpg" style="position:absolute;left:0;top:0;width:750px;height:{round(3714*k)}px"/></div>
+<div id="fd-hd" style="position:absolute;left:0;top:0;width:750px;height:92px;overflow:hidden;opacity:0"><img src="assets/fd1.jpg" style="position:absolute;left:0;top:0;width:750px;height:981px"/></div>
+<div id="fd-ft" style="position:absolute;left:0;top:914px;width:750px;height:67px;overflow:hidden;opacity:0"><img src="assets/fd1.jpg" style="position:absolute;left:0;top:-914px;width:750px;height:981px"/></div>
 <div id="fd-r1" style="position:absolute;left:14px;top:275px;width:722px;height:236px;border:6px solid #bdff32;border-radius:22px;opacity:0;box-shadow:0 0 40px rgba(190,255,50,.7)"></div>
-<div id="fd-r2" style="position:absolute;left:256px;top:352px;width:236px;height:166px;border:6px solid #bdff32;border-radius:22px;opacity:0;box-shadow:0 0 40px rgba(190,255,50,.7)"></div>
-<div id="fd-r3" style="position:absolute;left:0;right:0;bottom:0;height:104px;background:rgba(190,255,50,.0);box-shadow:inset 0 0 0 0 #bdff32;opacity:0"></div>
+<div id="fd-r2" style="position:absolute;left:{round(220*k)-6}px;top:{round(92+230*k)-6}px;width:{round(197*k)+12}px;height:{round(135*k)+12}px;border:6px solid #bdff32;border-radius:18px;opacity:0;box-shadow:0 0 40px rgba(190,255,50,.8)"></div>
+<div id="fd-r3" style="position:absolute;left:0;right:0;bottom:0;height:104px;opacity:0"></div>
+<svg id="fd-cur" viewBox="0 0 24 34" width="64" height="90" style="position:absolute;left:640px;top:760px;opacity:0;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6))"><path d="M2 2 L2 27 L8.5 21 L13 31 L17 29 L12.5 19.5 L21 19.5 Z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>
 <div class="sheen"></div></div>
 <div class="chip" id="fd-c1" style="top:-95px"><b>1 · ВСТАВЛЯЕШЬ ТЕКСТ</b></div>
 <div class="chip" id="fd-c2" style="top:-95px"><b>2 · ВЫБИРАЕШЬ СТИЛЬ</b></div>
 <div class="chip" id="fd-c3" style="top:-95px"><b>3 · НАЖИМАЕШЬ «СОЗДАТЬ»</b></div>'''
-    X = lambda a, b, t: f'tl.to("#fd{a}", {{ opacity: 0, duration: 0.25 }}, {t});tl.to("#fd{b}", {{ opacity: 1, duration: 0.25 }}, {t});'
     HIDE = lambda c, t: f'tl.to("{c}", {{ opacity: 0, y: -30, duration: 0.2 }}, {t});'
+    ty = round(3017 * k); cx = round(318 * k); cy = round(92 + 300 * k)
     script = f'''{POP("#fd-a", "0.05")}{SHEEN("#fd-a", "0.4")}
 {CHIP("#fd-c1", "0.5")}
-{X(1, 2, 1.0)}
+tl.to("#fd1", {{ opacity: 0, duration: 0.25 }}, 1.0);tl.to("#fd2", {{ opacity: 1, duration: 0.25 }}, 1.0);
 tl.fromTo("#fd-r1", {{ opacity: 0, scale: 1.04 }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }}, 1.15);tl.to("#fd-r1", {{ opacity: 0, duration: 0.3 }}, 2.3);
-tl.to("#fd-a", {{ scale: 1.06, duration: 1.2, ease: "sine.inOut", transformOrigin: "50% 28%" }}, 1.0);tl.to("#fd-a", {{ scale: 1, duration: 0.6 }}, 2.4);
-{HIDE("#fd-c1", 2.5)}{CHIP("#fd-c2", 2.7)}
-{X(2, 3, 2.6)}{X(3, 4, 4.0)}
-tl.fromTo("#fd-r2", {{ opacity: 0, scale: 1.1 }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }}, 4.3);tl.to("#fd-r2", {{ opacity: 0, duration: 0.3 }}, 5.3);
-{HIDE("#fd-c2", 5.4)}{CHIP("#fd-c3", 5.6)}
-{X(4, 5, 5.6)}
-tl.fromTo("#fd-r3", {{ opacity: 0 }}, {{ opacity: 1, boxShadow: "inset 0 0 0 8px #bdff32", duration: 0.25 }}, 5.8);'''
-    return wrap("fdemo", [var("dur", 7)], body, script)
+{HIDE("#fd-c1", 2.4)}{CHIP("#fd-c2", 2.6)}
+tl.set("#fd-sw, #fd-hd, #fd-ft", {{ opacity: 1 }}, 2.5);
+tl.fromTo("#fd-tall", {{ y: 0 }}, {{ y: -{ty}, duration: 2.0, ease: "power3.out" }}, 2.5);
+tl.fromTo("#fd-sw", {{ filter: "blur(4px)" }}, {{ filter: "blur(0px)", duration: 1.4, ease: "power2.out" }}, 2.5);
+tl.fromTo("#fd-cur", {{ opacity: 0, x: 0, y: 0 }}, {{ opacity: 1, duration: 0.2 }}, 4.3);
+tl.to("#fd-cur", {{ x: {cx - 640 + 20}, y: {cy - 760 + 10}, duration: 0.5, ease: "power2.inOut" }}, 4.3);
+tl.to("#fd-cur", {{ scale: 0.82, duration: 0.1, yoyo: true, repeat: 1, transformOrigin: "0 0" }}, 4.85);
+tl.fromTo("#fd-r2", {{ opacity: 0, scale: 1.12 }}, {{ opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.4)" }}, 4.9);
+tl.to("#fd-cur", {{ opacity: 0, duration: 0.2 }}, 5.5);
+tl.to("#fd-r2", {{ opacity: 0, duration: 0.3 }}, 5.8);
+{HIDE("#fd-c2", 5.7)}{CHIP("#fd-c3", 5.9)}
+tl.set("#fd5", {{ opacity: 1 }}, 6.0);tl.set("#fd-sw, #fd-hd, #fd-ft", {{ opacity: 0 }}, 6.0);
+tl.fromTo("#fd-r3", {{ opacity: 0 }}, {{ opacity: 1, boxShadow: "inset 0 0 0 8px #bdff32", duration: 0.25 }}, 6.1);'''
+    return wrap("fdemo", [var("dur", 7.5)], body, script)
 def cal_html():
     cells = ""; sc = ""
     for k in range(7):
@@ -204,7 +215,7 @@ g = lambda name, *ks: {f"t{k}": max(0.05, W[name][str(k)] - 0.05) for k in ks}
 def g1(name, *ks): return {f"t{n}": max(0.05, W[name][str(k)] - 0.05) for n, k in enumerate(ks, 1)}
 jobs = [
  ("stats0", {"dur": SC["stats0"]["dur"], "t1": max(0.4, W["stats0"]["6"] - 0.1)}),
- ("fdemo", {"dur": 7}),
+ ("fdemo", {"dur": 7.5}),
  ("cal", {"dur": SC["cal"]["dur"], "t1": max(0.3, W["cal"]["75"] - 0.05)}),
  ("pay2", {"dur": SC["pay2"]["dur"], "t6": max(0.3, W["pay2"]["81"] - 0.1)}),
 ]
@@ -212,7 +223,7 @@ only = sys.argv[1:]
 for name, v in jobs:
     if only and name not in only: continue
     open(f"{P}/compositions/{name}.html", "w", encoding="utf-8").write(GEN[name]())
-    open(f"{P}/index.html", "w", encoding="utf-8").write(index(name, 5 if name == "money" else (7 if name == "fdemo" else SC[name]["dur"]), v))
+    open(f"{P}/index.html", "w", encoding="utf-8").write(index(name, 5 if name == "money" else (7.5 if name == "fdemo" else SC[name]["dur"]), v))
     os.makedirs(f"{P}/out", exist_ok=True)
     r = subprocess.run(["node", CLI, "render", "--output", f"{P}/out/f34_{name}.mp4", "--fps", "25", "--quality", "delivery", "--quiet"], cwd=P, capture_output=True, text=True, timeout=900)
     print(name, "ok" if r.returncode == 0 else "FAIL", (r.stdout + r.stderr)[-500:] if r.returncode else "")
