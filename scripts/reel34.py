@@ -138,8 +138,10 @@ blocks = [  # слова: avatar34 (хук «Сейчас на YouTube плат�
     ("avatar", W0(63, 0.1), W0(66, 0.1), {"zoom": 1.0, "name": "x2", "cy": 1560}),
     ("clip", W0(66, 0.1), bd(71, 72), dict(file=READY, ss=32.0, speed=1.0, cy=1560, full=True, crop="crop=1280:720:0:0", band=True, fit=True)),
     ("clip", 0, 0, dict(file=READY, ss=32.0, speed=1.0, cy=1560, full=True, crop="crop=1280:720:0:0", band=True, fit=True, hold=4.6, hold_cont=(66, 71))),
-    ("clip", bd(71, 72), W0(78, 0.1), HFB("grid", "f34_grid", (75, 76))),
-    ("clip", W0(78, 0.1), bd(84, 85), HFB("stats", "f34_stats", (79, 81))),
+    ("clip", bd(71, 72), W0(74, 0.1), dict(file="/home/user/Giolo-/исходники/рилс20/рилс_шукура", ss=23.0, end=24.3, speed="auto", minspeed=0.8, cy=1560, full=True, vf_extra="split[ba][bb];[bb]crop=1080:230:0:1420,boxblur=50:3[bl];[ba][bl]overlay=0:1420")),
+    ("clip", W0(74, 0.1), W0(78, 0.1), HFB("cal", "f34_cal", (75, 76))),
+    ("clip", W0(78, 0.1), W0(81, 0.1), HFB("stats", "f34_stats", (79,))),
+    ("clip", W0(81, 0.1), bd(84, 85), HFB("pay2", "f34_pay2", (81,))),
     ("avatar", bd(84, 85), bd(101, 102), {"zoom": 1.0, "name": "gift", "cy": 1560}),
     ("demo", bd(101, 102), TOTAL, {"cy": 1856, "full": True}),
 ]
@@ -1241,8 +1243,9 @@ _w = _PW
 _w = _PW
 _put(_whoosh(0.4, 400, 4500, _rg), (new_f(sT(79)) - 3) / FPS - 0.05, 0.55); _put(_tick(1568.0, 0.3), (new_f(sT(79)) - 3) / FPS + 0.25, 0.5)
 _ev("pay", [(0.05, "card"), (max(0.4, _w["pay"]["6"] - 0.1), "chip")])
-_ev("grid", [(0.05 + 0.17 * k, "chip") for k in range(0, 12, 2)])
-_ev("stats", [(0.05, "card"), (max(0.3, _w["stats"]["79"] - 0.05), "chip"), (max(0.6, _w["stats"]["81"] - 0.05), "chip")])
+_ev("cal", [(0.05 + 0.12 * k, "chip") for k in range(0, 7, 2)])
+_ev("stats", [(0.05, "card"), (max(0.3, _w["stats"]["79"] - 0.05), "chip")])
+_ev("pay2", [(0.05, "card"), (max(0.3, _w["pay2"]["81"] - 0.1), "chip")])
 for _bb in B:
     if _bb.get("ptext"): _put(_whoosh(0.22, 700, 5200, _rg), (new_f(sT(_bb["ptext"][1])) - 4) / FPS - 0.02, 0.4); _put(_tick(1568.0, 0.18), (new_f(sT(_bb["ptext"][1])) - 4) / FPS + 0.12, 0.4)
 import wave as _wf
@@ -1553,7 +1556,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс34_v1.mp4"
+final = f"{OUT}/рилс34_v2.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(os.path.join(CL, bl.get('afile', bl['file'])), bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]

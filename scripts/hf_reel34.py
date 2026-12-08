@@ -57,7 +57,7 @@ tl.fromTo("#yt-big", {{ opacity: 0, z: -600, rotationY: -26, rotationX: 10, y: 8
 {SHEEN("#yt-big", "tC + 0.5")}
 const n = {{ v: 0 }}; tl.to(n, {{ v: 30451911, duration: Math.max(0.6, D - V.t42 - 0.1), ease: "power2.out", onUpdate() {{ document.getElementById("yt-num").textContent = Math.round(n.v).toLocaleString("ru-RU").replace(/\\u00a0| /g, " "); }} }}, V.t42);'''
     return wrap("yt", [var("dur", 6), var("t32", 0.1), var("t36", 1.2), var("t42", 3.4)], body, script)
-def pay_html():
+def pay_html(cid="pay"):
     body = '''<div class="abs" id="pay-t" style="left:0;right:0;top:70px;text-align:center"><div class="cap" style="font-size:60px">СКОЛЬКО ПЛАТИТ</div><div style="display:inline-block;margin-top:12px;background:#bdff32;color:#0a1006;font-weight:800;font-size:84px;padding:6px 36px 12px;border-radius:24px">YOUTUBE</div></div>
 <div class="abs glass" id="pay-c" style="left:70px;top:380px;width:940px;height:560px;border-radius:56px;overflow:hidden"><div class="cap" style="position:absolute;left:0;right:0;top:44px;text-align:center;font-size:48px;color:#a8c27d">ЗА 1 000 000 ПРОСМОТРОВ</div><div style="position:absolute;left:0;right:0;top:140px;text-align:center"><span class="cap" style="font-size:60px;color:#a8c27d">от </span><span class="big" id="pay-a" style="font-size:150px">$0</span></div><div style="position:absolute;left:0;right:0;top:330px;text-align:center"><span class="cap" style="font-size:60px;color:#a8c27d">до </span><span class="big" id="pay-b" style="font-size:150px">$0</span></div><div class="sheen"></div></div>'''
     script = f'''tl.fromTo("#pay-t", {{ opacity: 0, y: -30 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }}, V.t47 - 0.4 > 0 ? 0.05 : 0.05);
@@ -139,34 +139,36 @@ tl.fromTo("#up-g", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.25 }}, V.t99 - 0
     return wrap("upload", [var("dur", 5), var("t90", 0.1), var("t93", 1.6), var("t99", 3.8)], body, script)
 def money_html():
     return open(f"{P}/compositions/money30.html", encoding="utf-8").read().replace("money30", "money")
-def pay_html():
-    body = '''<div class="abs glass" id="pm-a" style="left:210px;top:30px;width:660px;height:940px;border-radius:44px;overflow:hidden"><img src="assets/pay34.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
-<svg viewBox="0 0 609 867" style="position:absolute;inset:0;width:100%;height:100%"><ellipse id="pm-o" cx="213" cy="333" rx="112" ry="34" fill="none" stroke="#ff2b2b" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-3 213 333)"/></svg><div class="sheen"></div></div>'''
-    script = f'''{POP("#pm-a", "0.05")}{SHEEN("#pm-a", "0.4")}
-{DRAW("#pm-o", "Math.max(0.4, V.t6)", 0.45)}'''
-    return wrap("pay", [var("dur", 3), var("t6", 0.8)], body, script)
+def pay_html(cid="pay"):
+    body = f'''<div class="abs glass" id="{cid}-a" style="left:210px;top:30px;width:660px;height:940px;border-radius:44px;overflow:hidden"><img src="assets/pay34.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+<svg viewBox="0 0 609 867" style="position:absolute;inset:0;width:100%;height:100%"><ellipse id="{cid}-o" cx="213" cy="333" rx="112" ry="34" fill="none" stroke="#ff2b2b" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-3 213 333)"/></svg><div class="sheen"></div></div>'''
+    script = f'''{POP("#"+cid+"-a", "0.05")}{SHEEN("#"+cid+"-a", "0.4")}
+{DRAW("#"+cid+"-o", "Math.max(0.4, V.t6)", 0.45)}'''
+    return wrap(cid, [var("dur", 3), var("t6", 0.8)], body, script)
 def stats_html():
     body = '''<div class="abs glass" id="st-a" style="left:40px;top:250px;width:1000px;height:461px;border-radius:36px;overflow:hidden"><img src="assets/stat34.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
-<svg viewBox="0 0 1280 590" style="position:absolute;inset:0;width:100%;height:100%"><path id="st-u" d="M26 150 L138 148" stroke="#ff2b2b" stroke-width="8" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><ellipse id="st-o" cx="652" cy="530" rx="108" ry="36" fill="none" stroke="#ff2b2b" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-3 652 530)"/></svg></div>'''
+<svg viewBox="0 0 1280 590" style="position:absolute;inset:0;width:100%;height:100%"><path id="st-u" d="M26 150 L138 148" stroke="#ff2b2b" stroke-width="8" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div>'''
     script = f'''{POP("#st-a", "0.05")}
-{DRAW("#st-u", "Math.max(0.3, V.t1)", 0.35)}{DRAW("#st-o", "Math.max(0.6, V.t2)", 0.45)}'''
+{DRAW("#st-u", "Math.max(0.3, V.t1)", 0.35)}'''
     return wrap("stats", [var("dur", 3), var("t1", 0.6), var("t2", 1.6)], body, script)
-def grid_html():
-    cards = ""; sc = ""
-    for k in range(12):
-        x = (k % 3) * 335 + 30; y = (k // 3) * 192 + 20
-        cards += f'<div class="abs glass" id="gc{k}" style="left:{x}px;top:{y}px;width:315px;height:177px;border-radius:20px;overflow:hidden"><img src="assets/gr{k+1}.jpg" style="width:100%;height:100%;object-fit:cover"/><div class="sheen"></div></div>'
-        sc += f'{POP("#gc"+str(k), str(round(0.05+0.17*k,2)))}'
-    cards += '<div class="chip" id="gh" style="top:800px"><b>КАЖДЫЙ ДЕНЬ — НОВЫЙ РОЛИК</b></div>'
-    sc += CHIP("#gh", "Math.max(0.6, V.t1)")
-    return wrap("grid", [var("dur", 3), var("t1", 0.9)], cards, sc)
+def cal_html():
+    cells = ""; sc = ""
+    for k in range(7):
+        x = 40 + k * 125
+        cells += f'<div class="abs" id="cd{k}" style="left:{x}px;top:140px;width:110px;height:110px;border-radius:50%;background:rgba(10,16,8,.7);border:4px solid rgba(190,255,50,.35);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:800;color:#a8c27d">{k+1}</div>'
+        sc += f'tl.fromTo("#cd{k}", {{ opacity: 0, scale: 0.4 }}, {{ opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2.4)" }}, {round(0.08+0.12*k,2)});tl.to("#cd{k}", {{ backgroundColor: "#bdff32", color: "#0a1006", borderColor: "#e6ff9a", duration: 0.12 }}, {round(0.2+0.12*k,2)});'
+    body = f'''<div class="abs glass" id="cal-a" style="left:30px;top:60px;width:1020px;height:330px;border-radius:50px;overflow:hidden"><div class="sheen"></div></div>{cells}
+<div class="chip" id="cal-c" style="top:450px"><b>КАЖДЫЙ ДЕНЬ — НОВЫЙ РОЛИК</b></div>'''
+    script = f'''{POP("#cal-a", "0.02")}{sc}
+{CHIP("#cal-c", "Math.max(0.4, V.t1)")}'''
+    return wrap("cal", [var("dur", 3), var("t1", 0.5)], body, script)
 def income_html():
     body = '''<div class="abs glass" id="in-c" style="left:40px;top:250px;width:1000px;height:461px;border-radius:36px;overflow:hidden"><img src="assets/dohod32.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
 <svg viewBox="0 0 1280 590" style="position:absolute;inset:0;width:100%;height:100%"><ellipse id="in-o" cx="650" cy="522" rx="112" ry="42" fill="none" stroke="#ff2b2b" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-3 650 522)"/></svg></div>'''
     script = f'''{POP("#in-c", "0.1")}
 {DRAW("#in-o", "Math.max(0.3, V.tC)", 0.45)}'''
     return wrap("income", [var("dur", 4), var("tC", 0.6)], body, script)
-GEN = {"pay": pay_html, "stats": stats_html, "grid": grid_html}
+GEN = {"pay": pay_html, "pay2": lambda: pay_html("pay2"), "stats": stats_html, "cal": cal_html}
 def index(cid, dur, v):
     return f'''<!doctype html><html lang="ru"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
@@ -178,8 +180,9 @@ g = lambda name, *ks: {f"t{k}": max(0.05, W[name][str(k)] - 0.05) for k in ks}
 def g1(name, *ks): return {f"t{n}": max(0.05, W[name][str(k)] - 0.05) for n, k in enumerate(ks, 1)}
 jobs = [
  ("pay", {"dur": SC["pay"]["dur"], "t6": max(0.4, W["pay"]["6"] - 0.1)}),
- ("grid", {"dur": SC["grid"]["dur"], "t1": max(0.6, W["grid"]["75"] - 0.05)}),
- ("stats", {"dur": SC["stats"]["dur"], **g1("stats", 79, 81)}),
+ ("cal", {"dur": SC["cal"]["dur"], "t1": max(0.3, W["cal"]["75"] - 0.05)}),
+ ("stats", {"dur": SC["stats"]["dur"], "t1": max(0.3, W["stats"]["79"] - 0.05)}),
+ ("pay2", {"dur": SC["pay2"]["dur"], "t6": max(0.3, W["pay2"]["81"] - 0.1)}),
 ]
 only = sys.argv[1:]
 for name, v in jobs:

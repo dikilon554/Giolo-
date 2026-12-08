@@ -19,13 +19,13 @@
 #root .chip b { box-shadow: 0 1px 0 #8fcc20, 0 2px 0 #7ab81a, 0 3px 0 #67a015, 0 4px 0 #558811, 0 5px 0 #44700d, 0 6px 0 #355809, 0 22px 36px rgba(0,0,0,.55), 0 0 40px rgba(190,255,50,.42), inset 0 2px 0 rgba(255,255,255,.55); }
 </style>
   <div id="root" data-composition-id="stats" data-width="1080" data-height="1920"><div class="band"><div id="stats-dots"></div><div class="abs glass" id="st-a" style="left:40px;top:250px;width:1000px;height:461px;border-radius:36px;overflow:hidden"><img src="assets/stat34.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
-<svg viewBox="0 0 1280 590" style="position:absolute;inset:0;width:100%;height:100%"><path id="st-u" d="M26 150 L138 148" stroke="#ff2b2b" stroke-width="8" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><ellipse id="st-o" cx="652" cy="530" rx="108" ry="36" fill="none" stroke="#ff2b2b" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-3 652 530)"/></svg></div></div></div>
+<svg viewBox="0 0 1280 590" style="position:absolute;inset:0;width:100%;height:100%"><path id="st-u" d="M26 150 L138 148" stroke="#ff2b2b" stroke-width="8" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div></div>
   <script>
     const V = window.__hyperframes.getVariables(); const tl = gsap.timeline({ paused: true });
     const D = V.dur; const dots = document.getElementById("stats-dots");
 for (let i = 0; i < 34; i++) { const d = document.createElement("div"); d.className = "dot"; const s = 2 + ((i * 37) % 5); d.style.cssText = `width:${s}px;height:${s}px;left:${(i * 197) % 1080}px;top:${(i * 311) % 1060}px;opacity:${0.25 + ((i * 13) % 6) / 12}`; dots.appendChild(d); tl.fromTo(d, { y: 0 }, { y: -(120 + (i * 29) % 260), duration: D, ease: "none" }, 0); }
     tl.fromTo("#st-a", { opacity: 0, z: -600, rotationY: 26, rotationX: 10, y: 90 }, { opacity: 1, z: 0, rotationY: -2, rotationX: 2, y: 0, duration: 0.5, ease: "power3.out" }, 0.05);
-(() => { const e = document.querySelector("#st-u"); const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: 1, duration: 0.35, ease: "power2.out", onUpdate() { e.style.strokeDashoffset = String(1 - o.v); } }, Math.max(0.3, V.t1)); })();(() => { const e = document.querySelector("#st-o"); const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: 1, duration: 0.45, ease: "power2.out", onUpdate() { e.style.strokeDashoffset = String(1 - o.v); } }, Math.max(0.6, V.t2)); })();
+(() => { const e = document.querySelector("#st-u"); const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: 1, duration: 0.35, ease: "power2.out", onUpdate() { e.style.strokeDashoffset = String(1 - o.v); } }, Math.max(0.3, V.t1)); })();
     tl.fromTo(".band", { rotationY: -2.5, rotationX: 1.5, transformOrigin: "50% 50%" }, { rotationY: 2.5, rotationX: -1.5, duration: D, ease: "sine.inOut" }, 0);
     window.__timelines["stats"] = tl;
   </script>

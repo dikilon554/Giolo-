@@ -18,14 +18,14 @@
 #root .glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, rgba(255,255,255,.24) 0%, rgba(255,255,255,0) 38%); pointer-events: none; z-index: 3; }
 #root .chip b { box-shadow: 0 1px 0 #8fcc20, 0 2px 0 #7ab81a, 0 3px 0 #67a015, 0 4px 0 #558811, 0 5px 0 #44700d, 0 6px 0 #355809, 0 22px 36px rgba(0,0,0,.55), 0 0 40px rgba(190,255,50,.42), inset 0 2px 0 rgba(255,255,255,.55); }
 </style>
-  <div id="root" data-composition-id="pay" data-width="1080" data-height="1920"><div class="band"><div id="pay-dots"></div><div class="abs glass" id="pm-a" style="left:210px;top:30px;width:660px;height:940px;border-radius:44px;overflow:hidden"><img src="assets/pay34.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
-<svg viewBox="0 0 609 867" style="position:absolute;inset:0;width:100%;height:100%"><ellipse id="pm-o" cx="213" cy="333" rx="112" ry="34" fill="none" stroke="#ff2b2b" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-3 213 333)"/></svg><div class="sheen"></div></div></div></div>
+  <div id="root" data-composition-id="pay" data-width="1080" data-height="1920"><div class="band"><div id="pay-dots"></div><div class="abs glass" id="pay-a" style="left:210px;top:30px;width:660px;height:940px;border-radius:44px;overflow:hidden"><img src="assets/pay34.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
+<svg viewBox="0 0 609 867" style="position:absolute;inset:0;width:100%;height:100%"><ellipse id="pay-o" cx="213" cy="333" rx="112" ry="34" fill="none" stroke="#ff2b2b" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-3 213 333)"/></svg><div class="sheen"></div></div></div></div>
   <script>
     const V = window.__hyperframes.getVariables(); const tl = gsap.timeline({ paused: true });
     const D = V.dur; const dots = document.getElementById("pay-dots");
 for (let i = 0; i < 34; i++) { const d = document.createElement("div"); d.className = "dot"; const s = 2 + ((i * 37) % 5); d.style.cssText = `width:${s}px;height:${s}px;left:${(i * 197) % 1080}px;top:${(i * 311) % 1060}px;opacity:${0.25 + ((i * 13) % 6) / 12}`; dots.appendChild(d); tl.fromTo(d, { y: 0 }, { y: -(120 + (i * 29) % 260), duration: D, ease: "none" }, 0); }
-    tl.fromTo("#pm-a", { opacity: 0, z: -600, rotationY: 26, rotationX: 10, y: 90 }, { opacity: 1, z: 0, rotationY: -2, rotationX: 2, y: 0, duration: 0.5, ease: "power3.out" }, 0.05);tl.fromTo("#pm-a .sheen", { x: 0 }, { x: 1200, duration: 0.65, ease: "power2.inOut" }, 0.4);
-(() => { const e = document.querySelector("#pm-o"); const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: 1, duration: 0.45, ease: "power2.out", onUpdate() { e.style.strokeDashoffset = String(1 - o.v); } }, Math.max(0.4, V.t6)); })();
+    tl.fromTo("#pay-a", { opacity: 0, z: -600, rotationY: 26, rotationX: 10, y: 90 }, { opacity: 1, z: 0, rotationY: -2, rotationX: 2, y: 0, duration: 0.5, ease: "power3.out" }, 0.05);tl.fromTo("#pay-a .sheen", { x: 0 }, { x: 1200, duration: 0.65, ease: "power2.inOut" }, 0.4);
+(() => { const e = document.querySelector("#pay-o"); const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: 1, duration: 0.45, ease: "power2.out", onUpdate() { e.style.strokeDashoffset = String(1 - o.v); } }, Math.max(0.4, V.t6)); })();
     tl.fromTo(".band", { rotationY: -2.5, rotationX: 1.5, transformOrigin: "50% 50%" }, { rotationY: 2.5, rotationX: -1.5, duration: D, ease: "sine.inOut" }, 0);
     window.__timelines["pay"] = tl;
   </script>
