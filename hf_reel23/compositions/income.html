@@ -25,7 +25,7 @@
     const D = V.dur; const dots = document.getElementById("income-dots");
 for (let i = 0; i < 34; i++) { const d = document.createElement("div"); d.className = "dot"; const s = 2 + ((i * 37) % 5); d.style.cssText = `width:${s}px;height:${s}px;left:${(i * 197) % 1080}px;top:${(i * 311) % 1060}px;opacity:${0.25 + ((i * 13) % 6) / 12}`; dots.appendChild(d); tl.fromTo(d, { y: 0 }, { y: -(120 + (i * 29) % 260), duration: D, ease: "none" }, 0); }
     tl.fromTo("#in-c", { opacity: 0, z: -600, rotationY: 26, rotationX: 10, y: 90 }, { opacity: 1, z: 0, rotationY: -2, rotationX: 2, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
-tl.to("#in-o", { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, Math.max(0.3, V.tC));
+(() => { const e = document.querySelector("#in-o"); const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: 1, duration: 0.45, ease: "power2.out", onUpdate() { e.style.strokeDashoffset = String(1 - o.v); } }, Math.max(0.3, V.tC)); })();
     tl.fromTo(".band", { rotationY: -2.5, rotationX: 1.5, transformOrigin: "50% 50%" }, { rotationY: 2.5, rotationX: -1.5, duration: D, ease: "sine.inOut" }, 0);
     window.__timelines["income"] = tl;
   </script>

@@ -38,6 +38,7 @@ def wrap(cid, vars_, body, script, extra_css=""):
     window.__timelines["{cid}"] = tl;
   </script>
 </template>'''
+DRAW = lambda sel, t, dur: f'(() => {{ const e = document.querySelector("{sel}"); const o = {{ v: 0 }}; tl.fromTo(o, {{ v: 0 }}, {{ v: 1, duration: {dur}, ease: "power2.out", onUpdate() {{ e.style.strokeDashoffset = String(1 - o.v); }} }}, {t}); }})();'
 POP = lambda sel, t, extra="": f'tl.fromTo("{sel}", {{ opacity: 0, z: -600, rotationY: 26, rotationX: 10, y: 90 }}, {{ opacity: 1, z: 0, rotationY: -2, rotationX: 2, y: 0, duration: 0.5, ease: "power3.out" }}, {t});'
 SHEEN = lambda sel, t: f'tl.fromTo("{sel} .sheen", {{ x: 0 }}, {{ x: 1200, duration: 0.65, ease: "power2.inOut" }}, {t});'
 CHIP = lambda sel, t: f'tl.fromTo("{sel}", {{ opacity: 0, scale: 0.6, y: 40 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2)" }}, {t});'
@@ -145,7 +146,7 @@ def cross_html(cid, label, big, fs, chip, chipfs=50):
 <svg viewBox="0 0 900 430" style="position:absolute;inset:0;width:900px;height:430px"><path id="{cid}-line" d="M70 360 L830 90" stroke="#ff3b30" stroke-width="22" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="filter:drop-shadow(0 0 16px rgba(255,59,48,.7))"/></svg><div class="sheen"></div></div>
 <div class="chip" id="{cid}-c" style="top:610px"><b style="font-size:{chipfs}px">{chip}</b></div>'''
     script = f'''{POP("#"+cid+"-a", "0.05")}{SHEEN("#"+cid+"-a", "0.4")}
-tl.to("#{cid}-line", {{ strokeDashoffset: 0, duration: 0.35, ease: "power3.out" }}, Math.max(0.5, V.t1));
+{DRAW("#"+cid+"-line", "Math.max(0.5, V.t1)", 0.35)}
 tl.to("#{cid}-t", {{ opacity: 0.45, duration: 0.3 }}, Math.max(0.55, V.t1 + 0.05));
 {CHIP("#"+cid+"-c", "Math.max(0.9, V.t2)")}'''
     return wrap(cid, [var("dur", 3), var("t1", 1.0), var("t2", 1.6)], body, script)
@@ -160,9 +161,10 @@ def growth_html():
 <div class="chip" id="gr-c1" style="top:700px"><b>КАЖДЫЙ ДЕНЬ — НОВЫЙ РОЛИК</b></div>
 <div class="chip" id="gr-c2" style="top:820px"><b>КАНАЛ ВЫСТРЕЛИТ</b></div>'''
     script = f'''{POP("#gr-a", "0.05")}{SHEEN("#gr-a", "0.4")}
-tl.to("#gr-p", {{ strokeDashoffset: 0.22, duration: Math.max(1.4, V.t2 - 0.55), ease: "none" }}, 0.35);
-tl.to("#gr-p", {{ strokeDashoffset: 0, duration: 0.4, ease: "power2.in" }}, Math.max(1.75, V.t2 - 0.2));
-tl.fromTo("#gr-d", {{ opacity: 0, scale: 0.2, transformOrigin: "890px 60px" }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }}, Math.max(1.7, V.t2 + 0.05));
+const gp = document.getElementById("gr-p"); const pr = {{ v: 0 }}; const setp = () => gp.style.strokeDashoffset = String(1 - pr.v);
+tl.fromTo(pr, {{ v: 0 }}, {{ v: 0.78, duration: Math.max(1.2, V.t2 - 0.6), ease: "none", onUpdate: setp }}, 0.3);
+tl.fromTo(pr, {{ v: 0.78 }}, {{ v: 1, duration: 0.45, ease: "power2.in", onUpdate: setp, immediateRender: false }}, Math.max(1.5, V.t2 - 0.3));
+tl.fromTo("#gr-d", {{ opacity: 0, scale: 0.2, transformOrigin: "890px 60px" }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }}, Math.max(1.95, V.t2 + 0.2));
 {CHIP("#gr-c1", "Math.max(0.5, V.t1)")}
 {CHIP("#gr-c2", "Math.max(1.8, V.t2 + 0.1)")}'''
     return wrap("growth", [var("dur", 4), var("t1", 0.8), var("t2", 3.2)], body, script)
@@ -180,7 +182,7 @@ def income_html():
     body = '''<div class="abs glass" id="in-c" style="left:40px;top:250px;width:1000px;height:461px;border-radius:36px;overflow:hidden"><img src="assets/dohod32.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"/>
 <svg viewBox="0 0 1280 590" style="position:absolute;inset:0;width:100%;height:100%"><ellipse id="in-o" cx="650" cy="522" rx="112" ry="42" fill="none" stroke="#ff2b2b" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-3 650 522)"/></svg></div>'''
     script = f'''{POP("#in-c", "0.1")}
-tl.to("#in-o", {{ strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }}, Math.max(0.3, V.tC));'''
+{DRAW("#in-o", "Math.max(0.3, V.tC)", 0.45)}'''
     return wrap("income", [var("dur", 4), var("tC", 0.6)], body, script)
 GEN = {"growth": growth_html, "income": income_html, "logo": fvlogo_html, "timer": timer_html, "views": views_html,
        "perday": lambda: cross_html("perday", "ОДИН ИДЕАЛЬНЫЙ", "1 РОЛИК", 120, "2 РОЛИКА В ДЕНЬ", 56),

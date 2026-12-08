@@ -114,7 +114,7 @@ bd = lambda a, b: (eT(a) + sT(b)) / 2                    # граница меж
 HOLDL = []                                   # остановки аватара: готовый мультик с английской озвучкой (ниже, после bd)
 NEW_TOTAL += sum(n for _, n in HOLDL)
 def new_f(t): return new_f0(t) + sum(n for H, n in HOLDL if H < t - 1e-6)
-HOLDL += [(bd(91, 92), 110)]; NEW_TOTAL += 110
+HOLDL += [(bd(91, 92), 125)]; NEW_TOTAL += 125
 LEAD = 3
 BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
 BOX = "drawbox=x=0:y=1440:w=1080:h=130:color=black:t=fill"
@@ -138,8 +138,8 @@ blocks = [  # слова: avatar33 (хук «Почему канал не рас
     ("clip", W0(79, 0.1), W0(81, 0.1), BND(f"{C3}/C608.mp4", SHT, ss=1.0, fit=True)),
     ("clip", W0(81, 0.1), W0(83, 0.1), BND(f"{C3}/C502.mp4", SHT, ss=0.4, fit=True)),
     ("clip", W0(83, 0.1), W0(87, 0.1), BND(f"{C3}/SVID_20261208_111010_1.mp4", SHT, ss=1.3, fit=True)),
-    ("clip", W0(87, 0.1), bd(91, 92), dict(file=READY, ss=0.0, speed=1.0, cy=1560, full=True, crop="crop=720:1280:0:0", band=True)),
-    ("clip", 0, 0, dict(file=READY, ss=0.0, speed=1.0, cy=1560, full=True, crop="crop=720:1280:0:0", band=True, hold=4.4, hold_cont=(87, 91))),
+    ("clip", W0(87, 0.1), bd(91, 92), dict(file=READY, ss=4.4, speed=1.0, cy=1560, full=True, crop="crop=720:1280:0:0", band=True)),
+    ("clip", 0, 0, dict(file=READY, ss=4.4, speed=1.0, cy=1560, full=True, crop="crop=720:1280:0:0", band=True, hold=5.0, hold_cont=(87, 91))),
     ("clip", bd(91, 92), W0(96, 0.05), dict(file="/home/user/Giolo-/исходники/рилс20/рилс_шукура", ss=23.0, end=24.3, speed="auto", minspeed=0.8, cy=1560, full=True, vf_extra="split[ba][bb];[bb]crop=1080:230:0:1420,boxblur=50:3[bl];[ba][bl]overlay=0:1420")),
     ("clip", W0(96, 0.05), bd(99, 100), HFB("income", "f33_income", (99,))),
     ("avatar", bd(99, 100), bd(116, 117), {"zoom": 1.0, "name": "gift", "cy": 1560}),
@@ -1557,7 +1557,7 @@ _parts.append(_a0[_pos:])
 base_a = f"{OUT}/base_audio_hold.wav"
 with _wv.open(base_a, "wb") as _w1:
     _w1.setnchannels(2); _w1.setsampwidth(2); _w1.setframerate(_sr0); _w1.writeframes(np.concatenate(_parts).astype("<i2").tobytes())
-final = f"{OUT}/рилс33_v2.mp4"
+final = f"{OUT}/рилс33_v3.mp4"
 # звук роликов: «Маяк» на весь экран (со своей дорожкой), ниже голоса аватара; запись YouTube Studio без звука
 CLIP_DB = float(os.environ.get("CLIP_DB", "-3"))
 segs = [(os.path.join(CL, bl.get('afile', bl['file'])), bl.get("ass", bl["ss"]), bl["f0"] / FPS, (bl["f1"] - bl["f0"]) / FPS, bl["speed"]) for bl in B if bl.get("audio")]
