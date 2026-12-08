@@ -340,6 +340,66 @@ def build_compass():
     return objs + [needle, root], dict(rot=(math.radians(-12), 0, math.radians(-24)))
 
 
+
+GOLD = (1.0, 0.52, 0.1)
+
+
+def build_radar_scope():
+    """Экран радара в стиле сайта Forge Radar: тёмное стекло, золотые кольца и луч, точки-находки."""
+    objs = []
+    bpy.ops.mesh.primitive_cylinder_add(vertices=160, radius=1.12, depth=0.22, location=(0, 0, -0.06))
+    bez = bpy.context.active_object; bevel(bez, 0.05, 6)
+    bez.data.materials.append(mat_color((0.03, 0.025, 0.02), rough=0.25, metal=0.6, coat=1.0, name='bezel')); objs.append(bez)
+    bpy.ops.mesh.primitive_torus_add(major_radius=1.08, minor_radius=0.025, location=(0, 0, 0.06))
+    rim = bpy.context.active_object; rim.data.materials.append(mat_color(GOLD, rough=0.2, metal=1.0, glow=0.4, name='rim')); objs.append(rim)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=160, radius=1.0, depth=0.04, location=(0, 0, 0.05))
+    scr = bpy.context.active_object; scr.data.materials.append(mat_color((0.012, 0.01, 0.008), rough=0.08, coat=1.0, name='screen')); objs.append(scr)
+    for r in (0.3, 0.55, 0.8):  # кольца дальности
+        bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=0.008, location=(0, 0, 0.075))
+        t = bpy.context.active_object; t.data.materials.append(mat_color(GOLD, rough=0.4, glow=0.5, name=f'ring{r}')); objs.append(t)
+    for a in (0, 90):  # перекрестие
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.075))
+        c = bpy.context.active_object; c.scale = (1.95, 0.008, 0.004); c.rotation_euler = (0, 0, math.radians(a))
+        c.data.materials.append(mat_color(GOLD, rough=0.4, glow=0.3, name=f'x{a}')); objs.append(c)
+    # луч-развёртка: сектор 70°, яркий у края, гаснет назад
+    bm = bmesh.new(); n = 40; ctr = bm.verts.new((0, 0, 0.08)); arc = []
+    for i in range(n + 1):
+        a = math.radians(20 + 70 * i / n); arc.append(bm.verts.new((0.98 * math.cos(a), 0.98 * math.sin(a), 0.08)))
+    for i in range(n):
+        bm.faces.new((ctr, arc[i], arc[i + 1]))
+    me = bpy.data.meshes.new('sweep'); bm.to_mesh(me); bm.free()
+    sw = bpy.data.objects.new('sweep', me); bpy.context.scene.collection.objects.link(sw)
+    m = bpy.data.materials.new('sweepmat'); m.use_nodes = True; nt = m.node_tree
+    for n_ in list(nt.nodes):
+        nt.nodes.remove(n_)
+    out = nt.nodes.new('ShaderNodeOutputMaterial'); mix = nt.nodes.new('ShaderNodeMixShader')
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent'); em = nt.nodes.new('ShaderNodeEmission')
+    em.inputs['Color'].default_value = (*GOLD, 1); em.inputs['Strength'].default_value = 2.5
+    tc = nt.nodes.new('ShaderNodeTexCoord'); gr = nt.nodes.new('ShaderNodeTexGradient'); gr.gradient_type = 'RADIAL'
+    ramp = nt.nodes.new('ShaderNodeValToRGB')  # радиальный градиент по углу: ярко у переднего края луча, гаснет назад
+    ramp.color_ramp.elements[0].position = 0.556; ramp.color_ramp.elements[0].color = (0, 0, 0, 1)
+    ramp.color_ramp.elements[1].position = 0.75; ramp.color_ramp.elements[1].color = (0.7, 0.7, 0.7, 1)
+    nt.links.new(tc.outputs['Object'], gr.inputs['Vector']); nt.links.new(gr.outputs['Fac'], ramp.inputs['Fac'])
+    nt.links.new(ramp.outputs['Color'], mix.inputs['Fac'])
+    nt.links.new(tr.outputs[0], mix.inputs[1]); nt.links.new(em.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs['Surface'])
+    sw.data.materials.append(m); objs.append(sw)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.085))  # передний край луча — яркая линия
+    edge = bpy.context.active_object; edge.scale = (0.98, 0.012, 0.006); edge.location = (0.49 * math.cos(math.radians(90)), 0.49 * math.sin(math.radians(90)), 0.085)
+    edge.rotation_euler = (0, 0, math.radians(90)); edge.data.materials.append(mat_color(GOLD, glow=2.0, name='edge')); objs.append(edge)
+    for x, y, sz in ((0.35, 0.62, 0.045), (-0.52, 0.28, 0.035), (0.62, -0.18, 0.04), (-0.2, -0.55, 0.03), (0.15, 0.38, 0.028)):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=sz, location=(x, y, 0.09))
+        b = bpy.context.active_object; b.data.materials.append(mat_color(GOLD, glow=2.5, name='blip')); objs.append(b)
+    for o in objs:
+        bpy.context.view_layer.objects.active = o; o.select_set(True)
+    bpy.ops.object.shade_smooth()
+    root = bpy.data.objects.new('scope', None); bpy.context.scene.collection.objects.link(root)
+    for o in objs:
+        o.parent = root
+    root.rotation_euler = (math.radians(62), 0, 0)  # наклон к камере
+    return objs + [root], dict(rot=(0, 0, math.radians(-18)), lens=70)
+
+
 if __name__ == '__main__':
     for name in sys.argv[1:]:
         reset()
