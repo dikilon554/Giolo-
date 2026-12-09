@@ -130,9 +130,27 @@ def plate(img, white, orange, cx, cy):
         x += w + gap
 
 
+def hero_fx(img, cx, cy, size, waves=True):
+    """Подача «как микрофон» из старых постов: оранжевое свечение за предметом + тонкие волны-сигнал сверху-слева (не на тексте)."""
+    g = Image.new('L', img.size, 0)
+    ImageDraw.Draw(g).ellipse([cx - size * 0.55, cy - size * 0.5, cx + size * 0.55, cy + size * 0.5], fill=255)
+    img.paste((255, 105, 10), (0, 0), g.filter(ImageFilter.GaussianBlur(size * 0.28)).point(lambda v: int(v * 0.55)))
+    if waves:
+        lay = Image.new('L', img.size, 0); d = ImageDraw.Draw(lay)
+        for i, r in enumerate((0.62, 0.74, 0.86)):
+            rr = size * r
+            d.arc([cx - rr, cy - rr, cx + rr, cy + rr], 212, 252, fill=int(230 - i * 60), width=3)
+        img.paste((255, 140, 40), (0, 0), lay.filter(ImageFilter.GaussianBlur(0.6)))
+
+
+HERO = False
+
+
 def make(line1, line2, plate_text, objects, out):
     img = background()
     for o in objects:
+        if HERO and o[3] >= 180:
+            hero_fx(img, o[1], o[2], o[3])
         emoji(img, *o)
     # крупный предмет справа → заголовок левее и не заходит на предмет
     left = W
@@ -173,5 +191,7 @@ if __name__ == '__main__':
     ap.add_argument('--plate', default='', help='подпись на плашке: «белое |ОРАНЖЕВОЕ»')
     ap.add_argument('--emoji', '--obj', dest='emoji', action='append', default=[], help='имя:x:y:высота[:угол]')
     ap.add_argument('--out', required=True)
+    ap.add_argument('--hero', action='store_true', help='подача «как микрофон»: свечение за предметом + волны')
     a = ap.parse_args()
+    HERO = a.hero
     make(a.line1, a.line2, a.plate, [parse_emoji(e) for e in a.emoji], a.out)
