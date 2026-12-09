@@ -46,6 +46,14 @@ def light(name, loc, energy, color, size):
     o.rotation_euler = (Vector((0, 0, 0)) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
 
 
+def studio_rim():
+    """Свет «как у микрофона»: почти без фронтального света, сильный оранжевый контур сзади-сбоку, тёмный металл."""
+    light('key', (-2, -5, 3), 120, (1, 0.95, 0.9), 2.0)          # еле заметный фронт, чтобы читалась форма
+    light('rimR', (3.5, 2.5, 1.2), 4200, (1, 0.42, 0.06), 1.0)   # главный оранжевый контур справа-сзади
+    light('rimL', (-3.5, 2.2, 0.8), 1600, (1, 0.45, 0.08), 0.8)  # второй контур слева-сзади
+    light('top', (0.5, 1.5, 4), 900, (1, 0.6, 0.25), 1.0)        # тёплый блик сверху
+
+
 def studio():
     light('key', (-3, -5, 4), 900, (1, 0.97, 0.94), 1.2)        # мягкий белый сверху-слева
     light('rimR', (4, 3, 1.5), 1500, (1, 0.45, 0.08), 1.5)    # оранжевый контур справа-сзади
@@ -108,7 +116,7 @@ def mat_glass():
     return m
 
 
-def frame_and_render(objs, name, rot=(math.radians(12), math.radians(-22), 0), lens=85):
+def frame_and_render(objs, name, rot=(math.radians(12), math.radians(-22), 0), lens=85, light_mode='studio'):
     root = bpy.data.objects.new('root', None); bpy.context.scene.collection.objects.link(root)
     for o in objs:
         if o.parent is None:  # вложенные части (дротик в мишени и т.п.) оставляем у своего родителя
@@ -125,7 +133,7 @@ def frame_and_render(objs, name, rot=(math.radians(12), math.radians(-22), 0), l
     dist = size * 1.3 * lens / 36
     cam.location = (0, -dist, 0); cam.rotation_euler = (math.radians(90), 0, 0)
     bpy.context.scene.camera = cam
-    studio()
+    studio_rim() if light_mode == 'rim' else studio()
     OUT.mkdir(parents=True, exist_ok=True)
     bpy.context.scene.render.filepath = str(OUT / f'{name}.png')
     bpy.ops.render.render(write_still=True)
@@ -398,6 +406,62 @@ def build_radar_scope():
         o.parent = root
     root.rotation_euler = (math.radians(62), 0, 0)  # наклон к камере
     return objs + [root], dict(rot=(0, 0, math.radians(-18)), lens=70)
+
+
+
+def mat_dark_metal(name='darkmetal'):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    p = m.node_tree.nodes['Principled BSDF']
+    p.inputs['Base Color'].default_value = (0.05, 0.05, 0.055, 1)
+    p.inputs['Metallic'].default_value = 0.95
+    p.inputs['Roughness'].default_value = 0.32
+    if 'Anisotropic' in p.inputs:
+        p.inputs['Anisotropic'].default_value = 0.6  # шлифованный металл
+    return m
+
+
+def build_radar_dish():
+    """Радарная антенна-тарелка в стиле микрофона из старых постов: тёмный металл + оранжевый контурный свет."""
+    objs = []
+    bm = bmesh.new()  # параболическая тарелка (тело вращения), толщина через solidify
+    prof = [(0.0, 0.0)] + [(r, 0.32 * r * r) for r in [i / 24 for i in range(1, 25)]]
+    vs = [bm.verts.new((r, 0, z)) for r, z in prof]
+    for a, b in zip(vs, vs[1:]):
+        bm.edges.new((a, b))
+    bmesh.ops.spin(bm, geom=bm.verts[:] + bm.edges[:], angle=2 * math.pi, steps=96, axis=(0, 0, 1), cent=(0, 0, 0))
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+    me = bpy.data.meshes.new('dish'); bm.to_mesh(me); bm.free()
+    dish = bpy.data.objects.new('dish', me); bpy.context.scene.collection.objects.link(dish)
+    so = dish.modifiers.new('solid', 'SOLIDIFY'); so.thickness = 0.03
+    dish.data.materials.append(mat_dark_metal('dish')); objs.append(dish)
+    bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.03, location=(0, 0, 0.32))  # кромка
+    rim = bpy.context.active_object; rim.data.materials.append(mat_dark_metal('rim')); objs.append(rim)
+    for k in range(3):  # растяжки к облучателю
+        a = k * 2 * math.pi / 3 + 0.5
+        p1 = Vector((0.95 * math.cos(a), 0.95 * math.sin(a), 0.3)); p2 = Vector((0, 0, 0.95))
+        mid = (p1 + p2) / 2; d = p2 - p1
+        bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.014, depth=d.length, location=mid)
+        st = bpy.context.active_object; st.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
+        st.data.materials.append(mat_dark_metal(f'strut{k}')); objs.append(st)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.06, depth=0.16, location=(0, 0, 0.98))  # облучатель
+    feed = bpy.context.active_object; bevel(feed, 0.01, 3); feed.data.materials.append(mat_dark_metal('feed')); objs.append(feed)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.035, location=(0, 0, 1.07))
+    tip = bpy.context.active_object; tip.data.materials.append(mat_orange(3.0)); objs.append(tip)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.12, depth=0.25, location=(0, 0, -0.1))  # крепление
+    hub = bpy.context.active_object; bevel(hub, 0.02, 3); hub.data.materials.append(mat_dark_metal('hub')); objs.append(hub)
+    head = bpy.data.objects.new('head', None); bpy.context.scene.collection.objects.link(head)
+    for o in objs:
+        o.parent = head
+    head.rotation_euler = (math.radians(58), 0, math.radians(28))  # тарелка смотрит вверх-влево
+    # опора и основание (не наклоняются вместе с тарелкой)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.07, depth=1.1, location=(0, 0, -0.75))
+    pole = bpy.context.active_object; pole.data.materials.append(mat_dark_metal('pole'))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=0.45, depth=0.1, location=(0, 0, -1.3))
+    base = bpy.context.active_object; bevel(base, 0.03, 4); base.data.materials.append(mat_dark_metal('base'))
+    for o in objs + [pole, base]:
+        bpy.context.view_layer.objects.active = o; o.select_set(True)
+    bpy.ops.object.shade_smooth()
+    return objs + [head, pole, base], dict(rot=(math.radians(4), 0, math.radians(-12)), lens=70, light_mode='rim')
 
 
 if __name__ == '__main__':
