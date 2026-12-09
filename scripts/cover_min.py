@@ -137,9 +137,9 @@ def make(out, kicker, title, sub='', tag=''):
     corners(d)
     # верх: логотип FM в стали + FORGE MEDIA слева, продукт справа
     fb = font('Manrope_600SemiBold.ttf', 19)
-    logo = Image.open(ROOT / 'assets/cover/fm_logo.png').convert('RGBA')
-    logo = logo.resize((int(logo.width * 34 / logo.height), 34), Image.LANCZOS)
-    img.paste(metal_grad(logo.size, CHROME), (PAD, 62), logo.getchannel('A'))
+    logo = Image.open(ROOT / 'assets/cover/fm_logo_3d.png').convert('RGBA')  # настоящий логотип Forge Media
+    logo = logo.resize((int(logo.width * 40 / logo.height), 40), Image.LANCZOS)
+    img.paste(logo, (PAD, 58), logo)
     spaced(d, (PAD + logo.width + 14, 69), 'FORGE MEDIA', fb, STEEL, 3)
     if tag and tag.upper() != 'FORGE MEDIA':
         t = tag.upper()

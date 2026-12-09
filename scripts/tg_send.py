@@ -12,6 +12,7 @@ ID чата, куда слать черновики, хранится в scripts
   python3 scripts/tg_send.py post.html          # отправить пост (HTML-разметка Telegram)
   python3 scripts/tg_send.py post.html --poll poll.txt   # + опрос: 1-я строка вопрос, дальше варианты
   python3 scripts/tg_send.py post.html --photo cover.jpg # обложка + текст (короткий ≤1024 — подписью к картинке, иначе следом)
+  python3 scripts/tg_send.py post.html --album a.jpg,b.jpg,c.jpg [--poll poll.txt]  # альбом картинок, текст подписью к первой
 
 Разметка поста (parse_mode=HTML): <b>жирный</b>, <i>курсив</i>, <a href="URL">слово-ссылка</a>.
 Переносы строк сохраняются как есть.
@@ -72,6 +73,33 @@ def send_photo(path, caption=None):
         sys.exit(f"Telegram ответил ошибкой: {res.get('description')}")
 
 
+def send_album(paths, caption=None):
+    """Альбом из 2–10 картинок (sendMediaGroup); подпись (HTML) — к первой картинке."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    b = uuid.uuid4().hex
+    media, parts = [], []
+    for i, path in enumerate(paths):
+        item = {"type": "photo", "media": f"attach://p{i}"}
+        if i == 0 and caption:
+            item.update(caption=caption, parse_mode="HTML")
+        media.append(item)
+        p = Path(path)
+        parts.append(f'--{b}\r\nContent-Disposition: form-data; name="p{i}"; filename="p{i}{p.suffix}"\r\n'
+                     f'Content-Type: {mimetypes.guess_type(p.name)[0] or "image/jpeg"}\r\n\r\n'.encode() + p.read_bytes() + b'\r\n')
+    head = (f'--{b}\r\nContent-Disposition: form-data; name="chat_id"\r\n\r\n{chat_id()}\r\n'
+            f'--{b}\r\nContent-Disposition: form-data; name="media"\r\n\r\n{json.dumps(media, ensure_ascii=False)}\r\n').encode()
+    body = head + b"".join(parts) + f'--{b}--\r\n'.encode()
+    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMediaGroup", data=body,
+                                 headers={"Content-Type": f"multipart/form-data; boundary={b}"})
+    try:
+        with urllib.request.urlopen(req, timeout=90) as r:
+            res = json.load(r)
+    except urllib.error.HTTPError as e:
+        res = json.load(e)
+    if not res.get("ok"):
+        sys.exit(f"Telegram ответил ошибкой: {res.get('description')}")
+
+
 def chat_id():
     if CONFIG.exists():
         cid = json.loads(CONFIG.read_text()).get("chat_id")
@@ -107,7 +135,14 @@ def main(argv):
     text = Path(argv[0]).read_text(encoding="utf-8").strip()
     import re
     short = len(re.sub(r"<[^>]+>", "", text)) <= 1024  # лимит подписи к картинке в Telegram
-    if "--photo" in argv and short:
+    if "--album" in argv:
+        paths = argv[argv.index("--album") + 1].split(",")
+        if short:
+            send_album(paths, caption=text)
+        else:
+            send_album(paths)
+            api("sendMessage", chat_id=chat_id(), text=text, parse_mode="HTML", link_preview_options={"is_disabled": True})
+    elif "--photo" in argv and short:
         send_photo(argv[argv.index("--photo") + 1], caption=text)
     else:
         if "--photo" in argv:
