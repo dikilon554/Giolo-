@@ -95,14 +95,17 @@ if 'panel' in cfg: panel(cfg['panel'])
 
 def rmask(size, r):
     m = Image.new('L', size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, size[0] - 1, size[1] - 1), r, fill=255); return m
-def icon(kind, box):
+def icon(kind, box, logo=None):
     global c, d
     x0, y0, x1, y1 = box; S = x1 - x0; R = int(S * 0.2)
     m = Image.new('L', c.size, 0); ImageDraw.Draw(m).rounded_rectangle((x0, y0 + 12, x1, y1 + 12), R, fill=160)
     c.paste((0, 0, 0), (0, 0), m.filter(ImageFilter.GaussianBlur(18)))
     if kind == 'fv':
-        lg = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'обложки_2026-11-27', 'исходники', 'logo_FV.jpg')).convert('RGB')
-        lg = lg.crop((60, 60, 1220, 1220)).resize((S, S), Image.LANCZOS)
+        if logo:   # свой файл логотипа: [путь, x0, y0, x1, y1] — внутренний чёрный квадрат
+            lg = Image.open(P(logo[0])).convert('RGB').crop(tuple(logo[1:])).resize((S, S), Image.LANCZOS)
+        else:
+            lg = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'обложки_2026-11-27', 'исходники', 'logo_FV.jpg')).convert('RGB')
+            lg = lg.crop((60, 60, 1220, 1220)).resize((S, S), Image.LANCZOS)
         c.paste(lg, (x0, y0), rmask((S, S), R)); d = ImageDraw.Draw(c)
         d.rounded_rectangle(box, R, outline=(214, 172, 92), width=5)
     elif kind == 'youtube':
@@ -115,7 +118,7 @@ def icon(kind, box):
         tm = Image.new('L', (W * 2, H * 2), 0)
         ImageDraw.Draw(tm).polygon([((cx - 52 * k) * 2, (cy - 68 * k) * 2), ((cx - 52 * k) * 2, (cy + 68 * k) * 2), ((cx + 70 * k) * 2, cy * 2)], fill=255)
         c.paste(WHITE, (0, 0), tm.filter(ImageFilter.GaussianBlur(5)).resize(c.size, Image.LANCZOS)); d = ImageDraw.Draw(c)
-for ic in cfg.get('icons', []): icon(ic['kind'], tuple(ic['box']))
+for ic in cfg.get('icons', []): icon(ic['kind'], tuple(ic['box']), ic.get('logo'))
 
 def fit(text, maxw, start):
     for s in range(start, 30, -2):
