@@ -17,10 +17,10 @@ CLIP = f"{ROOT}/исходники/рилс22/СКОЛЬКО ЮТУБ ПЛАТИ
 MUSIC_SRC = f"{ROOT}/исходники/рилс23/nights_like_this.mp4"
 OUT = f"{ROOT}/монтаж_2026-12-09/рилс26_новый_хук"; TMP = f"{OUT}/_tmp"; os.makedirs(TMP, exist_ok=True)
 CUT = 9.68; HOOK_LEN = 11.68; NF = int(round(HOOK_LEN * FPS))
-NAME = os.environ.get("OUT_NAME", "рилс26_новый_хук_v1")
+NAME = os.environ.get("OUT_NAME", "рилс26_новый_хук_v2")
 YEL = (255, 214, 10, 255); WHITE = (255, 255, 255, 255)
 # границы сцен в кадрах
-F_M1, F_CL, F_A2, F_M2 = 25, 78, 163, 235
+F_M1, F_CL, F_A2, F_M2 = 15, 78, 163, 235
 CLIP_SS = 0.15
 
 
@@ -55,71 +55,133 @@ def rr(size, r, fill):
     m = m.resize(size, Image.LANCZOS); im = Image.new("RGBA", size, fill); im.putalpha(m); return im
 
 
-# ---------------- вставка 1: страница ролика «Морозко» (данные со скриншота)
-shot = Image.open(SHOT).convert("RGB").crop((0, 62, 1722, 1023)).resize((984, 549), Image.LANCZOS).convert("RGBA")
-mask = Image.new("L", shot.size, 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, 983, 548), 28, fill=255); shot.putalpha(mask)
+# ---------------- вставка 1: интерфейс YouTube (планшет) со страницей «Морозко», весь интерфейс нарисован заново, картинка и текст со скриншота
+EMO = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
+SEMI = f"{ROOT}/assets/fonts/Manrope_600SemiBold.ttf"; XB = f"{ROOT}/assets/fonts/Manrope_800ExtraBold.ttf"
+sh_full = Image.open(SHOT).convert("RGB")
+thumb = sh_full.crop((0, 62, 1722, 1023)).resize((1080, 603), Image.LANCZOS).convert("RGBA")
+avatar_ch = sh_full.crop((20, 1166, 86, 1232)).resize((84, 84), Image.LANCZOS).convert("RGBA")
+am = Image.new("L", (84, 84), 0); ImageDraw.Draw(am).ellipse((0, 0, 83, 83), fill=255); avatar_ch.putalpha(am)
+def emoji(ch, px):
+    im = Image.new("RGBA", (136, 128), (0, 0, 0, 0)); ImageDraw.Draw(im).text((0, 0), ch, font=ImageFont.truetype(EMO, 109), embedded_color=True)
+    return im.crop(im.getbbox()).resize((px, px), Image.LANCZOS)
+SNOW, SNOWMAN = emoji("❄", 40), emoji("⛄", 40)
 VIEWS = 3878122
-CARD_H = 549 + 30 + 2 * 58 + 20 + 50 + 40 + 100
-f_title = fnt(46); f_ch = fnt(34); f_sub = fnt(28); f_v = fnt(64)
-card_base = Image.new("RGBA", (984, CARD_H), (0, 0, 0, 0)); card_base.alpha_composite(shot, (0, 0))
-d = ImageDraw.Draw(card_base); y = 549 + 30
-for ln in ["Морозко | Русская народная зимняя", "сказка | Мультфильм для детей"]:
-    d.text((0, y), ln, font=f_title, fill=WHITE); y += 58
-y += 20; d.text((0, y), "Rusneuro", font=f_ch, fill=(235, 235, 235, 255)); d.text((0 + f_ch.getlength("Rusneuro") + 22, y + 4), "30,1 тыс. подписчиков", font=f_sub, fill=(150, 150, 155, 255))
-Y_PILL = y + 50 + 40
+f_t = fnt(44, XB); f_m = fnt(30, SEMI); f_ch2 = fnt(34, SEMI); f_c = fnt(30, SEMI)
+TOP = 400                                                     # верх миниатюры
+Y_STAT = TOP + 603 + 140 + 20
 
 
 def fmt(n): return f"{n:,}".replace(",", " ")
 
 
+def ui_layer(n, sel):
+    """Страница ролика в стиле YouTube; n — число просмотров на экране, sel — доля выделения 0..1"""
+    L = Image.new("RGBA", (W, 1500), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+    L.alpha_composite(thumb, (0, 0)); d.rectangle((0, 595, 120, 603), fill=(255, 0, 0, 255))
+    d = ImageDraw.Draw(L); y = 603 + 28
+    x = 24
+    for part in ["Морозко", None, "| Русская народная зимняя"]:
+        if part is None: L.alpha_composite(SNOW, (int(x), y + 3)); x += 50
+        else: d.text((x, y), part, font=f_t, fill=WHITE); x += f_t.getlength(part) + 12
+    x = 24; y += 60
+    d.text((x, y), "сказка", font=f_t, fill=WHITE); x += f_t.getlength("сказка") + 12; L.alpha_composite(SNOWMAN, (int(x), y + 3)); x += 52
+    d.text((x, y), "| Мультфильм для детей", font=f_t, fill=WHITE)
+    y += 78; label = f"{fmt(n)} просмотра"; lw = f_m.getlength(f"{fmt(VIEWS)} просмотра")
+    if sel > 0:
+        sw = int((lw + 16) * sel); sl = Image.new("RGBA", (int(lw + 16), 46), (0, 0, 0, 0))
+        ImageDraw.Draw(sl).rounded_rectangle((0, 0, int(lw + 16) - 1, 45), 6, fill=(56, 118, 235, 190))
+        L.alpha_composite(sl.crop((0, 0, max(sw, 1), 46)), (16, y - 8))
+    d.text((24, y), label, font=f_m, fill=(235, 235, 235, 255) if sel > 0.5 else (175, 175, 180, 255))
+    d.text((24 + lw + 22, y), "3 нед. назад   #Морозко", font=f_m, fill=(175, 175, 180, 255)); d.text((24 + lw + 22 + f_m.getlength("3 нед. назад   #Морозко  "), y), "Ещё", font=f_m, fill=WHITE)
+    y += 78; L.alpha_composite(avatar_ch, (24, y)); d.text((126, y + 20), "Rusneuro", font=f_ch2, fill=WHITE); d.text((126 + f_ch2.getlength("Rusneuro") + 16, y + 26), "30,1 тыс.", font=f_m, fill=(175, 175, 180, 255))
+    d.rounded_rectangle((820, y + 10, 1056, y + 74), 32, fill=(240, 240, 240, 255)); d.text((850, y + 26), "Подписаться", font=f_c, fill=(20, 20, 20, 255))
+    y += 118; xx = 24
+    for t in ["👍 8,7 тыс.", "Поделиться", "0", "Пожаловаться"]:
+        t = t.replace("👍 ", ""); w = int(f_c.getlength(t)) + 52
+        d.rounded_rectangle((xx, y, xx + w, y + 62), 31, fill=(255, 255, 255, 30)); d.text((xx + 26, y + 15), t, font=f_c, fill=WHITE); xx += w + 16
+    return L
+
+
+def cursor_img(sz=64):
+    pts = [(0, 0), (0, 0.84), (0.2, 0.67), (0.34, 1.0), (0.46, 0.95), (0.33, 0.63), (0.58, 0.63)]
+    im = Image.new("RGBA", (sz * 2, sz * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).polygon([(6 + x * sz * 1.6, 8 + y * sz * 1.6) for x, y in pts], fill=(0, 0, 0, 140))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5)))
+    d.polygon([(4 + x * sz * 1.6, 4 + y * sz * 1.6) for x, y in pts], fill=(255, 255, 255, 255), outline=(0, 0, 0, 255), width=4)
+    return im
+CUR = cursor_img()
+M1_LEN = (F_CL - F_M1) / FPS
+
+
 def page_frame(i):
-    t = i / FPS; img = bg(); card = card_base.copy(); dd = ImageDraw.Draw(card)
-    n = int(VIEWS * ease((t - 0.1) / 0.8)); label = f"{fmt(n)} просмотра"
-    pw = int(f_v.getlength(f"{fmt(VIEWS)} просмотра")) + 60; ph = 100
-    pill = rr((pw, ph), 26, (42, 42, 46, 255)); hl = ease((t - 0.72) / 0.25)
-    if hl > 0:
-        fill = rr((pw, ph), 26, YEL); m = Image.new("L", (pw, ph), 0); ImageDraw.Draw(m).rectangle((0, 0, int(pw * hl), ph), fill=255)
-        fill.putalpha(Image.fromarray(np.minimum(np.array(fill.split()[3]), np.array(m)))); pill.alpha_composite(fill)
-    ImageDraw.Draw(pill).text((30, 14), label, font=f_v, fill=(13, 13, 15, 255) if hl > 0.6 else WHITE)
-    pop = 1 + 0.07 * math.sin(min(max((t - 0.72) / 0.5, 0), 1) * math.pi)
-    if pop != 1: pill = pill.resize((int(pw * pop), int(ph * pop)), Image.LANCZOS)
-    card.alpha_composite(pill, (-(pill.size[0] - pw) // 2, Y_PILL - (pill.size[1] - ph) // 2))
-    dd.text((pw + 24, Y_PILL + 34), "3 нед. назад", font=f_sub, fill=(150, 150, 155, 255))
-    s = (0.92 + 0.08 * ease(t / 0.3)) * (1 + 0.03 * t / 2.1); a = ease(t / 0.25)
-    c = card.resize((int(984 * s), int(CARD_H * s)), Image.LANCZOS)
-    if a < 1: al = np.array(c.split()[3]); c.putalpha(Image.fromarray((al * a).astype(np.uint8)))
-    img.alpha_composite(c, ((W - c.size[0]) // 2, int(300 + (CARD_H - c.size[1]) / 2)))
-    return img
+    t = i / FPS; img = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    g = Image.new("RGBA", (W, H)); a = np.zeros((H, W, 4), np.uint8); yy = np.linspace(0, 1, H)[:, None]
+    a[..., 0] = (74 * np.clip(1 - yy * 1.25, 0, 1)); a[..., 1] = (38 * np.clip(1 - yy * 1.25, 0, 1)); a[..., 2] = (30 * np.clip(1 - yy * 1.25, 0, 1)); a[..., 3] = 255
+    img = Image.fromarray(a)
+    n = int(VIEWS * ease((t - 0.1) / 0.75)); sel = ease((t - 0.85) / 0.5)
+    ui = ui_layer(n, sel)
+    cx_end = 24 + f_m.getlength(f"{fmt(VIEWS)} просмотра"); sy = 603 + 28 + 60 + 78 + 17
+    # курсор: заходит справа-снизу к началу текста, ведёт выделение до конца
+    p = ease((t - 0.2) / 0.65)
+    if t < 0.85: cx, cy = 900 + (24 - 900) * p, 1250 + (sy - 1250) * p - 90 * math.sin(math.pi * p)
+    else: cx, cy = 24 + (cx_end - 24) * sel, sy
+    ui.alpha_composite(CUR, (int(cx) - 6, int(cy) - 6))
+    s = (0.94 + 0.06 * ease(t / 0.35)) * (1 + 0.13 * ease((t - 1.5) / 0.7))
+    al = ease(t / 0.25); c = ui.resize((int(W * s), int(1500 * s)), Image.LANCZOS)
+    if al < 1: c.putalpha(Image.fromarray((np.array(c.split()[3]) * al).astype(np.uint8)))
+    ox = int(100 * (1 - s)); oy = int(TOP + 40 * (1 - ease(t / 0.35)) + 769 * (1 - s))
+    img.alpha_composite(c, (ox, oy + 0)); return img
 
 
-# ---------------- вставка 3: круг суток, сектор 20 мин
-CX, CY, R = 540, 740, 330; SS = 2
-f_big = fnt(210); f_24 = fnt(120); f_s = fnt(40)
+# ---------------- вставка 3: сутки → сектор 20 минут (камера наезжает на кольцо)
+R0 = 300; ZMAX = 2.8
+f_big = fnt(230); f_sm = fnt(40); f_lbl = fnt(34)
 
 
 def ring_frame(i):
-    t = i / FPS; im = Image.new("RGBA", (W * SS, 1500 * SS), (13, 13, 15, 255)); d = ImageDraw.Draw(im)
-    cx, cy, r = CX * SS, (CY - 0) * SS, R * SS
-    appear = ease(t / 0.45); sweep = 360 * appear
-    box = (cx - r, cy - r, cx + r, cy + r)
-    if sweep > 0.5: d.arc(box, -90, -90 + sweep, fill=(52, 52, 58, 255), width=46 * SS)
+    t = i / FPS; im = Image.new("RGBA", (W, 1920), (12, 12, 14, 255))
+    d0 = ImageDraw.Draw(im)
+    for gx in range(30, W, 60):                                   # тихая точечная сетка
+        for gy in range(30, 1700, 60): d0.ellipse((gx - 2, gy - 2, gx + 2, gy + 2), fill=(30, 30, 34, 255))
+    zt = ease((t - 0.55) / 1.0); z = 1 + (ZMAX - 1) * zt
+    ytop = 500 + 140 * zt; cx, cy = 540, ytop + R0 * z; r = R0 * z
+    S = 2; big = Image.new("RGBA", (W * S, 1920 * S), (0, 0, 0, 0)); d = ImageDraw.Draw(big)
+    ap = ease(t / 0.5); sweep = 360 * ap; wd = (46 * z ** 0.55)
+    box = tuple(v * S for v in (cx - r, cy - r, cx + r, cy + r))
+    if sweep > 0.5: d.arc(box, -90, -90 + sweep, fill=(48, 48, 54, 255), width=int(wd * S))
     for h in range(24):
-        ang = math.radians(h * 15 - 90); big = h % 6 == 0; r0 = r + 36 * SS; r1 = r0 + (30 if big else 16) * SS
-        if h * 15 <= sweep: d.line((cx + r0 * math.cos(ang), cy + r0 * math.sin(ang), cx + r1 * math.cos(ang), cy + r1 * math.sin(ang)), fill=(120, 120, 126, 255) if big else (70, 70, 76, 255), width=(5 if big else 3) * SS)
-    fill = ease((t - 0.45) / 0.95) * 5.0                        # 20 мин из 1440 = 5°
-    if fill > 0.01:
-        d.pieslice((cx - r - 38 * SS, cy - r - 38 * SS, cx + r + 38 * SS, cy + r + 38 * SS), -90, -90 + fill, fill=YEL)
-        d.ellipse((cx - r + 23 * SS, cy - r + 23 * SS, cx + r - 23 * SS, cy + r - 23 * SS), fill=(13, 13, 15, 255))
-        d.arc(box, -90, -90 + fill, fill=YEL, width=46 * SS)
-    im = im.resize((W, 1500), Image.LANCZOS); out = bg(); out.alpha_composite(im, (0, 0))
-    dd = ImageDraw.Draw(out); a = ease(t / 0.4)
-    tx = "24 ч"; dd.text((CX - f_24.getlength(tx) / 2, CY - 95), tx, font=f_24, fill=(255, 255, 255, int(255 * a)))
-    s2 = "в сутках"; dd.text((CX - f_s.getlength(s2) / 2, CY + 45), s2, font=f_s, fill=(150, 150, 155, int(255 * a)))
-    tl = t - 1.25
+        if h * 15 > sweep: continue
+        ang = math.radians(h * 15 - 90); r0 = r + wd * 0.9; r1 = r0 + (30 if h % 6 == 0 else 16) * z ** 0.5
+        c = (150, 150, 156, 255) if h % 6 == 0 else (80, 80, 86, 255)
+        d.line([(cx + r0 * math.cos(ang)) * S, (cy + r0 * math.sin(ang)) * S, (cx + r1 * math.cos(ang)) * S, (cy + r1 * math.sin(ang)) * S], fill=c, width=int((5 if h % 6 == 0 else 3) * S))
+    fa = max(0.0, min(1.0, (z - 1.4) / 0.8))                      # метки по 5 минут первого часа проявляются при наезде
+    if fa > 0:
+        for k in range(1, 12):
+            ang = math.radians(k * 1.25 - 90); r0 = r + wd * 0.9; r1 = r0 + 14 * z ** 0.5
+            d.line([(cx + r0 * math.cos(ang)) * S, (cy + r0 * math.sin(ang)) * S, (cx + r1 * math.cos(ang)) * S, (cy + r1 * math.sin(ang)) * S], fill=(int(110 * fa) + 20, int(110 * fa) + 20, int(116 * fa) + 20, 255), width=3 * S)
+    fill = ease((t - 0.55) / 0.8) * 5.0
+    if fill > 0.02:
+        glow = Image.new("RGBA", big.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
+        gd.arc(tuple(v * S for v in (cx - r, cy - r, cx + r, cy + r)), -90, -90 + fill, fill=(255, 214, 10, 160), width=int((wd + 40) * S))
+        big.alpha_composite(glow.filter(ImageFilter.GaussianBlur(18 * S)))
+        d = ImageDraw.Draw(big); d.arc(box, -90, -90 + fill, fill=YEL, width=int((wd + 12) * S))
+    big = big.resize((W, 1920), Image.LANCZOS); out = im; out.alpha_composite(big)
+    dd = ImageDraw.Draw(out)
+    lab = ease(1 - (z - 1) / 0.6) if z < 1.6 else 0
+    if lab > 0.02:
+        for hh, tx in [(0, "0"), (6, "6"), (12, "12"), (18, "18")]:
+            ang = math.radians(hh * 15 - 90); rr_ = r + wd + 70; lx, ly = cx + rr_ * math.cos(ang), cy + rr_ * math.sin(ang)
+            dd.text((lx - f_lbl.getlength(tx) / 2, ly - 20), tx, font=f_lbl, fill=(150, 150, 156, int(255 * lab)))
+        t24 = "24 ч"; dd.text((540 - fnt(120).getlength(t24) / 2, cy - 80), t24, font=fnt(120), fill=(255, 255, 255, int(255 * lab)))
+    n = int(round(20 * ease((t - 0.7) / 0.7))); tl = t - 0.7
     if tl > 0:
-        sc = 1 + 0.16 * (1 - min(tl / 0.16, 1)) ** 2; lyr = text_layer([[("20 мин", YEL)]], 210, 12)
+        lyr = text_layer([[(f"{n}", YEL), (" мин", YEL)]], 230, 12)
+        sc = 1 + 0.12 * (1 - min(max(t - 1.4, 0) / 0.16, 1)) ** 2 if t > 1.4 else 1.0
         if sc > 1.001: lyr = lyr.resize((int(lyr.size[0] * sc), int(lyr.size[1] * sc)), Image.LANCZOS)
-        paste_center(out, lyr, W // 2, 1270)
+        paste_center(out, lyr, W // 2, 1150)
+        if t > 1.4:
+            s2 = "из 24 часов в сутках"; a2 = int(255 * ease((t - 1.4) / 0.3)); dd.text((540 - f_sm.getlength(s2) / 2, 1290), s2, font=f_sm, fill=(150, 150, 156, a2))
     return out
 
 
@@ -154,6 +216,11 @@ def cap_overlay(f):
     return img
 
 
+if os.environ.get("TEST"):
+    S = os.environ["TEST"]
+    for k in (5, 18, 28, 40, 60): page_frame(k).convert("RGB").resize((360, 640)).save(f"{S}/t1_{k}.png")
+    for k in (5, 20, 33, 42, 55): ring_frame(k).convert("RGB").resize((360, 640)).save(f"{S}/t2_{k}.png")
+    raise SystemExit
 for p in glob.glob(f"{TMP}/*.png"): os.remove(p)
 for f in range(NF): cap_overlay(f).save(f"{TMP}/ov_{f:04d}.png")
 for i in range(F_CL - F_M1): page_frame(i).convert("RGB").save(f"{TMP}/m1_{i:04d}.png")
@@ -182,7 +249,7 @@ def swell(dur, vol, lo=300):
     env = np.sin(np.pi * t / dur) ** 2; return x / np.abs(x).max() * env * vol
 sfx = np.zeros(int(SR * HOOK_LEN) + SR)
 def put(sig, at): i = int(at * SR); sfx[i:i + len(sig)] += sig
-put(swell(0.45, 0.10), 0.95); put(tone(520, 520, 0.5, 0.10), 1.75)            # страница, подсветка просмотров
+put(swell(0.45, 0.10), 0.5); put(tone(380, 520, 0.5, 0.06, 0.2), 1.5); put(tone(520, 520, 0.5, 0.10), 1.75)            # страница, подсветка просмотров
 put(swell(0.4, 0.08), 3.05); put(swell(0.45, 0.10), 9.35)                       # запись, круг
 put(tone(280, 420, 1.1, 0.07, 0.3), 9.85); put(tone(660, 660, 0.9, 0.10), 10.7); put(tone(990, 990, 0.8, 0.05), 10.7)   # сектор, «20 мин»
 st = np.stack([sfx, sfx], 1).astype(np.float32); import wave
