@@ -21,7 +21,10 @@ F = ROOT / 'assets/fonts'
 W, H = 1280, 720
 PAD = 96
 STEEL = (168, 174, 182)
-CHROME = [(0, (250, 251, 253)), (0.45, (206, 210, 216)), (0.55, (150, 155, 163)), (0.8, (214, 218, 224)), (1, (176, 180, 188))]
+SILVER = [(0, (250, 251, 253)), (0.45, (206, 210, 216)), (0.55, (150, 155, 163)), (0.8, (214, 218, 224)), (1, (176, 180, 188))]
+GOLDM = [(0, (255, 240, 205)), (0.45, (226, 190, 128)), (0.55, (168, 124, 62)), (0.8, (232, 198, 140)), (1, (190, 150, 90))]
+CHROME = SILVER
+BG_MODE = 'warm'
 
 
 def font(name, size):
@@ -36,7 +39,7 @@ def metal_grad(size, stops):
     return Image.fromarray(np.repeat(col[:, None, :], w, 1).astype('uint8'), 'RGB')
 
 
-def background():
+def background_graphite():
     base = metal_grad((W, H), [(0, (26, 28, 32)), (1, (12, 13, 15))])
     rng = np.random.default_rng(7)  # шлифованный металл: горизонтальные волокна
     fib = rng.normal(0, 1, (H, 48))
@@ -51,6 +54,20 @@ def background():
     return base
 
 
+def background_warm():
+    """Тёплый тёмный фон из варианта А (утверждённый): почти чёрный + мягкий тёплый свет справа сверху + зерно."""
+    img = Image.new('RGB', (W, H), (11, 10, 9))
+    glow = Image.new('L', (W, H), 0)
+    ImageDraw.Draw(glow).ellipse([W * 0.55, -H * 0.55, W * 1.35, H * 0.6], fill=255)
+    img.paste((70, 48, 22), (0, 0), glow.filter(ImageFilter.GaussianBlur(170)).point(lambda v: int(v * 0.55)))
+    img.paste((255, 255, 255), (0, 0), Image.effect_noise((W, H), 10).convert('L').point(lambda v: int(v * 0.05)))
+    return img
+
+
+def background():
+    return background_warm() if BG_MODE == 'warm' else background_graphite()
+
+
 def rings(img, cx, cy):
     """Металлические кольца: тонкие линии, шкала с засечками, одно хромовое кольцо с точкой-бликом."""
     lay = Image.new('L', (W, H), 0)
@@ -61,11 +78,11 @@ def rings(img, cx, cy):
         a = 2 * math.pi * k / 72
         r1, r2 = (290, 279) if k % 6 else (290, 268)
         d.line([(cx + r1 * math.cos(a), cy + r1 * math.sin(a)), (cx + r2 * math.cos(a), cy + r2 * math.sin(a))], fill=130, width=1)
-    img.paste((150, 156, 165), (0, 0), lay)
+    img.paste(LINE_COL, (0, 0), lay)
     r = 195
     ring = Image.new('L', (W, H), 0)
     ImageDraw.Draw(ring).ellipse([cx - r, cy - r, cx + r, cy + r], outline=255, width=5)
-    img.paste(metal_grad((W, H), [(0, (250, 252, 255)), (0.5, (110, 116, 126)), (1, (210, 214, 222))]), (0, 0), ring)
+    img.paste(metal_grad((W, H), CHROME), (0, 0), ring)
     a = math.radians(-38)
     px, py = cx + r * math.cos(a), cy + r * math.sin(a)
     g = Image.new('L', (W, H), 0)
@@ -74,8 +91,20 @@ def rings(img, cx, cy):
     ImageDraw.Draw(img).ellipse([px - 6, py - 6, px + 6, py + 6], fill=(245, 247, 250))
 
 
+LINE_COL = (150, 156, 165)
+
+
+def set_style(metal='silver', bg='warm'):
+    global CHROME, STEEL, LINE_COL, BG_MODE
+    BG_MODE = bg
+    if metal == 'gold':
+        CHROME, STEEL, LINE_COL = GOLDM, (205, 170, 112), (176, 140, 86)
+    else:
+        CHROME, STEEL, LINE_COL = SILVER, (168, 174, 182), (150, 156, 165)
+
+
 def corners(d):
-    L, m, c = 22, 36, (70, 74, 80)
+    L, m, c = 22, 36, (78, 72, 64)
     for x, y, sx, sy in ((m, m, 1, 1), (W - m, m, -1, 1), (m, H - m, 1, -1), (W - m, H - m, -1, -1)):
         d.line([(x, y), (x + L * sx, y)], fill=c, width=1)
         d.line([(x, y), (x, y + L * sy)], fill=c, width=1)
@@ -115,7 +144,7 @@ def make(out, kicker, title, sub='', tag=''):
     if tag and tag.upper() != 'FORGE MEDIA':
         t = tag.upper()
         spaced(d, (W - PAD - spaced_w(d, t, fb, 3), 69), t, fb, STEEL, 3)
-    d.line([(PAD, 118), (W - PAD, 118)], fill=(44, 47, 52), width=1)
+    d.line([(PAD, 118), (W - PAD, 118)], fill=(46, 42, 38), width=1)
 
     fk = font('Manrope_600SemiBold.ttf', 22)
     fs = font('Manrope_600SemiBold.ttf', 28)
@@ -170,5 +199,8 @@ if __name__ == '__main__':
     ap.add_argument('--title', required=True, help='заголовок, 2–4 слова')
     ap.add_argument('--sub', default='', help='короткий подзаголовок (по желанию)')
     ap.add_argument('--tag', default='', help='продукт справа сверху: «Forge Radar», «Forge Vision»')
+    ap.add_argument('--metal', default='silver', choices=['silver', 'gold'])
+    ap.add_argument('--bg', default='warm', choices=['warm', 'graphite'])
     a = ap.parse_args()
+    set_style(a.metal, a.bg)
     make(a.out, a.kicker, a.title, a.sub, a.tag)
