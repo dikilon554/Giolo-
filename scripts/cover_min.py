@@ -72,14 +72,14 @@ def rings(img, cx, cy):
     """Металлические кольца: тонкие линии, шкала с засечками, одно хромовое кольцо с точкой-бликом."""
     lay = Image.new('L', (W, H), 0)
     d = ImageDraw.Draw(lay)
-    for i, r in enumerate((95, 145, 195, 245, 290)):
+    for i, r in enumerate((70, 107, 144, 181, 215)):
         d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=110 if i % 2 else 70, width=1)
     for k in range(72):
         a = 2 * math.pi * k / 72
-        r1, r2 = (290, 279) if k % 6 else (290, 268)
+        r1, r2 = (215, 207) if k % 6 else (215, 199)
         d.line([(cx + r1 * math.cos(a), cy + r1 * math.sin(a)), (cx + r2 * math.cos(a), cy + r2 * math.sin(a))], fill=130, width=1)
     img.paste(LINE_COL, (0, 0), lay)
-    r = 195
+    r = 144
     ring = Image.new('L', (W, H), 0)
     ImageDraw.Draw(ring).ellipse([cx - r, cy - r, cx + r, cy + r], outline=255, width=5)
     img.paste(metal_grad((W, H), CHROME), (0, 0), ring)
@@ -132,7 +132,7 @@ def chrome_text(img, xy, text, fnt):
 
 def make(out, kicker, title, sub='', tag=''):
     img = background()
-    rings(img, 1020, 425)
+    rings(img, 1040, 430)
     d = ImageDraw.Draw(img)
     corners(d)
     # верх: логотип FM в стали + FORGE MEDIA слева, продукт справа
@@ -159,7 +159,7 @@ def make(out, kicker, title, sub='', tag=''):
                 lines.append(cur); cur = w
         return lines + [cur] if cur else lines
 
-    maxw = 600  # справа — кольца, текст туда не заходит
+    maxw = 680  # справа — кольца, текст туда не заходит
     for size in range(92, 50, -4):
         ft = font('Manrope_800ExtraBold.ttf', size)
         lines = wrap(title, ft, maxw)
