@@ -26,7 +26,7 @@ MUSIC = f"{ROOT}/исходники/рилс23/nights_like_this.mp4"
 OUT = f"{ROOT}/монтаж_2026-12-10/канал_без_лица"; os.makedirs(OUT, exist_ok=True)
 TMP = "/tmp/claude-0/-home-user-Giolo-/ece07aa4-7f3e-5f22-8257-1bb51c76a736/scratchpad/chan"; os.makedirs(TMP, exist_ok=True)
 CUT = 6.12                  # в ролике (4) здесь начинается «Они просят…»
-OLD_A, OLD_B = 3.88, 5.58   # в ролике (4): «И самое интересное, как они делают ролики.»
+OLD_A, OLD_B = 3.88, 6.08   # в ролике (4): «И самое интересное, как они делают ролики.»
 SHIFT = 1.00                # этот кусок голоса ставим на 1,00 с позже
 HL = CUT + SHIFT            # длина хука: 7,12 с
 NF = int(round(HL * FPS))
@@ -167,23 +167,52 @@ def mean_db(src, ss, t):
 
 gain = mean_db(BODY, CUT + 0.1, 3.0) - mean_db(HOOK, 0.5, 4.2)
 print(f"поправка громкости хука {gain:+.1f} дБ")
+import wave
+SR = 48000
+ALL_FRAMES = NF                       # кадров хука (7,12 с)
+HOOK_END = tail[0][1]                 # 4,88 с: конец голоса нового хука, дальше фраза из ролика (4)
+
+
+def pcm(src, ss, dur):
+    r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{ss:.3f}", "-t", f"{dur:.3f}", "-i", src,
+                        "-vn", "-ac", "2", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True)
+    return np.frombuffer(r.stdout, dtype=np.int16).reshape(-1, 2).astype(np.float32) / 32768
+
+
+hook_v = pcm(HOOK, 0, HOOK_END) * 10 ** (gain / 20)          # голос нового хука, 0 … 4,88 с
+phrase = pcm(BODY, OLD_A, OLD_B - OLD_A)                      # «И самое интересное, как они делают ролики.» из ролика (4)
+body = pcm(BODY, CUT, 60)                                     # ролик (4) с 6,12 с до конца
+music = pcm(MUSIC, 0, 44) * 10 ** (-13 / 20)                  # Nights Like This, −13 дБ
+B0 = ALL_FRAMES * SR // FPS                                   # начало тела ролика: 7,12 с
+total = B0 + len(body)
+voice = np.zeros((total, 2), np.float32)
+voice[:len(hook_v)] += hook_v
+p0 = int(round(HOOK_END * SR)); voice[p0:p0 + len(phrase)] += phrase
+voice[B0:B0 + len(body)] += body
+# музыка: под голосом (сайдчейн), вступление и затухание
+env = np.abs(voice).mean(axis=1)
+win = int(0.10 * SR)
+env_s = np.convolve(env, np.ones(win, np.float32) / win, mode="same")
+duck = 1 - 0.8 * np.clip(env_s / 0.02, 0, 1)
+m = np.zeros((total, 2), np.float32); mm = music[:total]; m[:len(mm)] = mm
+m *= duck[:, None]
+fin = np.minimum(1, np.arange(total) / (0.5 * SR)); fout = np.clip((total - np.arange(total)) / (1.2 * SR), 0, 1)
+m *= (fin * fout)[:, None]
+mix = np.clip(voice + m, -1, 1)
+WAV = f"{TMP}/{NAME}_audio.wav"
+with wave.open(WAV, "wb") as wf:
+    wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(SR)
+    wf.writeframes((mix * 32767).astype(np.int16).tobytes())
 out = f"{OUT}/{NAME}.mp4"
-# голос хука: новый (0–4,88) + фраза из ролика (3,88–5,58 → 4,88–6,58) + тишина до 7,12 + ролик с 6,12
 fc = (f"[0:v]fps={FPS},setsar=1,format=yuv420p,trim=end_frame={NF},setpts=PTS-STARTPTS[h];"
       f"[1:v]trim=start={CUT},setpts=PTS-STARTPTS,fps={FPS},scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p[t];"
-      f"[h][t]concat=n=2:v=1:a=0[v];"
-      f"[3:a]atrim=0:{tail[0][1] - SHIFT + SHIFT:.3f},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume={gain}dB,apad=whole_dur={tail[0][1]:.3f}[a0];"
-      f"[1:a]atrim=start={OLD_A}:end={OLD_B},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,adelay={int(tail[0][1] * 1000)}|{int(tail[0][1] * 1000)},apad=whole_dur={HL:.3f}[a1];"
-      f"[1:a]atrim=start={CUT},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo[a2];"
-      f"[a1]atrim=0:{HL},asetpts=PTS-STARTPTS[a1b];"
-      f"[a0][a1b]amix=inputs=2:normalize=0:duration=longest,atrim=0:{HL},asetpts=PTS-STARTPTS[ah];"
-      f"[ah][a2]concat=n=2:v=0:a=1,asplit=2[vo][vs];"
-      f"[2:a]atrim=0:44,asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,highpass=f=55,afade=t=in:st=0:d=0.5,afade=t=out:st=42.8:d=1.2,volume=-13dB[m];"
-      f"[m][vs]sidechaincompress=threshold=0.02:ratio=8:attack=8:release=300[md];"
-      f"[vo][md]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89:level=disabled[a]")
-proc = subprocess.Popen(["ffmpeg", "-nostdin", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-framerate", str(FPS), "-i", "-", "-i", BODY, "-i", MUSIC, "-i", HOOK,
-                "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-pix_fmt", "yuv420p",
-                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+      f"[h][t]concat=n=2:v=1:a=0[v]")
+proc = subprocess.Popen(["ffmpeg", "-nostdin", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                         "-framerate", str(FPS), "-i", "-", "-i", BODY, "-i", WAV,
+                         "-filter_complex", fc, "-map", "[v]", "-map", "2:a",
+                         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89:level=disabled",
+                         "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-pix_fmt", "yuv420p",
+                         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
 for i in range(NF): proc.stdin.write(frame(i).tobytes())
 proc.stdin.close()
 assert proc.wait() == 0
