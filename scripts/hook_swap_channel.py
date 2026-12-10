@@ -157,9 +157,7 @@ def frame(i):
     return base.convert("RGB")
 
 
-for p in glob.glob(f"{TMP}/f_*.jpg"): os.remove(p)
-for i in range(NF): frame(i).save(f"{TMP}/f_{i:04d}.jpg", quality=85)
-print("кадры готовы", NF, "лента", CH, "окно", VH, "прокрутка", SCROLL_MAX)
+print("лента", CH, "окно", VH, "прокрутка", SCROLL_MAX, "кадров", NF)
 
 
 def mean_db(src, ss, t):
@@ -175,7 +173,7 @@ fc = (f"[0:v]fps={FPS},setsar=1,format=yuv420p,trim=end_frame={NF},setpts=PTS-ST
       f"[1:v]trim=start={CUT},setpts=PTS-STARTPTS,fps={FPS},scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p[t];"
       f"[h][t]concat=n=2:v=1:a=0[v];"
       f"[3:a]atrim=0:{tail[0][1] - SHIFT + SHIFT:.3f},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume={gain}dB,apad=whole_dur={tail[0][1]:.3f}[a0];"
-      f"[1:a]atrim=start={OLD_A}:end={OLD_B},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,adelay={int(SHIFT * 1000)}|{int(SHIFT * 1000)},apad=whole_dur={HL:.3f}[a1];"
+      f"[1:a]atrim=start={OLD_A}:end={OLD_B},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,adelay={int(tail[0][1] * 1000)}|{int(tail[0][1] * 1000)},apad=whole_dur={HL:.3f}[a1];"
       f"[1:a]atrim=start={CUT},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo[a2];"
       f"[a1]atrim=0:{HL},asetpts=PTS-STARTPTS[a1b];"
       f"[a0][a1b]amix=inputs=2:normalize=0:duration=longest,atrim=0:{HL},asetpts=PTS-STARTPTS[ah];"
@@ -183,7 +181,10 @@ fc = (f"[0:v]fps={FPS},setsar=1,format=yuv420p,trim=end_frame={NF},setpts=PTS-ST
       f"[2:a]atrim=0:44,asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,highpass=f=55,afade=t=in:st=0:d=0.5,afade=t=out:st=42.8:d=1.2,volume=-13dB[m];"
       f"[m][vs]sidechaincompress=threshold=0.02:ratio=8:attack=8:release=300[md];"
       f"[vo][md]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89:level=disabled[a]")
-subprocess.run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-framerate", str(FPS), "-i", f"{TMP}/f_%04d.jpg", "-i", BODY, "-i", MUSIC, "-i", HOOK,
+proc = subprocess.Popen(["ffmpeg", "-nostdin", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-framerate", str(FPS), "-i", "-", "-i", BODY, "-i", MUSIC, "-i", HOOK,
                 "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-pix_fmt", "yuv420p",
-                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", out], check=True)
+                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+for i in range(NF): proc.stdin.write(frame(i).tobytes())
+proc.stdin.close()
+assert proc.wait() == 0
 print("ГОТОВО:", out)
