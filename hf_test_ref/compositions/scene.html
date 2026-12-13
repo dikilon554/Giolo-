@@ -1,0 +1,163 @@
+<template>
+  <style>
+    @font-face { font-family: "Mnp"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+    @font-face { font-family: "Mnp"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Mnp", sans-serif; color: #24221f; }
+    #root .bg { position: absolute; inset: 0; background: #eef0dc; }
+    #root .grid { position: absolute; inset: 0; opacity: .55;
+      background-image: radial-gradient(rgba(60,50,40,.16) 1.6px, transparent 1.7px); background-size: 30px 30px; }
+    #root .vign { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 60%); }
+    #root .chip { position: absolute; top: 470px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    #root .pill { background: rgba(255,255,255,.92); border-radius: 30px; padding: 9px 26px 11px; font-weight: 600; font-size: 30px; color: #3a3631;
+      box-shadow: 0 6px 18px rgba(70,55,30,.10), 0 1px 0 rgba(255,255,255,.9) inset; display: flex; align-items: center; gap: 10px; }
+    #root .pill i { width: 12px; height: 12px; border-radius: 50%; background: #2f7cf6; display: inline-block; }
+    #root .sect { font-family: "Space Mono", monospace; font-size: 28px; letter-spacing: 4px; color: #2d5bb0; }
+    #root .title { position: absolute; top: 584px; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 104px; letter-spacing: -3px; white-space: nowrap; }
+    #root .title b { color: #d4522a; }
+    #root .card { position: absolute; background: #fffdf9; border-radius: 38px;
+      box-shadow: 0 40px 80px rgba(70,55,30,.16), 0 10px 24px rgba(70,55,30,.08), 0 1px 0 rgba(255,255,255,1) inset; }
+    #root #card1 { left: 150px; top: 810px; width: 780px; height: 300px; }
+    #root .lab { position: absolute; top: 34px; left: 40px; font-weight: 600; font-size: 38px; }
+    #root .pct { position: absolute; top: 36px; right: 40px; font-weight: 600; font-size: 36px; color: #5f5a52; font-variant-numeric: tabular-nums; }
+    #root .gbar { position: absolute; top: 106px; left: 40px; width: 700px; height: 46px; border-radius: 15px;
+      background: linear-gradient(90deg, #8fc97a 0%, #f2c94c 30%, #f4a261 50%, #f08fa0 62%, #8fb8f2 82%, #9ec3f5 100%); }
+    #root .mark { position: absolute; top: -6px; left: -3px; width: 6px; height: 58px; border-radius: 3px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+    #root .track { position: absolute; top: 196px; left: 40px; width: 700px; height: 9px; border-radius: 5px; background: #e8e2d6; }
+    #root .fill { position: absolute; top: 0; left: 0; height: 9px; width: 700px; border-radius: 5px; background: linear-gradient(90deg, #8fc97a, #f2c94c, #f4a261, #f08fa0, #8fb8f2); transform-origin: 0 50%; }
+    #root .knob { position: absolute; top: 178px; left: 16px; width: 46px; height: 46px; border-radius: 50%; background: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,.22), 0 0 0 2px rgba(0,0,0,.05); }
+    #root .ends { position: absolute; top: 236px; left: 40px; width: 700px; display: flex; justify-content: space-between; font-weight: 600; font-size: 28px; color: #6f695f; }
+    #root #card2 { left: 120px; top: 760px; width: 840px; height: 570px; }
+    #root .hdr { position: absolute; top: 26px; left: 34px; right: 34px; display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 28px; color: #6f695f; }
+    #root .hdr i { width: 13px; height: 13px; border-radius: 50%; display: inline-block; }
+    #root .hdr .more { margin-left: auto; letter-spacing: 2px; }
+    #root .line { position: absolute; top: 78px; left: 0; right: 0; height: 1px; background: #efe9de; }
+    #root .prev { position: absolute; top: 104px; left: 30px; width: 780px; height: 260px; border-radius: 26px; overflow: hidden;
+      background: linear-gradient(130deg, #f6efe1 0%, #e9eef7 100%); }
+    #root .prev h3 { position: absolute; top: 46px; left: 44px; font-weight: 800; font-size: 50px; line-height: 1.05; letter-spacing: -1.5px; }
+    #root .prev h3 b { color: #d4522a; }
+    #root .bars { position: absolute; left: 44px; bottom: 40px; display: flex; gap: 12px; }
+    #root .bars i { width: 70px; height: 7px; border-radius: 4px; display: block; }
+    #root .play { position: absolute; right: 50px; top: 76px; width: 112px; height: 112px; border-radius: 30px; background: #fff;
+      box-shadow: 0 14px 30px rgba(47,124,246,.22); display: flex; align-items: center; justify-content: center; }
+    #root .play svg { width: 54px; height: 54px; }
+    #root .prog { position: absolute; left: 0; bottom: 0; height: 8px; width: 780px; background: #2f7cf6; transform-origin: 0 50%; }
+    #root .field { position: absolute; top: 392px; left: 30px; width: 780px; height: 148px; border-radius: 26px; background: #fff;
+      box-shadow: 0 0 0 2px #efe9de, 0 10px 24px rgba(70,55,30,.06); }
+    #root .txt { position: absolute; top: 28px; left: 30px; font-weight: 600; font-size: 34px; white-space: nowrap; }
+    #root .caret { display: inline-block; width: 3px; height: 40px; background: #d4522a; vertical-align: -7px; margin-left: 2px; }
+    #root .file { position: absolute; top: 92px; left: 30px; font-weight: 600; font-size: 28px; color: #6f695f; }
+    #root .send { position: absolute; right: 22px; top: 38px; width: 72px; height: 72px; border-radius: 20px; background: #d4522a;
+      box-shadow: 0 10px 22px rgba(239,106,58,.35); display: flex; align-items: center; justify-content: center; }
+    #root .send svg { position: absolute; width: 34px; height: 34px; }
+    #root .cursor { position: absolute; left: 0; top: 0; width: 46px; height: 66px; z-index: 20; }
+  </style>
+  <div id="root" data-composition-id="scene" data-width="1080" data-height="1920">
+    <div id="bg" class="bg"></div>
+    <div class="grid"></div>
+    <div class="vign"></div>
+
+    <div class="chip" id="chip">
+      <div class="pill"><i></i>forge vision</div>
+      <div class="sect" id="sect1">01 · ФОН</div>
+      <div class="sect" id="sect2" style="position:absolute;top:66px;opacity:0">02 · МОНТАЖ</div>
+    </div>
+
+    <div class="title" id="t1">Меняю фон<b>.</b></div>
+    <div class="title" id="t2" style="opacity:0">Пишу задачу<b>.</b></div>
+
+    <div class="card" id="card1">
+      <div class="lab">Цвет фона</div>
+      <div class="pct" id="pct">10%</div>
+      <div class="gbar"><div class="mark" id="mark"></div></div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+      <div class="knob" id="knob"></div>
+      <div class="ends"><span>Зелёный</span><span>Голубой</span></div>
+    </div>
+
+    <div class="card" id="card2" style="opacity:0">
+      <div class="hdr"><i style="background:#f4b860"></i><i style="background:#e8d9bf"></i><i style="background:#e8d9bf"></i>&nbsp;Редактор · мой ролик</div>
+      <div class="line"></div>
+      <div class="prev">
+        <h3>Монтаж<br>сообщениями<b>.</b></h3>
+        <div class="bars"><i style="background:#d4522a"></i><i style="background:#8fb8f2"></i><i style="background:#d9d1c3"></i></div>
+        <div class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="#2f7cf6"/></svg></div>
+        <div class="prog" id="prog"></div>
+      </div>
+      <div class="field">
+        <div class="txt"><span id="typed"></span><span class="caret" id="caret"></span></div>
+        <div class="file">▤ voice.mp3</div>
+        <div class="send" id="send">
+          <svg id="arrow" viewBox="0 0 24 24"><path d="M12 19V6M6 11.5 12 5.5l6 6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg id="check" viewBox="0 0 24 24" style="opacity:0"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <svg class="cursor" id="cur" viewBox="0 0 28 40"><path d="M2 2 L2 31 L9 24.5 L13.6 35.5 L18 33.6 L13.5 22.8 L22.6 22.8 Z" fill="#111" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const W = 700, K0 = 16, CX = 150 + 40, KY = 810 + 196 + 4;
+    const cols = ["#e9f0d9", "#f6ecd0", "#f8e0cf", "#ebe3f1", "#dfe9f9", "#dfe9f9"];
+    const P = { p: 0.10 };
+    const apply = () => {
+      const x = P.p * W;
+      gsap.set("#knob", { x: x });
+      gsap.set("#mark", { x: x });
+      gsap.set("#fill", { scaleX: P.p });
+      document.getElementById("pct").textContent = Math.round(P.p * 100) + "%";
+      gsap.set("#bg", { backgroundColor: gsap.utils.interpolate(cols, P.p) });
+    };
+    apply();
+
+    // 0.0–0.8: заголовок и карточка
+    tl.fromTo("#t1", { y: 16, opacity: 0.85, filter: "blur(2px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, 0);
+    tl.fromTo("#chip", { y: -10, opacity: 0.8 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 0.05);
+    tl.fromTo("#card1", { y: 60, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 0.25);
+
+    // курсор подходит к ползунку и тянет
+    tl.fromTo("#cur", { x: 900, y: 1460, opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.75);
+    tl.to("#cur", { x: CX + 0.10 * W + 4, y: KY + 2, duration: 0.55, ease: "power2.inOut" }, 0.75);
+    tl.to("#cur", { scale: 0.88, duration: 0.08, transformOrigin: "0 0" }, 1.35);
+    tl.to("#knob", { scale: 1.18, duration: 0.12, ease: "power2.out" }, 1.35);
+    tl.to(P, { p: 0.72, duration: 1.3, ease: "power2.inOut", onUpdate: apply }, 1.45);
+    tl.to("#cur", { x: CX + 0.72 * W + 4, duration: 1.3, ease: "power2.inOut" }, 1.45);
+    tl.to("#cur", { scale: 1, duration: 0.1 }, 2.82);
+    tl.to("#knob", { scale: 1, duration: 0.18, ease: "back.out(3)" }, 2.82);
+
+    // 3.0: смена сцены
+    tl.to("#cur", { opacity: 0, duration: 0.2 }, 3.0);
+    tl.to("#t1", { y: -30, opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power2.in" }, 3.0);
+    tl.to("#sect1", { opacity: 0, duration: 0.2 }, 3.0);
+    tl.to("#sect2", { opacity: 1, duration: 0.25 }, 3.2);
+    tl.to("#card1", { y: -50, opacity: 0, scale: 0.96, duration: 0.35, ease: "power2.in" }, 3.0);
+    tl.fromTo("#t2", { y: 26, opacity: 0, filter: "blur(6px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, 3.22);
+    tl.fromTo("#card2", { y: 70, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 3.25);
+    tl.fromTo("#prog", { scaleX: 0 }, { scaleX: 0, duration: 0.01 }, 3.25);
+
+    // печать запроса
+    const msg = "Собери ролик из моей озвучки";
+    const T = { n: 0 };
+    tl.to(T, { n: msg.length, duration: 1.2, ease: "none", onUpdate: () => { document.getElementById("typed").textContent = msg.slice(0, Math.round(T.n)); } }, 3.65);
+    for (let t = 3.4; t < 6.2; t += 0.5) {
+      if (t > 3.6 && t < 4.9) continue;
+      tl.set("#caret", { opacity: 0 }, t + 0.25); tl.set("#caret", { opacity: 1 }, t + 0.5);
+    }
+
+    // курсор нажимает «отправить»
+    const BX = 120 + 30 + 780 - 22 - 36, BY = 760 + 392 + 38 + 36;
+    tl.fromTo("#cur", { x: 760, y: 1400 }, { x: BX - 4, y: BY - 6, opacity: 1, duration: 0.45, ease: "power2.inOut", immediateRender: false }, 4.85);
+    tl.to("#cur", { scale: 0.88, duration: 0.08, transformOrigin: "0 0" }, 5.35);
+    tl.to("#send", { scale: 0.9, duration: 0.08 }, 5.35);
+    tl.to("#cur", { scale: 1, duration: 0.1 }, 5.45);
+    tl.to("#send", { scale: 1, duration: 0.25, ease: "back.out(3)" }, 5.45);
+    tl.to("#arrow", { opacity: 0, y: -10, duration: 0.15 }, 5.45);
+    tl.fromTo("#check", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)" }, 5.5);
+    tl.to("#send", { backgroundColor: "#2fb36d", boxShadow: "0 10px 22px rgba(47,179,109,.35)", duration: 0.2 }, 5.5);
+    tl.to("#prog", { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 5.5);
+    tl.to("#cur", { x: BX + 60, y: BY + 90, opacity: 0, duration: 0.4, ease: "power2.in" }, 5.75);
+
+    window.__timelines["scene"] = tl;
+  </script>
+</template>
