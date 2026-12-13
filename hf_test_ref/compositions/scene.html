@@ -2,55 +2,62 @@
   <style>
     @font-face { font-family: "Mnp"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
     @font-face { font-family: "Mnp"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
-    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Mnp", sans-serif; color: #24221f; }
-    #root .bg { position: absolute; inset: 0; background: #eef0dc; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Mnp", sans-serif; color: #24221f;
+      --ink: #24221f; --mute: #6f695f; --surface: #fffdf9; --line: #ece5d8; --act: #d4522a; --prog: #2f6fe0; --ok: #2f9e62; }
+    #root .bg { position: absolute; inset: 0; background: #e9f0d9; }
     #root .grid { position: absolute; inset: 0; opacity: .55;
-      background-image: radial-gradient(rgba(60,50,40,.16) 1.6px, transparent 1.7px); background-size: 30px 30px; }
-    #root .vign { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 60%); }
-    #root .chip { position: absolute; top: 470px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+      background-image: radial-gradient(rgba(60,50,40,.15) 1.6px, transparent 1.7px); background-size: 30px 30px; }
+    #root .vign { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 44%, rgba(255,255,255,.6) 0%, rgba(255,255,255,0) 62%); }
+
+    #root .chip { position: absolute; top: 436px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
     #root .pill { background: rgba(255,255,255,.92); border-radius: 30px; padding: 9px 26px 11px; font-weight: 600; font-size: 30px; color: #3a3631;
-      box-shadow: 0 6px 18px rgba(70,55,30,.10), 0 1px 0 rgba(255,255,255,.9) inset; display: flex; align-items: center; gap: 10px; }
-    #root .pill i { width: 12px; height: 12px; border-radius: 50%; background: #2f7cf6; display: inline-block; }
-    #root .sect { font-family: "Space Mono", monospace; font-size: 28px; letter-spacing: 4px; color: #2d5bb0; }
-    #root .title { position: absolute; top: 584px; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 104px; letter-spacing: -3px; white-space: nowrap; }
-    #root .title b { color: #d4522a; }
-    #root .card { position: absolute; background: #fffdf9; border-radius: 38px;
-      box-shadow: 0 40px 80px rgba(70,55,30,.16), 0 10px 24px rgba(70,55,30,.08), 0 1px 0 rgba(255,255,255,1) inset; }
+      box-shadow: 0 6px 18px rgba(70,55,30,.10); }
+    #root .sect { font-family: "Space Mono", monospace; font-size: 28px; letter-spacing: 4px; color: #4d4840; }
+    #root .title { position: absolute; top: 550px; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 104px; letter-spacing: -3px; white-space: nowrap; }
+    #root .title b { color: var(--act); }
+
+    #root .card { position: absolute; background: var(--surface); border-radius: 38px;
+      box-shadow: 0 40px 80px rgba(70,55,30,.15), 0 10px 24px rgba(70,55,30,.07), 0 1px 0 #fff inset; }
     #root #card1 { left: 150px; top: 810px; width: 780px; height: 300px; }
     #root .lab { position: absolute; top: 34px; left: 40px; font-weight: 600; font-size: 38px; }
-    #root .pct { position: absolute; top: 36px; right: 40px; font-weight: 600; font-size: 36px; color: #5f5a52; font-variant-numeric: tabular-nums; }
+    #root .pct { position: absolute; top: 36px; right: 40px; font-weight: 600; font-size: 36px; color: var(--mute); font-variant-numeric: tabular-nums; }
     #root .gbar { position: absolute; top: 106px; left: 40px; width: 700px; height: 46px; border-radius: 15px;
       background: linear-gradient(90deg, #8fc97a 0%, #f2c94c 30%, #f4a261 50%, #f08fa0 62%, #8fb8f2 82%, #9ec3f5 100%); }
     #root .mark { position: absolute; top: -6px; left: -3px; width: 6px; height: 58px; border-radius: 3px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
-    #root .track { position: absolute; top: 196px; left: 40px; width: 700px; height: 9px; border-radius: 5px; background: #e8e2d6; }
-    #root .fill { position: absolute; top: 0; left: 0; height: 9px; width: 700px; border-radius: 5px; background: linear-gradient(90deg, #8fc97a, #f2c94c, #f4a261, #f08fa0, #8fb8f2); transform-origin: 0 50%; }
+    #root .track { position: absolute; top: 196px; left: 40px; width: 700px; height: 9px; border-radius: 5px; background: #e8e2d6; overflow: hidden; }
+    #root .fill { position: absolute; top: 0; left: 0; height: 9px; width: 700px; border-radius: 5px;
+      background: linear-gradient(90deg, #8fc97a, #f2c94c 40%, #f4a261 65%, #f08fa0 80%, #8fb8f2); transform-origin: 0 50%; }
     #root .knob { position: absolute; top: 178px; left: 16px; width: 46px; height: 46px; border-radius: 50%; background: #fff;
-      box-shadow: 0 4px 12px rgba(0,0,0,.22), 0 0 0 2px rgba(0,0,0,.05); }
-    #root .ends { position: absolute; top: 236px; left: 40px; width: 700px; display: flex; justify-content: space-between; font-weight: 600; font-size: 28px; color: #6f695f; }
-    #root #card2 { left: 120px; top: 760px; width: 840px; height: 570px; }
-    #root .hdr { position: absolute; top: 26px; left: 34px; right: 34px; display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 28px; color: #6f695f; }
-    #root .hdr i { width: 13px; height: 13px; border-radius: 50%; display: inline-block; }
-    #root .hdr .more { margin-left: auto; letter-spacing: 2px; }
-    #root .line { position: absolute; top: 78px; left: 0; right: 0; height: 1px; background: #efe9de; }
-    #root .prev { position: absolute; top: 104px; left: 30px; width: 780px; height: 260px; border-radius: 26px; overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,.20), 0 0 0 1.5px rgba(0,0,0,.05); }
+    #root .ends { position: absolute; top: 236px; left: 40px; width: 700px; display: flex; justify-content: space-between; font-weight: 600; font-size: 28px; color: var(--mute); }
+
+    #root #card2 { left: 120px; top: 720px; width: 840px; height: 530px; }
+    #root .hdr { position: absolute; top: 26px; left: 34px; right: 34px; display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 28px; color: var(--mute); }
+    #root .hdr i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; background: #e3d9c7; }
+    #root .line { position: absolute; top: 80px; left: 0; right: 0; height: 1.5px; background: var(--line); }
+    #root .prev { position: absolute; top: 106px; left: 30px; width: 780px; height: 220px; border-radius: 26px; overflow: hidden;
       background: linear-gradient(130deg, #f6efe1 0%, #e9eef7 100%); }
-    #root .prev h3 { position: absolute; top: 46px; left: 44px; font-weight: 800; font-size: 50px; line-height: 1.05; letter-spacing: -1.5px; }
-    #root .prev h3 b { color: #d4522a; }
-    #root .bars { position: absolute; left: 44px; bottom: 40px; display: flex; gap: 12px; }
-    #root .bars i { width: 70px; height: 7px; border-radius: 4px; display: block; }
-    #root .play { position: absolute; right: 50px; top: 76px; width: 112px; height: 112px; border-radius: 30px; background: #fff;
-      box-shadow: 0 14px 30px rgba(47,124,246,.22); display: flex; align-items: center; justify-content: center; }
-    #root .play svg { width: 54px; height: 54px; }
-    #root .prog { position: absolute; left: 0; bottom: 0; height: 8px; width: 780px; background: #2f7cf6; transform-origin: 0 50%; }
-    #root .field { position: absolute; top: 392px; left: 30px; width: 780px; height: 148px; border-radius: 26px; background: #fff;
-      box-shadow: 0 0 0 2px #efe9de, 0 10px 24px rgba(70,55,30,.06); }
-    #root .txt { position: absolute; top: 28px; left: 30px; font-weight: 600; font-size: 34px; white-space: nowrap; }
-    #root .caret { display: inline-block; width: 3px; height: 40px; background: #d4522a; vertical-align: -7px; margin-left: 2px; }
-    #root .file { position: absolute; top: 92px; left: 30px; font-weight: 600; font-size: 28px; color: #6f695f; }
-    #root .send { position: absolute; right: 22px; top: 38px; width: 72px; height: 72px; border-radius: 20px; background: #d4522a;
-      box-shadow: 0 10px 22px rgba(239,106,58,.35); display: flex; align-items: center; justify-content: center; }
-    #root .send svg { position: absolute; width: 34px; height: 34px; }
-    #root .cursor { position: absolute; left: 0; top: 0; width: 46px; height: 66px; z-index: 20; }
+    #root .prev h3 { position: absolute; top: 36px; left: 44px; font-weight: 800; font-size: 50px; line-height: 1.06; letter-spacing: -1.5px; }
+    #root .play { position: absolute; right: 48px; top: 50px; width: 112px; height: 112px; border-radius: 30px; background: #fff;
+      box-shadow: 0 14px 30px rgba(47,111,224,.20); display: flex; align-items: center; justify-content: center; }
+    #root .play svg { width: 52px; height: 52px; }
+    #root .status { position: absolute; left: 44px; bottom: 60px; font-weight: 600; font-size: 28px; color: var(--mute); font-variant-numeric: tabular-nums; }
+    #root .status span { position: absolute; left: 0; top: 0; white-space: nowrap; }
+    #root .ptrack { position: absolute; left: 0; bottom: 0; height: 8px; width: 780px; background: rgba(47,111,224,.12); opacity: 0; }
+    #root .prog { position: absolute; left: 0; top: 0; height: 8px; width: 780px; background: var(--prog); transform-origin: 0 50%; }
+
+    #root .field { position: absolute; top: 346px; left: 30px; width: 780px; height: 156px; border-radius: 26px; background: #fff;
+      box-shadow: 0 0 0 2px var(--line), 0 10px 24px rgba(70,55,30,.06); }
+    #root .ring { position: absolute; inset: -2px; border-radius: 28px; box-shadow: 0 0 0 3px rgba(212,82,42,.35); opacity: 0; }
+    #root .txt { position: absolute; top: 30px; left: 30px; font-weight: 600; font-size: 34px; white-space: nowrap; }
+    #root .ph { position: absolute; top: 30px; left: 33px; font-weight: 600; font-size: 34px; color: #8a8378; white-space: nowrap; }
+    #root .caret { display: inline-block; width: 3px; height: 40px; background: var(--act); vertical-align: -7px; margin-left: 2px; }
+    #root .file { position: absolute; top: 96px; left: 30px; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 28px; color: var(--mute); }
+    #root .file svg { width: 26px; height: 26px; }
+    #root .send { position: absolute; right: 22px; top: 42px; width: 72px; height: 72px; border-radius: 20px; background: var(--act);
+      box-shadow: 0 10px 22px rgba(212,82,42,.32); }
+    #root .send svg { position: absolute; left: 19px; top: 19px; width: 34px; height: 34px; }
+    #root .cursor { position: absolute; left: 0; top: 0; width: 46px; height: 66px; z-index: 20; filter: drop-shadow(0 3px 4px rgba(0,0,0,.25)); }
   </style>
   <div id="root" data-composition-id="scene" data-width="1080" data-height="1920">
     <div id="bg" class="bg"></div>
@@ -58,7 +65,7 @@
     <div class="vign"></div>
 
     <div class="chip" id="chip">
-      <div class="pill"><i></i>forge vision</div>
+      <div class="pill">forge vision</div>
       <div class="sect" id="sect1">01 · ФОН</div>
       <div class="sect" id="sect2" style="position:absolute;top:66px;opacity:0">02 · МОНТАЖ</div>
     </div>
@@ -76,19 +83,22 @@
     </div>
 
     <div class="card" id="card2" style="opacity:0">
-      <div class="hdr"><i style="background:#f4b860"></i><i style="background:#e8d9bf"></i><i style="background:#e8d9bf"></i>&nbsp;Редактор · мой ролик</div>
+      <div class="hdr"><i></i><i></i><i></i>&nbsp;Редактор · мой ролик</div>
       <div class="line"></div>
       <div class="prev">
-        <h3>Монтаж<br>сообщениями<b>.</b></h3>
-        <div class="bars"><i style="background:#d4522a"></i><i style="background:#8fb8f2"></i><i style="background:#d9d1c3"></i></div>
-        <div class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="#2f7cf6"/></svg></div>
-        <div class="prog" id="prog"></div>
+        <h3>Монтаж<br>сообщениями</h3>
+        <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2z" fill="#2f6fe0"/></svg></div>
+        <div class="status"><span id="st1" style="opacity:0">Собираю ролик · <b id="pp">0%</b></span><span id="st2" style="opacity:0;color:#1f7a47">Готово</span></div>
+        <div class="ptrack" id="ptrack"><div class="prog" id="prog"></div></div>
       </div>
       <div class="field">
+        <div class="ring" id="ring"></div>
+        <div class="ph" id="ph">Опишите задачу…</div>
         <div class="txt"><span id="typed"></span><span class="caret" id="caret"></span></div>
-        <div class="file">▤ voice.mp3</div>
+        <div class="file"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12" stroke="#6f695f" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" stroke="#6f695f" stroke-width="2" fill="none"/><circle cx="17" cy="16" r="3" stroke="#6f695f" stroke-width="2" fill="none"/></svg>voice.mp3</div>
         <div class="send" id="send">
           <svg id="arrow" viewBox="0 0 24 24"><path d="M12 19V6M6 11.5 12 5.5l6 6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg id="spin" viewBox="0 0 24 24" style="opacity:0"><circle cx="12" cy="12" r="8" stroke="rgba(255,255,255,.35)" stroke-width="2.6" fill="none"/><path d="M12 4a8 8 0 0 1 8 8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
           <svg id="check" viewBox="0 0 24 24" style="opacity:0"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
       </div>
@@ -98,65 +108,93 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    const W = 700, K0 = 16, CX = 150 + 40, KY = 810 + 196 + 4;
+    const W = 700, CX = 150 + 40, KY = 810 + 196 + 4;
     const cols = ["#e9f0d9", "#f6ecd0", "#f8e0cf", "#ebe3f1", "#dfe9f9", "#dfe9f9"];
     const P = { p: 0.10 };
     const apply = () => {
       const x = P.p * W;
-      gsap.set("#knob", { x: x });
-      gsap.set("#mark", { x: x });
-      gsap.set("#fill", { scaleX: P.p });
+      gsap.set("#knob", { x: x }); gsap.set("#mark", { x: x }); gsap.set("#fill", { scaleX: P.p });
       document.getElementById("pct").textContent = Math.round(P.p * 100) + "%";
       gsap.set("#bg", { backgroundColor: gsap.utils.interpolate(cols, P.p) });
     };
     apply();
 
-    // 0.0–0.8: заголовок и карточка
-    tl.fromTo("#t1", { y: 16, opacity: 0.85, filter: "blur(2px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, 0);
-    tl.fromTo("#chip", { y: -10, opacity: 0.8 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 0.05);
-    tl.fromTo("#card1", { y: 60, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 0.25);
+    // 0–0.8: заголовок уже на экране, карточка мягко выезжает
+    tl.fromTo("#t1", { y: 14, opacity: 0.85, filter: "blur(2px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, 0);
+    tl.fromTo("#chip", { y: -8, opacity: 0.8 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 0.05);
+    tl.fromTo("#card1", { y: 70, opacity: 0, scale: 0.95, rotationX: 8, transformPerspective: 1400 },
+      { y: 0, opacity: 1, scale: 1, rotationX: 0, duration: 0.75, ease: "expo.out" }, 0.2);
 
-    // курсор подходит к ползунку и тянет
-    tl.fromTo("#cur", { x: 900, y: 1460, opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.75);
-    tl.to("#cur", { x: CX + 0.10 * W + 4, y: KY + 2, duration: 0.55, ease: "power2.inOut" }, 0.75);
-    tl.to("#cur", { scale: 0.88, duration: 0.08, transformOrigin: "0 0" }, 1.35);
-    tl.to("#knob", { scale: 1.18, duration: 0.12, ease: "power2.out" }, 1.35);
-    tl.to(P, { p: 0.72, duration: 1.3, ease: "power2.inOut", onUpdate: apply }, 1.45);
-    tl.to("#cur", { x: CX + 0.72 * W + 4, duration: 1.3, ease: "power2.inOut" }, 1.45);
-    tl.to("#cur", { scale: 1, duration: 0.1 }, 2.82);
-    tl.to("#knob", { scale: 1, duration: 0.18, ease: "back.out(3)" }, 2.82);
+    // курсор: дуга к бегунку (x и y с разными кривыми), лёгкий перелёт
+    const kx0 = CX + 0.10 * W + 4, ky = KY + 2;
+    tl.fromTo("#cur", { x: 900, y: 1470, opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.7);
+    tl.to("#cur", { x: kx0, duration: 0.6, ease: "power3.inOut" }, 0.7);
+    tl.to("#cur", { y: ky, duration: 0.6, ease: "back.out(1.3)" }, 0.7);
+    // нажатие
+    tl.to("#cur", { scale: 0.86, duration: 0.08, transformOrigin: "0 0" }, 1.32);
+    tl.to("#knob", { scale: 1.16, boxShadow: "0 8px 22px rgba(0,0,0,.24), 0 0 0 1.5px rgba(0,0,0,.05)", duration: 0.14, ease: "power2.out" }, 1.32);
+    // тянет: разгон, проскок до 76 %, возврат на 72 %
+    tl.to(P, { p: 0.76, duration: 1.25, ease: "power2.inOut", onUpdate: apply }, 1.42);
+    tl.to("#cur", { x: CX + 0.76 * W + 4, duration: 1.25, ease: "power2.inOut" }, 1.42);
+    tl.to("#cur", { y: ky - 6, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 1.42);
+    tl.to(P, { p: 0.72, duration: 0.3, ease: "power2.out", onUpdate: apply }, 2.67);
+    tl.to("#cur", { x: CX + 0.72 * W + 4, duration: 0.3, ease: "power2.out" }, 2.67);
+    // отпускание
+    tl.to("#cur", { scale: 1, duration: 0.12 }, 3.0);
+    tl.to("#knob", { scale: 1, boxShadow: "0 4px 12px rgba(0,0,0,.20), 0 0 0 1.5px rgba(0,0,0,.05)", duration: 0.3, ease: "back.out(3)" }, 3.0);
 
-    // 3.0: смена сцены
-    tl.to("#cur", { opacity: 0, duration: 0.2 }, 3.0);
-    tl.to("#t1", { y: -30, opacity: 0, filter: "blur(6px)", duration: 0.3, ease: "power2.in" }, 3.0);
-    tl.to("#sect1", { opacity: 0, duration: 0.2 }, 3.0);
-    tl.to("#sect2", { opacity: 1, duration: 0.25 }, 3.2);
-    tl.to("#card1", { y: -50, opacity: 0, scale: 0.96, duration: 0.35, ease: "power2.in" }, 3.0);
-    tl.fromTo("#t2", { y: 26, opacity: 0, filter: "blur(6px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, 3.22);
-    tl.fromTo("#card2", { y: 70, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 3.25);
-    tl.fromTo("#prog", { scaleX: 0 }, { scaleX: 0, duration: 0.01 }, 3.25);
+    // 3.15: переход — карточка уходит вглубь, новое окно выезжает на её место
+    tl.to("#cur", { opacity: 0, x: "+=40", y: "+=60", duration: 0.25, ease: "power2.in" }, 3.15);
+    tl.to("#t1", { y: -26, opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 3.15);
+    tl.to("#sect1", { opacity: 0, y: -8, duration: 0.2 }, 3.15);
+    tl.fromTo("#sect2", { y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 3.35);
+    tl.to("#card1", { scale: 0.9, y: -30, opacity: 0, filter: "blur(6px)", duration: 0.35, ease: "power2.in" }, 3.15);
+    tl.fromTo("#t2", { y: 24, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, 3.38);
+    tl.fromTo("#card2", { y: 90, opacity: 0, scale: 0.94, rotationX: 10, transformPerspective: 1400 },
+      { y: 0, opacity: 1, scale: 1, rotationX: 0, duration: 0.8, ease: "expo.out" }, 3.4);
 
-    // печать запроса
+    // фокус поля и печать с живым ритмом (заранее заданные паузы)
+    tl.to("#ring", { opacity: 1, duration: 0.25 }, 3.85);
     const msg = "Собери ролик из моей озвучки";
-    const T = { n: 0 };
-    tl.to(T, { n: msg.length, duration: 1.2, ease: "none", onUpdate: () => { document.getElementById("typed").textContent = msg.slice(0, Math.round(T.n)); } }, 3.65);
-    for (let t = 3.4; t < 6.2; t += 0.5) {
-      if (t > 3.6 && t < 4.9) continue;
+    const times = []; let acc = 0;
+    for (let i = 0; i < msg.length; i++) { acc += 0.032 + ((i * 37) % 5) * 0.007 + (msg[i] === " " ? 0.06 : 0); times.push(acc); }
+    const T = { t: 0 }, T0 = 4.0;
+    tl.to(T, { t: acc + 0.01, duration: acc + 0.01, ease: "none", onUpdate: () => {
+      let n = 0; while (n < times.length && times[n] <= T.t) n++;
+      document.getElementById("typed").textContent = msg.slice(0, n);
+      gsap.set("#ph", { opacity: n ? 0 : 1 });
+    } }, T0);
+    const TE = T0 + acc;
+    for (let t = 3.4; t < 9.4; t += 0.5) {
+      if (t > T0 - 0.4 && t < TE + 0.2) continue;
       tl.set("#caret", { opacity: 0 }, t + 0.25); tl.set("#caret", { opacity: 1 }, t + 0.5);
     }
 
-    // курсор нажимает «отправить»
-    const BX = 120 + 30 + 780 - 22 - 36, BY = 760 + 392 + 38 + 36;
-    tl.fromTo("#cur", { x: 760, y: 1400 }, { x: BX - 4, y: BY - 6, opacity: 1, duration: 0.45, ease: "power2.inOut", immediateRender: false }, 4.85);
-    tl.to("#cur", { scale: 0.88, duration: 0.08, transformOrigin: "0 0" }, 5.35);
-    tl.to("#send", { scale: 0.9, duration: 0.08 }, 5.35);
-    tl.to("#cur", { scale: 1, duration: 0.1 }, 5.45);
-    tl.to("#send", { scale: 1, duration: 0.25, ease: "back.out(3)" }, 5.45);
-    tl.to("#arrow", { opacity: 0, y: -10, duration: 0.15 }, 5.45);
-    tl.fromTo("#check", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)" }, 5.5);
-    tl.to("#send", { backgroundColor: "#2fb36d", boxShadow: "0 10px 22px rgba(47,179,109,.35)", duration: 0.2 }, 5.5);
-    tl.to("#prog", { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 5.5);
-    tl.to("#cur", { x: BX + 60, y: BY + 90, opacity: 0, duration: 0.4, ease: "power2.in" }, 5.75);
+    // курсор к кнопке, нажатие, загрузка, готово
+    const BX = 120 + 30 + 780 - 22 - 36, BY = 720 + 346 + 42 + 36;
+    tl.fromTo("#cur", { x: 760, y: 1420, scale: 1 }, { x: BX - 4, duration: 0.5, ease: "power3.inOut", immediateRender: false }, 5.05);
+    tl.fromTo("#cur", { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, 5.05);
+    tl.to("#cur", { y: BY - 6, duration: 0.5, ease: "back.out(1.3)" }, 5.05);
+    tl.to("#cur", { scale: 0.86, duration: 0.08, transformOrigin: "0 0" }, 5.6);
+    tl.to("#send", { scale: 0.9, duration: 0.08 }, 5.6);
+    tl.to("#cur", { scale: 1, duration: 0.1 }, 5.7);
+    tl.to("#send", { scale: 1, duration: 0.3, ease: "back.out(3)" }, 5.7);
+    tl.to("#ring", { opacity: 0, duration: 0.3 }, 5.7);
+    tl.to("#arrow", { opacity: 0, y: -12, duration: 0.15 }, 5.7);
+    tl.fromTo("#spin", { opacity: 0, rotation: 0, transformOrigin: "50% 50%" }, { opacity: 1, duration: 0.12 }, 5.75);
+    tl.to("#spin", { rotation: 900, duration: 1.45, ease: "none" }, 5.75);
+    tl.to("#cur", { x: "+=70", y: "+=110", opacity: 0, duration: 0.4, ease: "power2.in" }, 5.85);
+    tl.to("#ptrack", { opacity: 1, duration: 0.15 }, 5.75);
+    tl.to("#st1", { opacity: 1, duration: 0.2 }, 5.75);
+    const G = { v: 0 };
+    tl.fromTo("#prog", { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: "power1.inOut" }, 5.75);
+    tl.to(G, { v: 100, duration: 1.4, ease: "power1.inOut", onUpdate: () => { document.getElementById("pp").textContent = Math.round(G.v) + "%"; } }, 5.75);
+    tl.to("#spin", { opacity: 0, duration: 0.1 }, 7.15);
+    tl.to("#send", { backgroundColor: "#2f9e62", boxShadow: "0 10px 22px rgba(47,158,98,.32)", duration: 0.2 }, 7.15);
+    tl.fromTo("#check", { opacity: 0, scale: 0.5, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 7.17);
+    tl.to("#st1", { opacity: 0, y: -10, duration: 0.15 }, 7.15);
+    tl.fromTo("#st2", { y: 10 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 7.23);
+    tl.to("#prog", { backgroundColor: "#2f9e62", duration: 0.2 }, 7.15);
 
     window.__timelines["scene"] = tl;
   </script>
