@@ -1,0 +1,4 @@
+# №31 Смотри до конца
+Автор: @phamm.mp4 · https://www.instagram.com/reel/DfrEcS3J_8l/ · расшифровка Manifold (получена 14.12.2026)
+
+watch this. Mama! Honey! No! Police, help! You just watched that entire thing, didn't you? Well so did a 100 million other people. And they made a bag off of this. So, I'm going to show you how you can make your own video. Or you can comment studio and I'll send you my free step-by-step guide. Go to Chat GPT and ask it to give you five viral YouTube shorts ideas for kids. Pick any idea that you like and copy it. Go to everygen.ai, then click on their short studio. Paste your prompt and select the Disney format. Let it generate, now you have your video. Now start posting those videos a couple times a day and you'll start getting payouts like this. If you're still a little confused or just want some more information, just comment the word studio and I'll send you my full free step-by-step guide.
