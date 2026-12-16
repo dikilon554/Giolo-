@@ -1,7 +1,7 @@
 """Рилс №33 «Как настроить канал» (16.12.2026). Монтаж как у @matx.ytg: аватар только в хуке (0–4,7 с),
 дальше светлые панели YouTube с пометками «от руки» (cards33), доход со скрина Studio (6 041,17 $), новая заставка
 Forge Vision с новым логотипом, Forge Vision (Марианская впадина), готовый ролик (медузы, без звука), рост, промокоды,
-«СТА ПОД РИЛСЫ». Субтитры как у конкурента: белые слова на чёрной плашке. Музыка: бит из «к 34 рилс музыка» тихо.
+«СТА ПОД РИЛСЫ». Субтитры как у конкурента: белые слова на чёрной плашке. Музыка: свой синтез scripts/music33.py (124 BPM) тихо.
 Запуск: /home/user/gigaam-venv/bin/python scripts/reel33.py
 """
 import json, os, subprocess, wave, glob
@@ -22,7 +22,7 @@ def zoomcrop(z):
     x = int(min(max(FACE[0] - w / 2, 0), 1080 - w)); y = int(min(max(FACE[1] - 0.42 * h, 0), 1920 - h))
     return f"crop={w}:{h}:{x}:{y},scale=1080:1920:flags=lanczos"
 N = "fps=30,format=yuv420p,setsar=1"
-INPUTS = [AV, f"{HF}/cards33.mp4", f"{HF}/intro33.mp4", f"{HF}/fv33.mp4", f"{S}/рилс33/drive/видео_170210.mp4", f"{S}/общие/СТА_ПОД_РИЛСЫ.mp4", f"{S}/рилс34/34_музыка_бит.mp4"]
+INPUTS = [AV, f"{HF}/cards33.mp4", f"{HF}/intro33.mp4", f"{HF}/fv33.mp4", f"{S}/рилс33/drive/видео_170210.mp4", f"{S}/общие/СТА_ПОД_РИЛСЫ.mp4", f"{S}/рилс33/музыка_синт.wav"]
 O = dict(C=4.70, INTRO=45.30, FV=48.85, RDY=54.16, GROW=58.40, PROMO=62.00, CTA=68.70)
 def cs(a, b): return f"trim={a}:{b},setpts=PTS-STARTPTS,{N}"
 segs = [
@@ -118,7 +118,7 @@ for j, (pth, a, b, y) in enumerate(sub_items):
 fc.append(f"[{last}]format=yuv420p[v]")
 AF = f"aresample={SR},aformat=channel_layouts=stereo"
 fc.append(f"[0:a]{AF},loudnorm=I=-16:TP=-2[va]")
-fc.append(f"[6:a]atrim=0:{DUR},asetpts=PTS-STARTPTS,{AF},loudnorm=I=-29:TP=-8,afade=in:d=0.3,afade=out:st={DUR-1.2}:d=1.2[mu]")
+fc.append(f"[6:a]atrim=0:{DUR},asetpts=PTS-STARTPTS,{AF},loudnorm=I=-28:TP=-8,afade=in:d=0.3,afade=out:st={DUR-1.2}:d=1.2[mu]")
 fc.append(f"[{ISFX}:a]{AF}[fx];[va][mu][fx]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
 res = f"{OUT}/{NAME}.mp4"
 cmd = ["ffmpeg", "-y", *inp, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-t", f"{DUR:.3f}",
