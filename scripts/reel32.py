@@ -1,5 +1,5 @@
 """Рилс №32 «Видео попало к тебе не случайно» (16.12.2026).
-Аватар на весь экран только 0–3, 7,5–9,4 и 54,8–56,2 с. Фраза «десятки миллионов» заменена вставкой HeyGen
+Аватар на весь экран 0–9,4 (лента Instagram убрана по просьбе) и 54,8–56,2 с. Фраза «десятки миллионов» заменена вставкой HeyGen
 «…сотни тысяч просмотров» (17,62→20,92 по аватару). Светлые карточки (лента, шаги, «Сохрани», канал Patrick History,
 неделя, график, промокоды), «СКОЛЬКО ПЛАТИТ ЮТУБ», ChatGPT (сценарий Помпей), НОВАЯ заставка Forge Vision + «машина»,
 Forge Vision, готовый ролик Помпеи (извержение 11–14 с, без звука, аватар говорит), «СТА ПОД РИЛСЫ». Без музыки.
@@ -33,18 +33,19 @@ def cs(a, b): return f"trim={a}:{b},setpts=PTS-STARTPTS,{N}"
 segs = [
     (0, f"trim=0:1.55,setpts=PTS-STARTPTS,{N}"),
     (0, f"trim=1.55:3.00,setpts=PTS-STARTPTS,{zoomcrop(1.15)},{N}"),
-    (1, cs(0, 4.5)),
-    (0, f"trim=7.50:9.40,setpts=PTS-STARTPTS,{zoomcrop(1.12)},{N}"),
+    (0, f"trim=3.00:5.50,setpts=PTS-STARTPTS,{N}"),
+    (0, f"trim=5.50:7.50,setpts=PTS-STARTPTS,{zoomcrop(1.18)},{N}"),
+    (0, f"trim=7.50:9.40,setpts=PTS-STARTPTS,{N}"),
     (1, cs(4.5, 9.25)), (1, cs(9.25, 10.85)), (1, cs(10.85, 17.22)),
     (2, f"setpts=(PTS-STARTPTS)/0.94,scale=1080:1920:flags=lanczos,trim=0:{O['GPT']-O['PAY']:.3f},setpts=PTS-STARTPTS,{N}"),
     (3, cs(0, 6.02)), (4, cs(0, 9.34)), (5, cs(0, 5.32)),
-    (6, f"trim=11.0:{11.0 + O['L5'] - O['RDY']:.3f},setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,{N}"),
+    (6, f"trim=14.0:{14.0 + O['L5'] - O['RDY']:.3f},setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,{N}"),
     (1, cs(17.22, 19.02)), (1, cs(19.02, 23.92)),
     (0, f"trim=53.72:55.10,setpts=PTS-STARTPTS,{zoomcrop(1.12)},{N}"),
     (1, cs(23.92, 29.20)),
     (7, f"setpts=(PTS-STARTPTS)/0.98,scale=-2:1920:flags=lanczos,crop=1080:1920,trim=0:{DUR - O['CTA']:.3f},setpts=PTS-STARTPTS,{N}"),
 ]
-AVON = [(0, 3.0), (7.5, 9.4), (54.82, 56.2)]; NOSUB = (O["RDY"], O["L5"])
+AVON = [(0, 9.4), (54.82, 56.2)]; NOSUB = (O["RDY"], O["L5"])
 
 # --- субтитры: слова аватара + вставки, во времени выхода
 def words(p):
@@ -113,7 +114,6 @@ def typeTimes(m):
     for i, c in enumerate(m): acc += 0.024 + ((i * 53) % 7) * 0.005 + (0.035 if c == " " else 0); t.append(acc)
     return t
 # светлые сцены
-o = O["L1"]; add(o, whoosh(0.5), 0.09); add(o + 0.3, whoosh(2.4, 1400), 0.05); add(o + 2.95, tock(620, 0.1), 0.14); add(o + 3.4, tock(820, 0.07), 0.10)
 o = O["L2"]; add(o, whoosh(0.5), 0.09)
 for t in (0.5, 1.95, 3.85): add(o + t, tock(560, 0.09), 0.12)
 o = O["L3"]; add(o + 0.38, tock(480), CL); add(o + 0.6, tock(880, 0.07), 0.10)
