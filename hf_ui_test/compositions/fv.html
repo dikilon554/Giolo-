@@ -1,0 +1,160 @@
+<template>
+  <style>
+    @font-face { font-family: "UI"; src: url("assets/fonts/Inter-Regular.otf"); font-weight: 400; }
+    @font-face { font-family: "UI"; src: url("assets/fonts/Inter-Medium.otf"); font-weight: 500; }
+    @font-face { font-family: "UI"; src: url("assets/fonts/Inter-SemiBold.otf"); font-weight: 600; }
+    @font-face { font-family: "UI"; src: url("assets/fonts/Inter-Bold.otf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #111313; font-family: "UI", sans-serif; color: #e5e5de; }
+    #root .cam { position: absolute; inset: 0; transform-origin: 50% 40%; }
+    #root .hdr { position: absolute; top: 170px; left: 0; right: 0; height: 150px; background: #111313; z-index: 5; }
+    #root .handle { position: absolute; top: 14px; left: 510px; width: 60px; height: 7px; border-radius: 4px; background: #4a4c4e; }
+    #root .hdr .x { position: absolute; left: 56px; top: 62px; width: 40px; height: 40px; }
+    #root .hdr .t { position: absolute; left: 130px; top: 56px; font-weight: 600; font-size: 40px; }
+    #root .hdr .chev { position: absolute; right: 120px; top: 64px; width: 40px; height: 40px; }
+    #root .hdr .dots { position: absolute; right: 52px; top: 62px; width: 40px; height: 40px; }
+    #root .view { position: absolute; top: 320px; left: 0; right: 0; height: 1010px; overflow: hidden; }
+    #root .content { position: absolute; left: 48px; right: 48px; top: 0; }
+    #root .h1 { position: absolute; top: 0; left: 0; font-weight: 700; font-size: 50px; letter-spacing: -0.5px; }
+    #root .pill { position: absolute; top: 4px; right: 0; border: 2px solid #d6b254; color: #e3c16e; border-radius: 30px; padding: 8px 22px 10px; font-weight: 600; font-size: 26px; }
+    #root .sub { position: absolute; top: 76px; left: 0; right: 0; font-size: 28px; line-height: 1.35; color: #8f908a; }
+    #root .lab { position: absolute; left: 0; font-weight: 600; font-size: 28px; letter-spacing: 3.5px; color: #a3a49e; }
+    #root .row { position: absolute; left: 0; display: flex; gap: 16px; }
+    #root .chip { height: 84px; padding: 0 30px; border-radius: 20px; background: #1e1f22; display: flex; align-items: center; font-weight: 500; font-size: 32px; color: #e5e5de; box-shadow: inset 0 0 0 2px rgba(214,178,84,0); }
+    #root .ta { position: absolute; top: 360px; left: 0; right: 0; height: 300px; border-radius: 22px; background: #1d1e21; box-shadow: inset 0 0 0 2px #26272a; }
+    #root .ta .ph { position: absolute; left: 28px; top: 26px; right: 28px; font-size: 30px; line-height: 1.4; color: #6f706b; }
+    #root .ta .tx { position: absolute; left: 28px; top: 26px; right: 28px; font-size: 30px; line-height: 1.4; color: #e5e5de; }
+    #root .cnt { position: absolute; top: 676px; right: 0; font-size: 26px; color: #8f908a; font-variant-numeric: tabular-nums; }
+    #root .sel { position: absolute; top: 1170px; left: 0; width: 660px; height: 84px; border-radius: 20px; background: #1d1e21; display: flex; align-items: center; padding-left: 30px; font-size: 30px; }
+    #root .lis { position: absolute; top: 1170px; right: 0; width: 300px; height: 84px; border-radius: 20px; background: #1e1f22; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+    #root .grid { position: absolute; top: 1370px; left: 0; right: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    #root .st { border-radius: 16px; background: #1b1c1f; overflow: hidden; box-shadow: inset 0 0 0 0 #d6b254; position: relative; }
+    #root .st img { display: block; width: 100%; height: 196px; object-fit: cover; }
+    #root .st span { display: block; padding: 10px 14px 14px; font-size: 26px; color: #c9c9c2; white-space: nowrap; overflow: hidden; }
+    #root .st .ring { position: absolute; inset: 0; border-radius: 16px; box-shadow: inset 0 0 0 4px #d6b254; opacity: 0; }
+    #root .note { position: absolute; left: 48px; right: 48px; top: 1150px; border-radius: 22px; background: #1b1c1f; padding: 22px 28px; font-size: 26px; line-height: 1.4; color: #b9bab3; opacity: 0; z-index: 6; }
+    #root .btn { position: absolute; left: 48px; right: 48px; top: 1356px; height: 118px; border-radius: 26px; overflow: hidden; z-index: 6;
+      background: linear-gradient(90deg, #8f7027 0%, #c9a44a 30%, #e3c266 52%, #c39c41 75%, #a5822c 100%); box-shadow: 0 10px 28px rgba(0,0,0,.45); }
+    #root .btn .bt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 36px; color: #1b1406; }
+    #root .btn .track { position: absolute; inset: 0; background: #1d1e21; opacity: 0; }
+    #root .btn .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; transform-origin: 0 50%; background: linear-gradient(90deg, #8f7027, #e3c266); }
+    #root .btn .pl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 32px; color: #e5e5de; opacity: 0; }
+    #root .fade { position: absolute; left: 0; right: 0; top: 1290px; height: 70px; background: linear-gradient(#11131300, #111313); z-index: 5; }
+    #root .cursor { position: absolute; left: 0; top: 0; width: 46px; height: 66px; z-index: 20; filter: drop-shadow(0 3px 4px rgba(0,0,0,.5)); }
+  </style>
+  <div id="root" data-composition-id="fv" data-width="1080" data-height="1920">
+    <div class="cam" id="cam">
+      <div class="hdr">
+        <div class="handle"></div>
+        <svg class="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#e5e5de" stroke-width="2" stroke-linecap="round"/></svg>
+        <div class="t">Forge Vision</div>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" stroke="#e5e5de" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="dots" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8" fill="#e5e5de"/><circle cx="12" cy="12" r="1.8" fill="#e5e5de"/><circle cx="12" cy="19" r="1.8" fill="#e5e5de"/></svg>
+      </div>
+      <div class="view">
+        <div class="content" id="content">
+          <div class="h1">Forge Vision</div>
+          <div class="pill">Безлимит фото</div>
+          <div class="sub">Готовый ролик из вашего сценария — прямо здесь, без программы</div>
+          <div class="lab" style="top:200px">1. ЗАГРУЗИТЕ СЦЕНАРИЙ</div>
+          <div class="row" style="top:250px"><div class="chip">Загрузить файл .txt</div></div>
+          <div class="ta" id="ta">
+            <div class="ph" id="ph">Вставьте начало сценария или опишите, о чём ролик. Например: «В 1912 году „Титаник“ вышел в первый рейс…»</div>
+            <div class="tx" id="tx" style="opacity:0">Представь, ты просыпаешься обычным утром в Помпеях. Выходишь на улицу, а в нескольких километрах вулкан Везувий внезапно начинает извергаться. В небо взлетает гигантский столб пепла…</div>
+          </div>
+          <div class="cnt" id="cnt">0 / 150000</div>
+          <div class="lab" style="top:740px">2. ФОРМАТ</div>
+          <div class="row" style="top:790px"><div class="chip" id="f169">16:9 YouTube</div><div class="chip" id="f916">9:16 Shorts</div></div>
+          <div class="lab" style="top:930px">ЧТО В РОЛИКЕ</div>
+          <div class="row" style="top:980px"><div class="chip" id="kPhoto">Фото</div><div class="chip">Фото + видео</div><div class="chip" id="kVideo">Видео</div></div>
+          <div class="lab" style="top:1120px">ГОЛОС</div>
+          <div class="sel">Авто — по языку текста</div>
+          <div class="lis">▸ Послушать</div>
+          <div class="lab" style="top:1320px">3. ВЫБЕРИТЕ СТИЛЬ</div>
+          <div class="grid">
+            <div class="st"><img src="assets/thumbs/a00.png"><span>Свой стиль</span></div>
+            <div class="st" id="sPhoto"><img src="assets/thumbs/a01.png"><span>Фотореализм</span><div class="ring" id="sRing"></div></div>
+            <div class="st"><img src="assets/thumbs/a02.png"><span>Документальный</span></div>
+            <div class="st"><img src="assets/thumbs/a10.png"><span>Ретро фото: 1900–40-е</span></div>
+            <div class="st"><img src="assets/thumbs/a11.png"><span>Ретро фото: 60-е</span></div>
+            <div class="st"><img src="assets/thumbs/a12.png"><span>Ретро фото: 70-е</span></div>
+            <div class="st"><img src="assets/thumbs/b10.png"><span>Старинная гравюра</span></div>
+            <div class="st"><img src="assets/thumbs/b11.png"><span>Человечки-история</span></div>
+            <div class="st"><img src="assets/thumbs/b12.png"><span>Стикмен цветной</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="fade"></div>
+      <div class="note" id="note">Пока идёт процесс создания, вы можете свернуть приложение — готовый видеофайл придёт в чат.</div>
+      <div class="btn" id="btn">
+        <div class="track" id="track"><div class="fill" id="fill"></div></div>
+        <div class="bt" id="bt">Создать ролик</div>
+        <div class="pl" id="pl1">В очереди — вы следующий</div>
+        <div class="pl" id="pl2">Озвучиваю текст · 3%</div>
+        <div class="pl" id="pl3">Ставлю паузы и интонации · 4%</div>
+      </div>
+    </div>
+    <svg class="cursor" id="cur" viewBox="0 0 28 40"><path d="M2 2 L2 31 L9 24.5 L13.6 35.5 L18 33.6 L13.5 22.8 L22.6 22.8 Z" fill="#111" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const GOLD = "inset 0 0 0 2px rgba(214,178,84,1)", NONE = "inset 0 0 0 2px rgba(214,178,84,0)";
+    gsap.set("#f169", { boxShadow: GOLD, color: "#e3c16e", backgroundColor: "#111313" });
+    gsap.set("#kPhoto", { boxShadow: GOLD, color: "#e3c16e", backgroundColor: "#111313" });
+    const press = (sel, t) => { tl.to(sel, { scale: 0.95, duration: 0.07 }, t); tl.to(sel, { scale: 1, duration: 0.22, ease: "back.out(3)" }, t + 0.08); };
+    const click = (t) => { tl.to("#cur", { scale: 0.86, duration: 0.07, transformOrigin: "0 0" }, t); tl.to("#cur", { scale: 1, duration: 0.1 }, t + 0.08); };
+    const move = (x, y, t, d) => { tl.to("#cur", { x: x, duration: d, ease: "power3.inOut" }, t); tl.to("#cur", { y: y, duration: d, ease: "back.out(1.15)" }, t); };
+    const VIEW = 320; // экранный верх области прокрутки
+    const sy = (cy, scroll) => VIEW + cy - scroll;
+
+    tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.03, duration: 8.6, ease: "sine.inOut" }, 0);
+
+    // 1. вставка текста
+    tl.fromTo("#cur", { x: 900, y: 1600, opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.3);
+    move(470, sy(500, 0), 0.3, 0.65);
+    click(1.0);
+    tl.to("#ta", { boxShadow: "inset 0 0 0 2px #5b5c5f", duration: 0.15 }, 1.02);
+    tl.to("#ph", { opacity: 0, duration: 0.08 }, 1.35);
+    tl.fromTo("#tx", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 1.36);
+    const C = { v: 0 };
+    tl.to(C, { v: 214, duration: 0.25, ease: "power2.out", onUpdate: () => { document.getElementById("cnt").textContent = Math.round(C.v) + " / 150000"; } }, 1.36);
+    tl.to("#ta", { boxShadow: "inset 0 0 0 2px #26272a", duration: 0.3 }, 1.8);
+
+    // 2. прокрутка к формату, 9:16, «Видео»
+    const S1 = 620, S2 = 1240;
+    tl.to("#content", { y: -S1, duration: 0.7, ease: "power3.inOut" }, 1.8);
+    tl.to("#cur", { x: 760, y: 1250, duration: 0.55, ease: "power2.inOut" }, 1.75);
+    move(440, sy(832, S1), 2.45, 0.5);
+    click(3.0); press("#f916", 3.0);
+    tl.to("#f169", { boxShadow: NONE, color: "#e5e5de", backgroundColor: "#1e1f22", duration: 0.18 }, 3.05);
+    tl.to("#f916", { boxShadow: GOLD, color: "#e3c16e", backgroundColor: "#111313", duration: 0.18 }, 3.05);
+    move(560, sy(1022, S1), 3.3, 0.45);
+    click(3.8); press("#kVideo", 3.8);
+    tl.to("#kPhoto", { boxShadow: NONE, color: "#e5e5de", backgroundColor: "#1e1f22", duration: 0.18 }, 3.85);
+    tl.to("#kVideo", { boxShadow: GOLD, color: "#e3c16e", backgroundColor: "#111313", duration: 0.18 }, 3.85);
+
+    // 3. прокрутка к стилям, «Фотореализм»
+    tl.to("#content", { y: -S2, duration: 0.75, ease: "power3.inOut" }, 4.15);
+    tl.to("#cur", { x: 800, y: 1000, duration: 0.6, ease: "power2.inOut" }, 4.1);
+    move(560, sy(1480, S2), 4.85, 0.5);
+    click(5.4); press("#sPhoto", 5.4);
+    tl.to("#sRing", { opacity: 1, duration: 0.18 }, 5.45);
+
+    // 4. «Создать ролик» → очередь → прогресс
+    move(560, 1410, 5.75, 0.5);
+    click(6.3); press("#btn", 6.3);
+    tl.to("#bt", { opacity: 0, duration: 0.15 }, 6.45);
+    tl.to("#track", { opacity: 1, duration: 0.2 }, 6.45);
+    tl.fromTo("#fill", { scaleX: 0 }, { scaleX: 0.03, duration: 0.01 }, 6.45);
+    tl.to("#pl1", { opacity: 1, duration: 0.2 }, 6.5);
+    tl.to("#cur", { x: "+=80", y: "+=170", opacity: 0, duration: 0.4, ease: "power2.in" }, 6.55);
+    tl.fromTo("#note", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 6.6);
+    tl.to("#pl1", { opacity: 0, duration: 0.15 }, 7.35);
+    tl.to("#pl2", { opacity: 1, duration: 0.2 }, 7.4);
+    tl.to("#fill", { scaleX: 0.05, duration: 0.8, ease: "none" }, 7.4);
+    tl.to("#pl2", { opacity: 0, duration: 0.15 }, 8.2);
+    tl.to("#pl3", { opacity: 1, duration: 0.2 }, 8.25);
+    tl.to("#fill", { scaleX: 0.07, duration: 1.2, ease: "none" }, 8.2);
+
+    window.__timelines["fv"] = tl;
+  </script>
+</template>
