@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0f0f0f; }
+    #root .img { position: absolute; display: block; border-radius: 22px; }
+    #root #head { left: 40px; top: 560px; width: 1000px; }
+    #root #grid { left: 40px; top: 950px; width: 1000px; transform-origin: 20px 245px; }
+    #root #player { left: 0; top: 300px; width: 1080px; border-radius: 0; }
+    #root #stats { left: 40px; top: 990px; width: 1000px; }
+    #root .ring { position: absolute; left: 460px; top: 1138px; width: 289px; height: 160px; border-radius: 30px; box-shadow: 0 0 0 4px #ffffff; opacity: 0; }
+    #root .cursor { position: absolute; left: 0; top: 0; width: 46px; height: 66px; z-index: 20; filter: drop-shadow(0 3px 4px rgba(0,0,0,.5)); }
+  </style>
+  <div id="root" data-composition-id="yt29" data-width="1080" data-height="1920">
+    <img class="img" id="head" src="assets/r29/yt_head.png">
+    <img class="img" id="grid" src="assets/r29/yt_grid.png">
+    <img class="img" id="player" src="assets/r29/yt_player.png" style="opacity:0">
+    <img class="img" id="stats" src="assets/r29/yt_stats.png" style="opacity:0">
+    <div class="ring" id="ring"></div>
+    <svg class="cursor" id="cur" viewBox="0 0 28 40"><path d="M2 2 L2 31 L9 24.5 L13.6 35.5 L18 33.6 L13.5 22.8 L22.6 22.8 Z" fill="#111" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // 1. канал
+    tl.fromTo("#head", { y: 50, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, 0);
+    tl.fromTo("#grid", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.25);
+    tl.to("#head", { scale: 1.03, duration: 1.3, ease: "sine.inOut" }, 0.2);
+    // 2. наезд на первый ролик: видно «2 млн»
+    tl.to("#head", { y: -120, opacity: 0, duration: 0.5, ease: "power2.in" }, 1.4);
+    tl.to("#grid", { y: -350, scale: 2.4, duration: 0.9, ease: "power3.inOut" }, 1.45);
+    tl.fromTo("#cur", { x: 900, y: 1500, opacity: 0 }, { opacity: 1, duration: 0.15 }, 1.9);
+    tl.to("#cur", { x: 400, duration: 0.6, ease: "power3.inOut" }, 1.9);
+    tl.to("#cur", { y: 520, duration: 0.6, ease: "back.out(1.2)" }, 1.9);
+    tl.to("#cur", { scale: 0.86, duration: 0.07, transformOrigin: "0 0" }, 2.75);
+    tl.to("#cur", { scale: 1, duration: 0.1 }, 2.83);
+    tl.to("#grid", { scale: 2.32, duration: 0.08, yoyo: true, repeat: 1 }, 2.75);
+    // 3. страница ролика и просмотры
+    tl.to("#cur", { opacity: 0, duration: 0.2 }, 2.95);
+    tl.to("#grid", { opacity: 0, duration: 0.3 }, 2.95);
+    tl.fromTo("#player", { opacity: 0, scale: 0.6, transformOrigin: "30% 40%" }, { opacity: 1, scale: 1, duration: 0.55, ease: "expo.out" }, 2.95);
+    tl.fromTo("#stats", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 3.2);
+    tl.fromTo("#ring", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 4.1);
+    window.__timelines["yt29"] = tl;
+  </script>
+</template>
