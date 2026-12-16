@@ -1,0 +1,262 @@
+<template>
+  <style>
+    @font-face { font-family: "MR"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "MR"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #efebe2; font-family: "MR", sans-serif; color: #24221f; }
+    #root .dots { position: absolute; inset: -60px; background-image: radial-gradient(rgba(60,50,40,.15) 1.6px, transparent 1.7px); background-size: 30px 30px; }
+    #root .vign { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.65) 0%, rgba(255,255,255,0) 62%); }
+    #root .sc { position: absolute; inset: 0; opacity: 0; }
+    #root .lbl { position: absolute; left: 0; right: 0; top: 250px; text-align: center; }
+    #root .pill { display: inline-block; background: rgba(255,255,255,.92); border-radius: 30px; padding: 9px 26px 11px; font-weight: 600; font-size: 30px; color: #6f695f; box-shadow: 0 6px 16px rgba(70,55,30,.08); }
+    #root .h { position: absolute; left: 70px; right: 70px; top: 330px; text-align: center; font-weight: 800; font-size: 76px; letter-spacing: -3px; line-height: 1.05; }
+    #root .h i { display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: #d4522a; margin-left: 8px; }
+    #root .card { position: absolute; background: #fffdf9; border-radius: 38px; box-shadow: 0 40px 80px rgba(70,55,30,.15), 0 10px 24px rgba(70,55,30,.07); }
+    /* 2 и 3 — строки-плашки */
+    #root .row { left: 110px; right: 110px; height: 190px; }
+    #root .row .ic { position: absolute; left: 36px; top: 35px; width: 120px; height: 120px; border-radius: 30px; background: #f3efe7; display: flex; align-items: center; justify-content: center; }
+    #root .row .ic svg { width: 64px; height: 64px; }
+    #root .row .t { position: absolute; left: 190px; top: 0; bottom: 0; display: flex; align-items: center; font-weight: 800; font-size: 52px; letter-spacing: -1.5px; }
+    #root .row .tag { position: absolute; right: 36px; top: 62px; padding: 10px 22px 12px; border-radius: 24px; font-weight: 800; font-size: 32px; opacity: 0; }
+    #root .row .no { background: #fbe6de; color: #b5401c; }
+    #root .row .ok { background: #dff2e6; color: #1f7a47; }
+    #root .strike { position: absolute; left: 30px; top: 93px; height: 6px; width: 0; border-radius: 3px; background: #d4522a; }
+  
+    /* график */
+    #root .chart { left: 90px; right: 90px; top: 540px; height: 760px; }
+    #root .chart svg { position: absolute; left: 40px; top: 40px; width: 820px; height: 640px; }
+    #root .chart .lab { position: absolute; right: 50px; top: 60px; background: #dff2e6; color: #1f7a47; font-weight: 800; font-size: 32px; padding: 10px 22px 12px; border-radius: 24px; opacity: 0; }
+  
+    @font-face { font-family: "HW"; src: url("assets/fonts/Caveat_700.ttf"); }
+    #root .prog { position: absolute; left: 0; right: 0; top: 250px; text-align: center; opacity: 0; }
+    #root .prog span { display: inline-flex; align-items: center; gap: 14px; background: rgba(255,255,255,.95); border-radius: 30px; padding: 10px 26px 12px; font-weight: 600; font-size: 30px; color: #3a3631; box-shadow: 0 6px 16px rgba(70,55,30,.08); }
+    #root .prog b { font-weight: 800; color: #24221f; }
+    #root .prog i { width: 14px; height: 14px; border-radius: 50%; background: #ddd6c8; display: inline-block; }
+    #root .prog i.on { background: #2f9e62; }
+    #root .pn { position: absolute; left: 90px; right: 90px; background: #fff; border-radius: 30px; box-shadow: 0 30px 70px rgba(70,55,30,.13), 0 8px 20px rgba(70,55,30,.06); border: 1px solid #ebe6dc; padding: 40px 44px; opacity: 0; }
+    #root .pt { font-weight: 800; font-size: 44px; letter-spacing: -1px; color: #1f1d1a; }
+    #root .ps { font-weight: 600; font-size: 28px; color: #7a7366; margin-top: 6px; }
+    #root .acc { display: flex; align-items: center; gap: 24px; padding: 22px 0; border-bottom: 1px solid #f0ece4; position: relative; }
+    #root .acc .av { width: 76px; height: 76px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 36px; color: #fff; }
+    #root .acc .nm { font-weight: 800; font-size: 34px; } #root .acc .ml { font-weight: 600; font-size: 26px; color: #8a8377; }
+    #root .acc .yt { margin-left: auto; width: 62px; height: 44px; border-radius: 12px; background: #ff0033; display: flex; align-items: center; justify-content: center; }
+    #root .acc .st { position: absolute; left: 100px; top: 58px; height: 5px; width: 0; background: #e0402a; border-radius: 3px; }
+    #root .acc .badge { position: absolute; right: 90px; top: 30px; font-weight: 800; font-size: 26px; padding: 8px 18px; border-radius: 20px; opacity: 0; }
+    #root .bad { background: #fde3dc; color: #c0341b; } #root .good { background: #dff2e6; color: #1f7a47; }
+    #root .note { position: absolute; font-family: "HW", cursive; font-size: 58px; color: #e0402a; opacity: 0; white-space: nowrap; }
+    #root .fld { border: 2px solid #e4dfd5; border-radius: 18px; padding: 18px 24px; margin-top: 18px; font-weight: 600; font-size: 32px; color: #24221f; position: relative; min-height: 82px; }
+    #root .fld small { display: block; font-size: 22px; color: #8a8377; margin-bottom: 4px; }
+    #root .caret { display: inline-block; width: 3px; height: 36px; background: #2f6fe0; vertical-align: -6px; margin-left: 2px; }
+    #root .trust { position: absolute; left: 90px; right: 90px; top: 1250px; background: #fff; border-radius: 26px; padding: 26px 34px; box-shadow: 0 20px 50px rgba(70,55,30,.12); opacity: 0; display: flex; align-items: center; gap: 24px; }
+    #root .trust .tl { font-weight: 800; font-size: 32px; } #root .trust .tb { flex: 1; height: 16px; border-radius: 8px; background: #eee9df; overflow: hidden; }
+    #root .trust .tb div { height: 100%; width: 0; background: #e0402a; border-radius: 8px; } #root .trust .tp { font-weight: 800; font-size: 34px; width: 110px; text-align: right; font-variant-numeric: tabular-nums; }
+    #root .ban { height: 170px; border-radius: 18px; background: #eee9df; position: relative; overflow: hidden; }
+    #root .ban .bf { position: absolute; inset: 0; background: linear-gradient(120deg, #24221f, #5a4a2a 55%, #d6b254); opacity: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 48px; color: #fff; letter-spacing: -1px; }
+    #root .prow { display: flex; align-items: center; gap: 22px; margin-top: -48px; padding-left: 24px; position: relative; }
+    #root .pav { width: 120px; height: 120px; border-radius: 50%; background: #ddd6c8; border: 6px solid #fff; position: relative; overflow: hidden; }
+    #root .pav div { position: absolute; inset: 0; background: linear-gradient(140deg, #2f6fe0, #6fa0ff); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 54px; color: #fff; opacity: 0; }
+    #root .dl { display: flex; align-items: center; gap: 16px; font-weight: 600; font-size: 31px; color: #24221f; padding: 14px 0; }
+    #root .dl b { width: 46px; height: 46px; border-radius: 50%; border: 2px solid #d9d2c3; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #8a8377; flex: none; }
+    #root .dl .ph { height: 14px; border-radius: 7px; background: #eee9df; flex: 1; }
+    #root .rad { display: flex; align-items: center; gap: 20px; font-weight: 600; font-size: 31px; padding: 16px 0; }
+    #root .rad .o { width: 40px; height: 40px; border-radius: 50%; border: 3px solid #b9b1a3; position: relative; flex: none; }
+    #root .rad .o div { position: absolute; inset: 7px; border-radius: 50%; background: #2f6fe0; transform: scale(0); }
+    #root .tabs3 { display: flex; gap: 28px; margin: 22px 0 10px; border-bottom: 2px solid #f0ece4; }
+    #root .tabs3 div { font-weight: 600; font-size: 27px; color: #8a8377; padding-bottom: 12px; }
+    #root .tabs3 .on { color: #24221f; border-bottom: 4px solid #24221f; margin-bottom: -2px; }
+    #root .chip2 { display: inline-flex; align-items: center; gap: 10px; border-radius: 22px; padding: 10px 20px; font-weight: 800; font-size: 28px; position: relative; margin-right: 12px; }
+    #root .chip2 .x { position: absolute; left: 10px; right: 10px; top: 50%; height: 4px; background: #e0402a; transform: scaleX(0); transform-origin: 0 50%; }
+    #root .feat { display: flex; align-items: center; justify-content: space-between; border: 2px solid #f0ece4; border-radius: 18px; padding: 18px 24px; margin-top: 14px; }
+    #root .feat .fn { font-weight: 800; font-size: 30px; } #root .feat .fs { font-weight: 800; font-size: 24px; padding: 8px 16px; border-radius: 16px; background: #f1ede5; color: #8a8377; }
+    #root .chk { width: 40px; height: 40px; border-radius: 10px; border: 3px solid #b9b1a3; display: flex; align-items: center; justify-content: center; flex: none; }
+    #root .chk svg { width: 26px; height: 26px; opacity: 0; }
+    #root .big15 { display: flex; align-items: baseline; gap: 14px; font-weight: 800; font-size: 150px; letter-spacing: -6px; color: #1f1d1a; }
+    #root .big15 span { font-size: 54px; letter-spacing: -1px; color: #7a7366; }
+    #root .inc .sum { font-weight: 800; font-size: 96px; letter-spacing: -4px; font-variant-numeric: tabular-nums; margin-top: 6px; }
+    #root .inc svg { width: 100%; height: 360px; margin-top: 20px; }
+    #root .tip { position: absolute; right: 54px; top: 210px; background: #1f1d1a; color: #fff; border-radius: 16px; padding: 12px 20px; font-weight: 600; font-size: 24px; opacity: 0; }
+    #root .tip b { display: block; font-size: 38px; font-weight: 800; }
+    #root .done { left: 140px; right: 140px; top: 640px; text-align: center; padding: 60px 40px; }
+    #root .done .ok { width: 150px; height: 150px; border-radius: 50%; background: #2f9e62; margin: 0 auto 26px; display: flex; align-items: center; justify-content: center; }
+  </style>
+  <div id="root" data-composition-id="cards33" data-width="1080" data-height="1920">
+    <div class="dots" id="dots"></div><div class="vign"></div>
+    <div class="prog" id="prog"><span>Настройка канала · <b id="pn">1</b>/5 <i id="d1"></i><i id="d2"></i><i id="d3"></i><i id="d4"></i><i id="d5"></i></span></div>
+
+    <div class="sc" id="s1">
+      <div class="lbl"><span class="pill">YouTube Studio</span></div>
+      <div class="h" id="h1">Мои выплаты<i></i></div>
+      <div class="pn inc" id="inc" style="top:520px">
+        <div class="ps">Расчётный доход · ноябрь 2026</div>
+        <div class="sum" id="sum">0,00 $</div>
+        <svg viewBox="0 0 820 360"><path d="M20 330H800" stroke="#eee9df" stroke-width="3"/><path d="M20 200H800M20 100H800" stroke="#f3efe7" stroke-width="2" stroke-dasharray="6 10"/>
+          <path id="ln" d="M20.0 297.3 L36.4 301.9 L52.8 273.9 L69.2 259.8 L85.6 283.2 L102.0 292.6 L118.5 316.0 L134.9 301.9 L151.3 287.9 L167.7 273.9 L184.1 306.6 L200.5 316.0 L216.9 311.3 L233.3 273.9 L249.7 297.3 L266.1 301.9 L282.6 273.9 L299.0 264.5 L315.4 236.5 L331.8 227.1 L348.2 203.7 L364.6 161.6 L375.5 96.1 L388.7 105.5 L402.9 124.2 L419.3 68.1 L430.2 96.1 L446.6 166.3 L463.1 199.0 L479.5 227.1 L495.9 236.5 L512.3 250.5 L528.7 264.5 L545.1 255.2 L561.5 217.7 L577.9 208.4 L594.3 236.5 L610.7 255.2 L627.2 259.8 L643.6 236.5 L660.0 203.7 L676.4 194.4 L692.8 161.6 L709.2 133.5 L725.6 142.9 L742.0 161.6 L758.4 124.2 L780.3 77.4 L800.0 142.9" stroke="#7c5cff" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle id="pk" cx="780.3" cy="77.4" r="12" fill="#7c5cff" opacity="0"/></svg>
+        <div class="tip" id="tip">24 нояб. 2026 г.<b>394,72 $</b></div>
+      </div>
+    </div>
+
+    <div class="sc" id="s2">
+      <div class="pn" id="p2" style="top:420px"><div class="pt">Выберите аккаунт</div><div class="ps">чтобы перейти на YouTube</div>
+        <div class="acc" id="a1"><div class="av" style="background:#6b7cff">А</div><div><div class="nm">Аккаунт 1</div><div class="ml">kanal.one@gmail.com</div></div><div class="yt"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div><div class="st" id="k1"></div><div class="badge bad" id="b1">заблокирован</div></div>
+        <div class="acc" id="a2"><div class="av" style="background:#2f9e62">Б</div><div><div class="nm">Аккаунт 2</div><div class="ml">kanal.two@gmail.com</div></div><div class="yt"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div><div class="badge good" id="b2">в безопасности</div></div>
+        <div class="acc" id="a3" style="border:0"><div class="av" style="background:#e0902a">В</div><div><div class="nm">Аккаунт 3</div><div class="ml">kanal.three@gmail.com</div></div><div class="yt"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div><div class="badge good" id="b3">в безопасности</div></div>
+      </div>
+      <div class="note" id="n2" style="left:250px;top:1080px">1 канал = 1 аккаунт</div>
+      <svg style="position:absolute;left:240px;top:1150px;width:600px;height:40px"><path id="u2" d="M10 20 C 150 8, 350 34, 590 14" stroke="#e0402a" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+    </div>
+
+    <div class="sc" id="s3">
+      <div class="pn" id="p3a" style="top:420px"><div class="pt">Как вас будут видеть</div>
+        <div class="fld"><small>Название</small><span id="nm3"></span><span class="caret" id="cr3"></span></div>
+        <div class="fld"><small>Псевдоним</small>@moy.kanal</div></div>
+      <div class="note" id="n3" style="left:180px;top:830px">не влияет на продвижение</div>
+      <div class="pn" id="p3b" style="top:420px;padding:28px">
+        <div class="ban"><div class="bf" id="bf">Мой канал</div></div>
+        <div class="prow"><div class="pav"><div id="pav">М</div></div><div style="margin-top:50px"><div class="pt" style="font-size:38px">Мой канал</div><div class="ps" style="font-size:24px">@moy.kanal</div></div></div>
+        <div class="ps" style="margin:20px 0 4px">Описание</div>
+        <div class="dl"><b id="db1">1</b><span id="dt1" style="display:none">Что это за канал</span><div class="ph" id="dp1"></div></div>
+        <div class="dl"><b id="db2">2</b><span id="dt2" style="display:none">О чём ролики</span><div class="ph" id="dp2"></div></div>
+        <div class="dl"><b id="db3">3</b><span id="dt3" style="display:none">Что получит зритель</span><div class="ph" id="dp3"></div></div>
+      </div>
+      <div class="trust" id="trust"><div class="tl">Доверие</div><div class="tb"><div id="tbar"></div></div><div class="tp" id="tpc">0%</div></div>
+    </div>
+
+    <div class="sc" id="s4">
+      <div class="pn" id="p4" style="top:420px"><div class="pt">Контактная информация</div><div class="ps">Почта для связи видна зрителям</div>
+        <div class="fld" id="f4"><small>Электронная почта</small><span id="em4"></span></div>
+        <div class="rad" style="margin-top:10px"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" stroke="#24221f" stroke-width="1.8" fill="none"/><circle cx="12" cy="12" r="3" fill="#24221f"/></svg><span id="pub">Видно всем</span></div>
+      </div>
+      <svg id="x4" style="position:absolute;left:870px;top:640px;width:70px;height:70px;opacity:0" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#e0402a"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div class="note" id="n4" style="left:330px;top:860px">мошенники!</div>
+      <svg style="position:absolute;left:180px;top:850px;width:170px;height:120px"><path id="ar4" d="M150 60 C 110 20, 60 20, 20 10 M20 10 l22 -4 M20 10 l10 18" stroke="#e0402a" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+    </div>
+
+    <div class="sc" id="s5">
+      <div class="pn" id="p5" style="top:420px"><div class="pt">Настройки</div>
+        <div class="tabs3"><div>Основные</div><div class="on">Расширенные</div><div>Функции</div></div>
+        <div class="pt" style="font-size:34px;margin-top:20px">Аудитория</div><div class="ps">Канал предназначен для детей?</div>
+        <div class="rad"><div class="o"><div id="r1"></div></div>Да, для детей</div>
+        <div class="rad"><div class="o"><div id="r2"></div></div>Нет, канал не для детей</div>
+      </div>
+      <div class="note" id="n5" style="left:110px;top:1010px">«для детей» =</div>
+      <div style="position:absolute;left:110px;top:1110px">
+        <div class="chip2 bad" id="c51">Комментарии<div class="x" id="x51"></div></div><div class="chip2 bad" id="c52">Уведомления<div class="x" id="x52"></div></div></div>
+    </div>
+
+    <div class="sc" id="s6">
+      <div class="pn" id="p6" style="top:420px"><div class="pt">Настройки</div>
+        <div class="tabs3"><div>Основные</div><div>Расширенные</div><div class="on">Функции</div></div>
+        <div class="feat"><div class="fn">1. Стандартные</div><div class="fs" style="background:#dff2e6;color:#1f7a47">Включено</div></div>
+        <div class="feat"><div class="fn">2. Промежуточные</div><div class="fs" id="fs2">Не включено</div></div>
+        <div class="feat"><div class="fn">3. Расширенные</div><div class="fs" id="fs3">Не включено</div></div>
+        <div class="rad" style="margin-top:14px"><div class="chk" id="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Подтвердить номер телефона</div>
+      </div>
+      <div class="note" id="n6" style="left:560px;top:1120px">всё зелёное</div>
+      <div class="pn" id="p6b" style="top:420px"><div class="ps">Открыто</div>
+        <div class="big15">15 <span>мин+</span></div><div class="ps" style="margin-top:-6px">длинные ролики</div>
+        <div style="margin-top:34px"><div class="chip2 good" id="g61">✓ Свои обложки</div><div class="chip2 good" id="g62">✓ Ссылки в описании</div></div></div>
+    </div>
+
+    <div class="sc" id="s7">
+      <div class="pn done" id="p7"><div class="ok"><svg width="90" height="90" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="pt" style="font-size:64px">Канал готов</div><div class="ps">5 из 5 настроек</div></div>
+    </div>
+
+    <div class="sc" id="s8">
+      <div class="lbl"><span class="pill">YouTube</span></div>
+      <div class="h" id="h8a">Канал растёт<i></i></div>
+      <div class="h" id="h8b" style="opacity:0">Выплаты растут<i></i></div>
+      <div class="card chart" id="chart8">
+        <svg viewBox="0 0 820 640"><path d="M30 20V600H800" stroke="#e1dacd" stroke-width="3" fill="none"/>
+          <path d="M60 140H790M60 290H790M60 440H790" stroke="#efe9de" stroke-width="2" stroke-dasharray="6 10"/>
+          <path id="m1" d="M40 585 L120 580 L200 586 L280 578 L360 583 L430 575" stroke="#b9b1a3" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path id="m2" d="M430 575 C 520 560, 580 520, 640 420 S 740 120, 790 70" stroke="#2f9e62" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <circle id="mpt" cx="790" cy="70" r="14" fill="#2f9e62" opacity="0"/></svg>
+        <div class="lab" id="mlab">выплаты ↑</div>
+      </div>
+    </div>
+
+    
+    <div class="sc" id="s9">
+      <div class="lbl"><span class="pill">Первым пользователям</span></div>
+      <div class="h" id="h9">Сейчас раздают<i></i></div>
+      <div class="card row" id="p1" style="top:620px"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-2a2.5 2.5 0 0 0 0-5Z" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M14 5v14" stroke="#3a3631" stroke-width="1.7" stroke-dasharray="2 2.2"/></svg></div><div class="t">Промокоды</div><div class="tag ok" id="q1">✓</div></div>
+      <div class="card row" id="p2" style="top:850px"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10" rx="2" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M8 10.5V7.5a4 4 0 0 1 7.7-1.5" stroke="#3a3631" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.4" fill="#3a3631"/></svg></div><div class="t">Бесплатный доступ</div><div class="tag ok" id="q2">✓</div></div>
+      <div class="card row" id="p3" style="top:1080px"><div class="ic"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8L3.5 9.2l5.9-.8Z" stroke="#3a3631" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg></div><div class="t">Полная версия</div><div class="tag ok" id="q3">все функции</div></div>
+    </div>
+
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = [0, 4.5, 10.3, 20.38, 26.55, 32.95, 39.70, 40.60, 44.20], END = 50.9;
+    tl.fromTo("#dots", { x: 0, y: 0 }, { x: -60, y: -110, duration: END, ease: "none" }, 0);
+    function inCard(sel, t) { tl.fromTo(sel, { y: 70, scale: .95, rotationX: 8, opacity: 0 }, { y: 0, scale: 1, rotationX: 0, opacity: 1, duration: .75, ease: "expo.out" }, t); }
+    function outCard(sel, t) { tl.to(sel, { opacity: 0, scale: .94, filter: "blur(6px)", duration: .3, ease: "power2.in" }, t); }
+    function inHead(sel, t) { tl.fromTo(sel, { y: 24, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: .5, ease: "power3.out" }, t); }
+    function outHead(sel, t) { tl.to(sel, { y: -20, opacity: 0, filter: "blur(8px)", duration: .3, ease: "power2.in" }, t); }
+    function scene(id, t0, t1) { tl.set(id, { opacity: 1 }, t0); if (t1 < END) tl.to(id, { opacity: 0, scale: .96, filter: "blur(6px)", duration: .25, ease: "power2.in" }, t1 - .25); }
+    function note(sel, t) { tl.fromTo(sel, { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: .45, ease: "power2.out" }, t); }
+    function draw(sel, t, d) { const L = document.querySelector(sel).getTotalLength(); tl.fromTo(sel, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: d || .4, ease: "power2.out" }, t); }
+    function typeIn(sel, txt, t, d) { const T0 = { n: 0 }; tl.to(T0, { n: txt.length, duration: d, ease: "none", onUpdate: () => { document.querySelector(sel).textContent = txt.slice(0, Math.round(T0.n)); } }, t); }
+    function step(n, t) { tl.set("#pn", { textContent: n }, t); tl.to("#d" + n, { backgroundColor: "#2f9e62", duration: .2 }, t); tl.fromTo("#prog span", { scale: 1.06 }, { scale: 1, duration: .35, ease: "back.out(3)" }, t); }
+    // 1 — доход
+    let o = T[0]; scene("#s1", o, T[1]); inHead("#h1", o + .05); inCard("#inc", o + .15);
+    draw("#ln", o + .5, 2.6);
+    const S = { v: 0 }; tl.to(S, { v: 6041.17, duration: 1.4, ease: "power3.out", onUpdate: () => { document.getElementById("sum").textContent = S.v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " $"; } }, o + 2.9);
+    tl.to("#pk", { opacity: 1, duration: .2 }, o + 3.4); tl.fromTo("#tip", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .3, ease: "back.out(2)" }, o + 3.5);
+    // прогресс настроек
+    tl.fromTo("#prog", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: .4 }, T[1]); tl.to("#prog", { opacity: 0, duration: .3 }, T[7] - .3);
+    // 2 — аккаунты (слова: «аккаунт» +1.9, «заблокируют» +3.34, «безопасности» +4.9)
+    o = T[1]; scene("#s2", o, T[2]); inCard("#p2", o + .05); step(1, o + 1.9);
+    note("#n2", o + 1.95); draw("#u2", o + 2.3, .35);
+    tl.to("#k1", { width: 520, duration: .35, ease: "power3.out" }, o + 3.35); tl.to("#a1 > div:not(.badge):not(.st)", { opacity: .4, duration: .2 }, o + 3.4);
+    tl.fromTo("#b1", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2.5)" }, o + 3.45);
+    tl.fromTo(["#b2", "#b3"], { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, stagger: .15, ease: "back.out(2.5)" }, o + 4.2);
+    // 3 — название, доверие, профиль (+0.06 «Название», +1.34 «доверие», +3.08 аватарка, +3.82 шапка, +7.14 / 8.10 / 9.14 строки)
+    o = T[2]; scene("#s3", o, T[3]); inCard("#p3a", o + .02); typeIn("#nm3", "Мой канал", o + .25, .7); tl.to("#cr3", { opacity: 0, duration: .05 }, o + 1.6);
+    note("#n3", o + .6); outCard("#p3a", o + 2.35); tl.to("#n3", { opacity: 0, duration: .25 }, o + 2.35);
+    tl.fromTo("#trust", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .4 }, o + 1.34);
+    inCard("#p3b", o + 2.55); step(2, o + 9.2);
+    const TR = { v: 0 }; const setT = (v, t, col) => { tl.to(TR, { v: v, duration: .5, ease: "power2.out", onUpdate: () => { document.getElementById("tpc").textContent = Math.round(TR.v) + "%"; } }, t); tl.to("#tbar", { width: v + "%", backgroundColor: col, duration: .5, ease: "power2.out" }, t); };
+    tl.to("#pav", { opacity: 1, duration: .3 }, o + 3.08); setT(25, o + 3.08, "#e0402a");
+    tl.to("#bf", { opacity: 1, duration: .4 }, o + 3.82); setT(50, o + 3.82, "#e0902a");
+    [[1, 7.14, 67, "#e0b02a"], [2, 8.10, 84, "#9bbf3a"], [3, 9.14, 100, "#2f9e62"]].forEach(([i, t, v, c]) => {
+      tl.set("#dp" + i, { display: "none" }, o + t); tl.set("#dt" + i, { display: "inline" }, o + t);
+      tl.fromTo("#dt" + i, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: .3 }, o + t);
+      tl.to("#db" + i, { backgroundColor: "#2f9e62", borderColor: "#2f9e62", color: "#fff", duration: .2 }, o + t); setT(v, o + t, c); });
+    // 4 — почта (+1.9 рабочая почта, +3.64 публичная, +5.5 мошенники)
+    o = T[3]; scene("#s4", o, T[4]); inCard("#p4", o + .05);
+    typeIn("#em4", "kanal.one@gmail.com", o + 1.85, .55); tl.to("#f4", { borderColor: "#2f6fe0", duration: .2 }, o + 1.85);
+    tl.fromTo("#pub", { color: "#24221f" }, { color: "#e0402a", duration: .2 }, o + 3.64);
+    tl.to("#f4", { borderColor: "#e0402a", duration: .2 }, o + 5.45); tl.fromTo("#x4", { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2.5)" }, o + 5.45);
+    note("#n4", o + 5.5); draw("#ar4", o + 5.5, .4); step(3, o + 5.5);
+    // 5 — аудитория (+1.9 клик «Нет», +2.93 «для детей», +4.79 / 5.53)
+    o = T[4]; scene("#s5", o, T[5]); inCard("#p5", o + .05);
+    tl.to("#r2", { scale: 1, duration: .25, ease: "back.out(3)" }, o + 1.9); step(4, o + 1.9);
+    note("#n5", o + 2.93); tl.fromTo(["#c51", "#c52"], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .3, stagger: .12 }, o + 3.2);
+    tl.to("#x51", { scaleX: 1, duration: .3, ease: "power3.out" }, o + 4.79); tl.to("#c51", { opacity: .55, duration: .2 }, o + 4.9);
+    tl.to("#x52", { scaleX: 1, duration: .3, ease: "power3.out" }, o + 5.53); tl.to("#c52", { opacity: .55, duration: .2 }, o + 5.64);
+    // 6 — функции (+1.29 телефон, +1.6/1.9 зелёные, +2.9 «15 мин», +4.47 обложки, +5.77 ссылки)
+    o = T[5]; scene("#s6", o, T[6]); inCard("#p6", o + .05);
+    tl.to("#ck", { backgroundColor: "#2f9e62", borderColor: "#2f9e62", duration: .2 }, o + 1.29); tl.to("#ck svg", { opacity: 1, duration: .2 }, o + 1.29);
+    tl.to("#fs2", { backgroundColor: "#dff2e6", color: "#1f7a47", duration: .25 }, o + 1.6); tl.set("#fs2", { textContent: "Включено" }, o + 1.6);
+    tl.to("#fs3", { backgroundColor: "#dff2e6", color: "#1f7a47", duration: .25 }, o + 1.9); tl.set("#fs3", { textContent: "Включено" }, o + 1.9);
+    note("#n6", o + 2.05); step(5, o + 1.9);
+    outCard("#p6", o + 2.6); tl.to("#n6", { opacity: 0, duration: .25 }, o + 2.6); inCard("#p6b", o + 2.8);
+    tl.fromTo(["#g61"], { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2.5)" }, o + 4.47);
+    tl.fromTo(["#g62"], { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2.5)" }, o + 5.77);
+    // 7 — готово
+    o = T[6]; scene("#s7", o, T[7]); tl.fromTo("#p7", { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .4, ease: "back.out(2)" }, o + .05);
+    // 8 — рост
+    o = T[7]; scene("#s8", o, T[8]); inHead("#h8a", o + .02); inCard("#chart8", o + .05);
+    const M1 = document.getElementById("m1").getTotalLength(), M2 = document.getElementById("m2").getTotalLength();
+    tl.fromTo("#m1", { strokeDasharray: M1, strokeDashoffset: M1 }, { strokeDashoffset: 0, duration: .6, ease: "none" }, o + .3);
+    tl.fromTo("#m2", { strokeDasharray: M2, strokeDashoffset: M2 }, { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" }, o + .9);
+    outHead("#h8a", o + 1.85); inHead("#h8b", o + 2.05);
+    tl.to("#mpt", { opacity: 1, duration: .2 }, o + 2.1); tl.fromTo("#mlab", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2.5)" }, o + 2.1);
+    // 9 — промокоды (+2.78 промокоды, +3.98 доступ, +4.94 полная версия)
+    o = T[8]; scene("#s9", o, END); inHead("#h9", o + .1);
+    [["#p1", "#q1", 2.6], ["#p2", "#q2", 3.8], ["#p3", "#q3", 4.75]].forEach(([p, q, t]) => { inCard(p, o + t - .2); tl.fromTo(q, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .4, ease: "back.out(2.6)" }, o + t + .35); });
+    window.__timelines["cards33"] = tl;
+  </script>
+</template>
