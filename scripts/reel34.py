@@ -1,7 +1,7 @@
 """Рилс №34 «Первые 48 часов» (16.12.2026). Монтаж как у @matx.ytg: аватар только в хуке (0–7,75 с),
 дальше панели (cards34): «Поделиться» (друзья/семья ✗), «не пересматриваю», 48 ч + CTR, рамка трёх ситуаций,
 «половина дела», заставка FV (новый логотип), Forge Vision, готовый ролик Рим на «15 минут» (без звука), «Сохрани»,
-промокоды, «СТА ПОД РИЛСЫ». Музыка: бит «к 34 рилс» без голоса (бока + низ), петля 40,2–67,1 с, тихо.
+промокоды, «СТА ПОД РИЛСЫ». Музыка: свой синтез scripts/music34.py (116 BPM), очень тихо (−31 LUFS).
 Запуск: /home/user/gigaam-venv/bin/python scripts/reel34.py
 """
 import json, os, subprocess, wave, glob
@@ -22,7 +22,7 @@ def zoomcrop(z):
     x = int(min(max(FACE[0] - w / 2, 0), 1080 - w)); y = int(min(max(FACE[1] - 0.42 * h, 0), 1920 - h))
     return f"crop={w}:{h}:{x}:{y},scale=1080:1920:flags=lanczos"
 N = "fps=30,format=yuv420p,setsar=1"
-INPUTS = [AV, f"{HF}/cards34.mp4", f"{HF}/intro34.mp4", f"{HF}/fv34.mp4", f"{S}/рилс34/drive/видео_170523.mp4", f"{S}/общие/СТА_ПОД_РИЛСЫ.mp4", f"{S}/рилс34/34_музыка_без_голоса.wav"]
+INPUTS = [AV, f"{HF}/cards34.mp4", f"{HF}/intro34.mp4", f"{HF}/fv34.mp4", f"{S}/рилс34/drive/видео_170523.mp4", f"{S}/общие/СТА_ПОД_РИЛСЫ.mp4", f"{S}/рилс34/музыка_синт.wav"]
 O = dict(C=7.75, INTRO=44.20, FV=46.90, RDY=48.40, SAVE=50.50, CTA=59.60)
 def cs(a, b): return f"trim={a}:{b},setpts=PTS-STARTPTS,{N}"
 segs = [
@@ -113,7 +113,7 @@ for j, (pth, a, b, y) in enumerate(sub_items):
 fc.append(f"[{last}]format=yuv420p[v]")
 AF = f"aresample={SR},aformat=channel_layouts=stereo"
 fc.append(f"[0:a]{AF},loudnorm=I=-16:TP=-2[va]")
-fc.append(f"[6:a]atrim=0:{DUR},asetpts=PTS-STARTPTS,{AF},loudnorm=I=-28:TP=-8,afade=in:d=0.3,afade=out:st={DUR-1.2}:d=1.2[mu]")
+fc.append(f"[6:a]atrim=0:{DUR},asetpts=PTS-STARTPTS,{AF},loudnorm=I=-31:TP=-9,afade=in:d=0.3,afade=out:st={DUR-1.2}:d=1.2[mu]")
 fc.append(f"[{ISFX}:a]{AF}[fx];[va][mu][fx]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
 res = f"{OUT}/{NAME}.mp4"
 cmd = ["ffmpeg", "-y", *inp, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-t", f"{DUR:.3f}",
