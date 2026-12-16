@@ -1,0 +1,102 @@
+<template>
+  <style>
+    @font-face { font-family: "MR"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "MR"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #efebe2; font-family: "MR", sans-serif; color: #24221f; }
+    #root .dots { position: absolute; inset: -60px; background-image: radial-gradient(rgba(60,50,40,.15) 1.6px, transparent 1.7px); background-size: 30px 30px; }
+    #root .vign { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.65) 0%, rgba(255,255,255,0) 62%); }
+    #root .sc { position: absolute; inset: 0; opacity: 0; }
+    #root .lbl { position: absolute; left: 0; right: 0; top: 250px; text-align: center; }
+    #root .pill { display: inline-block; background: rgba(255,255,255,.92); border-radius: 30px; padding: 9px 26px 11px; font-weight: 600; font-size: 30px; color: #6f695f; box-shadow: 0 6px 16px rgba(70,55,30,.08); }
+    #root .h { position: absolute; left: 70px; right: 70px; top: 330px; text-align: center; font-weight: 800; font-size: 76px; letter-spacing: -3px; line-height: 1.05; }
+    #root .h i { display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: #d4522a; margin-left: 8px; }
+    #root .card { position: absolute; background: #fffdf9; border-radius: 38px; box-shadow: 0 40px 80px rgba(70,55,30,.15), 0 10px 24px rgba(70,55,30,.07); }
+    /* 1 — просмотры */
+    #root .vc { left: 90px; right: 90px; top: 520px; height: 820px; }
+    #root .th { position: absolute; left: 40px; top: 40px; width: 300px; height: 533px; border-radius: 26px; object-fit: cover; }
+    #root .vt { position: absolute; left: 380px; right: 36px; top: 50px; font-weight: 800; font-size: 40px; line-height: 1.15; letter-spacing: -1px; }
+    #root .vt svg { width: 34px; height: 30px; vertical-align: -3px; }
+    #root .ch { position: absolute; left: 380px; right: 30px; top: 170px; font-weight: 600; font-size: 29px; color: #6f695f; line-height: 1.35; }
+    #root .ch b { color: #24221f; font-weight: 800; display: block; font-size: 32px; }
+    #root .chips { position: absolute; left: 380px; top: 330px; display: flex; flex-direction: column; gap: 16px; }
+    #root .chip { background: #f3efe7; border-radius: 22px; padding: 12px 22px; font-weight: 600; font-size: 29px; color: #3a3631; white-space: nowrap; }
+    #root .big { position: absolute; left: 0; right: 0; top: 600px; text-align: center; font-weight: 800; font-size: 118px; letter-spacing: -5px; font-variant-numeric: tabular-nums; }
+    #root .bigs { position: absolute; left: 0; right: 0; top: 735px; text-align: center; font-weight: 600; font-size: 34px; color: #6f695f; }
+    #root .bar { position: absolute; left: 40px; right: 40px; top: 573px; height: 8px; border-radius: 4px; background: #e8e2d6; overflow: hidden; }
+    #root .bar div { width: 0; height: 100%; background: #e2412b; }
+    /* 2 и 3 — строки-плашки */
+    #root .row { left: 110px; right: 110px; height: 190px; }
+    #root .row .ic { position: absolute; left: 36px; top: 35px; width: 120px; height: 120px; border-radius: 30px; background: #f3efe7; display: flex; align-items: center; justify-content: center; }
+    #root .row .ic svg { width: 64px; height: 64px; }
+    #root .row .t { position: absolute; left: 190px; top: 0; bottom: 0; display: flex; align-items: center; font-weight: 800; font-size: 52px; letter-spacing: -1.5px; }
+    #root .row .tag { position: absolute; right: 36px; top: 62px; padding: 10px 22px 12px; border-radius: 24px; font-weight: 800; font-size: 32px; opacity: 0; }
+    #root .row .no { background: #fbe6de; color: #b5401c; }
+    #root .row .ok { background: #dff2e6; color: #1f7a47; }
+    #root .strike { position: absolute; left: 30px; top: 93px; height: 6px; width: 0; border-radius: 3px; background: #d4522a; }
+  </style>
+  <div id="root" data-composition-id="cards31" data-width="1080" data-height="1920">
+    <div class="dots" id="dots"></div><div class="vign"></div>
+
+    <div class="sc" id="s1">
+      <div class="lbl"><span class="pill">YouTube Shorts</span></div>
+      <div class="h" id="h1">Миллионы людей<i></i></div>
+      <div class="card vc" id="vc">
+        <img class="th" src="assets/r31/thumb.jpg" />
+        <div class="bar"><div id="pbar"></div></div>
+        <div class="vt">Father Daughter Connection <svg viewBox="0 0 24 22"><path d="M12 21 3 12.3A5.4 5.4 0 0 1 12 5a5.4 5.4 0 0 1 9 7.3Z" fill="#e2412b"/></svg></div>
+        <div class="ch"><b>Mery Badalian</b>6,45 млн подписчиков</div>
+        <div class="chips"><div class="chip" id="c1">55 тыс. лайков</div><div class="chip" id="c2">15 окт. 2026</div></div>
+        <div class="big" id="big">0</div>
+        <div class="bigs">просмотров</div>
+      </div>
+    </div>
+
+    <div class="sc" id="s2">
+      <div class="lbl"><span class="pill">Forge Vision</span></div>
+      <div class="h" id="h2">Ролик собирается сам<i></i></div>
+      <div class="card row" id="r1" style="top:620px"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="13" height="11" rx="2.5" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M15.5 10.5 21 7.5v9l-5.5-3" stroke="#3a3631" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg></div><div class="t">Камера</div><div class="strike" id="k1"></div><div class="tag no" id="g1">не нужна</div></div>
+      <div class="card row" id="r2" style="top:850px"><div class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="#3a3631" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></div><div class="t">Микрофон</div><div class="strike" id="k2"></div><div class="tag no" id="g2">не нужен</div></div>
+      <div class="card row" id="r3" style="top:1080px"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6.5" r="2.6" stroke="#3a3631" stroke-width="1.7" fill="none"/><circle cx="6" cy="17.5" r="2.6" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M8.2 8 20 18M8.2 16 20 6" stroke="#3a3631" stroke-width="1.7" stroke-linecap="round"/></svg></div><div class="t">Монтаж</div><div class="strike" id="k3"></div><div class="tag no" id="g3">не нужен</div></div>
+    </div>
+
+    <div class="sc" id="s3">
+      <div class="lbl"><span class="pill">Первым пользователям</span></div>
+      <div class="h" id="h3">Сейчас раздают<i></i></div>
+      <div class="card row" id="p1" style="top:620px"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-2a2.5 2.5 0 0 0 0-5Z" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M14 5v14" stroke="#3a3631" stroke-width="1.7" stroke-dasharray="2 2.2"/></svg></div><div class="t">Промокоды</div><div class="tag ok" id="q1">✓</div></div>
+      <div class="card row" id="p2" style="top:850px"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10" rx="2" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M8 10.5V7.5a4 4 0 0 1 7.7-1.5" stroke="#3a3631" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.4" fill="#3a3631"/></svg></div><div class="t">Бесплатный доступ</div><div class="tag ok" id="q2">✓</div></div>
+      <div class="card row" id="p3" style="top:1080px"><div class="ic"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8L3.5 9.2l5.9-.8Z" stroke="#3a3631" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg></div><div class="t">Полная версия</div><div class="tag ok" id="q3">все функции</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const A = 0, B = 3.30, C = 7.90, END = 13.25;
+    tl.fromTo("#dots", { x: 0, y: 0 }, { x: -30, y: -40, duration: END, ease: "none" }, 0);
+    function inCard(sel, t) { tl.fromTo(sel, { y: 70, scale: .95, rotationX: 8, opacity: 0 }, { y: 0, scale: 1, rotationX: 0, opacity: 1, duration: .75, ease: "expo.out" }, t); }
+    function inHead(sel, t) { tl.fromTo(sel, { y: 24, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: .5, ease: "power3.out" }, t); }
+    function scene(id, t0, t1) { tl.set(id, { opacity: 1 }, t0); if (t1 < END) tl.to(id, { opacity: 0, scale: .96, filter: "blur(6px)", duration: .25, ease: "power2.in" }, t1 - .25); }
+    // 1 — «И ещё миллионы людей тоже»
+    scene("#s1", A, B); inHead("#h1", A + .02); inCard("#vc", A + .1);
+    const N = { v: 0 }, fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    tl.to(N, { v: 6144341, duration: 1.5, ease: "power3.out", onUpdate: () => { document.getElementById("big").textContent = fmt(N.v); } }, A + .35);
+    tl.fromTo("#big", { scale: .9 }, { scale: 1, duration: .5, ease: "back.out(2)" }, A + 1.85);
+    tl.to("#pbar", { width: "100%", duration: 2.6, ease: "power1.inOut" }, A + .3);
+    tl.fromTo(["#c1", "#c2"], { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: .4, stagger: .12, ease: "power2.out" }, A + .9);
+    tl.fromTo("#vc", { y: 0 }, { y: -12, duration: 2.4, ease: "sine.inOut" }, A + .85);
+    // 2 — «без камеры, без микрофона и без монтажа»
+    scene("#s2", B, C); inHead("#h2", B + .05);
+    ["#r1", "#r2", "#r3"].forEach((s, i) => inCard(s, B + .35 + i * .14));
+    [[1, 2.2], [2, 2.96], [3, 3.8]].forEach(([i, t]) => {
+      tl.to(`#k${i}`, { width: 300, duration: .28, ease: "power3.out" }, B + t);
+      tl.to(`#r${i} .t, #r${i} .ic`, { opacity: .38, duration: .25 }, B + t + .05);
+      tl.fromTo(`#g${i}`, { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2.4)" }, B + t + .1);
+    });
+    // 3 — промокоды, бесплатный доступ, полная версия
+    scene("#s3", C, END); inHead("#h3", C + .05);
+    [["#p1", "#q1", 1.2], ["#p2", "#q2", 2.0], ["#p3", "#q3", 3.25]].forEach(([p, q, t]) => {
+      inCard(p, C + t - .2);
+      tl.fromTo(q, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .4, ease: "back.out(2.6)" }, C + t + .35);
+    });
+    tl.to(["#p1", "#p2", "#p3"], { y: -10, duration: 1.2, ease: "sine.inOut", stagger: .1 }, C + 4.0);
+    window.__timelines["cards31"] = tl;
+  </script>
+</template>
