@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 ROOT = "/home/user/Giolo-"; S = f"{ROOT}/исходники"; HF = f"{ROOT}/hf_ui_test/out"
 OUT = f"{ROOT}/монтаж_2026-12-16/рилс31"; os.makedirs(OUT, exist_ok=True)
 TMP = "/tmp/claude-0/s/528700751458/scratchpad/r31build"; os.makedirs(TMP, exist_ok=True)
-NAME = os.environ.get("OUT_NAME", "рилс31_v1")
+NAME = os.environ.get("OUT_NAME", "рилс31_v2")
 AV = f"{S}/рилс31/31_аватар.mp4"; ADUR = 41.016
 FM = f"{ROOT}/assets/fonts/Montserrat_800ExtraBold.ttf"; MX = f"{ROOT}/assets/fonts/Manrope_800ExtraBold.ttf"; MS = f"{ROOT}/assets/fonts/Manrope_600SemiBold.ttf"
 SR = 48000
@@ -20,7 +20,8 @@ SR = 48000
 
 # --- монтажный лист: время аватара -> время выхода
 HOOK = 10.0; READY = 7.0; PA, PB = 31.10, 31.30          # пауза аватара на готовый ролик
-def out(a): return a + HOOK if a <= PA else a - PB + HOOK + PA + READY
+SM = 0.72; TR = 0.6                                       # «Смотри» до мультика, длина перехода
+def out(a): return a if a <= SM else (a + HOOK if a <= PA else a - PB + HOOK + PA + READY)
 DUR = out(ADUR)
 A_CARD1, A_PAY, A_GPT, A_SHU, A_CARD2, A_FV, A_AV2, A_CARD3, A_CTA = 2.30, 5.60, 8.45, 15.30, 17.20, 21.80, PB, 33.20, 38.55
 FACE = (540, 740)
@@ -33,8 +34,10 @@ INPUTS = [AV, f"{S}/рилс31/drive/мини_мультик.mp4", f"{HF}/cards3
           f"{S}/общие/рилс_шукура.mp4", f"{HF}/fv31.mp4", f"{S}/рилс31/drive/готовый_ролик.mp4", f"{S}/общие/СТА_ПОД_РИЛСЫ.mp4"]
 d = lambda a, b: f"{b - a:.3f}"
 segs = [
-    (1, f"trim=8:18,setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,unsharp=5:5:0.6,{N}[cv];color=c=0xE2412B:s=1080x10:r=30:d=10[pb];[cv][pb]overlay=x='-1080+1080*t/10':y=1906:shortest=1"),
-    (0, f"trim=0:{A_CARD1},setpts=PTS-STARTPTS,{N}"),
+    (0, f"trim=0:{SM},setpts=PTS-STARTPTS,{N}"),
+    ("TR", f"{N}"),
+    (1, f"trim={8+TR}:18,setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,unsharp=5:5:0.6,{N}[cv];color=c=0xE2412B:s=1080x10:r=30:d=10[pb];[cv][pb]overlay=x='-1080+1080*(t+{TR})/10':y=1906:shortest=1"),
+    (0, f"trim={SM}:{A_CARD1},setpts=PTS-STARTPTS,{N}"),
     (2, f"trim=0:3.30,setpts=PTS-STARTPTS,{N}"),
     (3, f"setpts=(PTS-STARTPTS)/0.94,scale=1080:1920:flags=lanczos,trim=0:{d(A_PAY, A_GPT)},setpts=PTS-STARTPTS,{N}"),
     (4, f"trim=0:{d(A_GPT, A_SHU)},setpts=PTS-STARTPTS,{N}"),
@@ -46,6 +49,34 @@ segs = [
     (2, f"trim=7.90:13.25,setpts=PTS-STARTPTS,{N}"),
     (8, f"setpts=(PTS-STARTPTS)/0.98,scale=-2:1920:flags=lanczos,crop=1080:1920,trim=0:{d(A_CTA, ADUR)},setpts=PTS-STARTPTS,{N}"),
 ]
+# --- переход «Смотри» → мультик (кадры PIL)
+TRD = f"{TMP}/tr"; os.makedirs(TRD, exist_ok=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{SM}", "-i", AV, "-frames:v", "1", f"{TRD}/av.png"], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "8", "-t", f"{TR}", "-i", INPUTS[1], "-vf", "fps=30,scale=1080:1920:flags=lanczos,unsharp=5:5:0.6", f"{TRD}/c%02d.png"], check=True)
+avim = Image.open(f"{TRD}/av.png").convert("RGB"); NF = int(round(TR * 30))
+def ease(x): return 4 * x ** 3 if x < .5 else 1 - (-2 * x + 2) ** 3 / 2
+for k in range(NF):
+    u = (k + 1) / NF; base = Image.open(f"{TRD}/c{k + 1:02d}.png").convert("RGB")
+    e = ease(min(u / 0.7, 1))
+    sw = 1080 + (720 - 1080) * e; shh = 1920 + (720 - 1920) * e                  # окно в кадре аватара
+    cx, cy = 540, 960 + (FACE[1] - 960) * e
+    src = avim.crop((int(cx - sw / 2), int(cy - shh / 2), int(cx + sw / 2), int(cy + shh / 2)))
+    dw = 1080 + (300 - 1080) * e; dh = 1920 + (300 - 1920) * e
+    dx = 540 + (850 - 540) * e; dy = 960 + (1640 - 960) * e
+    if u > 0.7:  # улетает вниз-вправо
+        v = (u - 0.7) / 0.3; v = v * v; dx += 300 * v; dy += 420 * v; dw *= 1 - 0.4 * v; dh *= 1 - 0.4 * v
+    dw, dh = max(int(dw), 2), max(int(dh), 2)
+    src = src.resize((dw, dh), Image.LANCZOS)
+    m = Image.new("L", (dw, dh), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, dw - 1, dh - 1), int(min(dw, dh) / 2 * e), fill=255)
+    if e > 0.05: ImageDraw.Draw(m).rounded_rectangle((0, 0, dw - 1, dh - 1), int(min(dw, dh) / 2 * e), outline=255)
+    sh = Image.new("RGBA", base.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse((dx - dw / 2, dy - dh / 2 + 14, dx + dw / 2, dy + dh / 2 + 14), fill=(0, 0, 0, int(110 * e)))
+    base = Image.alpha_composite(base.convert("RGBA"), sh.filter(ImageFilter.GaussianBlur(18))).convert("RGB")
+    ring = Image.new("RGBA", (dw + 12, dh + 12), (0, 0, 0, 0)); ImageDraw.Draw(ring).rounded_rectangle((0, 0, dw + 11, dh + 11), int(min(dw, dh) / 2 * e) + 6, fill=(255, 255, 255, int(255 * e)))
+    base.paste(ring, (int(dx - dw / 2) - 6, int(dy - dh / 2) - 6), ring)
+    base.paste(src, (int(dx - dw / 2), int(dy - dh / 2)), m)
+    ImageDraw.Draw(base).rectangle((0, 1906, int(1080 * (k + 1) / 30 / 10), 1915), fill=(226, 65, 43))
+    base.save(f"{TRD}/o{k:02d}.png")
+
 AVON = [(0, A_CARD1), (A_AV2, A_CARD3)]   # аватар на экране (время аватара)
 
 # --- субтитры
@@ -64,7 +95,7 @@ def sub_png(i, txt, ins):
 sub_items = []
 for i, c in enumerate(chunks):
     a = c[0]["start"]; b = chunks[i + 1][0]["start"] if i + 1 < len(chunks) else ADUR
-    b = min(b - 0.034, c[-1]["end"] + 0.6, PA if a < PA else 99)
+    b = min(b - 0.034, c[-1]["end"] + 0.6, PA if a < PA else 99, SM if a < SM else 99)
     txt = " ".join(x["word"] for x in c).replace("«", "").replace("»", "").strip(" ,.")
     ins = not any(x <= a < y for x, y in AVON)
     sub_items.append((sub_png(i, txt, ins), out(a), out(b), 1560 if ins else 1290))
@@ -96,6 +127,8 @@ def typeTimes(m):
     t, acc = [], 0
     for i, c in enumerate(m): acc += 0.024 + ((i * 53) % 7) * 0.005 + (0.035 if c == " " else 0); t.append(acc)
     return t
+# переход
+add(SM, whoosh(0.55), 0.10)
 # карточки 1
 o = out(A_CARD1); add(o, whoosh(0.5), 0.09); add(o + 1.85, tock(700, 0.08), 0.12)
 add(out(A_PAY), whoosh(0.45), 0.08)
@@ -127,10 +160,11 @@ w.writeframes((np.clip(sfx, -1, 1) * 32767).astype(np.int16).tobytes()); w.close
 # --- граф ffmpeg
 inp = []
 for p in INPUTS: inp += ["-i", p]
-ISFX = len(INPUTS); inp += ["-i", f"{TMP}/sfx.wav"]
+ITR = len(INPUTS); inp += ["-framerate", "30", "-i", f"{TRD}/o%02d.png"]
+ISFX = ITR + 1; inp += ["-i", f"{TMP}/sfx.wav"]
 for p, *_ in sub_items: inp += ["-i", p]
 fc = []
-for k, (i, flt) in enumerate(segs): fc.append(f"[{i}:v]{flt}[g{k}]")
+for k, (i, flt) in enumerate(segs): fc.append(f"[{ITR if i == 'TR' else i}:v]{flt}[g{k}]")
 fc.append("".join(f"[g{k}]" for k in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=0[base]")
 last = "base"
 for j, (p, a, b, y) in enumerate(sub_items):
@@ -138,10 +172,11 @@ for j, (p, a, b, y) in enumerate(sub_items):
 fc.append(f"[{last}]format=yuv420p[v]")
 AF = f"aresample={SR},aformat=channel_layouts=stereo"
 fc.append(f"[1:a]atrim=8:18,asetpts=PTS-STARTPTS,{AF},afade=in:d=0.05,afade=out:st=9.6:d=0.4,loudnorm=I=-15:TP=-2[a0]")
-fc.append(f"[0:a]atrim=0:{PA},asetpts=PTS-STARTPTS,{AF}[a1]")
+fc.append(f"[0:a]atrim=0:{SM},asetpts=PTS-STARTPTS,{AF},afade=out:st={SM-0.05}:d=0.05[a00]")
+fc.append(f"[0:a]atrim={SM}:{PA},asetpts=PTS-STARTPTS,{AF}[a1]")
 fc.append(f"[7:a]atrim=0:{READY},asetpts=PTS-STARTPTS,{AF},afade=out:st={READY-0.7}:d=0.7,loudnorm=I=-15:TP=-2[a2]")
 fc.append(f"[0:a]atrim={PB}:{ADUR},asetpts=PTS-STARTPTS,{AF}[a3]")
-fc.append(f"[a0][a1][a2][a3]concat=n=4:v=0:a=1[ac];[{ISFX}:a]{AF}[fx];[ac][fx]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+fc.append(f"[a00][a0][a1][a2][a3]concat=n=5:v=0:a=1[ac];[{ISFX}:a]{AF}[fx];[ac][fx]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
 res = f"{OUT}/{NAME}.mp4"
 cmd = ["ffmpeg", "-y", *inp, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-t", f"{DUR:.3f}",
        "-c:v", "libx264", "-b:v", "5M", "-maxrate", "5M", "-bufsize", "10M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", res]
