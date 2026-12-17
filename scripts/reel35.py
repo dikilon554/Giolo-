@@ -133,7 +133,7 @@ o = O["YT"]; add(o, whoosh(0.5), 0.09); add(o + 1.4, tock(480), CL); add(o + 2.0
 add(O["PAY"], whoosh(0.45), 0.08); o = O["FRM"]; add(o, whoosh(0.4), 0.08)
 for t in (0.15, 0.6, 1.37): add(o + t, tock(700, 0.07), 0.10)
 g = O["GPT"]; add(g + 0.32, tock(480), CL)
-tt = typeTimes("Сценарий для Shorts: как жили древние люди")
+tt = typeTimes("Сценарий для Shorts: выживание среди динозавров")
 for x in tt: key(g + 0.42 + x - 0.012, 0.5)
 TS = 0.42 + tt[-1] + 0.12; add(g + TS, tock(620, 0.1), CL); add(g + TS + 0.08, whoosh(0.45), 0.08)
 add(g + 4.43, tock(700, 0.06), 0.10); add(g + 4.81, tock(880, 0.08), 0.10)
