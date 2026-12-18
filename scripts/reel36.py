@@ -1,9 +1,9 @@
 """Рилс №36 «Ролик по таймеру» (18.12.2026). Собран без пользователя (правило 14.12).
 Как у @kellanhenneberry: секундомер в углу идёт весь ролик. Аватар только в хуке (белый) и после «ждать» (серый = прошла неделя).
-Вставки: YouTube (Ink Explainer, «How Long Would You Survive…» 2,4 млн), ChatGPT и Forge Vision со сценарием готового ролика
-(динозавры, №35), заставка FV с новым логотипом («целая студия в одной программе»), большой секундомер 02:10→15:00,
+Вставки: YouTube («Ушанка Выжил», «День 180» 421 тыс.), ChatGPT и Forge Vision со сценарием готового ролика
+(зомби-апокалипсис, стиль «Зомби-выживание»), заставка FV с новым логотипом («целая студия в одной программе»), большой секундомер 02:10→15:00,
 готовый ролик (велоцирапторы, без звука) + плашки «Без лимитов/токенов/водяного знака», загрузка в YouTube, ЗАГЛУШКА скрина
-Studio этого ролика (ждём от пользователя), промокоды, «СТА ПОД РИЛСЫ». Без музыки.
+Studio за неделю (124,8 тыс., 1 034,67 $), промокоды, «СТА ПОД РИЛСЫ». Музыка DAPHNI — Poly тихо.
 Запуск: /home/user/gigaam-venv/bin/python scripts/reel36.py
 """
 import json, os, subprocess, wave, glob
@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 ROOT = "/home/user/Giolo-"; S = f"{ROOT}/исходники"; HF = f"{ROOT}/hf_ui_test/out"
 OUT = f"{ROOT}/монтаж_2026-12-18/рилс36"; os.makedirs(OUT, exist_ok=True)
 TMP = "/tmp/claude-0/s/528700751458/scratchpad/r36build"; os.makedirs(TMP, exist_ok=True)
-NAME = os.environ.get("OUT_NAME", "рилс36_v1")
+NAME = os.environ.get("OUT_NAME", "рилс36_v2")
 AW, AG = f"{S}/рилс36/36_аватар_белый.mp4", f"{S}/рилс36/36_аватар_серый.mp4"
 WCUT, GDUR = 39.25, 13.087
 DUR = WCUT + GDUR
@@ -27,23 +27,22 @@ def zoomcrop(z):
     x = int(min(max(FACE[0] - w / 2, 0), 1080 - w)); y = int(min(max(FACE[1] - 0.42 * h, 0), 1920 - h))
     return f"crop={w}:{h}:{x}:{y},scale=1080:1920:flags=lanczos"
 N = "fps=30,format=yuv420p,setsar=1"
-O = dict(YT=3.48, GPT=13.0, INTRO=17.9, FV=21.9, WAIT=26.3, RDY=32.5, UPL=37.3, G0=39.0, STU=40.45, G2=41.93, PROMO=43.35, CTA=49.25)
-INPUTS = [AW, AG, f"{HF}/cards36.mp4", f"{HF}/gpt36.mp4", f"{HF}/intro36.mp4", f"{HF}/fv36.mp4", f"{S}/рилс35/drive/готовый_ролик.mp4", f"{S}/общие/СТА_ПОД_РИЛСЫ.mp4"]
+O = dict(YT=3.48, GPT=13.0, INTRO=17.9, FV=21.9, WAIT=26.3, RDY=32.5, UPL=37.3, G0=39.0, STU=40.45, PROMO=42.9, CTA=49.25)
+INPUTS = [AW, AG, f"{HF}/cards36.mp4", f"{HF}/gpt36.mp4", f"{HF}/intro36.mp4", f"{HF}/fv36.mp4", f"{S}/рилс36/drive/готовый_ролик.mp4", f"{S}/общие/СТА_ПОД_РИЛСЫ.mp4", f"{S}/общие/DAPHNI_Poly.mp4"]
 def cs(a, b): return f"trim={a}:{b},setpts=PTS-STARTPTS,{N}"
 g = lambda t: t - WCUT                       # время серой дорожки
 segs = [
     (0, f"trim=0:1.60,setpts=PTS-STARTPTS,{N}"),
     (0, f"trim=1.60:{O['YT']},setpts=PTS-STARTPTS,{zoomcrop(1.15)},{N}"),
     (2, cs(0, 9.52)), (3, cs(0, 4.9)), (4, cs(0, 4.0)), (5, cs(0, 4.4)), (2, cs(9.52, 15.72)),
-    (6, f"trim=37.0:{37.0 + O['UPL'] - O['RDY']:.3f},setpts=PTS-STARTPTS,{N}"),
+    (6, f"trim=29.3:{29.3 + O['UPL'] - O['RDY']:.3f},setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,{N}"),
     (2, cs(15.72, 17.42)),
     (1, f"trim=0:{g(O['STU']):.3f},setpts=PTS-STARTPTS,tpad=start_duration={WCUT - O['G0']:.2f}:start_mode=clone,{N}"),
-    (2, cs(17.42, 18.9)),
-    (1, f"trim={g(O['G2']):.3f}:{g(O['PROMO']):.3f},setpts=PTS-STARTPTS,{zoomcrop(1.12)},{N}"),
-    (2, cs(18.9, 24.8)),
+    (2, cs(17.42, 19.87)),
+    (2, cs(19.87, 26.22)),
     (7, f"setpts=(PTS-STARTPTS)/0.98,scale=-2:1920:flags=lanczos,crop=1080:1920,trim=0:{DUR - O['CTA']:.3f},setpts=PTS-STARTPTS,{N}"),
 ]
-AVON = [(0, O["YT"]), (O["G0"], O["STU"]), (O["G2"], O["PROMO"])]; NOSUB = (O["RDY"], O["UPL"])
+AVON = [(0, O["YT"]), (O["G0"], O["STU"])]; NOSUB = (O["RDY"], O["UPL"])
 
 # --- секундомер в углу (кадры PIL): 2,74 → 26,3 с: 00:00 → 02:10; после готового ролика 15:00 → дальше 1:1
 SW = f"{TMP}/sw"; os.makedirs(SW, exist_ok=True)
@@ -128,7 +127,7 @@ def typeTimes(m):
 add(2.74, tock(1200, 0.05), 0.14); add(2.80, tock(900, 0.08), 0.12)          # щелчок секундомера
 o = O["YT"]; add(o, whoosh(0.5), 0.09); add(o + 2.16, whoosh(0.4), 0.07); add(o + 4.0, whoosh(1.0, 1500), 0.05); add(o + 5.2, tock(480), CL); add(o + 9.0, tock(520), CL)
 gg = O["GPT"]; add(gg + 0.32, tock(480), CL)
-tt = typeTimes("Сценарий для Shorts: выживание среди динозавров")
+tt = typeTimes("Сценарий для Shorts: первые сутки зомби-апокалипсиса")
 for x in tt: key(gg + 0.42 + x - 0.012, 0.5)
 TS = 0.42 + tt[-1] + 0.12; add(gg + TS, tock(620, 0.1), CL); add(gg + TS + 0.08, whoosh(0.45), 0.08); add(gg + 4.3, tock(700, 0.06), 0.10); add(gg + 4.68, tock(880, 0.08), 0.10)
 i0 = O["INTRO"]; add(i0 + 0.2, whoosh(1.0, 600), 0.14); add(i0 + 0.3, tock(110, 0.5), 0.18); add(i0 + 1.1, tock(1760, 0.25), 0.05)
@@ -140,9 +139,9 @@ add(w0 + 5.6, tock(880, 0.12), 0.14); add(w0 + 5.75, tock(1320, 0.12), 0.08)
 add(O["RDY"], whoosh(0.5), 0.08)
 for t in PT: add(t, tock(760, 0.07), 0.12)
 u = O["UPL"]; add(u, whoosh(0.4), 0.07); add(u + 0.45, tock(480), CL); add(u + 0.95, tock(520), CL); add(u + 1.15, tock(880, 0.08), 0.10)
-add(O["G0"], whoosh(0.7, 500), 0.10); add(O["STU"], whoosh(0.4), 0.08)
+add(O["G0"], whoosh(0.7, 500), 0.10); add(O["STU"], whoosh(0.4), 0.08); add(O["STU"] + 1.5, tock(880, 0.08), 0.10)
 p = O["PROMO"]; add(p, whoosh(0.5), 0.08)
-for t in (1.75, 2.95, 3.95): add(p + t, tock(760, 0.07), 0.12)
+for t in (2.3, 3.5, 4.5): add(p + t, tock(760, 0.07), 0.12)
 add(O["CTA"], whoosh(0.45), 0.08)
 w = wave.open(f"{TMP}/sfx.wav", "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
 w.writeframes((np.clip(sfx, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
@@ -166,7 +165,8 @@ for j, (pth, a, b, y) in enumerate(sub_items):
 fc.append(f"[{last}]format=yuv420p[v]")
 AF = f"aresample={SR},aformat=channel_layouts=stereo"
 fc.append(f"[0:a]atrim=0:{WCUT},asetpts=PTS-STARTPTS,{AF},afade=out:st={WCUT-0.05}:d=0.05[a1];[1:a]{AF}[a2];[a1][a2]concat=n=2:v=0:a=1[ac]")
-fc.append(f"[{ISFX}:a]{AF}[fx];[ac][fx]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+fc.append(f"[ac]loudnorm=I=-16:TP=-2[va];[8:a]atrim=0:{DUR},asetpts=PTS-STARTPTS,{AF},loudnorm=I=-29:TP=-9,afade=in:d=0.5,afade=out:st={DUR-1.5}:d=1.5[mu]")
+fc.append(f"[{ISFX}:a]{AF}[fx];[va][mu][fx]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
 res = f"{OUT}/{NAME}.mp4"
 cmd = ["ffmpeg", "-y", *inp, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-t", f"{DUR:.3f}",
        "-c:v", "libx264", "-b:v", "5M", "-maxrate", "5M", "-bufsize", "10M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", res]

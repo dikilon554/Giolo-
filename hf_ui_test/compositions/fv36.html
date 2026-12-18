@@ -60,7 +60,7 @@
           <div class="row" style="top:250px"><div class="chip">Загрузить файл .txt</div></div>
           <div class="ta" id="ta">
             <div class="ph" id="ph">Вставьте начало сценария или опишите, о чём ролик. Например: «В 1912 году „Титаник“ вышел в первый рейс…»</div>
-            <div class="tx" id="tx" style="opacity:0">Ты открываешь глаза и понимаешь, что находишься в глубокой древности. Вокруг тебя гигантские папоротники, а по небу летают стрекозы размером с птицу. Вдруг земля начинает дрожать. Из густого тумана выходит огромный тираннозавр. Он раскрывает пасть и издает оглушительный рев. Ты бежишь. Ветки хлещут по лицу, а за спиной слышен хруст ломающихся деревьев. Ты замечаешь узкую расщелину в скале и ныряешь туда. Тираннозавр с размаху бьется о камни, пытаясь достать тебя. Но он слишком большой. Ты отползаешь вглубь пещеры и пытаешься отдышаться. И тут ты слышишь странный щелкающий звук. Ты оборачиваешься и видишь в темноте пять пар желтых глаз. Это велоцирапторы. И они загнали тебя в ловушку.</div>
+            <div class="tx" id="tx" style="opacity:0">В первые 24 часа зомби-апокалипсиса погибнет 90% людей. Но большинство убьет не зомби, а собственная паника. Запомни три правила, чтобы дожить до второго дня. Первое. Забудь про супермаркеты. Как только начнется хаос, толпа побежит за едой и устроит давку. Это ловушка. Ищи маленькие магазины, аптеки или стройматериалы. Второе. Не сиди на первом этаже. Если ты забаррикадируешься в квартире на земле, тебя достанут. Поднимайся выше. В идеале найди дом с металлической лестницей и сломай первые ступени. Зомби не умеют лазать. Третье. Самый опасный хищник – это человек. Если ты видишь выжившего, не бросайся обниматься. У него может быть оружие, и он голоден, так же, как и ты. Выживание – это не про силу. Это про холодный расчет.</div>
           </div>
           <div class="cnt" id="cnt">0 / 150000</div>
           <div class="lab" style="top:740px">2. ФОРМАТ</div>
@@ -78,8 +78,8 @@
             <div class="st"><img src="assets/thumbs/a10.png"><span>Ретро фото: 1900–40-е</span></div>
             <div class="st"><img src="assets/thumbs/a11.png"><span>Ретро фото: 60-е</span></div>
             <div class="st"><img src="assets/thumbs/a12.png"><span>Ретро фото: 70-е</span></div>
-            <div class="st"><img src="assets/thumbs/b10.png"><span>Старинная гравюра</span></div>
-            <div class="st" id="sPhoto"><img src="assets/thumbs/b11.png"><span>Человечки-история</span><div class="ring" id="sRing"></div></div>
+            <div class="st"><img src="assets/thumbs/fasol.png"><span>Фасолька</span></div>
+            <div class="st" id="sPhoto"><img src="assets/thumbs/zombie.png"><span>Зомби-выживание</span><div class="ring" id="sRing"></div></div>
             <div class="st"><img src="assets/thumbs/b12.png"><span>Стикмен цветной</span></div>
             <div class="st"><img src="assets/thumbs/kino.png"><span>Кино</span></div>
             <div class="st"><img src="assets/thumbs/c3d.png"><span>3D-мультфильм</span></div>
@@ -120,7 +120,7 @@
     tl.to("#ph", { opacity: 0, duration: 0.06 }, 0.58);
     tl.fromTo("#tx", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 0.6);
     const C = { v: 0 };
-    tl.to(C, { v: 692, duration: 0.25, ease: "power2.out", onUpdate: () => { document.getElementById("cnt").textContent = Math.round(C.v) + " / 150000"; } }, 0.6);
+    tl.to(C, { v: 732, duration: 0.25, ease: "power2.out", onUpdate: () => { document.getElementById("cnt").textContent = Math.round(C.v) + " / 150000"; } }, 0.6);
     tl.to("#ta", { boxShadow: "inset 0 0 0 2px #26272a", duration: 0.2 }, 1.2);
     const S1 = 620, S2 = 1776;
     tl.to("#content", { y: -S1, duration: 0.55, ease: "power3.inOut" }, 1.25);
