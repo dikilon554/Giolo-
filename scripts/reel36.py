@@ -156,7 +156,7 @@ for pth, *_ in sub_items: inp += ["-i", pth]
 fc = []
 for k, (i, flt) in enumerate(segs): fc.append(f"[{i}:v]{flt}[g{k}]")
 fc.append("".join(f"[g{k}]" for k in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=0[base]")
-fc.append(f"[{ISW}:v]setpts=PTS+{T0}/TB[swv];[base][swv]overlay=720:'if(between(t,{O["RDY"]},{O["UPL"]}),660,70)':eof_action=pass[b0]")
+fc.append("[base]null[b0]")  # угловой секундомер убран (18.12, пользователь)
 last = "b0"
 for i, (pw, t) in enumerate(zip(PW, PT)):
     fc.append(f"[{IP + i}:v]format=rgba,fade=in:st={t}:d=0.2:alpha=1[pi{i}];[{last}][pi{i}]overlay=(W-{pw})/2:'{1150 + i * 130}+30*max(0,1-(t-{t})/0.3)':enable='between(t,{t},{O['UPL']})'[pp{i}]"); last = f"pp{i}"
