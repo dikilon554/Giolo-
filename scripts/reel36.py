@@ -35,7 +35,7 @@ segs = [
     (0, f"trim=0:1.60,setpts=PTS-STARTPTS,{N}"),
     (0, f"trim=1.60:{O['YT']},setpts=PTS-STARTPTS,{zoomcrop(1.15)},{N}"),
     (2, cs(0, 9.52)), (3, cs(0, 4.9)), (4, cs(0, 4.0)), (5, cs(0, 4.4)), (2, cs(9.52, 15.72)),
-    (6, f"trim=29.3:{29.3 + O['UPL'] - O['RDY']:.3f},setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,{N}"),
+    (6, f"trim=17.35:21.2,setpts=(PTS-STARTPTS)*1.25,scale=1080:1920:flags=lanczos,{N},trim=0:{O['UPL'] - O['RDY']:.3f},setpts=PTS-STARTPTS"),
     (2, cs(15.72, 17.42)),
     (1, f"trim=0:{g(O['STU']):.3f},setpts=PTS-STARTPTS,tpad=start_duration={WCUT - O['G0']:.2f}:start_mode=clone,{N}"),
     (2, cs(17.42, 19.87)),
@@ -138,7 +138,7 @@ for k in range(40): add(w0 + 0.2 + 5.4 * (k / 40) ** 0.6, tock(1500, 0.02), 0.03
 add(w0 + 5.6, tock(880, 0.12), 0.14); add(w0 + 5.75, tock(1320, 0.12), 0.08)
 add(O["RDY"], whoosh(0.5), 0.08)
 for t in PT: add(t, tock(760, 0.07), 0.12)
-u = O["UPL"]; add(u, whoosh(0.4), 0.07); add(u + 0.45, tock(480), CL); add(u + 0.95, tock(520), CL); add(u + 1.15, tock(880, 0.08), 0.10)
+u = O["UPL"]; add(u, whoosh(0.4), 0.07); add(u + 0.52, tock(480), CL); add(u + 1.1, tock(520), CL); add(u + 1.24, tock(880, 0.08), 0.10)
 add(O["G0"], whoosh(0.7, 500), 0.10); add(O["STU"], whoosh(0.4), 0.08); add(O["STU"] + 1.5, tock(880, 0.08), 0.10)
 p = O["PROMO"]; add(p, whoosh(0.5), 0.08)
 for t in (2.3, 3.5, 4.5): add(p + t, tock(760, 0.07), 0.12)
@@ -156,10 +156,10 @@ for pth, *_ in sub_items: inp += ["-i", pth]
 fc = []
 for k, (i, flt) in enumerate(segs): fc.append(f"[{i}:v]{flt}[g{k}]")
 fc.append("".join(f"[g{k}]" for k in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=0[base]")
-fc.append(f"[{ISW}:v]setpts=PTS+{T0}/TB[swv];[base][swv]overlay=720:70:eof_action=pass[b0]")
+fc.append(f"[{ISW}:v]setpts=PTS+{T0}/TB[swv];[base][swv]overlay=720:'if(between(t,{O["RDY"]},{O["UPL"]}),660,70)':eof_action=pass[b0]")
 last = "b0"
 for i, (pw, t) in enumerate(zip(PW, PT)):
-    fc.append(f"[{IP + i}:v]format=rgba,fade=in:st={t}:d=0.2:alpha=1[pi{i}];[{last}][pi{i}]overlay=(W-{pw})/2:'{240 + i * 130}+30*max(0,1-(t-{t})/0.3)':enable='between(t,{t},{O['UPL']})'[pp{i}]"); last = f"pp{i}"
+    fc.append(f"[{IP + i}:v]format=rgba,fade=in:st={t}:d=0.2:alpha=1[pi{i}];[{last}][pi{i}]overlay=(W-{pw})/2:'{1150 + i * 130}+30*max(0,1-(t-{t})/0.3)':enable='between(t,{t},{O['UPL']})'[pp{i}]"); last = f"pp{i}"
 for j, (pth, a, b, y) in enumerate(sub_items):
     fc.append(f"[{last}][{ISFX + 1 + j}:v]overlay=0:{y - 40}:enable='between(t,{a:.3f},{b:.3f})'[t{j}]"); last = f"t{j}"
 fc.append(f"[{last}]format=yuv420p[v]")

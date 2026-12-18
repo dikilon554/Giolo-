@@ -154,6 +154,40 @@
     #root .menu .on { background: #f3efe7; }
     #root .pub { margin-top: 26px; font-weight: 800; font-size: 40px; color: #1f7a47; opacity: 0; }
     #root .ph { left: 140px; right: 140px; top: 600px; padding: 60px 40px; text-align: center; border: 4px dashed #d6b254; }
+    @font-face { font-family: "UI"; src: url("assets/fonts/Inter-Regular.otf"); font-weight: 400; }
+    @font-face { font-family: "UI"; src: url("assets/fonts/Inter-Medium.otf"); font-weight: 500; }
+    @font-face { font-family: "UI"; src: url("assets/fonts/Inter-SemiBold.otf"); font-weight: 600; }
+    #root .ys { position: absolute; left: 50px; right: 50px; top: 400px; background: #fff; border-radius: 22px; box-shadow: 0 40px 90px rgba(40,30,20,.22), 0 8px 20px rgba(40,30,20,.08); font-family: "UI", sans-serif; color: #0f0f0f; overflow: hidden; }
+    #root .ys .hd { display: flex; align-items: center; padding: 34px 40px 22px; font-size: 36px; font-weight: 500; }
+    #root .ys .hd b { flex: 1; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #root .ys .hd span { color: #606060; font-size: 40px; margin-left: 24px; }
+    #root .ys .stp { display: flex; justify-content: space-between; padding: 6px 50px 26px; border-bottom: 1px solid #e5e5e5; font-size: 21px; color: #606060; }
+    #root .ys .stp div { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    #root .ys .stp i { width: 22px; height: 22px; border-radius: 50%; background: #065fd4; display: block; }
+    #root .ys .stp .on { color: #0f0f0f; font-weight: 600; }
+    #root .ys .bd { display: flex; gap: 34px; padding: 34px 40px 30px; }
+    #root .ys .vis { flex: 1; }
+    #root .ys h3 { margin: 0 0 8px; font-size: 34px; font-weight: 600; }
+    #root .ys .sub { font-size: 22px; color: #606060; margin-bottom: 22px; }
+    #root .ys .opt { border: 1px solid #ccc; border-radius: 12px; padding: 22px 24px; }
+    #root .ys .rd { display: flex; align-items: center; gap: 18px; font-size: 26px; padding: 9px 0; }
+    #root .ys .rd i { width: 26px; height: 26px; border-radius: 50%; border: 2.5px solid #606060; box-sizing: border-box; position: relative; display: block; flex: none; }
+    #root .ys .rd i b { position: absolute; inset: 4px; border-radius: 50%; background: #065fd4; transform: scale(0); }
+    #root .ys .pv { width: 300px; flex: none; background: #f9f9f9; border-radius: 12px; overflow: hidden; }
+    #root .ys .pv img { display: block; width: 300px; height: 300px; object-fit: cover; object-position: 50% 30%; }
+    #root .ys .pv .meta { padding: 16px 18px; font-size: 19px; color: #606060; line-height: 1.35; }
+    #root .ys .pv .meta a { color: #065fd4; display: block; margin-bottom: 10px; white-space: nowrap; }
+    #root .ys .pv .meta b { color: #0f0f0f; font-weight: 500; display: block; }
+    #root .ys .ft { display: flex; align-items: center; gap: 16px; padding: 22px 40px; border-top: 1px solid #e5e5e5; font-size: 22px; color: #606060; }
+    #root .ys .ft .st { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    #root .ys .ft .bar { height: 6px; border-radius: 3px; background: #e5e5e5; overflow: hidden; width: 300px; }
+    #root .ys .ft .bar div { height: 100%; width: 60%; background: #065fd4; }
+    #root .ys .pubb { background: #065fd4; color: #fff; font-weight: 500; font-size: 26px; padding: 18px 30px; border-radius: 30px; }
+    #root .toast { position: absolute; left: 150px; right: 150px; top: 1260px; background: #0f0f0f; color: #fff; font-family: "UI", sans-serif; font-size: 30px; border-radius: 16px; padding: 26px 34px; display: flex; gap: 18px; align-items: center; opacity: 0; }
+    #root .toast i { width: 38px; height: 38px; border-radius: 50%; background: #2ba640; display: flex; align-items: center; justify-content: center; flex: none; }
+    #root .shot { position: absolute; left: 40px; top: 600px; width: 1000px; border-radius: 24px; overflow: hidden; background: #fff; box-shadow: 0 40px 90px rgba(40,30,20,.2); opacity: 0; transform-origin: 50% 50%; }
+    #root .shot img { display: block; width: 1000px; }
+    #root .shot .ul { position: absolute; left: 668px; top: 112px; width: 0; height: 5px; border-radius: 3px; background: #e0402a; }
   </style>
   <div id="root" data-composition-id="cards36" data-width="1080" data-height="1920">
     <div class="dots" id="dots"></div><div class="vign"></div>
@@ -181,19 +215,28 @@
 
     <div class="sc" id="s3">
       <div class="lbl"><span class="pill">YouTube Studio</span></div>
-      <div class="card upl" id="upl"><div class="btnc" id="bc"><svg width="40" height="40" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5" stroke="#24221f" stroke-width="1.8" fill="none"/><path d="M16 10.5 21 8v8l-5-2.5" stroke="#24221f" stroke-width="1.8" fill="none"/></svg>Создать</div>
-        <div class="menu" id="menu"><div class="on">Загрузить видео</div><div>Начать трансляцию</div></div>
-        <div class="pub" id="pub">✓ Видео опубликовано</div></div>
+      <div class="ys" id="ys">
+        <div class="hd"><b>Первые сутки зомби-апокалипсиса</b><span>⋮</span><span>✕</span></div>
+        <div class="stp"><div><i></i>Сведения</div><div><i></i>Элементы</div><div><i></i>Проверки</div><div class="on"><i></i>Доступ</div></div>
+        <div class="bd">
+          <div class="vis"><h3>Параметры доступа</h3><div class="sub">Выберите, кто может смотреть видео</div>
+            <div class="opt"><div class="rd"><i id="r1"><b></b></i>Сохранить или опубликовать</div>
+              <div class="rd" style="padding-left:44px"><i><b></b></i>Ограниченный доступ</div>
+              <div class="rd" style="padding-left:44px"><i><b></b></i>Доступ по ссылке</div>
+              <div class="rd" style="padding-left:44px"><i id="r4"><b id="r4b"></b></i>Открытый доступ</div></div></div>
+          <div class="pv"><img src="assets/r36/thumb.jpg"><div class="meta">Ссылка на видео<a>youtube.com/shorts/x7Qm2…</a>Название файла<b>zombie_24h.mp4</b></div></div>
+        </div>
+        <div class="ft"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 4l-5 5h3v6h4V9h3z" fill="#606060"/><rect x="5" y="17" width="14" height="2.4" fill="#606060"/></svg>
+          <div class="st"><span id="up1">Загрузка… 60%</span><div class="bar"><div id="ubar"></div></div></div>
+          <div class="pubb" id="pubb">Опубликовать</div></div>
+      </div>
+      <div class="toast" id="toast"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" fill="none"/></svg></i>Видео опубликовано</div>
     </div>
 
     <div class="sc" id="s4">
       <div class="lbl"><span class="pill">YouTube Studio · за 7 дней</span></div>
       <div class="h" id="h4">Прошла неделя<i></i></div>
-      <div class="pn" id="stu" style="top:520px;left:110px;right:110px;opacity:0;position:absolute;background:#fff;border-radius:30px;padding:40px 44px;box-shadow:0 30px 70px rgba(70,55,30,.13)">
-        <div class="ps" style="font-size:30px;color:#7a7366;font-weight:600">Расчётный доход</div>
-        <div id="rev" style="font-weight:800;font-size:110px;letter-spacing:-5px;font-variant-numeric:tabular-nums;color:#1f7a47">0,00 $</div>
-        <div style="display:flex;gap:18px;margin-top:20px"><div class="chip2 good" id="sv" style="opacity:0">124,8 тыс. просмотров</div><div class="chip2 good" id="ss" style="opacity:0">+1,2 тыс. подписчиков</div></div>
-      </div>
+      <div class="shot" id="shot"><img src="assets/r36/dohod.png"><div class="ul" id="ul"></div></div>
     </div>
 
     <div class="sc" id="s5">
@@ -239,15 +282,23 @@
     tl.to("#pbar", { width: "100%", duration: 5.4, ease: "power1.in" }, o + .2);
     tl.to("#c1", { opacity: 1, duration: .2 }, o + 1.8); tl.to("#c2", { opacity: 1, duration: .2 }, o + 3.4); tl.to("#c3", { opacity: 1, duration: .2 }, o + 4.9);
     tl.to("#pbar", { backgroundColor: "#2f9e62", duration: .2 }, o + 5.6); note("#n2", o + 5.6);
-    // 3 — загрузка на YouTube
-    o = T[2]; scene("#s3", o, T[3]); inCard("#upl", o + .02);
-    tl.set("#cur", { x: 400, y: 900 }, o); tl.to("#cur", { opacity: 1, duration: .1 }, o + .05);
-    move(300, 700, o + .1, .3); click(o + .45); tl.to("#menu", { opacity: 1, duration: .15 }, o + .5);
-    move(330, 810, o + .65, .25); click(o + .95); tl.to("#menu", { opacity: 0, duration: .15 }, o + 1.05); pop("#pub", o + 1.15); tl.to("#cur", { opacity: 0, duration: .2 }, o + 1.3);
-    // 4 — Studio за неделю
-    o = T[3]; scene("#s4", o, T[4]); inHead("#h4", o + .02); inCard("#stu", o + .08);
-    const RV = { v: 0 }; tl.to(RV, { v: 1034.67, duration: 1.2, ease: "power3.out", onUpdate: () => { document.getElementById("rev").textContent = RV.v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " $"; } }, o + .35);
-    pop("#sv", o + 1.0); pop("#ss", o + 1.25);
+    // 3 — загрузка на YouTube (1.7 с): окно Studio, загрузка 60→100 %, «Открытый доступ», «Опубликовать»
+    o = T[2]; scene("#s3", o, T[3]); inCard("#ys", o + .0);
+    const UP = { v: 60 }; tl.to(UP, { v: 100, duration: .7, ease: "power1.inOut", onUpdate: () => { document.getElementById("up1").textContent = UP.v >= 99.5 ? "Загрузка завершена · проверки пройдены" : "Загрузка… " + Math.round(UP.v) + "%"; } }, o + .1);
+    tl.fromTo("#ubar", { width: "60%" }, { width: "100%", duration: .7, ease: "power1.inOut" }, o + .1);
+    tl.to("#ubar", { backgroundColor: "#2ba640", duration: .1 }, o + .8);
+    tl.set("#cur", { x: 760, y: 1500 }, o); tl.to("#cur", { opacity: 1, duration: .1 }, o + .1);
+    move(168, 912, o + .12, .35); click(o + .52);
+    tl.to("#r4", { borderColor: "#065fd4", duration: .1 }, o + .56); tl.to("#r4b", { scale: 1, duration: .18, ease: "back.out(3)" }, o + .56);
+    move(850, 1150, o + .7, .35); click(o + 1.1);
+    tl.to("#pubb", { scale: .94, backgroundColor: "#0b4fb0", duration: .07 }, o + 1.1); tl.to("#pubb", { scale: 1, duration: .15 }, o + 1.18);
+    tl.to("#cur", { opacity: 0, duration: .15 }, o + 1.3);
+    tl.fromTo("#toast", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .25, ease: "power3.out" }, o + 1.22);
+    // 4 — Studio за неделю: настоящий скриншот, наезд на «Расчётный доход» + линия
+    o = T[3]; scene("#s4", o, T[4]); inHead("#h4", o + .02);
+    tl.fromTo("#shot", { opacity: 0, y: 60, scale: .96 }, { opacity: 1, y: 0, scale: 1, duration: .6, ease: "expo.out" }, o + .08);
+    tl.to("#shot", { scale: 1.6, x: -528, y: 130, duration: .9, ease: "power3.inOut" }, o + .75);
+    tl.to("#ul", { width: 120, duration: .35, ease: "power2.out" }, o + 1.55);
     // 5 — промокоды (+1.52, +2.76, +3.74)
     o = T[4]; scene("#s5", o, END); inHead("#h5", o + .05);
     [["#p1", "#q1p", 1.95], ["#p2", "#q2p", 3.15], ["#p3", "#q3p", 4.15]].forEach(([p, q, t]) => { inCard(p, o + t - .2); tl.fromTo(q, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .4, ease: "back.out(2.6)" }, o + t + .35); });
