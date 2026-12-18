@@ -33,7 +33,7 @@
     #root .think { position: absolute; left: 56px; top: 540px; width: 26px; height: 26px; border-radius: 50%; background: #ececec; opacity: 0; }
     #root .cursor { position: absolute; left: 0; top: 0; width: 46px; height: 66px; z-index: 20; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)); }
   </style>
-  <div id="root" data-composition-id="gpt37" data-width="1080" data-height="1920">
+  <div id="root" data-composition-id="gpt38" data-width="1080" data-height="1920">
     <div class="cam" id="cam">
       <div class="top">
         <div class="name">ChatGPT</div>
@@ -43,14 +43,15 @@
         </div>
       </div>
       <div class="hello" id="hello">Чем могу помочь?</div>
-
-      <div class="bubble" id="bubble">Сценарий для минутного ролика: чем древние люди занимались целыми днями</div>
-
-      <div class="think" id="think"></div>
-      <div class="card" id="card">
-        <div class="hd"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5" stroke="#a9a9a9" stroke-width="1.6" fill="none"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4" stroke="#a9a9a9" stroke-width="1.6" stroke-linecap="round"/></svg>Сценарий · Древние люди</div>
-        <div id="lines"></div>
+      <div id="win" style="position:absolute;left:0;right:0;top:300px;height:790px;overflow:hidden">
+        <div id="chat" style="position:absolute;left:0;right:0;top:0;height:0">
+          <div class="bubble" id="bubble" style="top:40px">Придумай 5 идей роликов в стиле этого канала</div>
+          <div class="card" id="card1" style="top:170px;height:auto;padding:30px 36px 20px;opacity:0"><div class="hd">Ответ ChatGPT · 5 идей</div><div class="ln">1. Почему древние люди жили дольше, чем кажется</div><div class="ln">2. Чем древние люди занимались целыми днями</div><div class="ln">3. Как древние люди выживали в холод</div><div class="ln">4. Что древние люди ели на самом деле</div><div class="ln">5. Почему у древних людей не было стресса</div></div>
+          <div class="bubble" id="bubble2" style="top:600px;opacity:0">Сценарий по второй идее: чем древние люди занимались целыми днями</div>
+          <div class="card" id="card" style="top:730px"><div class="hd"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5" stroke="#a9a9a9" stroke-width="1.6" fill="none"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4" stroke="#a9a9a9" stroke-width="1.6" fill="none"/></svg>Сценарий · Древние люди</div><div id="lines"></div></div>
+        </div>
       </div>
+      <div class="think" id="think"></div>
       <div class="toast" id="toast">Скопировано</div>
       <div class="acts" id="acts">
         <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" stroke="#9b9b9b" stroke-width="1.7" fill="none"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="#9b9b9b" stroke-width="1.7" fill="none"/></svg>
@@ -77,12 +78,12 @@
     const L = ["А ты когда -нибудь задумывался, чем древние люди занимались целыми днями? Они не ходили на работу с 9 до 6, не сидели в пробках и не проверяли телефон каждые 5 минут.", "Их день был совсем другим. Они искали еду, собирали ягоды, охотились, добывали воду, мастерили инструменты и поддерживали огонь. Но самое интересное, они не работали без остановки.", "Большую часть времени занимали общение, уход за детьми, приготовление пищи и отдых. Некоторые исследования даже показывают, что охотники-собиратели тратили на добычу пропитания меньше времени, чем современный человек на работу. Получается, тысячи лет назад у людей могло быть больше свободного времени, чем у нас сегодня.", "Так кто на самом деле живет свободнее?"];
     const box = document.getElementById("lines");
     const words = [];
-    L.forEach((t, i) => {
+    L.forEach((t) => {
       const d = document.createElement("div"); d.className = "ln";
       t.split(" ").forEach((w, j) => { const s = document.createElement("span"); s.className = "w"; s.textContent = (j ? " " : "") + w; d.appendChild(s); words.push(s); });
       box.appendChild(d);
     });
-    
+    const SX = 1080 - 40 - 22 - 38, SY = 1110 + 196 - 18 - 38;
     tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.03, duration: 9.4, ease: "sine.inOut" }, 0);
     tl.fromTo("#cur", { x: 720, y: 1400, opacity: 0 }, { opacity: 1, duration: 0.1 }, 0);
     tl.to("#cur", { x: 420, duration: 0.3, ease: "power3.inOut" }, 0);
@@ -90,46 +91,58 @@
     tl.to("#cur", { scale: 0.86, duration: 0.06, transformOrigin: "0 0" }, 0.32);
     tl.to("#cur", { scale: 1, duration: 0.08 }, 0.38);
     tl.set("#caret", { opacity: 1 }, 0.36);
-    tl.to("#cur", { x: 700, y: 1380, duration: 0.6, ease: "power2.inOut" }, 0.5);
-    const msg = "Сценарий для минутного ролика: чем древние люди занимались целыми днями";
-    const times = []; let acc = 0;
-    for (let i = 0; i < msg.length; i++) { const c = msg[i]; acc += 0.024 + ((i * 53) % 7) * 0.005 + (c === " " ? 0.035 : 0); times.push(acc); }
-    window.__typeTimes = times;
-    const T0 = 0.42, T = { t: 0 };
-    tl.to(T, { t: acc + 0.01, duration: acc + 0.01, ease: "none", onUpdate: () => {
-      let n = 0; while (n < times.length && times[n] <= T.t) n++;
-      document.getElementById("typed").textContent = msg.slice(0, n);
-      gsap.set("#ph", { opacity: n ? 0 : 1 });
-      gsap.set("#up", { opacity: n ? 1 : 0 }); gsap.set("#wave", { opacity: n ? 0 : 1 });
-      gsap.set("#send", { backgroundColor: n ? "#ffffff" : "#3b82f6" });
-    } }, T0);
-    const TE = T0 + acc;
-    const SX = 1080 - 40 - 22 - 38, SY = 1110 + 196 - 18 - 38;
-    tl.to("#cur", { x: SX - 6, duration: 0.3, ease: "power3.inOut" }, TE - 0.25);
-    tl.to("#cur", { y: SY - 4, duration: 0.3, ease: "back.out(1.2)" }, TE - 0.25);
-    const TS = TE + 0.12;
-    tl.to("#cur", { scale: 0.86, duration: 0.06, transformOrigin: "0 0" }, TS);
-    tl.to("#send", { scale: 0.9, duration: 0.06 }, TS);
-    tl.to("#cur", { scale: 1, duration: 0.08 }, TS + 0.07);
-    tl.to("#send", { scale: 1, duration: 0.2, ease: "back.out(3)" }, TS + 0.07);
-    tl.set("#typed", { textContent: "" }, TS + 0.08); tl.set("#caret", { opacity: 0 }, TS + 0.08); tl.set("#ph", { opacity: 1 }, TS + 0.08);
-    tl.set("#up", { opacity: 0 }, TS + 0.08); tl.set("#wave", { opacity: 1 }, TS + 0.08); tl.set("#send", { backgroundColor: "#3b82f6" }, TS + 0.08);
-    tl.to("#cur", { x: 760, y: 1500, duration: 0.5, ease: "power2.inOut" }, TS + 0.15);
-    tl.to("#hello", { opacity: 0, y: -20, duration: 0.2 }, TS + 0.06);
-    tl.fromTo("#bubble", { y: 700, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, TS + 0.08);
-    tl.fromTo("#think", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.15 }, TS + 0.3);
-    tl.to("#think", { opacity: 0, duration: 0.1 }, TS + 0.5);
-    tl.fromTo("#card", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, TS + 0.5);
-    const W0 = TS + 0.58; let wt = W0;
-    const Wn = words.length, span = Math.max(0.9, 8.4 - W0);
+
+    // печать запроса и отправка; возвращает время отправки
+    function typeMsg(msg, T0, tMove) {
+      const times = []; let acc = 0;
+      for (let i = 0; i < msg.length; i++) { const c = msg[i]; acc += 0.024 + ((i * 53) % 7) * 0.005 + (c === " " ? 0.035 : 0); times.push(acc); }
+      const T = { t: 0 };
+      tl.to(T, { t: acc + 0.01, duration: acc + 0.01, ease: "none", onUpdate: () => {
+        let n = 0; while (n < times.length && times[n] <= T.t) n++;
+        document.getElementById("typed").textContent = msg.slice(0, n);
+        gsap.set("#ph", { opacity: n ? 0 : 1 });
+        gsap.set("#up", { opacity: n ? 1 : 0 }); gsap.set("#wave", { opacity: n ? 0 : 1 });
+        gsap.set("#send", { backgroundColor: n ? "#ffffff" : "#3b82f6" });
+      } }, T0);
+      const TE = T0 + acc, TS = TE + 0.12;
+      tl.to("#cur", { x: SX - 6, duration: 0.3, ease: "power3.inOut" }, TE - 0.25);
+      tl.to("#cur", { y: SY - 4, duration: 0.3, ease: "back.out(1.2)" }, TE - 0.25);
+      tl.to("#cur", { scale: 0.86, duration: 0.06, transformOrigin: "0 0" }, TS);
+      tl.to("#send", { scale: 0.9, duration: 0.06 }, TS);
+      tl.to("#cur", { scale: 1, duration: 0.08 }, TS + 0.07);
+      tl.to("#send", { scale: 1, duration: 0.2, ease: "back.out(3)" }, TS + 0.07);
+      tl.set("#typed", { textContent: "" }, TS + 0.08); tl.set("#caret", { opacity: 0 }, TS + 0.08); tl.set("#ph", { opacity: 1 }, TS + 0.08);
+      tl.set("#up", { opacity: 0 }, TS + 0.08); tl.set("#wave", { opacity: 1 }, TS + 0.08); tl.set("#send", { backgroundColor: "#3b82f6" }, TS + 0.08);
+      return TS;
+    }
+    function thinking(t) { tl.fromTo("#think", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.15 }, t); tl.to("#think", { opacity: 0, duration: 0.1 }, t + 0.25); }
+
+    // Запрос 1: «придумай 5 идей» (локально 1,2–2,7 = 30,0–31,5 с)
+    tl.to("#hello", { opacity: 0, y: -20, duration: 0.2 }, 2.6);
+    const TS1 = typeMsg("Придумай 5 идей роликов в стиле этого канала", 1.2);
+    tl.fromTo("#bubble", { y: 40, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, TS1 + 0.08);
+    thinking(TS1 + 0.3);
+    tl.fromTo("#card1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, TS1 + 0.6);
+
+    // Запрос 2: «сценарий по второй идее» (локально 5,5–8,1 = 34,3–36,9 с)
+    tl.to("#cur", { x: 700, y: 1380, duration: 0.5, ease: "power2.inOut" }, 5.2);
+    const TS2 = typeMsg("Сценарий по второй идее: чем древние люди занимались целыми днями", 5.6);
+    tl.to("#chat", { y: -300, duration: 0.4, ease: "power2.inOut" }, TS2 + 0.2);
+    tl.fromTo("#bubble2", { y: 40, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, TS2 + 0.08);
+    thinking(TS2 + 0.3);
+
+    // Ответ со сценарием (локально 8,9–10,0 = 37,7–38,8 с); «Копируешь» 38,2 → локально 9,4
+    const W0 = TS2 + 0.85; const Wn = words.length, span = 1.1;
+    tl.fromTo("#card", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, W0 - 0.1);
     tl.fromTo("#card", { clipPath: "inset(0px 0px 92% 0px round 34px)" }, { clipPath: "inset(0px 0px 0% 0px round 34px)", duration: span, ease: "none" }, W0);
     words.forEach((w, i) => { tl.to(w, { opacity: 1, duration: 0.08 }, W0 + span * i / Wn); });
+    tl.to("#chat", { y: -760, duration: 1.3, ease: "power2.inOut" }, W0 + 0.2);
     // «Копируешь текст»: выделение и «Скопировано»
-    const TC = 8.7;
-    tl.to("#cur", { x: 120, y: 640, duration: 0.25, ease: "power2.inOut" }, TC - 0.3);
+    const TC = 9.4;
+    tl.to("#cur", { x: 120, y: 760, duration: 0.25, ease: "power2.inOut" }, TC - 0.3);
     words.forEach((w, i) => { tl.set(w, { className: "w sel" }, TC + 0.32 * i / Wn); });
-    tl.to("#cur", { x: 900, y: 980, duration: 0.32, ease: "none" }, TC);
+    tl.to("#cur", { x: 900, y: 1000, duration: 0.32, ease: "none" }, TC);
     tl.fromTo("#toast", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, TC + 0.38);
-    window.__timelines["gpt37"] = tl;
+    window.__timelines["gpt38"] = tl;
   </script>
 </template>

@@ -21,8 +21,8 @@ SR = 48000
 READY = f"{S}/рилс38/drive/готовый_ролик.mp4"; CLIP = f"{S}/общие/СКОЛЬКО_ПЛАТИТ_ЮТУБ.mp4"; STA = f"{S}/общие/СТА_ПОД_РИЛСЫ.mp4"
 N = "fps=30,format=yuv420p,setsar=1"
 # границы кусков (время видео, с)
-C_END = 22.1; CH = (22.1, 26.6); CL = (26.6, 28.8); GP = (28.8, 38.2); FV = (38.2, 42.3); TM = (42.3, 47.5)
-RD = (47.5, 51.5); UP = (51.5, 55.0); DY = (55.0, 59.6); AV2 = (59.6, 63.0); PR = (63.0, 66.9); CTA = 66.9
+C_END = 22.1; CH = (22.1, 26.6); CL = (26.6, 28.8); GP = (28.8, 40.8); FV = (40.8, 47.6); TM = (47.6, 50.0)
+RD = (50.0, 53.0); UP = (53.0, 56.0); DY = (56.0, 59.6); AV2 = (59.6, 63.0); PR = (63.0, 66.9); CTA = 66.9
 NOSUB = RD
 AVON = [(0, C_END), (AV2[0], AV2[1])]
 
@@ -38,10 +38,10 @@ segs = [
     (4, fit(0, CL[1] - CL[0], "blur")),
     cs(2, 0, GP[1] - GP[0]),
     cs(3, 0, FV[1] - FV[0]),
-    cs(1, 20.2, 20.2 + (TM[1] - TM[0])),
+    cs(1, 25.5, 25.5 + (TM[1] - TM[0])),
     (5, f"trim={READY_SS:.3f}:{READY_SS + (RD[1] - RD[0]):.3f},setpts=PTS-STARTPTS,split[rb9][rf9];[rb9]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:6,eq=brightness=-0.06[rbb9];[rf9]scale=1080:-2:flags=lanczos[rff9];[rbb9][rff9]overlay=0:(H-h)/2,{N}"),
-    cs(1, 29.4, 29.4 + (UP[1] - UP[0])),
-    cs(1, 32.9, 32.9 + (DY[1] - DY[0])),
+    cs(1, 30.9, 30.9 + (UP[1] - UP[0])),
+    cs(1, 33.9, 33.9 + (DY[1] - DY[0])),
     cs(0, AV2[0], AV2[1]),
     cs(1, 40.9, 40.9 + (PR[1] - PR[0])),
     (6, f"setpts=(PTS-STARTPTS)/0.98,scale=-2:1920:flags=lanczos,crop=1080:1920,trim=0:{DUR - CTA:.3f},setpts=PTS-STARTPTS,{N}"),
@@ -109,19 +109,25 @@ def typeTimes(m):
     t, acc = [], 0
     for i, c in enumerate(m): acc += 0.024 + ((i * 53) % 7) * 0.005 + (0.035 if c == " " else 0); t.append(acc)
     return t
-add(CH[0], whoosh(0.5), 0.09); add(CH[0] + 3.3, tock(520), CLK)
+add(CH[0], whoosh(0.5), 0.09); add(CH[0] + 3.1, tock(520), CLK)
+# ChatGPT: запрос 1 (печать 30,0), ответ 5 идей (32,0), запрос 2 (печать 35,6), сценарий (37,7), «Копируешь» 38,2
 add(GP[0], whoosh(0.4), 0.07); add(GP[0] + 0.32, tock(480), CLK)
-tt = typeTimes("Сценарий для минутного ролика: чем древние люди занимались целыми днями")
-for x in tt: key(GP[0] + 0.42 + x - 0.012, 0.5)
-TS = 0.42 + tt[-1] + 0.12; add(GP[0] + TS, tock(620, 0.1), CLK); add(GP[0] + TS + 0.08, whoosh(0.45), 0.08); add(GP[0] + 8.7, tock(700, 0.06), 0.10)
-add(FV[0], whoosh(0.4), 0.07); add(FV[0] + 0.5, tock(480), CLK); key(FV[0] + 0.58); key(FV[0] + 0.64); add(FV[0] + 1.25, whoosh(0.5), 0.07)
-add(FV[0] + 2.12, tock(520), CLK); add(FV[0] + 2.85, tock(560), CLK); add(FV[0] + 3.66, tock(620, 0.1), CLK + 0.04)
+for x in typeTimes("Придумай 5 идей роликов в стиле этого канала"): key(GP[0] + 1.2 + x - 0.012, 0.5)
+add(GP[0] + 3.2, whoosh(0.4), 0.06)
+tt2 = typeTimes("Сценарий по второй идее: чем древние люди занимались целыми днями")
+for x in tt2: key(GP[0] + 5.6 + x - 0.012, 0.5)
+add(GP[0] + 8.1, tock(620, 0.1), CLK); add(GP[0] + 8.9, whoosh(0.45), 0.08); add(GP[0] + 9.4, tock(700, 0.06), 0.10)
+# Forge Vision: открытие (40,8), вставка (44,3), 9:16 (45,4), стиль (46,3), «Создать» (47,0)
+add(FV[0], whoosh(0.4), 0.07); add(FV[0] + 0.5, tock(480), CLK)
+add(FV[0] + 3.5, tock(560, 0.08), 0.10); key(FV[0] + 3.5); key(FV[0] + 3.58); add(FV[0] + 4.4, tock(520), CLK)
+add(FV[0] + 4.8, tock(520), CLK); add(FV[0] + 4.9, whoosh(0.4), 0.07); add(FV[0] + 5.5, tock(560), CLK); add(FV[0] + 6.1, tock(620, 0.1), CLK + 0.04)
+# таймер 00:00 → 15:00 (47,6–50,0)
 add(TM[0], whoosh(0.5), 0.08)
 for k in range(24): add(TM[0] + 0.15 + 1.35 * (k / 24) ** 0.6, tock(1500, 0.02), 0.03)
 add(TM[0] + 1.5, tock(880, 0.12), 0.14); add(TM[0] + 1.65, tock(1320, 0.12), 0.08)
 add(RD[0], whoosh(0.5), 0.08)
 u = UP[0]; add(u, whoosh(0.4), 0.07); add(u + 0.52, tock(480), CLK); add(u + 1.02, tock(520), CLK); add(u + 1.14, tock(880, 0.08), 0.10)
-add(DY[0], whoosh(0.5), 0.08); add(DY[0] + 0.9, tock(760, 0.07), 0.12); add(DY[0] + 1.2, tock(760, 0.07), 0.12)
+add(DY[0], whoosh(0.5), 0.08); add(DY[0] + 0.9, tock(760, 0.07), 0.12); add(DY[0] + 1.6, tock(760, 0.07), 0.12)
 add(PR[0], whoosh(0.5), 0.08)
 for t in (1.55, 2.25, 3.2): add(PR[0] + t, tock(760, 0.07), 0.12)
 add(CTA, whoosh(0.45), 0.08)

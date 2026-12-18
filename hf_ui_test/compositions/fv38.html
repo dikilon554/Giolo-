@@ -104,43 +104,46 @@
     const press = (sel, t) => { tl.to(sel, { scale: 0.95, duration: 0.07 }, t); tl.to(sel, { scale: 1, duration: 0.22, ease: "back.out(3)" }, t + 0.08); };
     const click = (t) => { tl.to("#cur", { scale: 0.86, duration: 0.07, transformOrigin: "0 0" }, t); tl.to("#cur", { scale: 1, duration: 0.1 }, t + 0.08); };
     const move = (x, y, t, d) => { tl.to("#cur", { x: x, duration: d, ease: "power3.inOut" }, t); tl.to("#cur", { y: y, duration: d, ease: "back.out(1.15)" }, t); };
-    const VIEW = 320; // экранный верх области прокрутки
+    const VIEW = 320;
     const sy = (cy, scroll) => VIEW + cy - scroll;
+    // локальное время = время видео − 40,8 с (6,8 с всего)
+    const S1 = 620, S2 = 1224, S3 = 1700;
 
-    tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.03, duration: 4.1, ease: "sine.inOut" }, 0);
+    tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.03, duration: 6.8, ease: "sine.inOut" }, 0);
     tl.fromTo("#cur", { x: 600, y: 1000, opacity: 0 }, { opacity: 1, duration: 0.08 }, 0);
-    move(470, sy(500, 0), 0, 0.25); click(0.5);
+    move(470, sy(500, 0), 0.1, 0.3); click(0.5);
     tl.to("#ta", { boxShadow: "inset 0 0 0 2px #5b5c5f", duration: 0.1 }, 0.52);
     tl.to("#ph", { opacity: 0, duration: 0.06 }, 0.58);
-    tl.fromTo("#tx", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 0.6);
+    // вставка текста (44,3 с)
+    tl.fromTo("#tx", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" }, 3.5);
     const C = { v: 0 };
-    tl.to(C, { v: 708, duration: 0.25, ease: "power2.out", onUpdate: () => { document.getElementById("cnt").textContent = Math.round(C.v) + " / 150000"; } }, 0.6);
-    tl.to("#ta", { boxShadow: "inset 0 0 0 2px #26272a", duration: 0.2 }, 1.2);
-    const S1 = 620, S2 = 1224;
-    tl.to("#content", { y: -S1, duration: 0.55, ease: "power3.inOut" }, 1.25);
-    move(440, sy(832, S1), 1.6, 0.45);
-    click(2.12); press("#f916", 2.12);
-    tl.to("#f169", { boxShadow: NONE, color: "#e5e5de", backgroundColor: "#1e1f22", duration: 0.15 }, 2.16);
-    tl.to("#f916", { boxShadow: GOLD, color: "#e3c16e", backgroundColor: "#111313", duration: 0.15 }, 2.16);
-    move(560, sy(1022, S1), 2.2, 0.18);
-    click(2.4); press("#kVideo", 2.4);
-    tl.to("#kPhoto", { boxShadow: NONE, color: "#e5e5de", backgroundColor: "#1e1f22", duration: 0.15 }, 2.44);
-    tl.to("#kVideo", { boxShadow: GOLD, color: "#e3c16e", backgroundColor: "#111313", duration: 0.15 }, 2.44);
-    tl.to("#content", { y: -S2, duration: 0.4, ease: "power2.inOut" }, 2.45);
-    move(560, 590, 2.5, 0.3);
-    click(2.85); press("#sPhoto", 2.85);
-    tl.to("#sRing", { opacity: 1, duration: 0.15 }, 2.89);
-    move(600, 1410, 3.1, 0.4);
-    click(3.66); press("#btn", 3.66);
-    tl.to("#bt", { opacity: 0, duration: 0.12 }, 3.78);
-    tl.to("#track", { opacity: 1, duration: 0.15 }, 3.78);
-    tl.fromTo("#fill", { scaleX: 0 }, { scaleX: 0.03, duration: 0.01 }, 3.78);
-    tl.to("#pl1", { opacity: 1, duration: 0.15 }, 3.8);
-    tl.to("#cur", { x: "+=80", y: "+=170", opacity: 0, duration: 0.35, ease: "power2.in" }, 3.84);
-    tl.fromTo("#note", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 3.9);
-    tl.to("#pl1", { opacity: 0, duration: 0.12 }, 4.3);
-    tl.to("#pl2", { opacity: 1, duration: 0.15 }, 4.32);
-    tl.to("#fill", { scaleX: 0.14, duration: 0.1, ease: "none" }, 4.32);
-    window.__timelines["fv37"] = tl;
+    tl.to(C, { v: 708, duration: 0.25, ease: "power2.out", onUpdate: () => { document.getElementById("cnt").textContent = Math.round(C.v) + " / 150000"; } }, 3.5);
+    tl.to("#ta", { boxShadow: "inset 0 0 0 2px #26272a", duration: 0.2 }, 3.9);
+    // 9:16 (45,4 с) и «Видео»
+    tl.to("#content", { y: -S1, duration: 0.4, ease: "power3.inOut" }, 3.95);
+    move(440, sy(832, S1), 4.1, 0.25);
+    click(4.4); press("#f916", 4.4);
+    tl.to("#f169", { boxShadow: NONE, color: "#e5e5de", backgroundColor: "#1e1f22", duration: 0.15 }, 4.44);
+    tl.to("#f916", { boxShadow: GOLD, color: "#e3c16e", backgroundColor: "#111313", duration: 0.15 }, 4.44);
+    move(560, sy(1022, S1), 4.55, 0.18);
+    click(4.8); press("#kVideo", 4.8);
+    tl.to("#kPhoto", { boxShadow: NONE, color: "#e5e5de", backgroundColor: "#1e1f22", duration: 0.15 }, 4.84);
+    tl.to("#kVideo", { boxShadow: GOLD, color: "#e3c16e", backgroundColor: "#111313", duration: 0.15 }, 4.84);
+    // пролистывание сетки стилей вниз и обратно (4,9–5,5 с), затем «Человечки-история» (46,3 с)
+    tl.to("#content", { y: -S3, duration: 0.3, ease: "power1.in" }, 4.9);
+    tl.to("#content", { y: -S2, duration: 0.3, ease: "power1.out" }, 5.2);
+    move(560, 590, 5.3, 0.2);
+    click(5.5); press("#sPhoto", 5.5);
+    tl.to("#sRing", { opacity: 1, duration: 0.15 }, 5.54);
+    // «Создать ролик» (47,0 с) и «В очереди»
+    move(600, 1410, 5.7, 0.2);
+    click(6.0); press("#btn", 6.0);
+    tl.to("#bt", { opacity: 0, duration: 0.12 }, 6.05);
+    tl.to("#track", { opacity: 1, duration: 0.15 }, 6.05);
+    tl.fromTo("#fill", { scaleX: 0 }, { scaleX: 0.03, duration: 0.01 }, 6.05);
+    tl.to("#pl1", { opacity: 1, duration: 0.15 }, 6.1);
+    tl.to("#cur", { x: "+=80", y: "+=170", opacity: 0, duration: 0.3, ease: "power2.in" }, 6.15);
+    tl.fromTo("#note", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 6.2);
+    window.__timelines["fv38"] = tl;
   </script>
 </template>
