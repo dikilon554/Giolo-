@@ -73,14 +73,20 @@
           <div class="lab" style="top:1320px">3. ВЫБЕРИТЕ СТИЛЬ</div>
           <div class="grid">
             <div class="st"><img src="assets/thumbs/a00.png"><span>Свой стиль</span></div>
-            <div class="st" id="sPhoto"><img src="assets/thumbs/b11.png"><span>Человечки-история</span><div class="ring" id="sRing"></div></div>
+            <div class="st"><img src="assets/thumbs/a01.png"><span>Фотореализм</span></div>
             <div class="st"><img src="assets/thumbs/a02.png"><span>Документальный</span></div>
             <div class="st"><img src="assets/thumbs/a10.png"><span>Ретро фото: 1900–40-е</span></div>
             <div class="st"><img src="assets/thumbs/a11.png"><span>Ретро фото: 60-е</span></div>
             <div class="st"><img src="assets/thumbs/a12.png"><span>Ретро фото: 70-е</span></div>
             <div class="st"><img src="assets/thumbs/fasol.png"><span>Фасолька</span></div>
             <div class="st"><img src="assets/thumbs/b12.png"><span>Стикмен цветной</span></div>
-            <div class="st"><img src="assets/thumbs/zombie.png"><span>Зомби-выживание</span></div>
+            <div class="st"><img src="assets/thumbs/kino.png"><span>Кино</span></div>
+            <div class="st"><img src="assets/thumbs/c3d.png"><span>3D-мультфильм</span></div>
+            <div class="st"><img src="assets/thumbs/anime.png"><span>Аниме</span></div>
+            <div class="st"><img src="assets/thumbs/akv.png"><span>Акварель</span></div>
+            <div class="st"><img src="assets/thumbs/komiks.png"><span>Комикс</span></div>
+            <div class="st"><img src="assets/thumbs/zhiv.png"><span>Живопись</span></div>
+            <div class="st" id="sPhoto"><img src="assets/thumbs/b11.png"><span>Человечки-история</span><div class="ring" id="sRing"></div></div>
           </div>
         </div>
       </div>
@@ -107,7 +113,7 @@
     const VIEW = 320;
     const sy = (cy, scroll) => VIEW + cy - scroll;
     // локальное время = время видео − 40,8 с (6,8 с всего)
-    const S1 = 620, S2 = 1224, S3 = 1700;
+    const S1 = 620, S3 = 1700;
 
     tl.fromTo("#cam", { scale: 1.0 }, { scale: 1.03, duration: 6.8, ease: "sine.inOut" }, 0);
     tl.fromTo("#cur", { x: 600, y: 1000, opacity: 0 }, { opacity: 1, duration: 0.08 }, 0);
@@ -130,20 +136,20 @@
     tl.to("#kPhoto", { boxShadow: NONE, color: "#e5e5de", backgroundColor: "#1e1f22", duration: 0.15 }, 4.84);
     tl.to("#kVideo", { boxShadow: GOLD, color: "#e3c16e", backgroundColor: "#111313", duration: 0.15 }, 4.84);
     // пролистывание сетки стилей вниз и обратно (4,9–5,5 с), затем «Человечки-история» (46,3 с)
-    tl.to("#content", { y: -S3, duration: 0.3, ease: "power1.in" }, 4.9);
-    tl.to("#content", { y: -S2, duration: 0.3, ease: "power1.out" }, 5.2);
-    move(560, 590, 5.3, 0.2);
-    click(5.5); press("#sPhoto", 5.5);
-    tl.to("#sRing", { opacity: 1, duration: 0.15 }, 5.54);
+    // пролистывание сетки стилей вниз (медленно, сверху видны Фотореализм и Документальный), затем «Человечки-история» внизу
+    tl.to("#content", { y: -S3, duration: 1.15, ease: "power1.inOut" }, 5.0);
+    move(880, 1207, 6.22, 0.15);
+    click(6.3); press("#sPhoto", 6.3);
+    tl.to("#sRing", { opacity: 1, duration: 0.12 }, 6.34);
     // «Создать ролик» (47,0 с) и «В очереди»
-    move(600, 1410, 5.7, 0.2);
-    click(6.0); press("#btn", 6.0);
-    tl.to("#bt", { opacity: 0, duration: 0.12 }, 6.05);
-    tl.to("#track", { opacity: 1, duration: 0.15 }, 6.05);
-    tl.fromTo("#fill", { scaleX: 0 }, { scaleX: 0.03, duration: 0.01 }, 6.05);
-    tl.to("#pl1", { opacity: 1, duration: 0.15 }, 6.1);
-    tl.to("#cur", { x: "+=80", y: "+=170", opacity: 0, duration: 0.3, ease: "power2.in" }, 6.15);
-    tl.fromTo("#note", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 6.2);
+    move(600, 1410, 6.42, 0.12);
+    click(6.56); press("#btn", 6.56);
+    tl.to("#bt", { opacity: 0, duration: 0.1 }, 6.6);
+    tl.to("#track", { opacity: 1, duration: 0.1 }, 6.6);
+    tl.fromTo("#fill", { scaleX: 0 }, { scaleX: 0.03, duration: 0.01 }, 6.6);
+    tl.to("#pl1", { opacity: 1, duration: 0.1 }, 6.65);
+    tl.to("#cur", { opacity: 0, duration: 0.12 }, 6.7);
+    tl.fromTo("#note", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 6.7);
     window.__timelines["fv38"] = tl;
   </script>
 </template>

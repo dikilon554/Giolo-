@@ -37,7 +37,8 @@ segs = [
     cs(1, 0, CH[1] - CH[0]),
     (4, fit(0, CL[1] - CL[0], "blur")),
     cs(2, 0, GP[1] - GP[0]),
-    cs(3, 0, FV[1] - FV[0]),
+    (7, f"trim=0:2.0,setpts=PTS-STARTPTS,{N}"),
+    cs(3, 2.0, FV[1] - FV[0]),
     cs(1, 25.5, 25.5 + (TM[1] - TM[0])),
     (5, f"trim={READY_SS:.3f}:{READY_SS + (RD[1] - RD[0]):.3f},setpts=PTS-STARTPTS,split[rb9][rf9];[rb9]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:6,eq=brightness=-0.06[rbb9];[rf9]scale=1080:-2:flags=lanczos[rff9];[rbb9][rff9]overlay=0:(H-h)/2,{N}"),
     cs(1, 30.9, 30.9 + (UP[1] - UP[0])),
@@ -49,7 +50,7 @@ segs = [
 # сегменты с лучшим кадром пересчитываем по сумме: проверка в конце
 seg_len = [C_END, CH[1]-CH[0], CL[1]-CL[0], GP[1]-GP[0], FV[1]-FV[0], TM[1]-TM[0], RD[1]-RD[0], UP[1]-UP[0], DY[1]-DY[0], AV2[1]-AV2[0], PR[1]-PR[0], DUR-CTA]
 assert abs(sum(seg_len) - DUR) < 0.05, sum(seg_len)
-INPUTS = [AV, f"{HF}/cards38.mp4", f"{HF}/gpt38.mp4", f"{HF}/fv38.mp4", CLIP, READY, STA]
+INPUTS = [AV, f"{HF}/cards38.mp4", f"{HF}/gpt38.mp4", f"{HF}/fv38.mp4", CLIP, READY, STA, f"{HF}/intro37.mp4"]
 # входы: 0 аватар, 1 cards38, 2 gpt38, 3 fv38, 4 готовый ролик, 5 СТА(?), 6 плашка СКОЛЬКО
 # (порядок в segs: 4 — плашка? исправляем ниже)
 
