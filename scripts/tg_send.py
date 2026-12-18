@@ -9,6 +9,7 @@ ID чата, куда слать черновики, хранится в scripts
   python3 scripts/tg_send.py --check            # проверить токен (getMe)
   python3 scripts/tg_send.py --find-chat        # найти чат после того, как нажали Start у бота
   python3 scripts/tg_send.py --find-chat group  # найти группу (бота добавили, в группе написали /start@<бот>)
+  python3 scripts/tg_send.py пост.html --photo x.jpg --private  # в личку Алексею вместо группы
   python3 scripts/tg_send.py post.html          # отправить пост (HTML-разметка Telegram)
   python3 scripts/tg_send.py post.html --poll poll.txt   # + опрос: 1-я строка вопрос, дальше варианты
   python3 scripts/tg_send.py post.html --photo cover.jpg # обложка + текст (короткий ≤1024 — подписью к картинке, иначе следом)
@@ -100,7 +101,14 @@ def send_album(paths, caption=None):
         sys.exit(f"Telegram ответил ошибкой: {res.get('description')}")
 
 
+PRIVATE = "--private" in sys.argv   # --private: прислать в личку Алексею (private_chat_id), а не в группу
+
+
 def chat_id():
+    if PRIVATE and CONFIG.exists():
+        pid = json.loads(CONFIG.read_text()).get("private_chat_id")
+        if pid:
+            return pid
     if CONFIG.exists():
         cid = json.loads(CONFIG.read_text()).get("chat_id")
         if cid:
