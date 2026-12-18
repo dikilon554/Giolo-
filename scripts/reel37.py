@@ -155,8 +155,8 @@ for j, (pth, a, b, yy) in enumerate(sub_items):
     fc.append(f"[{last}][{ISFX + 1 + j}:v]overlay=0:{yy - 30}:enable='between(t,{a:.3f},{b:.3f})'[t{j}]"); last = f"t{j}"
 fc.append(f"[{last}]format=yuv420p[v]")
 AF = f"aresample={SR},aformat=channel_layouts=stereo"
-fc.append(f"[0:a]atrim=0:{DUR},asetpts=PTS-STARTPTS,{AF},loudnorm=I=-16:TP=-2[va]")
-fc.append(f"[{ISFX}:a]{AF}[fx];[va][fx]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+fc.append(f"[0:a]atrim=0:{DUR},asetpts=PTS-STARTPTS,{AF},apad=pad_dur=4,loudnorm=I=-16:TP=-2[va]")
+fc.append(f"[{ISFX}:a]{AF}[fx];[va][fx]amix=inputs=2:duration=first:normalize=0,apad=pad_dur=4,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
 res = f"{OUT}/{NAME}.mp4"
 cmd = ["ffmpeg", "-y", *inp, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-t", f"{DUR:.3f}",
        "-c:v", "libx264", "-b:v", "5M", "-maxrate", "5M", "-bufsize", "10M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", res]

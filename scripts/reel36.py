@@ -165,8 +165,8 @@ for j, (pth, a, b, y) in enumerate(sub_items):
 fc.append(f"[{last}]format=yuv420p[v]")
 AF = f"aresample={SR},aformat=channel_layouts=stereo"
 fc.append(f"[0:a]atrim=0:{WCUT},asetpts=PTS-STARTPTS,{AF},afade=out:st={WCUT-0.05}:d=0.05[a1];[1:a]{AF}[a2];[a1][a2]concat=n=2:v=0:a=1[ac]")
-fc.append(f"[ac]loudnorm=I=-16:TP=-2[va];[8:a]atrim=0:{DUR},asetpts=PTS-STARTPTS,{AF},loudnorm=I=-29:TP=-9,afade=in:d=0.5,afade=out:st={DUR-1.5}:d=1.5[mu]")
-fc.append(f"[{ISFX}:a]{AF}[fx];[va][mu][fx]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+fc.append(f"[ac]apad=pad_dur=4,loudnorm=I=-16:TP=-2[va];[8:a]atrim=0:{DUR},asetpts=PTS-STARTPTS,{AF},loudnorm=I=-29:TP=-9,afade=in:d=0.5,afade=out:st={DUR-1.5}:d=1.5[mu]")
+fc.append(f"[{ISFX}:a]{AF}[fx];[va][mu][fx]amix=inputs=3:duration=first:normalize=0,apad=pad_dur=4,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
 res = f"{OUT}/{NAME}.mp4"
 cmd = ["ffmpeg", "-y", *inp, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-t", f"{DUR:.3f}",
        "-c:v", "libx264", "-b:v", "5M", "-maxrate", "5M", "-bufsize", "10M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", res]
