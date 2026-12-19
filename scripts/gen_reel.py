@@ -277,7 +277,7 @@ def gen_html(n, c):
       <div class="card grc" id="grc"><div class="gi" id="gi"><img src="assets/r{n}/studio.png">
         <div class="mask" id="gmask" style="left:{mx:.0f}px;top:{my:.0f}px;width:{mw:.0f}px;height:{mh:.0f}px"></div>
         <div class="ul" id="gul" style="left:{rx:.0f}px;top:{ry:.0f}px"></div></div></div>
-      <div class="note" id="nG" style="left:520px;top:1150px">доход канала</div></div>''')
+      <div class="note" id="nG" style="left:380px;top:1150px">доход канала</div></div>''')
         js.append(f'scene("#sG", {g0}, {g1}); inHead("#hG", {g0 + .02}); inCard("#grc", {g0 + .05});')
         js.append(f'tl.fromTo("#gmask", {{ left: {mx:.0f}, width: {mw:.0f} }}, {{ left: {mx + mw:.0f}, width: 0, duration: {max(.9, gv - g0):.2f}, ease: "power1.inOut" }}, {g0 + .3});')
         zs = 1.8
