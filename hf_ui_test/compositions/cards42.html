@@ -247,10 +247,6 @@
       <div class="card abc" id="abc"><div class="im"><img id="abi" src="assets/r42/v2.jpg"></div><div class="t"><mark id="abm">УТЕРЯННЫЕ ТЕХНОЛОГИИ</mark>: Тайны исчезнувших цивилизаций</div></div>
       <div class="card row abr" id="ar0" style="top:1010px"><div class="num">1</div><div class="t">Древние цивилизации</div></div><div class="card row abr" id="ar1" style="top:1160px"><div class="num">2</div><div class="t">Утерянные технологии</div></div><div class="card row abr" id="ar2" style="top:1310px"><div class="num">3</div><div class="t">Загадки истории</div></div>
     </div>
-    <div class="sc" id="sT"><div class="lbl"><span class="pill">Forge Vision</span></div><div class="h" id="hT">Ролик готов через<i></i></div>
-      <div class="card sw" id="sw"><div class="tm" id="tm">00:00</div><div class="pb"><div id="pbar"></div></div>
-        <div class="stg"><div class="chip2 good" id="c1">Озвучка ✓</div><div class="chip2 good" id="c2">Картинки ✓</div><div class="chip2 good" id="c3">Монтаж ✓</div></div></div>
-      <div class="note" id="nT" style="left:330px;top:1100px">готово!</div></div>
     <div class="sc" id="sU"><div class="lbl"><span class="pill">YouTube Studio</span></div>
       <div class="ys" id="ys">
         <div class="hd"><b>Технологии древних, которые удивляют учёных</b><span>⋮</span><span>✕</span></div>
@@ -275,7 +271,11 @@
     <div class="sc" id="sG"><div class="lbl"><span class="pill">YouTube Studio</span></div>
       <div class="card gl" id="gl"><div class="gt">Просмотры и выплаты</div><div class="up" id="gup">↑ растут</div>
         <svg viewBox="0 0 800 460"><path d="M0 440 H800" stroke="#ece6da" stroke-width="3"/>
-        <path id="gline" d="M0 420 C 120 410, 170 380, 250 360 S 380 330, 450 270 S 560 230, 620 150 S 720 60, 800 20" stroke="#2f9e62" stroke-width="10" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>
+        <defs><linearGradient id="gfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f9e62" stop-opacity=".22"/><stop offset="1" stop-color="#2f9e62" stop-opacity="0"/></linearGradient>
+        <clipPath id="gclip"><rect id="gcr" x="-20" y="-40" width="0" height="540"/></clipPath></defs>
+        <g clip-path="url(#gclip)"><path d="M0 420 C 120 410, 170 380, 250 360 S 380 330, 450 270 S 560 230, 620 150 S 720 60, 800 20 L 800 440 L 0 440 Z" fill="url(#gfill)"/>
+        <path id="gline" d="M0 420 C 120 410, 170 380, 250 360 S 380 330, 450 270 S 560 230, 620 150 S 720 60, 800 20" stroke="#2f9e62" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+        <circle id="gdot" cx="0" cy="420" r="16" fill="#2f9e62" stroke="#fff" stroke-width="6" opacity="0"/></svg></div></div>
     <div class="sc" id="sP"><div class="lbl"><span class="pill">Первым пользователям</span></div><div class="h" id="hP">Сейчас раздают<i></i></div>
       <div class="card row" id="p1" style="top:620px"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-2a2.5 2.5 0 0 0 0-5Z" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M14 5v14" stroke="#3a3631" stroke-width="1.7" stroke-dasharray="2 2.2"/></svg></div><div class="t">Промокоды</div><div class="tag ok" id="q1p">✓</div></div>
       <div class="card row" id="p2" style="top:850px"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10" rx="2" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M8 10.5V7.5a4 4 0 0 1 7.7-1.5" stroke="#3a3631" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.4" fill="#3a3631"/></svg></div><div class="t">Бесплатный доступ</div><div class="tag ok" id="q2p">✓</div></div>
@@ -314,10 +314,6 @@
     tl.fromTo("#abi", { scale: 1 }, { scale: 1.12, duration: 1.50, ease: "sine.inOut" }, 32.8);
     tl.to("#abm", { backgroundColor: "rgba(255,216,77,1)", duration: .35, ease: "power2.out" }, 33.15);
     [0, 1, 2].forEach(i => inCard("#ar" + i, 33.1 + i * 0.200));
-    scene("#sT", 52.7, 53.6); inHead("#hT", 52.720000000000006); inCard("#sw", 52.75);
-    const TM = { s: 0 }; tl.to(TM, { s: 900, duration: 0.60, ease: "power1.in", onUpdate: () => { const m = Math.floor(TM.s / 60), s = Math.floor(TM.s % 60); document.getElementById("tm").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0"); } }, 52.800000000000004);
-    tl.to("#pbar", { width: "100%", duration: 0.60, ease: "power1.in" }, 52.800000000000004); ["#c1","#c2","#c3"].forEach((x, i) => tl.to(x, { opacity: 1, duration: .1 }, 52.900000000000006 + i * 0.20));
-    tl.to("#pbar", { backgroundColor: "#2f9e62", duration: .2 }, 53.400000000000006); note("#nT", 53.35000000000001);
     scene("#sU", 55.5, 57.5); inCard("#ys", 55.5);
     const UP = { v: 60 }; tl.to(UP, { v: 100, duration: .6, ease: "power1.inOut", onUpdate: () => { document.getElementById("up1").textContent = UP.v >= 99.5 ? "Загрузка завершена · проверки пройдены" : "Загрузка… " + Math.round(UP.v) + "%"; } }, 55.6);
     tl.fromTo("#ubar", { width: "60%" }, { width: "100%", duration: .6, ease: "power1.inOut" }, 55.6); tl.to("#ubar", { backgroundColor: "#2ba640", duration: .1 }, 56.2);
@@ -328,7 +324,10 @@
     scene("#sD", 57.5, 61.4); inHead("#hD", 57.4);
     inCard("#d0", 58.099999999999994); pop("#dt0", 58.449999999999996);
     inCard("#d1", 59.599999999999994); pop("#dt1", 59.949999999999996);
-    scene("#sG", 61.4, 64.0); inCard("#gl", 61.42); tl.to("#gline", { strokeDashoffset: 0, duration: 2.10, ease: "power2.inOut" }, 61.6); pop("#gup", 61.9);
+    scene("#sG", 61.4, 64.0); inCard("#gl", 61.42); tl.to("#gdot", { opacity: 1, duration: .15 }, 61.699999999999996);
+    const GP = document.getElementById("gline"), GL = GP.getTotalLength(), GO = { p: 0 };
+    tl.to(GO, { p: 1, duration: 2.05, ease: "power1.inOut", onUpdate: () => { let lo = 0, hi = GL, x = GO.p * 800, pt; for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; pt = GP.getPointAtLength(m); if (pt.x < x) lo = m; else hi = m; } document.getElementById("gcr").setAttribute("width", x + 20); const d = document.getElementById("gdot"); d.setAttribute("cx", pt.x); d.setAttribute("cy", pt.y); } }, 61.699999999999996);
+    pop("#gup", 63.13);
     scene("#sP", 67.2, 71.3); inHead("#hP", 67.25);
     [["#p1", "#q1p", .5], ["#p2", "#q2p", 1.1], ["#p3", "#q3p", 2.0]].forEach(([p, q, t]) => { inCard(p, 67.2 + t - .2); tl.fromTo(q, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .4, ease: "back.out(2.6)" }, 67.2 + t + .35); });
     window.__timelines["cards42"] = tl;

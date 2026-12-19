@@ -88,8 +88,8 @@ CFG = {
     ab=(32.8, 34.3), abcap=["Древние цивилизации", "Утерянные технологии", "Загадки истории"], abmark="УТЕРЯННЫЕ ТЕХНОЛОГИИ", abT=33.1,
     gp=(34.3, 44.0), gq1=1.0, gq2=5.0, gcopy=8.9,
     fv=(44.0, 52.7), intro=dict(dur=3.6, tag="РОЛИК СОБИРАЕТСЯ САМ", tagT=2.6, chips=[("Картинка", 2.7, "img"), ("Озвучка", 2.95, "mic"), ("Монтаж", 3.2, "cut")]),
-    fvt=dict(field=3.75, paste=4.3, s1=4.6, fmt=6.35, scroll=[(4.75, 5.8, 3600), (5.8, 6.2, 700)], sty=6.75, cre=7.75),
-    tm=(52.7, 53.6), rd=(53.6, 55.5), rss=0.3, hold=(55.38, 2.0), up=(55.5, 57.5),
+    fvt=dict(field=3.75, paste=4.3, s1=4.6, s1v=700, fmt=6.1, scroll=[], sty=6.75, cre=7.75),
+    tm=None, rd=(52.7, 55.5), rss=0.0, hold=(55.38, 2.0), holdmute=True, up=(55.5, 57.5),
     dy=dict(t0=57.5, t1=61.4, head="Выкладывай регулярно", ht=57.6, rows=[("Без лимитов", 58.3), ("Ролики каждый день", 59.8)]),
     gr=(61.4, 64.0), grlab="Просмотры и выплаты", pr=(67.2, 71.0), cta=71.0),
 }
@@ -252,16 +252,17 @@ def gen_html(n, c):
     js.append(f'[0, 1, 2].forEach(i => inCard("#ar" + i, {at} + i * {st:.3f}));')
 
     # ---- таймер
-    t0 = c["tm"][0]; td = c["tm"][1] - t0
-    b.append('''    <div class="sc" id="sT"><div class="lbl"><span class="pill">Forge Vision</span></div><div class="h" id="hT">Ролик готов через<i></i></div>
-      <div class="card sw" id="sw"><div class="tm" id="tm">00:00</div><div class="pb"><div id="pbar"></div></div>
-        <div class="stg"><div class="chip2 good" id="c1">Озвучка ✓</div><div class="chip2 good" id="c2">Картинки ✓</div><div class="chip2 good" id="c3">Монтаж ✓</div></div></div>
-      <div class="note" id="nT" style="left:330px;top:1100px">готово!</div></div>''')
-    js.append(f'scene("#sT", {t0}, {c["tm"][1]}); inHead("#hT", {t0 + .02}); inCard("#sw", {t0 + .05});')
-    cnt = max(.6, td - .35)
-    js.append(f'const TM = {{ s: 0 }}; tl.to(TM, {{ s: 900, duration: {cnt:.2f}, ease: "power1.in", onUpdate: () => {{ const m = Math.floor(TM.s / 60), s = Math.floor(TM.s % 60); document.getElementById("tm").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0"); }} }}, {t0 + .1});')
-    js.append(f'tl.to("#pbar", {{ width: "100%", duration: {cnt:.2f}, ease: "power1.in" }}, {t0 + .1}); ["#c1","#c2","#c3"].forEach((x, i) => tl.to(x, {{ opacity: 1, duration: .1 }}, {t0 + .2} + i * {cnt / 3:.2f}));')
-    js.append(f'tl.to("#pbar", {{ backgroundColor: "#2f9e62", duration: .2 }}, {t0 + .1 + cnt}); note("#nT", {t0 + .1 + cnt - .05});')
+    if c.get("tm"):
+        t0 = c["tm"][0]; td = c["tm"][1] - t0
+        b.append('''    <div class="sc" id="sT"><div class="lbl"><span class="pill">Forge Vision</span></div><div class="h" id="hT">Ролик готов через<i></i></div>
+          <div class="card sw" id="sw"><div class="tm" id="tm">00:00</div><div class="pb"><div id="pbar"></div></div>
+            <div class="stg"><div class="chip2 good" id="c1">Озвучка ✓</div><div class="chip2 good" id="c2">Картинки ✓</div><div class="chip2 good" id="c3">Монтаж ✓</div></div></div>
+          <div class="note" id="nT" style="left:330px;top:1100px">готово!</div></div>''')
+        js.append(f'scene("#sT", {t0}, {c["tm"][1]}); inHead("#hT", {t0 + .02}); inCard("#sw", {t0 + .05});')
+        cnt = max(.6, td - .35)
+        js.append(f'const TM = {{ s: 0 }}; tl.to(TM, {{ s: 900, duration: {cnt:.2f}, ease: "power1.in", onUpdate: () => {{ const m = Math.floor(TM.s / 60), s = Math.floor(TM.s % 60); document.getElementById("tm").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0"); }} }}, {t0 + .1});')
+        js.append(f'tl.to("#pbar", {{ width: "100%", duration: {cnt:.2f}, ease: "power1.in" }}, {t0 + .1}); ["#c1","#c2","#c3"].forEach((x, i) => tl.to(x, {{ opacity: 1, duration: .1 }}, {t0 + .2} + i * {cnt / 3:.2f}));')
+        js.append(f'tl.to("#pbar", {{ backgroundColor: "#2f9e62", duration: .2 }}, {t0 + .1 + cnt}); note("#nT", {t0 + .1 + cnt - .05});')
     # ---- загрузка
     u = c["up"][0]
     b.append(f'    <div class="sc" id="sU"><div class="lbl"><span class="pill">YouTube Studio</span></div>\n{ys}      <div class="toast" id="toast"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" fill="none"/></svg></i>Видео опубликовано</div></div>')
@@ -302,8 +303,17 @@ def gen_html(n, c):
         b.append(f'''    <div class="sc" id="sG"><div class="lbl"><span class="pill">YouTube Studio</span></div>
       <div class="card gl" id="gl"><div class="gt">{c.get("grlab", "Просмотры")}</div><div class="up" id="gup">↑ растут</div>
         <svg viewBox="0 0 800 460"><path d="M0 440 H800" stroke="{"rgba(255,255,255,.12)" if dark else "#ece6da"}" stroke-width="3"/>
-        <path id="gline" d="M0 420 C 120 410, 170 380, 250 360 S 380 330, 450 270 S 560 230, 620 150 S 720 60, 800 20" stroke="#2f9e62" stroke-width="10" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>''')
-        js.append(f'scene("#sG", {g0}, {g1}); inCard("#gl", {g0 + .02}); tl.to("#gline", {{ strokeDashoffset: 0, duration: {g1 - g0 - .5:.2f}, ease: "power2.inOut" }}, {g0 + .2}); pop("#gup", {g0 + .5});')
+        <defs><linearGradient id="gfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f9e62" stop-opacity=".22"/><stop offset="1" stop-color="#2f9e62" stop-opacity="0"/></linearGradient>
+        <clipPath id="gclip"><rect id="gcr" x="-20" y="-40" width="0" height="540"/></clipPath></defs>
+        <g clip-path="url(#gclip)"><path d="M0 420 C 120 410, 170 380, 250 360 S 380 330, 450 270 S 560 230, 620 150 S 720 60, 800 20 L 800 440 L 0 440 Z" fill="url(#gfill)"/>
+        <path id="gline" d="M0 420 C 120 410, 170 380, 250 360 S 380 330, 450 270 S 560 230, 620 150 S 720 60, 800 20" stroke="#2f9e62" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+        <circle id="gdot" cx="0" cy="420" r="16" fill="#2f9e62" stroke="#fff" stroke-width="6" opacity="0"/></svg></div></div>''')
+        gd_ = max(1.2, g1 - g0 - .55)
+        js.append(f'scene("#sG", {g0}, {g1}); inCard("#gl", {g0 + .02}); tl.to("#gdot", {{ opacity: 1, duration: .15 }}, {g0 + .3});')
+        js.append(f'const GP = document.getElementById("gline"), GL = GP.getTotalLength(), GO = {{ p: 0 }};')
+        js.append(f'tl.to(GO, {{ p: 1, duration: {gd_:.2f}, ease: "power1.inOut", onUpdate: () => {{ let lo = 0, hi = GL, x = GO.p * 800, pt; for (let k = 0; k < 22; k++) {{ const m = (lo + hi) / 2; pt = GP.getPointAtLength(m); if (pt.x < x) lo = m; else hi = m; }} '
+                  f'document.getElementById("gcr").setAttribute("width", x + 20); const d = document.getElementById("gdot"); d.setAttribute("cx", pt.x); d.setAttribute("cy", pt.y); }} }}, {g0 + .3});')
+        js.append(f'pop("#gup", {g0 + .3 + gd_ * .7:.2f});')
     # ---- промокоды
     p0 = c["pr"][0]
     b.append(f'    <div class="sc" id="sP"><div class="lbl"><span class="pill">Первым пользователям</span></div><div class="h" id="hP">Сейчас раздают<i></i></div>\n      {P}\n    </div>')
@@ -414,13 +424,13 @@ def gen_html(n, c):
     items = [f'            <div class="st"{" id=\"sPhoto\"" if i == c["style"] else ""}><img src="assets/thumbs/fv/s{i:02d}.png"><span>{t}</span>{"<div class=\"ring\" id=\"sRing\"></div>" if i == c["style"] else ""}</div>' for i, t in enumerate(STYLES)]
     g0 = f.index('          <div class="grid">') + len('          <div class="grid">\n'); g1 = f.index('          </div>\n        </div>\n      </div>\n      <div class="fade">')
     f = f[:g0] + "\n".join(items) + "\n" + f[g1:]
-    T = c["fvt"]; fd = c["fv"][1] - c["fv"][0]; S1 = 620
+    T = c["fvt"]; fd = c["fv"][1] - c["fv"][0]; S1 = T.get("s1v", 620)
     sj = []; last = S1
     for a_, b_, to in T["scroll"]:
         to = scroll_for(c["style"]) if to == "end" else to
         sj.append(f'    tl.to("#content", {{ y: -{to}, duration: {b_ - a_:.2f}, ease: "power1.inOut" }}, {a_});'); last = to
     sx, sy_ = style_xy(c["style"], last)
-    fmt_scroll = S1 if T["fmt"] < T["scroll"][0][0] else last
+    fmt_scroll = S1 if (not T["scroll"] or T["fmt"] < T["scroll"][0][0]) else last
     s0 = f.index("    tl.fromTo(\"#cam\""); s1 = f.index("    window.__timelines")
     fj = f'''    tl.fromTo("#cam", {{ scale: 1.0 }}, {{ scale: 1.03, duration: {fd:.2f}, ease: "sine.inOut" }}, 0);
     gsap.set("#kVideo", {{ boxShadow: GOLD, color: "#e3c16e", backgroundColor: "#111313" }}); gsap.set("#kPhoto", {{ boxShadow: NONE, color: "#e5e5de", backgroundColor: "#1e1f22" }});
@@ -480,7 +490,7 @@ def build(n, c):
     plan.append((c["gp"][0], c["gp"][1], cs(2, 0, c["gp"][1] - c["gp"][0])))
     plan.append((c["fv"][0], c["fv"][0] + it, (7, f"trim=0:{it:.3f},setpts=PTS-STARTPTS,{N}")))
     plan.append((c["fv"][0] + it, c["fv"][1], cs(3, it, c["fv"][1] - c["fv"][0])))
-    plan.append((*c["tm"], cs(1, *c["tm"])))
+    if c.get("tm"): plan.append((*c["tm"], cs(1, *c["tm"])))
     rlen = c["rd"][1] - c["rd"][0]
     HOLD = c.get("hold") if READY else None
     def rseg(a, b, src):
@@ -596,9 +606,10 @@ def build(n, c):
     add(f0 + T["fmt"], tock(520), CL)
     for a_, b_, _ in T["scroll"]: add(f0 + a_, whoosh(b_ - a_ + .2, 1500), 0.06)
     add(f0 + T["sty"], tock(560), CL); add(f0 + T["cre"], tock(620, 0.1), CL + 0.04)
-    t0, t1 = c["tm"]
-    for k in range(16): add(t0 + 0.1 + (t1 - t0 - .4) * (k / 16) ** 0.6, tock(1500, 0.02), 0.03)
-    add(t1 - .3, tock(880, 0.12), 0.13)
+    if c.get("tm"):
+        t0, t1 = c["tm"]
+        for k in range(16): add(t0 + 0.1 + (t1 - t0 - .4) * (k / 16) ** 0.6, tock(1500, 0.02), 0.03)
+        add(t1 - .3, tock(880, 0.12), 0.13)
     u = c["up"][0]; add(u + 0.4, tock(480), CL); add(u + 0.86, tock(520), CL); add(u + 0.96, tock(880, 0.08), 0.10)
     if c.get("dy"):
         for _, tt in c["dy"]["rows"]: add(tt + .15, tock(760, 0.07), 0.12)
@@ -644,7 +655,8 @@ def build(n, c):
         vf = (f"[1:v]trim={src:.3f}:{src + hd:.3f},setpts=PTS-STARTPTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,{N}[v2]")
         fc2 = [f"[0:v]trim=0:{H:.3f},setpts=PTS-STARTPTS[v1]", vf, f"[0:v]trim={H:.3f},setpts=PTS-STARTPTS[v3]", "[v1][v2][v3]concat=n=3:v=1:a=0[v]",
                f"[0:a]atrim=0:{H:.3f},asetpts=PTS-STARTPTS[a1]",
-               f"[1:a]atrim={src:.3f}:{src + hd:.3f},asetpts=PTS-STARTPTS,{AF},apad=pad_dur=3,loudnorm=I=-19:TP=-4,atrim=0:{hd:.3f},afade=in:d=0.12,afade=out:st={hd - .25:.2f}:d=0.25[a2]",
+               (f"anullsrc=r={SR}:cl=stereo,atrim=0:{hd:.3f}[a2]" if c.get("holdmute") else
+                f"[1:a]atrim={src:.3f}:{src + hd:.3f},asetpts=PTS-STARTPTS,{AF},apad=pad_dur=3,loudnorm=I=-19:TP=-4,atrim=0:{hd:.3f},afade=in:d=0.12,afade=out:st={hd - .25:.2f}:d=0.25[a2]"),
                f"[0:a]atrim={H:.3f},asetpts=PTS-STARTPTS[a3]", "[a1][a2][a3]concat=n=3:v=0:a=1[ac]"]
         ins = ["-i", res, "-i", READY]
         if c.get("music"):
