@@ -57,7 +57,7 @@ CFG = {
     q1="Придумай 5 идей роликов в духе этого канала", q2="Сценарий по второй идее: как проходил день древнего человека",
     ideas=["Как древние люди спасались от холода", "Как проходил день древнего человека", "Почему древние люди боялись темноты", "Как люди научились добывать огонь", "Что ели люди каменного века"],
     text="Как на самом деле проходил день древнего человека? Мы привыкли думать, что люди каменного века целыми днями сидели в пещерах. Но самое интересное: большую часть времени занимал не отдых, а поиск еды. Нужно было добыть воду, развести огонь, изготовить орудия и защититься от хищников. А когда наступала ночь, вся группа собиралась у костра. Там делили еду, чинили одежду и рассказывали истории. Так, день за днём, из этих простых забот и сложилась жизнь, какой мы её знаем.",
-    feat=None, av=[(0, 15.4), (57.3, 60.5)], pills=[("Сохрани видео", 9.5, 14.2, 300)],
+    feat=None, inc=(1.0, 3.05), av=[(0, 1.0), (3.05, 15.4), (57.3, 60.5)], pills=[("Сохрани видео", 9.5, 14.2, 300)],
     ch=dict(name="Тук", meta="7,26 тыс. подписчиков · 51 видео", click=0, vids=[
         ("Как древние люди спали в ледниковый период и не замерзали", 1.2, "млн"), ("Почему люди 300 000 лет жили в каменном веке", 379, "тыс."),
         ("Зачем мужчинам борода, если люди потеряли почти всю шерсть?", 278, "тыс."), ("Как древние люди выживали в лютые морозы", 181, "тыс."),
@@ -69,9 +69,9 @@ CFG = {
     gp=(24.2, 33.7), gq1=1.2, gq2=4.6, gcopy=8.8,
     fv=(33.7, 43.7), intro=dict(dur=5.4, tag="ОДНА ПРОГРАММА", tagT=4.35, chips=[("Картинка", 2.7, "img"), ("Озвучка", 3.4, "mic"), ("Монтаж", 3.9, "cut")]),
     fvt=dict(field=5.5, paste=5.65, s1=6.0, fmt=6.8, scroll=[(6.95, 8.3, "end")], sty=8.45, cre=8.85),
-    tm=(43.7, 44.6), rd=(44.6, 47.1), rss=12.6, up=(47.1, 48.6),
+    tm=(43.7, 44.6), rd=(44.6, 47.1), rss=9.0, hold=(46.85, 2.0), up=(47.1, 48.6),
     dy=dict(t0=48.6, t1=52.7, head="По 2 ролика в день", ht=49.3, rows=[("Без лимитов", 51.6), ("Без токенов", 52.2)]),
-    gr=(52.7, 57.3), grT=dict(views=54.8, money=55.9), pr=(60.5, 64.3), cta=64.3),
+    gr=(52.7, 57.3), grlab="Просмотры и доход", pr=(60.5, 64.3), cta=64.3),
  "42": dict(
     dur=73.41, theme="light", subs="phrase", music=None,
     topic="Технологии древних, которые удивляют учёных", style=1,
@@ -79,7 +79,7 @@ CFG = {
     ideas=["Как на самом деле строили пирамиды", "Технологии древних, которые удивляют учёных", "Затерянные города в джунглях", "Что скрывает легенда об Атлантиде", "Как жили люди в Помпеях"],
     text="Древние цивилизации умели то, что до сих пор удивляет учёных. Египтяне поднимали многотонные каменные блоки без современной техники. А древние греки создали Антикитерский механизм — сложнейшее устройство для расчёта движения небесных тел. Его называют древнейшим аналогом компьютера. Римляне варили бетон, который от морской воды становится только крепче. А в Индии стоит железная колонна, которая не ржавеет уже полторы тысячи лет. Похоже, древние знали гораздо больше, чем мы привыкли думать.",
     feat=dict(t0=15.6, t1=19.9, label="Подработка", head="Без продаж", rows=[("Ничего не продаёшь", 15.7, "no"), ("20–45 минут в день", 16.4, "clock")]),
-    av=[(0, 15.6), (19.9, 26.0), (64.0, 67.2)], pills=[("Сохрани видео", 22.2, 25.9, 300)],
+    inc=(6.2, 9.45), av=[(0, 6.2), (9.45, 15.6), (19.9, 26.0), (64.0, 67.2)], pills=[("Сохрани видео", 22.2, 25.9, 300)],
     ch=dict(name="Astraway", meta="1,7 млн подписчиков · 480 видео", click=2, vids=[
         ("УНИЧТОЖЕНИЕ ПОМПЕЙ: Самое страшное извержение Античности", 11, "млн"), ("Древние сооружения, которые мы не можем объяснить", 10, "млн"),
         ("УТЕРЯННЫЕ ТЕХНОЛОГИИ: Тайны исчезнувших цивилизаций", 10, "млн"), ("Атлантида и другие легендарные города", 9, "млн"),
@@ -89,9 +89,9 @@ CFG = {
     gp=(34.3, 44.0), gq1=1.0, gq2=5.0, gcopy=8.9,
     fv=(44.0, 52.7), intro=dict(dur=3.6, tag="РОЛИК СОБИРАЕТСЯ САМ", tagT=2.6, chips=[("Картинка", 2.7, "img"), ("Озвучка", 2.95, "mic"), ("Монтаж", 3.2, "cut")]),
     fvt=dict(field=3.75, paste=4.3, s1=4.6, fmt=6.35, scroll=[(4.75, 5.8, 3600), (5.8, 6.2, 700)], sty=6.75, cre=7.75),
-    tm=(52.7, 53.6), rd=(53.6, 55.5), rss=0.4, up=(55.5, 57.5),
+    tm=(52.7, 53.6), rd=(53.6, 55.5), rss=0.3, hold=(55.38, 2.0), up=(55.5, 57.5),
     dy=dict(t0=57.5, t1=61.4, head="Выкладывай регулярно", ht=57.6, rows=[("Без лимитов", 58.3), ("Ролики каждый день", 59.8)]),
-    gr=(61.4, 64.0), grT=dict(views=61.6, money=62.6), pr=(67.2, 71.0), cta=71.0),
+    gr=(61.4, 64.0), grlab="Просмотры и выплаты", pr=(67.2, 71.0), cta=71.0),
 }
 
 INK = "#3a3631"
@@ -189,6 +189,17 @@ def gen_html(n, c):
         b.append('    </div>')
         js.append(f'scene("#sF", {f["t0"]}, {f["t1"]}); inHead("#hF", {f["t0"] + .05});')
         for i, (t, tt, ic) in enumerate(f["rows"]): js.append(f'inCard("#fr{i}", {tt - .15});')
+
+    if c.get("inc"):
+        i0, i1 = c["inc"]; q = 980 / 1000
+        rx, ry, rw = 457 * q, 428 * q, 135 * q
+        b.append(f'''    <div class="sc" id="sI"><div class="lbl"><span class="pill">YouTube Studio · мой канал</span></div><div class="h" id="hI" style="font-size:70px">Мой доход за 28 дней<i></i></div>
+      <div class="card grc" id="inc" style="left:50px;right:50px;top:560px;height:470px"><div class="gi" id="ii" style="width:980px"><img src="assets/r{n}/income.png" style="width:980px">
+        <div class="ul" id="iul" style="left:{rx:.0f}px;top:{ry:.0f}px"></div></div></div></div>''')
+        zs = 1.9
+        js.append(f'scene("#sI", {i0}, {i1}); inHead("#hI", {i0 + .02}); inCard("#inc", {i0 + .05});')
+        js.append(f'tl.to("#ii", {{ scale: {zs}, x: {-(rx * zs) + 160:.0f}, y: {-(ry * zs) + 330:.0f}, duration: .6, ease: "power3.inOut" }}, {i0 + min(.9, (i1 - i0) * .4):.2f});')
+        js.append(f'tl.to("#iul", {{ width: {rw:.0f}, duration: .3, ease: "power2.out" }}, {i0 + min(.9, (i1 - i0) * .4) + .55:.2f});')
 
     # ---- канал по скринам: шапка + обложки по одной, просмотры считаются
     ch = c["ch"]; V = ch["vids"]; nv = len(V); cols = 3 if nv > 6 else 2
@@ -289,7 +300,7 @@ def gen_html(n, c):
         js.append(f'tl.to("#gul", {{ width: {rw:.0f}, duration: .35, ease: "power2.out" }}, {gm + .2}); note("#nG", {gm + .25});')
     else:              # линия без цифр (скрина Studio нет)
         b.append(f'''    <div class="sc" id="sG"><div class="lbl"><span class="pill">YouTube Studio</span></div>
-      <div class="card gl" id="gl"><div class="gt">Просмотры</div><div class="up" id="gup">↑ растут</div>
+      <div class="card gl" id="gl"><div class="gt">{c.get("grlab", "Просмотры")}</div><div class="up" id="gup">↑ растут</div>
         <svg viewBox="0 0 800 460"><path d="M0 440 H800" stroke="{"rgba(255,255,255,.12)" if dark else "#ece6da"}" stroke-width="3"/>
         <path id="gline" d="M0 420 C 120 410, 170 380, 250 360 S 380 330, 450 270 S 560 230, 620 150 S 720 60, 800 20" stroke="#2f9e62" stroke-width="10" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>''')
         js.append(f'scene("#sG", {g0}, {g1}); inCard("#gl", {g0 + .02}); tl.to("#gline", {{ strokeDashoffset: 0, duration: {g1 - g0 - .5:.2f}, ease: "power2.inOut" }}, {g0 + .2}); pop("#gup", {g0 + .5});')
@@ -461,6 +472,7 @@ def build(n, c):
     AVF = ",eq=brightness=-0.09:contrast=1.06:saturation=0.82,vignette=angle=0.75" if c.get("avdark") else ""
     for a, b in c["av"]: plan.append((a, b, (0, f"trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS{AVF},{N}")))
     if c.get("feat"): plan.append((c["feat"]["t0"], c["feat"]["t1"], cs(1, c["feat"]["t0"], c["feat"]["t1"])))
+    if c.get("inc"): plan.append((*c["inc"], cs(1, *c["inc"])))
     plan.append((*c["c"], cs(1, *c["c"])))
     plan.append((c["pl"][0], c["pl"][1], (4, "FIT0", 0, c["pl"][1] - c["pl"][0])))
     if c["c2"]: plan.append((*c["c2"], cs(1, *c["c2"])))
@@ -470,9 +482,16 @@ def build(n, c):
     plan.append((c["fv"][0] + it, c["fv"][1], cs(3, it, c["fv"][1] - c["fv"][0])))
     plan.append((*c["tm"], cs(1, *c["tm"])))
     rlen = c["rd"][1] - c["rd"][0]
+    HOLD = c.get("hold") if READY else None
+    def rseg(a, b, src):
+        return (5, "FIT0", src, src + b - a) if w > h else (5, f"trim={src:.3f}:{src + b - a:.3f},setpts=PTS-STARTPTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,{N}")
     if READY:
         w, h = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height", "-of", "csv=p=0", READY], capture_output=True, text=True).stdout.strip().split(","))
-        plan.append((c["rd"][0], c["rd"][1], (5, "FIT0", RSS, RSS + rlen) if w > h else (5, f"trim={RSS:.3f}:{RSS + rlen:.3f},setpts=PTS-STARTPTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,{N}")))
+        if HOLD:
+            H, hd = HOLD; r0, r1 = c["rd"]
+            plan.append((r0, H, rseg(r0, H, RSS))); plan.append((H, r1, rseg(H, r1, RSS + (H - r0) + hd)))
+        else:
+            plan.append((c["rd"][0], c["rd"][1], rseg(*c["rd"], RSS)))
     else:
         plan.append((c["rd"][0], c["rd"][1], (5, f"trim=0:{rlen:.3f},setpts=PTS-STARTPTS,{N}")))
     plan.append((*c["up"], cs(1, *c["up"])))
@@ -551,10 +570,11 @@ def build(n, c):
         last[0] = k; add(t, KEYS[k], g * rng.uniform(0.75, 1.1))
     def typeTimes(m):
         out, acc = [], 0
-        for i, ch in enumerate(m): acc += 0.024 + ((i * 53) % 7) * 0.005 + (0.035 if ch == " " else 0); out.append(acc)
+        for i, ch in enumerate(m): acc += (0.024 + ((i * 53) % 7) * 0.005 + (0.035 if ch == " " else 0)) * 0.5; out.append(acc)
         return out
     CL = 0.22
-    for a, b, _ in plan: add(a, whoosh(0.45), 0.07)
+    for a, b, _ in plan:
+        if not (HOLD and abs(a - HOLD[0]) < .01): add(a, whoosh(0.45), 0.07)
     for t_ in [p[1] for p in c["pills"]]: add(t_, tock(760, 0.07), 0.12)
     if c.get("feat"):
         for _, tt, _ in c["feat"]["rows"]: add(tt, tock(760, 0.07), 0.11)
@@ -593,7 +613,7 @@ def build(n, c):
     for i in range(len(c["pills"])): inp += ["-loop", "1", "-t", f"{D:.3f}", "-i", f"{TMP}/p{i}.png"]
     ISFX = IP + len(c["pills"]); inp += ["-i", f"{TMP}/sfx.wav"]
     IMU = None
-    if c.get("music"):
+    if c.get("music") and not HOLD:
         IMU = ISFX + 1; inp += ["-ss", f"{c['music'][1]}", "-i", c["music"][0]]
     ISUB = ISFX + 1 + (1 if IMU else 0)
     for p, *_ in subs: inp += ["-i", p]
@@ -613,10 +633,29 @@ def build(n, c):
     fc.append(f"[{ISFX}:a]{AF}[fx];{mix}amix=inputs={ni}:duration=first:normalize=0,apad=pad_dur=4,loudnorm=I=-14:TP=-2.0:LRA=11[a]")
     res = f"{OUT}/{NAME}.mp4"
     assert not os.path.exists(res), f"уже есть {res} — новое имя OUT_NAME"
+    final = res
+    if HOLD: res = f"{TMP}/A.mp4"
     cmd = ["ffmpeg", "-y", *inp, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-t", f"{D:.3f}",
            "-c:v", "libx264", "-b:v", "5M", "-maxrate", "5M", "-bufsize", "10M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", res]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode: print(r.stderr[-3000:]); raise SystemExit(1)
+    if HOLD:  # пауза аватара: готовый ролик идёт ещё hd секунд со своим звуком
+        H, hd = HOLD; src = RSS + (H - c["rd"][0]); D2 = D + hd
+        vf = (f"[1:v]trim={src:.3f}:{src + hd:.3f},setpts=PTS-STARTPTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,{N}[v2]")
+        fc2 = [f"[0:v]trim=0:{H:.3f},setpts=PTS-STARTPTS[v1]", vf, f"[0:v]trim={H:.3f},setpts=PTS-STARTPTS[v3]", "[v1][v2][v3]concat=n=3:v=1:a=0[v]",
+               f"[0:a]atrim=0:{H:.3f},asetpts=PTS-STARTPTS[a1]",
+               f"[1:a]atrim={src:.3f}:{src + hd:.3f},asetpts=PTS-STARTPTS,{AF},apad=pad_dur=3,loudnorm=I=-19:TP=-4,atrim=0:{hd:.3f},afade=in:d=0.12,afade=out:st={hd - .25:.2f}:d=0.25[a2]",
+               f"[0:a]atrim={H:.3f},asetpts=PTS-STARTPTS[a3]", "[a1][a2][a3]concat=n=3:v=0:a=1[ac]"]
+        ins = ["-i", res, "-i", READY]
+        if c.get("music"):
+            ins += ["-ss", f"{c['music'][1]}", "-i", c["music"][0]]
+            fc2.append(f"[2:a]atrim=0:{D2:.3f},asetpts=PTS-STARTPTS,{AF},afade=in:st=0:d=0.6,afade=out:st={D2 - 1.8:.2f}:d=1.8,apad=pad_dur=4,loudnorm=I={c['music'][2]}:TP=-6[mu];[ac][mu]amix=inputs=2:duration=first:normalize=0[am]")
+        else: fc2.append("[ac]anull[am]")
+        fc2.append("[am]apad=pad_dur=4,loudnorm=I=-14:TP=-2.0:LRA=11[a]")
+        r = subprocess.run(["ffmpeg", "-y", *ins, "-filter_complex", ";".join(fc2), "-map", "[v]", "-map", "[a]", "-t", f"{D2:.3f}", "-c:v", "libx264", "-b:v", "5M", "-maxrate", "5M", "-bufsize", "10M",
+                            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", final], capture_output=True, text=True)
+        if r.returncode: print(r.stderr[-3000:]); raise SystemExit(1)
+        res = final; D = D2
     print(res, D)
 
 if __name__ == "__main__":

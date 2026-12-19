@@ -230,6 +230,9 @@
   <div id="root" data-composition-id="cards40" data-width="1080" data-height="1920">
     <div class="dots" id="dots"></div><div class="vign"></div>
     <svg class="cur" id="cur" viewBox="0 0 28 40"><path d="M2 2 L2 31 L9 24.5 L13.6 35.5 L18 33.6 L13.5 22.8 L22.6 22.8 Z" fill="#111" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>
+    <div class="sc" id="sI"><div class="lbl"><span class="pill">YouTube Studio · мой канал</span></div><div class="h" id="hI" style="font-size:70px">Мой доход за 28 дней<i></i></div>
+      <div class="card grc" id="inc" style="left:50px;right:50px;top:560px;height:470px"><div class="gi" id="ii" style="width:980px"><img src="assets/r40/income.png" style="width:980px">
+        <div class="ul" id="iul" style="left:448px;top:419px"></div></div></div></div>
     <div class="sc" id="sC">
       <div class="lbl"><span class="pill">YouTube · популярный канал</span></div>
       <div class="card chh" id="chh"><img src="assets/r40/ch_av.jpg"><div class="n">Тук</div><div class="m">7,26 тыс. подписчиков · 51 видео</div><div class="tab">Популярные</div></div>
@@ -265,11 +268,10 @@
       <div class="card row" id="d0" style="top:620px"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2.5" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M16 11l5-3v8l-5-3" stroke="#3a3631" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg></div><div class="t" style="font-size:52px">Без лимитов</div><div class="tag ok" id="dt0">✓</div></div>
       <div class="card row" id="d1" style="top:850px"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M12 8v4l3 2" stroke="#3a3631" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></div><div class="t" style="font-size:52px">Без токенов</div><div class="tag ok" id="dt1">✓</div></div>
     </div>
-    <div class="sc" id="sG"><div class="lbl"><span class="pill">YouTube Studio · 28 дней</span></div><div class="h" id="hG" style="top:330px;font-size:70px">Просмотры растут<i></i></div>
-      <div class="card grc" id="grc"><div class="gi" id="gi"><img src="assets/r40/studio.png">
-        <div class="mask" id="gmask" style="left:32px;top:98px;width:872px;height:261px"></div>
-        <div class="ul" id="gul" style="left:670px;top:561px"></div></div></div>
-      <div class="note" id="nG" style="left:380px;top:1150px">доход канала</div></div>
+    <div class="sc" id="sG"><div class="lbl"><span class="pill">YouTube Studio</span></div>
+      <div class="card gl" id="gl"><div class="gt">Просмотры и доход</div><div class="up" id="gup">↑ растут</div>
+        <svg viewBox="0 0 800 460"><path d="M0 440 H800" stroke="#ece6da" stroke-width="3"/>
+        <path id="gline" d="M0 420 C 120 410, 170 380, 250 360 S 380 330, 450 270 S 560 230, 620 150 S 720 60, 800 20" stroke="#2f9e62" stroke-width="10" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>
     <div class="sc" id="sP"><div class="lbl"><span class="pill">Первым пользователям</span></div><div class="h" id="hP">Сейчас раздают<i></i></div>
       <div class="card row" id="p1" style="top:620px"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-2a2.5 2.5 0 0 0 0-5Z" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M14 5v14" stroke="#3a3631" stroke-width="1.7" stroke-dasharray="2 2.2"/></svg></div><div class="t">Промокоды</div><div class="tag ok" id="q1p">✓</div></div>
       <div class="card row" id="p2" style="top:850px"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10" rx="2" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M8 10.5V7.5a4 4 0 0 1 7.7-1.5" stroke="#3a3631" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.4" fill="#3a3631"/></svg></div><div class="t">Бесплатный доступ</div><div class="tag ok" id="q2p">✓</div></div>
@@ -290,7 +292,10 @@
     function pop(sel, t) { tl.fromTo(sel, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2.6)" }, t); }
     function move(x, y, t, d) { tl.to("#cur", { x: x, duration: d, ease: "power3.inOut" }, t); tl.to("#cur", { y: y, duration: d, ease: "back.out(1.2)" }, t); }
     function click(t) { tl.to("#cur", { scale: .86, duration: .07, transformOrigin: "0 0" }, t); tl.to("#cur", { scale: 1, duration: .1 }, t + .08); }
-        scene("#sC", 15.4, 20.5); inCard("#chh", 15.450000000000001);
+        scene("#sI", 1.0, 3.05); inHead("#hI", 1.02); inCard("#inc", 1.05);
+    tl.to("#ii", { scale: 1.9, x: -691, y: -467, duration: .6, ease: "power3.inOut" }, 1.82);
+    tl.to("#iul", { width: 132, duration: .3, ease: "power2.out" }, 2.37);
+    scene("#sC", 15.4, 20.5); inCard("#chh", 15.450000000000001);
     const VV = [[1.2, "млн"], [379, "тыс."], [278, "тыс."], [181, "тыс."], [155, "тыс."], [89, "тыс."], [58, "тыс."], [40, "тыс."], [34, "тыс."]];
     VV.forEach(([v, u], i) => { const t = 15.75 + i * 0.220; inCard("#v" + i, t);
       const o = { x: 0 }; tl.to(o, { x: v, duration: .8, ease: "power2.out", onUpdate: () => { document.getElementById("vn" + i).textContent = u === "млн" ? (o.x >= v - .001 ? String(v).replace(".", ",") : o.x.toFixed(1).replace(".", ",")) + " млн" : Math.round(o.x) + " тыс."; } }, t + .15); });
@@ -316,10 +321,7 @@
     scene("#sD", 48.6, 52.7); inHead("#hD", 49.099999999999994);
     inCard("#d0", 51.4); pop("#dt0", 51.75);
     inCard("#d1", 52.0); pop("#dt1", 52.35);
-    scene("#sG", 52.7, 57.3); inHead("#hG", 52.720000000000006); inCard("#grc", 52.75);
-    tl.fromTo("#gmask", { left: 32, width: 872 }, { left: 904, width: 0, duration: 2.10, ease: "power1.inOut" }, 53.0);
-    tl.to("#gi", { scale: 1.8, x: -1066, y: -650, duration: .6, ease: "power3.inOut" }, 55.449999999999996);
-    tl.to("#gul", { width: 198, duration: .35, ease: "power2.out" }, 56.1); note("#nG", 56.15);
+    scene("#sG", 52.7, 57.3); inCard("#gl", 52.720000000000006); tl.to("#gline", { strokeDashoffset: 0, duration: 4.10, ease: "power2.inOut" }, 52.900000000000006); pop("#gup", 53.2);
     scene("#sP", 60.5, 64.6); inHead("#hP", 60.55);
     [["#p1", "#q1p", .5], ["#p2", "#q2p", 1.1], ["#p3", "#q3p", 2.0]].forEach(([p, q, t]) => { inCard(p, 60.5 + t - .2); tl.fromTo(q, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .4, ease: "back.out(2.6)" }, 60.5 + t + .35); });
     window.__timelines["cards40"] = tl;
