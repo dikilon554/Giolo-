@@ -43,7 +43,7 @@ CFG = {
     gp=(24.2, 33.7), gq1=1.2, gq2=4.6, gcopy=8.8,
     fv=(33.7, 43.7), fvt=dict(paste=5.6, s1=5.9, fmt=6.5, sc0=6.7, sc1=7.4, sty=7.5, cre=8.5),
     tm=(43.7, 45.2), rd=(45.2, 47.1), up=(47.1, 48.6),
-    dy=dict(t0=48.6, t1=57.3, head="По 2 ролика в день", ht=49.3, rows=[("Без лимитов", 51.6), ("Без токенов", 52.2), ("Больше роликов — больше дохода", 54.8)]),
+    dy=dict(t0=48.6, t1=57.3, head="По 2 ролика в день", ht=49.3, rows=[("Без лимитов", 51.6), ("Без токенов", 52.2), ("Больше дохода", 54.8)]),
     pr=(60.5, 64.3), cta=64.3),
  "42": dict(
     dur=73.41, title="Самая простая подработка",
@@ -57,7 +57,7 @@ CFG = {
     gp=(34.3, 44.0), gq1=1.0, gq2=5.0, gcopy=8.9,
     fv=(44.0, 52.7), fvt=dict(paste=4.3, s1=4.7, fmt=5.8, sc0=5.95, sc1=6.55, sty=6.65, cre=7.7),
     tm=(52.7, 54.2), rd=(54.2, 56.2), up=(56.2, 57.5),
-    dy=dict(t0=57.5, t1=64.0, head="Выкладывай регулярно", ht=60.0, rows=[("Без лимитов", 58.3), ("Больше просмотров и выплат", 61.6)]),
+    dy=dict(t0=57.5, t1=64.0, head="Выкладывай регулярно", ht=60.0, rows=[("Без лимитов", 58.3), ("Больше просмотров", 61.6)]),
     pr=(67.2, 71.0), cta=71.0),
 }
 
@@ -108,7 +108,7 @@ def gen_html(n, c):
       {cards6}
       <div class="note" id="nC" style="left:110px;top:1600px">вот этот!</div>
       <div style="position:absolute;right:40px;top:200px;background:#e0402a;color:#fff;font-weight:800;font-size:26px;padding:8px 18px;border-radius:14px">ЗАГЛУШКА</div>
-      <div class="h" id="hC2" style="top:1640px;opacity:0;font-size:64px">{c["ch2label"]}<i></i></div>
+      <div class="h" id="hC2" style="top:1150px;opacity:0;font-size:64px">{c["ch2label"]}<i></i></div>
     </div>''')
     c0, c1 = c["ch"][0], c["ch2"][1]; k = c["clickT"]
     js.append(f'scene("#sC", {c0}, {c1}); inCard("#chc", {c0 + .05});')
