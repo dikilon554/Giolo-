@@ -46,9 +46,9 @@
       <div id="win" style="position:absolute;left:0;right:0;top:300px;height:790px;overflow:hidden">
         <div id="chat" style="position:absolute;left:0;right:0;top:0;height:0">
           <div class="bubble" id="bubble" style="top:40px">Предложи 5 тем для роликов, похожих на этот канал</div>
-          <div class="card" id="card1" style="top:170px;height:auto;padding:30px 36px 20px;opacity:0"><div class="hd">Ответ ChatGPT · 5 идей</div><div class="ln">1. Как римляне чистили зубы</div><div class="ln">2. Странные профессии Древнего Рима</div><div class="ln">3. Что ели гладиаторы</div><div class="ln">4. Как работали римские бани</div><div class="ln">5. Почему Рим пал на самом деле</div></div>
-          <div class="bubble" id="bubble2" style="top:600px;opacity:0">Сценарий по второй теме: странные профессии Древнего Рима</div>
-          <div class="card" id="card" style="top:730px"><div class="hd"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5" stroke="#a9a9a9" stroke-width="1.6" fill="none"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4" stroke="#a9a9a9" stroke-width="1.6" fill="none"/></svg>Сценарий · Странные профессии Древнего Рима</div><div id="lines"></div></div>
+          <div class="card" id="card1" style="top:170px;height:auto;padding:30px 36px 20px;opacity:0"><div class="hd">Ответ ChatGPT · 5 идей</div><div class="ln">1. Как на самом деле строили пирамиды</div><div class="ln">2. Технологии древних, которые удивляют учёных</div><div class="ln">3. Затерянные города в джунглях</div><div class="ln">4. Что скрывает легенда об Атлантиде</div><div class="ln">5. Как жили люди в Помпеях</div></div>
+          <div class="bubble" id="bubble2" style="top:600px;opacity:0">Сценарий по второй теме: технологии древних, которые удивляют учёных</div>
+          <div class="card" id="card" style="top:730px"><div class="hd"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5" stroke="#a9a9a9" stroke-width="1.6" fill="none"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4" stroke="#a9a9a9" stroke-width="1.6" fill="none"/></svg>Сценарий · Технологии древних, которые удивляют учёных</div><div id="lines"></div></div>
         </div>
       </div>
       <div class="think" id="think"></div>
@@ -75,7 +75,7 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    const L = ["В Древнем Риме были профессии, о которых сегодня странно даже подумать.", "Например, номенклатор: раб, который ходил рядом с хозяином и шёпотом подсказывал имена встречных людей.", "Были профессиональные плакальщицы, которых нанимали на похороны, чтобы громко рыдать.", "А сукновалы стирали одежду в моче, потому что аммиак отлично отбеливал ткань, и мочу собирали в общественных уборных.", "Император Веспасиан даже ввёл на неё налог.", "Отсюда и пошла фраза: деньги не пахнут."];
+    const L = ["Древние цивилизации умели то, что до сих пор удивляет учёных.", "Египтяне поднимали многотонные каменные блоки без современной техники.", "А древние греки создали Антикитерский механизм — сложнейшее устройство для расчёта движения небесных тел.", "Его называют древнейшим аналогом компьютера.", "Римляне варили бетон, который от морской воды становится только крепче.", "А в Индии стоит железная колонна, которая не ржавеет уже полторы тысячи лет.", "Похоже, древние знали гораздо больше, чем мы привыкли думать."];
     const box = document.getElementById("lines");
     const words = [];
     L.forEach((t) => {
@@ -123,7 +123,7 @@
     thinking(TS1 + 0.3);
     tl.fromTo("#card1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, TS1 + 0.6);
     tl.to("#cur", { x: 700, y: 1380, duration: 0.5, ease: "power2.inOut" }, 4.6);
-    const TS2 = typeMsg("Сценарий по второй теме: странные профессии Древнего Рима", 5.0);
+    const TS2 = typeMsg("Сценарий по второй теме: технологии древних, которые удивляют учёных", 5.0);
     tl.to("#chat", { y: -300, duration: 0.4, ease: "power2.inOut" }, TS2 + 0.2);
     tl.fromTo("#bubble2", { y: 40, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, TS2 + 0.08);
     thinking(TS2 + 0.3);

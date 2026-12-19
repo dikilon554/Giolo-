@@ -46,9 +46,9 @@
       <div id="win" style="position:absolute;left:0;right:0;top:300px;height:790px;overflow:hidden">
         <div id="chat" style="position:absolute;left:0;right:0;top:0;height:0">
           <div class="bubble" id="bubble" style="top:40px">Придумай 5 идей роликов в духе этого канала</div>
-          <div class="card" id="card1" style="top:170px;height:auto;padding:30px 36px 20px;opacity:0"><div class="hd">Ответ ChatGPT · 5 идей</div><div class="ln">1. Что будет, если Земля перестанет вращаться</div><div class="ln">2. Что будет, если исчезнет Луна</div><div class="ln">3. Почему небо голубое, а закат красный</div><div class="ln">4. Что если Солнце погаснет на минуту</div><div class="ln">5. Как на самом деле звучит космос</div></div>
-          <div class="bubble" id="bubble2" style="top:600px;opacity:0">Сценарий по второй идее: что будет, если исчезнет Луна</div>
-          <div class="card" id="card" style="top:730px"><div class="hd"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5" stroke="#a9a9a9" stroke-width="1.6" fill="none"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4" stroke="#a9a9a9" stroke-width="1.6" fill="none"/></svg>Сценарий · Если исчезнет Луна</div><div id="lines"></div></div>
+          <div class="card" id="card1" style="top:170px;height:auto;padding:30px 36px 20px;opacity:0"><div class="hd">Ответ ChatGPT · 5 идей</div><div class="ln">1. Как древние люди спасались от холода</div><div class="ln">2. Как проходил день древнего человека</div><div class="ln">3. Почему древние люди боялись темноты</div><div class="ln">4. Как люди научились добывать огонь</div><div class="ln">5. Что ели люди каменного века</div></div>
+          <div class="bubble" id="bubble2" style="top:600px;opacity:0">Сценарий по второй идее: как проходил день древнего человека</div>
+          <div class="card" id="card" style="top:730px"><div class="hd"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5" stroke="#a9a9a9" stroke-width="1.6" fill="none"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4" stroke="#a9a9a9" stroke-width="1.6" fill="none"/></svg>Сценарий · Как проходил день древнего человека</div><div id="lines"></div></div>
         </div>
       </div>
       <div class="think" id="think"></div>
@@ -75,7 +75,7 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    const L = ["Представь, что однажды ночью Луна просто исчезла.", "Первым делом изменятся приливы: они станут примерно втрое слабее, потому что их будет создавать только Солнце.", "Ночи станут намного темнее, и многие животные, которые ориентируются по лунному свету, собьются с пути.", "Но главное случится через тысячи лет.", "Луна удерживает наклон земной оси.", "Без неё ось начнёт раскачиваться, и климат станет непредсказуемым: ледниковые периоды будут сменяться жарой гораздо быстрее, чем сейчас.", "Получается, маленький спутник держит в равновесии всю нашу планету."];
+    const L = ["Как на самом деле проходил день древнего человека?", "Мы привыкли думать, что люди каменного века целыми днями сидели в пещерах.", "Но самое интересное: большую часть времени занимал не отдых, а поиск еды.", "Нужно было добыть воду, развести огонь, изготовить орудия и защититься от хищников.", "А когда наступала ночь, вся группа собиралась у костра.", "Там делили еду, чинили одежду и рассказывали истории.", "Так, день за днём, из этих простых забот и сложилась жизнь, какой мы её знаем."];
     const box = document.getElementById("lines");
     const words = [];
     L.forEach((t) => {
@@ -123,7 +123,7 @@
     thinking(TS1 + 0.3);
     tl.fromTo("#card1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, TS1 + 0.6);
     tl.to("#cur", { x: 700, y: 1380, duration: 0.5, ease: "power2.inOut" }, 4.199999999999999);
-    const TS2 = typeMsg("Сценарий по второй идее: что будет, если исчезнет Луна", 4.6);
+    const TS2 = typeMsg("Сценарий по второй идее: как проходил день древнего человека", 4.6);
     tl.to("#chat", { y: -300, duration: 0.4, ease: "power2.inOut" }, TS2 + 0.2);
     tl.fromTo("#bubble2", { y: 40, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, TS2 + 0.08);
     thinking(TS2 + 0.3);

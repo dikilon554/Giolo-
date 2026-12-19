@@ -45,8 +45,8 @@
       <div class="hello" id="hello">Чем могу помочь?</div>
       <div id="win" style="position:absolute;left:0;right:0;top:300px;height:790px;overflow:hidden">
         <div id="chat" style="position:absolute;left:0;right:0;top:0;height:0">
-          <div class="bubble" id="bubble" style="top:40px">Сценарий для минутного ролика: зима в Средневековье</div>
-          <div class="card" id="card" style="top:200px"><div class="hd"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5" stroke="#a9a9a9" stroke-width="1.6" fill="none"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4" stroke="#a9a9a9" stroke-width="1.6" fill="none"/></svg>Сценарий · Зима в Средневековье</div><div id="lines"></div></div>
+          <div class="bubble" id="bubble" style="top:40px">Напиши сценарий для минутного ролика: как пережить зомби-апокалипсис</div>
+          <div class="card" id="card" style="top:200px"><div class="hd"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5" stroke="#a9a9a9" stroke-width="1.6" fill="none"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4" stroke="#a9a9a9" stroke-width="1.6" fill="none"/></svg>Сценарий · Как пережить зомби-апокалипсис</div><div id="lines"></div></div>
         </div>
       </div>
       <div class="think" id="think"></div>
@@ -73,7 +73,7 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    const L = ["Зима в Средневековье была испытанием на выживание.", "Окна закрывали промасленной тканью, а в домах жили вместе со скотом: животные грели лучше любого камина.", "Спали все вместе на одной кровати, не раздеваясь.", "Еду заготавливали с осени: солёное мясо, сушёный горох и ржаной хлеб, который черствел за неделю.", "Воду брали из колодца, если он не замёрз.", "Самым трудным был конец зимы, когда запасы заканчивались, и этот месяц называли голодным.", "И всё же именно зимой у огня рассказывали больше всего историй."];
+    const L = ["Пять правил, которые помогут пережить зомби-апокалипсис. Выживает не самый сильный, а самый внимательный. Номер один.", "Никогда не шуми. Зомби могут не видеть тебя, но любой громкий звук выдаст твое местоположение. Номер два.", "Не выходи ночью: в темноте ты не заметишь их первым. Номер три. Запасай воду, а не только еду: без воды не протянешь и трёх дней.", "Номер четыре. Всегда знай, куда бежать: в каждом укрытии должен быть второй выход. Номер пять.", "Не оставайся один. Вдвоём проще и спать по очереди, и отбиться."];
     const box = document.getElementById("lines");
     const words = [];
     L.forEach((t) => {
@@ -116,7 +116,7 @@
     function thinking(t) { tl.fromTo("#think", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.15 }, t); tl.to("#think", { opacity: 0, duration: 0.1 }, t + 0.25); }
 
     tl.to("#hello", { opacity: 0, y: -20, duration: 0.2 }, 1.8);
-    const TS2 = typeMsg("Сценарий для минутного ролика: зима в Средневековье", 1.0);
+    const TS2 = typeMsg("Напиши сценарий для минутного ролика: как пережить зомби-апокалипсис", 1.0);
     tl.fromTo("#bubble", { y: 40, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, TS2 + 0.08);
     thinking(TS2 + 0.3);
     const W0 = TS2 + 0.6;
