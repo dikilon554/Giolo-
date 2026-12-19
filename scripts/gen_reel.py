@@ -510,7 +510,7 @@ def build(n, c):
         p = f"{TMP}/sub{len(subs):03d}.png"; im.save(p); subs.append([p, a, b, 1500 if any(x0_ <= a < x1_ for x0_, x1_ in AVON) else 1600])
         grp.clear()
     for i, w in enumerate(W):
-        if NOSUB[0] - 0.05 <= w["start"] < NOSUB[1] - 0.05: continue
+        if NOSUB[0] - 0.05 <= w["start"] < NOSUB[1] - 0.05: flush(); continue
         cur = " ".join(clean(x["word"]) for x in grp + [w])
         if grp and fnt.getlength(cur) > 900: flush()
         grp.append(w)
@@ -518,6 +518,8 @@ def build(n, c):
         if w["word"].strip()[-1:] in ".?!" or (w["word"].strip()[-1:] == "," and len(grp) >= 2) or nxt_gap > 0.35 or len(grp) >= 5: flush()
     flush()
     for i in range(len(subs) - 1): subs[i][2] = min(subs[i][2], subs[i + 1][1] - 0.02)
+    for s_ in subs:
+        if s_[1] < NOSUB[0] < s_[2]: s_[2] = NOSUB[0]
     subs = [tuple(s_) for s_ in subs]
     def pill(txt, path):
         f = ImageFont.truetype(MX, 44); w = int(f.getlength(txt)) + 170
