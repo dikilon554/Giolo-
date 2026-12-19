@@ -1,0 +1,276 @@
+<template>
+  <style>
+    @font-face { font-family: "MR"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "MR"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #efebe2; font-family: "MR", sans-serif; color: #24221f; }
+    #root .dots { position: absolute; inset: -60px; background-image: radial-gradient(rgba(60,50,40,.15) 1.6px, transparent 1.7px); background-size: 30px 30px; }
+    #root .vign { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.65) 0%, rgba(255,255,255,0) 62%); }
+    #root .sc { position: absolute; inset: 0; opacity: 0; }
+    #root .lbl { position: absolute; left: 0; right: 0; top: 250px; text-align: center; }
+    #root .pill { display: inline-block; background: rgba(255,255,255,.92); border-radius: 30px; padding: 9px 26px 11px; font-weight: 600; font-size: 30px; color: #6f695f; box-shadow: 0 6px 16px rgba(70,55,30,.08); }
+    #root .h { position: absolute; left: 70px; right: 70px; top: 330px; text-align: center; font-weight: 800; font-size: 76px; letter-spacing: -3px; line-height: 1.05; }
+    #root .h i { display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: #d4522a; margin-left: 8px; }
+    #root .card { position: absolute; background: #fffdf9; border-radius: 38px; box-shadow: 0 40px 80px rgba(70,55,30,.15), 0 10px 24px rgba(70,55,30,.07); }
+    /* 2 и 3 — строки-плашки */
+    #root .row { left: 110px; right: 110px; height: 190px; }
+    #root .row .ic { position: absolute; left: 36px; top: 35px; width: 120px; height: 120px; border-radius: 30px; background: #f3efe7; display: flex; align-items: center; justify-content: center; }
+    #root .row .ic svg { width: 64px; height: 64px; }
+    #root .row .t { position: absolute; left: 190px; top: 0; bottom: 0; display: flex; align-items: center; font-weight: 800; font-size: 52px; letter-spacing: -1.5px; }
+    #root .row .tag { position: absolute; right: 36px; top: 62px; padding: 10px 22px 12px; border-radius: 24px; font-weight: 800; font-size: 32px; opacity: 0; }
+    #root .row .no { background: #fbe6de; color: #b5401c; }
+    #root .row .ok { background: #dff2e6; color: #1f7a47; }
+    #root .strike { position: absolute; left: 30px; top: 93px; height: 6px; width: 0; border-radius: 3px; background: #d4522a; }
+  
+    /* график */
+    #root .chart { left: 90px; right: 90px; top: 540px; height: 760px; }
+    #root .chart svg { position: absolute; left: 40px; top: 40px; width: 820px; height: 640px; }
+    #root .chart .lab { position: absolute; right: 50px; top: 60px; background: #dff2e6; color: #1f7a47; font-weight: 800; font-size: 32px; padding: 10px 22px 12px; border-radius: 24px; opacity: 0; }
+  
+    @font-face { font-family: "HW"; src: url("assets/fonts/Caveat_700.ttf"); }
+    #root .prog { position: absolute; left: 0; right: 0; top: 250px; text-align: center; opacity: 0; }
+    #root .prog span { display: inline-flex; align-items: center; gap: 14px; background: rgba(255,255,255,.95); border-radius: 30px; padding: 10px 26px 12px; font-weight: 600; font-size: 30px; color: #3a3631; box-shadow: 0 6px 16px rgba(70,55,30,.08); }
+    #root .prog b { font-weight: 800; color: #24221f; }
+    #root .prog i { width: 14px; height: 14px; border-radius: 50%; background: #ddd6c8; display: inline-block; }
+    #root .prog i.on { background: #2f9e62; }
+    #root .pn { position: absolute; left: 90px; right: 90px; background: #fff; border-radius: 30px; box-shadow: 0 30px 70px rgba(70,55,30,.13), 0 8px 20px rgba(70,55,30,.06); border: 1px solid #ebe6dc; padding: 40px 44px; opacity: 0; }
+    #root .pt { font-weight: 800; font-size: 44px; letter-spacing: -1px; color: #1f1d1a; }
+    #root .ps { font-weight: 600; font-size: 28px; color: #7a7366; margin-top: 6px; }
+    #root .acc { display: flex; align-items: center; gap: 24px; padding: 22px 0; border-bottom: 1px solid #f0ece4; position: relative; }
+    #root .acc .av { width: 76px; height: 76px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 36px; color: #fff; }
+    #root .acc .nm { font-weight: 800; font-size: 34px; } #root .acc .ml { font-weight: 600; font-size: 26px; color: #8a8377; }
+    #root .acc .yt { margin-left: auto; width: 62px; height: 44px; border-radius: 12px; background: #ff0033; display: flex; align-items: center; justify-content: center; }
+    #root .acc .st { position: absolute; left: 100px; top: 58px; height: 5px; width: 0; background: #e0402a; border-radius: 3px; }
+    #root .acc .badge { position: absolute; right: 90px; top: 30px; font-weight: 800; font-size: 26px; padding: 8px 18px; border-radius: 20px; opacity: 0; }
+    #root .bad { background: #fde3dc; color: #c0341b; } #root .good { background: #dff2e6; color: #1f7a47; }
+    #root .note { position: absolute; font-family: "HW", cursive; font-size: 58px; color: #e0402a; opacity: 0; white-space: nowrap; }
+    #root .fld { border: 2px solid #e4dfd5; border-radius: 18px; padding: 18px 24px; margin-top: 18px; font-weight: 600; font-size: 32px; color: #24221f; position: relative; min-height: 82px; }
+    #root .fld small { display: block; font-size: 22px; color: #8a8377; margin-bottom: 4px; }
+    #root .caret { display: inline-block; width: 3px; height: 36px; background: #2f6fe0; vertical-align: -6px; margin-left: 2px; }
+    #root .trust { position: absolute; left: 90px; right: 90px; top: 1250px; background: #fff; border-radius: 26px; padding: 26px 34px; box-shadow: 0 20px 50px rgba(70,55,30,.12); opacity: 0; display: flex; align-items: center; gap: 24px; }
+    #root .trust .tl { font-weight: 800; font-size: 32px; } #root .trust .tb { flex: 1; height: 16px; border-radius: 8px; background: #eee9df; overflow: hidden; }
+    #root .trust .tb div { height: 100%; width: 0; background: #e0402a; border-radius: 8px; } #root .trust .tp { font-weight: 800; font-size: 34px; width: 110px; text-align: right; font-variant-numeric: tabular-nums; }
+    #root .ban { height: 170px; border-radius: 18px; background: #eee9df; position: relative; overflow: hidden; }
+    #root .ban .bf { position: absolute; inset: 0; background: linear-gradient(120deg, #24221f, #5a4a2a 55%, #d6b254); opacity: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 48px; color: #fff; letter-spacing: -1px; }
+    #root .prow { display: flex; align-items: center; gap: 22px; margin-top: -48px; padding-left: 24px; position: relative; }
+    #root .pav { width: 120px; height: 120px; border-radius: 50%; background: #ddd6c8; border: 6px solid #fff; position: relative; overflow: hidden; }
+    #root .pav div { position: absolute; inset: 0; background: linear-gradient(140deg, #2f6fe0, #6fa0ff); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 54px; color: #fff; opacity: 0; }
+    #root .dl { display: flex; align-items: center; gap: 16px; font-weight: 600; font-size: 31px; color: #24221f; padding: 14px 0; }
+    #root .dl b { width: 46px; height: 46px; border-radius: 50%; border: 2px solid #d9d2c3; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #8a8377; flex: none; }
+    #root .dl .ph { height: 14px; border-radius: 7px; background: #eee9df; flex: 1; }
+    #root .rad { display: flex; align-items: center; gap: 20px; font-weight: 600; font-size: 31px; padding: 16px 0; }
+    #root .rad .o { width: 40px; height: 40px; border-radius: 50%; border: 3px solid #b9b1a3; position: relative; flex: none; }
+    #root .rad .o div { position: absolute; inset: 7px; border-radius: 50%; background: #2f6fe0; transform: scale(0); }
+    #root .tabs3 { display: flex; gap: 28px; margin: 22px 0 10px; border-bottom: 2px solid #f0ece4; }
+    #root .tabs3 div { font-weight: 600; font-size: 27px; color: #8a8377; padding-bottom: 12px; }
+    #root .tabs3 .on { color: #24221f; border-bottom: 4px solid #24221f; margin-bottom: -2px; }
+    #root .chip2 { display: inline-flex; align-items: center; gap: 10px; border-radius: 22px; padding: 10px 20px; font-weight: 800; font-size: 28px; position: relative; margin-right: 12px; }
+    #root .chip2 .x { position: absolute; left: 10px; right: 10px; top: 50%; height: 4px; background: #e0402a; transform: scaleX(0); transform-origin: 0 50%; }
+    #root .feat { display: flex; align-items: center; justify-content: space-between; border: 2px solid #f0ece4; border-radius: 18px; padding: 18px 24px; margin-top: 14px; }
+    #root .feat .fn { font-weight: 800; font-size: 30px; } #root .feat .fs { font-weight: 800; font-size: 24px; padding: 8px 16px; border-radius: 16px; background: #f1ede5; color: #8a8377; }
+    #root .chk { width: 40px; height: 40px; border-radius: 10px; border: 3px solid #b9b1a3; display: flex; align-items: center; justify-content: center; flex: none; }
+    #root .chk svg { width: 26px; height: 26px; opacity: 0; }
+    #root .big15 { display: flex; align-items: baseline; gap: 14px; font-weight: 800; font-size: 150px; letter-spacing: -6px; color: #1f1d1a; }
+    #root .big15 span { font-size: 54px; letter-spacing: -1px; color: #7a7366; }
+    #root .inc .sum { font-weight: 800; font-size: 96px; letter-spacing: -4px; font-variant-numeric: tabular-nums; margin-top: 6px; }
+    #root .inc svg { width: 100%; height: 360px; margin-top: 20px; }
+    #root .tip { position: absolute; right: 54px; top: 210px; background: #1f1d1a; color: #fff; border-radius: 16px; padding: 12px 20px; font-weight: 600; font-size: 24px; opacity: 0; }
+    #root .tip b { display: block; font-size: 38px; font-weight: 800; }
+    #root .done { left: 140px; right: 140px; top: 640px; text-align: center; padding: 60px 40px; }
+    #root .done .ok { width: 150px; height: 150px; border-radius: 50%; background: #2f9e62; margin: 0 auto 26px; display: flex; align-items: center; justify-content: center; }
+  
+    /* сохранить */
+    #root .sv { left: 340px; top: 640px; width: 400px; height: 400px; display: flex; align-items: center; justify-content: center; }
+    #root .sv svg { width: 200px; height: 200px; }
+    #root .toast { position: absolute; left: 0; right: 0; top: 1110px; text-align: center; opacity: 0; }
+    #root .toast span { display: inline-block; background: #24221f; color: #fff; font-weight: 600; font-size: 34px; padding: 14px 32px 16px; border-radius: 40px; }
+    
+    #root .ctc { display: flex; gap: 40px; justify-content: center; margin-top: 30px; }
+    #root .ct { text-align: center; position: relative; width: 170px; }
+    #root .ct .cv { width: 130px; height: 130px; border-radius: 50%; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 54px; color: #fff; }
+    #root .ct .cl { font-weight: 800; font-size: 28px; }
+    #root .ct .cx { position: absolute; right: 8px; top: -4px; width: 52px; height: 52px; border-radius: 50%; background: #e0402a; display: flex; align-items: center; justify-content: center; transform: scale(0); box-shadow: 0 0 0 5px #fff; }
+    #root .vprev { display: flex; gap: 22px; align-items: center; margin-top: 22px; padding: 16px; border-radius: 20px; background: #f6f3ed; }
+    #root .vprev img { width: 200px; height: 112px; border-radius: 14px; object-fit: cover; }
+    #root .vprev .vt { font-weight: 800; font-size: 30px; line-height: 1.2; }
+    #root .vc { font-weight: 800; font-size: 150px; letter-spacing: -6px; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 16px; }
+    #root .vc span { font-size: 44px; letter-spacing: -1px; color: #7a7366; }
+    #root .rep { position: absolute; right: 50px; top: 50px; width: 90px; height: 90px; }
+    #root .bigx { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    #root .clock { display: flex; align-items: center; gap: 26px; font-weight: 800; font-size: 150px; letter-spacing: -6px; font-variant-numeric: tabular-nums; }
+    #root .clock span { font-size: 48px; letter-spacing: -1px; color: #7a7366; }
+    #root .row3 { display: flex; align-items: center; gap: 20px; padding: 22px 0; border-top: 1px solid #f0ece4; opacity: .28; }
+    #root .row3 .rl { width: 300px; font-weight: 800; font-size: 32px; line-height: 1.15; }
+    #root .row3 svg { width: 260px; height: 110px; flex: none; }
+    #root .row3 .rb { display: flex; flex-direction: column; gap: 8px; }
+    #root .row3 .chip2 { white-space: nowrap; opacity: 0; margin: 0; font-size: 25px; padding: 8px 16px; }
+    #root .half { font-weight: 800; font-size: 46px; letter-spacing: -1px; display: flex; align-items: center; gap: 20px; }
+    #root .half .hi { width: 72px; height: 72px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 42px; color: #fff; flex: none; }
+  
+    /* канал */
+    #root .chc { left: 90px; right: 90px; top: 500px; height: 220px; }
+    #root .chc img { position: absolute; left: 32px; top: 30px; width: 160px; height: 160px; border-radius: 50%; object-fit: cover; }
+    #root .chc .n { position: absolute; left: 220px; top: 44px; font-weight: 800; font-size: 46px; letter-spacing: -1.5px; }
+    #root .chc .m { position: absolute; left: 220px; top: 112px; font-weight: 600; font-size: 30px; color: #6f695f; }
+    #root .tabs { position: absolute; left: 90px; top: 750px; display: flex; gap: 14px; }
+    #root .tab { background: #fffdf9; border-radius: 22px; padding: 10px 24px 12px; font-weight: 600; font-size: 30px; color: #6f695f; box-shadow: 0 6px 16px rgba(70,55,30,.08); }
+    #root .tab.on { background: #24221f; color: #fff; }
+    #root .vr { left: 90px; right: 90px; height: 170px; }
+    #root .vr img { position: absolute; left: 20px; top: 18px; width: 238px; height: 134px; border-radius: 18px; object-fit: cover; }
+    #root .vr .vn { position: absolute; left: 290px; right: 30px; top: 30px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 800; font-size: 38px; letter-spacing: -1px; }
+    #root .vr .vv { position: absolute; left: 290px; top: 86px; font-weight: 800; font-size: 44px; color: #d4522a; font-variant-numeric: tabular-nums; letter-spacing: -1px; }
+    #root .vr .vv small { font-size: 30px; color: #6f695f; font-weight: 600; letter-spacing: 0; }
+    
+    #root .main { position: absolute; left: 90px; right: 90px; top: 470px; opacity: 0; }
+    #root .main img { width: 100%; height: 506px; object-fit: cover; border-radius: 30px; display: block; box-shadow: 0 30px 70px rgba(70,55,30,.18); }
+    #root .main .mt { font-weight: 800; font-size: 44px; letter-spacing: -1.2px; line-height: 1.12; margin-top: 26px; color: #1f1d1a; }
+    #root .main .mc { font-weight: 600; font-size: 28px; color: #7a7366; margin-top: 10px; }
+    #root .views { position: absolute; left: 90px; right: 90px; top: 1180px; display: flex; align-items: baseline; gap: 18px; opacity: 0; }
+    #root .views b { font-weight: 800; font-size: 104px; letter-spacing: -4px; font-variant-numeric: tabular-nums; color: #1f1d1a; }
+    #root .views span { font-weight: 600; font-size: 34px; color: #7a7366; }
+    #root .chips5 { position: absolute; left: 90px; top: 1320px; display: flex; gap: 14px; }
+    #root .chips5 .chip2 { opacity: 0; }
+    #root .frm { left: 90px; right: 90px; top: 560px; }
+    #root .frm .fr { display: flex; align-items: center; justify-content: space-between; padding: 26px 0; border-bottom: 1px solid #f0ece4; opacity: 0; }
+    #root .frm .fr .a { font-weight: 600; font-size: 32px; color: #7a7366; } #root .frm .fr .b { font-weight: 800; font-size: 44px; letter-spacing: -1px; }
+    #root .frm .op { font-weight: 800; font-size: 56px; color: #d4522a; text-align: center; opacity: 0; }
+  
+    #root .yt { position: absolute; left: 0; right: 0; top: 520px; text-align: center; opacity: 0; }
+    #root .yt svg { width: 260px; height: 184px; }
+    #root .yt div { font-weight: 800; font-size: 72px; letter-spacing: -2px; margin-top: 10px; }
+    #root .lst { position: absolute; left: 0; right: 0; top: 760px; height: 640px; overflow: hidden; }
+    #root .lst .inner { position: absolute; left: 0; right: 0; top: 0; }
+    #root .lst .vr { position: relative; left: 90px; margin-bottom: 22px; width: 900px; top: auto; }
+    #root .cur { position: absolute; left: 0; top: 0; width: 46px; height: 66px; z-index: 30; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); opacity: 0; }
+    #root .sw { position: absolute; left: 140px; right: 140px; top: 520px; text-align: center; padding: 50px 40px; }
+    #root .sw .tm { font-weight: 800; font-size: 150px; letter-spacing: -6px; font-variant-numeric: tabular-nums; color: #1f1d1a; }
+    #root .sw .pb { height: 16px; border-radius: 8px; background: #eee9df; overflow: hidden; margin: 26px 20px 30px; }
+    #root .sw .pb div { width: 0; height: 100%; background: #2f6fe0; border-radius: 8px; }
+    #root .stg { display: flex; justify-content: center; gap: 14px; }
+    #root .stg .chip2 { opacity: .35; }
+    #root .upl { left: 140px; right: 140px; top: 600px; padding: 44px; }
+    #root .btnc { display: inline-flex; align-items: center; gap: 12px; border: 2px solid #e4dfd5; border-radius: 40px; padding: 14px 28px; font-weight: 800; font-size: 34px; }
+    #root .menu { margin-top: 20px; border-radius: 22px; box-shadow: 0 20px 40px rgba(70,55,30,.15); background: #fff; padding: 10px 0; width: 480px; opacity: 0; }
+    #root .menu div { padding: 18px 28px; font-weight: 600; font-size: 32px; }
+    #root .menu .on { background: #f3efe7; }
+    #root .pub { margin-top: 26px; font-weight: 800; font-size: 40px; color: #1f7a47; opacity: 0; }
+    #root .ph { left: 140px; right: 140px; top: 600px; padding: 60px 40px; text-align: center; border: 4px dashed #d6b254; }
+    @font-face { font-family: "UI"; src: url("assets/fonts/Inter-Regular.otf"); font-weight: 400; }
+    @font-face { font-family: "UI"; src: url("assets/fonts/Inter-Medium.otf"); font-weight: 500; }
+    @font-face { font-family: "UI"; src: url("assets/fonts/Inter-SemiBold.otf"); font-weight: 600; }
+    #root .ys { position: absolute; left: 50px; right: 50px; top: 400px; background: #fff; border-radius: 22px; box-shadow: 0 40px 90px rgba(40,30,20,.22), 0 8px 20px rgba(40,30,20,.08); font-family: "UI", sans-serif; color: #0f0f0f; overflow: hidden; }
+    #root .ys .hd { display: flex; align-items: center; padding: 34px 40px 22px; font-size: 36px; font-weight: 500; }
+    #root .ys .hd b { flex: 1; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #root .ys .hd span { color: #606060; font-size: 40px; margin-left: 24px; }
+    #root .ys .stp { display: flex; justify-content: space-between; padding: 6px 50px 26px; border-bottom: 1px solid #e5e5e5; font-size: 21px; color: #606060; }
+    #root .ys .stp div { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    #root .ys .stp i { width: 22px; height: 22px; border-radius: 50%; background: #065fd4; display: block; }
+    #root .ys .stp .on { color: #0f0f0f; font-weight: 600; }
+    #root .ys .bd { display: flex; gap: 34px; padding: 34px 40px 30px; }
+    #root .ys .vis { flex: 1; }
+    #root .ys h3 { margin: 0 0 8px; font-size: 34px; font-weight: 600; }
+    #root .ys .sub { font-size: 22px; color: #606060; margin-bottom: 22px; }
+    #root .ys .opt { border: 1px solid #ccc; border-radius: 12px; padding: 22px 24px; }
+    #root .ys .rd { display: flex; align-items: center; gap: 18px; font-size: 26px; padding: 9px 0; }
+    #root .ys .rd i { width: 26px; height: 26px; border-radius: 50%; border: 2.5px solid #606060; box-sizing: border-box; position: relative; display: block; flex: none; }
+    #root .ys .rd i b { position: absolute; inset: 4px; border-radius: 50%; background: #065fd4; transform: scale(0); }
+    #root .ys .pv { width: 300px; flex: none; background: #f9f9f9; border-radius: 12px; overflow: hidden; }
+    #root .ys .pv img { display: block; width: 300px; height: 300px; object-fit: cover; object-position: 50% 30%; }
+    #root .ys .pv .meta { padding: 16px 18px; font-size: 19px; color: #606060; line-height: 1.35; }
+    #root .ys .pv .meta a { color: #065fd4; display: block; margin-bottom: 10px; white-space: nowrap; }
+    #root .ys .pv .meta b { color: #0f0f0f; font-weight: 500; display: block; }
+    #root .ys .ft { display: flex; align-items: center; gap: 16px; padding: 22px 40px; border-top: 1px solid #e5e5e5; font-size: 22px; color: #606060; }
+    #root .ys .ft .st { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    #root .ys .ft .bar { height: 6px; border-radius: 3px; background: #e5e5e5; overflow: hidden; width: 300px; }
+    #root .ys .ft .bar div { height: 100%; width: 60%; background: #065fd4; }
+    #root .ys .pubb { background: #065fd4; color: #fff; font-weight: 500; font-size: 26px; padding: 18px 30px; border-radius: 30px; }
+    #root .toast { position: absolute; left: 150px; right: 150px; top: 1260px; background: #0f0f0f; color: #fff; font-family: "UI", sans-serif; font-size: 30px; border-radius: 16px; padding: 26px 34px; display: flex; gap: 18px; align-items: center; opacity: 0; }
+    #root .toast i { width: 38px; height: 38px; border-radius: 50%; background: #2ba640; display: flex; align-items: center; justify-content: center; flex: none; }
+    #root .shot { position: absolute; left: 40px; top: 600px; width: 1000px; border-radius: 24px; overflow: hidden; background: #fff; box-shadow: 0 40px 90px rgba(40,30,20,.2); opacity: 0; transform-origin: 50% 50%; }
+    #root .shot img { display: block; width: 1000px; }
+    #root .shot .ul { position: absolute; left: 668px; top: 112px; width: 0; height: 5px; border-radius: 3px; background: #e0402a; }
+      #root .chc2 img { border-radius: 50%; }
+    #root .row3 { position: absolute; left: 110px; right: 110px; }
+</style>
+  <div id="root" data-composition-id="cards40" data-width="1080" data-height="1920">
+    <div class="dots" id="dots"></div><div class="vign"></div>
+    <svg class="cur" id="cur" viewBox="0 0 28 40"><path d="M2 2 L2 31 L9 24.5 L13.6 35.5 L18 33.6 L13.5 22.8 L22.6 22.8 Z" fill="#111" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>
+    <div class="sc" id="sC">
+      <div class="lbl"><span class="pill">YouTube · популярный канал</span></div>
+      <div class="card chc" id="chc" style="top:330px;opacity:0"><div style="position:absolute;left:32px;top:30px;width:160px;height:160px;border-radius:50%;background:#e2dbcc"></div><div class="n">Популярный канал</div><div class="m">миллионы просмотров · скрин пришлёшь</div></div>
+      <div class="card" id="v0" style="left:90px;top:640px;width:430px;height:290px;overflow:hidden"><div style="height:200px;background:linear-gradient(135deg,#e9e3d7,#d9d1c2);display:flex;align-items:center;justify-content:center"><svg width="70" height="70" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="rgba(36,34,31,.18)"/><path d="M10 8v8l6-4z" fill="#fffdf9"/></svg></div><div style="padding:16px 22px;font-weight:800;font-size:28px;color:#6f695f">Вирусное видео 1</div></div><div class="card" id="v1" style="left:560px;top:640px;width:430px;height:290px;overflow:hidden"><div style="height:200px;background:linear-gradient(135deg,#e9e3d7,#d9d1c2);display:flex;align-items:center;justify-content:center"><svg width="70" height="70" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="rgba(36,34,31,.18)"/><path d="M10 8v8l6-4z" fill="#fffdf9"/></svg></div><div style="padding:16px 22px;font-weight:800;font-size:28px;color:#6f695f">Вирусное видео 2</div></div><div class="card" id="v2" style="left:90px;top:960px;width:430px;height:290px;overflow:hidden"><div style="height:200px;background:linear-gradient(135deg,#e9e3d7,#d9d1c2);display:flex;align-items:center;justify-content:center"><svg width="70" height="70" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="rgba(36,34,31,.18)"/><path d="M10 8v8l6-4z" fill="#fffdf9"/></svg></div><div style="padding:16px 22px;font-weight:800;font-size:28px;color:#6f695f">Вирусное видео 3</div></div><div class="card" id="v3" style="left:560px;top:960px;width:430px;height:290px;overflow:hidden"><div style="height:200px;background:linear-gradient(135deg,#e9e3d7,#d9d1c2);display:flex;align-items:center;justify-content:center"><svg width="70" height="70" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="rgba(36,34,31,.18)"/><path d="M10 8v8l6-4z" fill="#fffdf9"/></svg></div><div style="padding:16px 22px;font-weight:800;font-size:28px;color:#6f695f">Вирусное видео 4</div></div><div class="card" id="v4" style="left:90px;top:1280px;width:430px;height:290px;overflow:hidden"><div style="height:200px;background:linear-gradient(135deg,#e9e3d7,#d9d1c2);display:flex;align-items:center;justify-content:center"><svg width="70" height="70" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="rgba(36,34,31,.18)"/><path d="M10 8v8l6-4z" fill="#fffdf9"/></svg></div><div style="padding:16px 22px;font-weight:800;font-size:28px;color:#6f695f">Вирусное видео 5</div></div><div class="card" id="v5" style="left:560px;top:1280px;width:430px;height:290px;overflow:hidden"><div style="height:200px;background:linear-gradient(135deg,#e9e3d7,#d9d1c2);display:flex;align-items:center;justify-content:center"><svg width="70" height="70" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="rgba(36,34,31,.18)"/><path d="M10 8v8l6-4z" fill="#fffdf9"/></svg></div><div style="padding:16px 22px;font-weight:800;font-size:28px;color:#6f695f">Вирусное видео 6</div></div>
+      <div class="note" id="nC" style="left:110px;top:1600px">вот этот!</div>
+      <div style="position:absolute;right:40px;top:200px;background:#e0402a;color:#fff;font-weight:800;font-size:26px;padding:8px 18px;border-radius:14px">ЗАГЛУШКА</div>
+      <div class="h" id="hC2" style="top:1640px;opacity:0;font-size:64px">Такой же сделаем<i></i></div>
+    </div>
+    <div class="sc" id="sT"><div class="lbl"><span class="pill">Forge Vision</span></div><div class="h" id="hT">Ролик готов через<i></i></div>
+      <div class="card sw" id="sw"><div class="tm" id="tm">00:00</div><div class="pb"><div id="pbar"></div></div>
+        <div class="stg"><div class="chip2 good" id="c1">Озвучка ✓</div><div class="chip2 good" id="c2">Картинки ✓</div><div class="chip2 good" id="c3">Монтаж ✓</div></div></div>
+      <div class="note" id="nT" style="left:330px;top:1100px">готово!</div></div>
+    <div class="sc" id="sU"><div class="lbl"><span class="pill">YouTube Studio</span></div>
+      <div class="ys" id="ys">
+        <div class="hd"><b>Если исчезнет Луна</b><span>⋮</span><span>✕</span></div>
+        <div class="stp"><div><i></i>Сведения</div><div><i></i>Элементы</div><div><i></i>Проверки</div><div class="on"><i></i>Доступ</div></div>
+        <div class="bd">
+          <div class="vis"><h3>Параметры доступа</h3><div class="sub">Выберите, кто может смотреть видео</div>
+            <div class="opt"><div class="rd"><i id="r1"><b></b></i>Сохранить или опубликовать</div>
+              <div class="rd" style="padding-left:44px"><i><b></b></i>Ограниченный доступ</div>
+              <div class="rd" style="padding-left:44px"><i><b></b></i>Доступ по ссылке</div>
+              <div class="rd" style="padding-left:44px"><i id="r4"><b id="r4b"></b></i>Открытый доступ</div></div></div>
+          <div class="pv"><img src="assets/r40/thumb.jpg"><div class="meta">Ссылка на видео<a>youtube.com/shorts/x7Qm2…</a>Название файла<b>rolik_40.mp4</b></div></div>
+        </div>
+        <div class="ft"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 4l-5 5h3v6h4V9h3z" fill="#606060"/><rect x="5" y="17" width="14" height="2.4" fill="#606060"/></svg>
+          <div class="st"><span id="up1">Загрузка… 60%</span><div class="bar"><div id="ubar"></div></div></div>
+          <div class="pubb" id="pubb">Опубликовать</div></div>
+      </div>
+      <div class="toast" id="toast"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" fill="none"/></svg></i>Видео опубликовано</div></div>
+    <div class="sc" id="sD"><div class="lbl"><span class="pill">Без ограничений</span></div><div class="h" id="hD">По 2 ролика в день<i></i></div>
+      <div class="card row" id="d0" style="top:620px"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2.5" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M16 11l5-3v8l-5-3" stroke="#3a3631" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg></div><div class="t" style="font-size:52px">Без лимитов</div><div class="tag ok" id="dt0">✓</div></div>
+      <div class="card row" id="d1" style="top:850px"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M12 8v4l3 2" stroke="#3a3631" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></div><div class="t" style="font-size:52px">Без токенов</div><div class="tag ok" id="dt1">✓</div></div>
+      <div class="card row" id="d2" style="top:1080px"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2.5" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M16 11l5-3v8l-5-3" stroke="#3a3631" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg></div><div class="t" style="font-size:44px">Больше роликов — больше дохода</div><div class="tag ok" id="dt2">✓</div></div>
+    </div>
+    <div class="sc" id="sP"><div class="lbl"><span class="pill">Первым пользователям</span></div><div class="h" id="hP">Сейчас раздают<i></i></div>
+      <div class="card row" id="p1" style="top:620px"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-2a2.5 2.5 0 0 0 0-5Z" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M14 5v14" stroke="#3a3631" stroke-width="1.7" stroke-dasharray="2 2.2"/></svg></div><div class="t">Промокоды</div><div class="tag ok" id="q1p">✓</div></div>
+      <div class="card row" id="p2" style="top:850px"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10" rx="2" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M8 10.5V7.5a4 4 0 0 1 7.7-1.5" stroke="#3a3631" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.4" fill="#3a3631"/></svg></div><div class="t">Бесплатный доступ</div><div class="tag ok" id="q2p">✓</div></div>
+      <div class="card row" id="p3" style="top:1080px"><div class="ic"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8L3.5 9.2l5.9-.8Z" stroke="#3a3631" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg></div><div class="t">Полная версия</div><div class="tag ok" id="q3p">все функции</div></div>
+
+
+
+
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#dots", { x: 0, y: 0 }, { x: -50, y: -80, duration: 66.76, ease: "none" }, 0);
+    function inCard(sel, t) { tl.fromTo(sel, { y: 70, scale: .95, rotationX: 8, opacity: 0 }, { y: 0, scale: 1, rotationX: 0, opacity: 1, duration: .75, ease: "expo.out" }, t); }
+    function inHead(sel, t) { tl.fromTo(sel, { y: 24, opacity: 0, filter: "blur(8px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: .5, ease: "power3.out" }, t); }
+    function scene(id, t0, t1) { tl.set(id, { opacity: 1 }, t0); tl.to(id, { opacity: 0, scale: .96, filter: "blur(6px)", duration: .25, ease: "power2.in" }, t1 - .25); }
+    function note(sel, t) { tl.fromTo(sel, { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: .45, ease: "power2.out" }, t); }
+    function pop(sel, t) { tl.fromTo(sel, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2.6)" }, t); }
+    function move(x, y, t, d) { tl.to("#cur", { x: x, duration: d, ease: "power3.inOut" }, t); tl.to("#cur", { y: y, duration: d, ease: "back.out(1.2)" }, t); }
+    function click(t) { tl.to("#cur", { scale: .86, duration: .07, transformOrigin: "0 0" }, t); tl.to("#cur", { scale: 1, duration: .1 }, t + .08); }
+        scene("#sC", 15.4, 24.2); inCard("#chc", 15.450000000000001);
+    [0,1,2,3,4,5].forEach(i => inCard("#v" + i, 15.9 + i * .1));
+    tl.fromTo("#cur", { x: 760, y: 1700, opacity: 0 }, { opacity: 1, duration: .1 }, 18.5); move(300, 790, 18.599999999999998, .45); click(19.2);
+    tl.to("#v0", { scale: 1.04, boxShadow: "0 0 0 5px #e0402a, 0 30px 70px rgba(70,55,30,.18)", duration: .3 }, 19.23); note("#nC", 19.3);
+    tl.to(["#v1","#v2","#v3","#v4","#v5"], { opacity: .3, duration: .3 }, 19.3); tl.to("#cur", { opacity: 0, duration: .2 }, 19.9);
+    tl.to("#v0", { x: 215, y: -10, scale: 1.55, duration: .6, ease: "power3.inOut" }, 22.650000000000002); tl.to(["#v1","#v2","#v3","#v4","#v5","#nC"], { opacity: 0, duration: .3 }, 22.650000000000002); inHead("#hC2", 22.900000000000002);
+    scene("#sT", 43.7, 45.2); inHead("#hT", 43.720000000000006); inCard("#sw", 43.75);
+    const TM = { s: 0 }; tl.to(TM, { s: 900, duration: 1.05, ease: "power1.in", onUpdate: () => { const m = Math.floor(TM.s / 60), s = Math.floor(TM.s % 60); document.getElementById("tm").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0"); } }, 43.82);
+    tl.to("#pbar", { width: "100%", duration: 1.05, ease: "power1.in" }, 43.82); ["#c1","#c2","#c3"].forEach((x, i) => tl.to(x, { opacity: 1, duration: .1 }, 44.0 + i * 0.35));
+    tl.to("#pbar", { backgroundColor: "#2f9e62", duration: .2 }, 44.87); note("#nT", 44.87);
+    scene("#sU", 47.1, 48.6); inCard("#ys", 47.1);
+    const UP = { v: 60 }; tl.to(UP, { v: 100, duration: .6, ease: "power1.inOut", onUpdate: () => { document.getElementById("up1").textContent = UP.v >= 99.5 ? "Загрузка завершена · проверки пройдены" : "Загрузка… " + Math.round(UP.v) + "%"; } }, 47.2);
+    tl.fromTo("#ubar", { width: "60%" }, { width: "100%", duration: .6, ease: "power1.inOut" }, 47.2); tl.to("#ubar", { backgroundColor: "#2ba640", duration: .1 }, 47.800000000000004);
+    tl.set("#cur", { x: 760, y: 1500 }, 47.1); tl.to("#cur", { opacity: 1, duration: .1 }, 47.15); move(168, 912, 47.18, .3); click(47.5);
+    tl.to("#r4", { borderColor: "#065fd4", duration: .1 }, 47.54); tl.to("#r4b", { scale: 1, duration: .18, ease: "back.out(3)" }, 47.54);
+    move(850, 1150, 47.620000000000005, .3); click(47.96); tl.to("#pubb", { scale: .94, backgroundColor: "#0b4fb0", duration: .07 }, 47.96); tl.to("#pubb", { scale: 1, duration: .15 }, 48.04);
+    tl.to("#cur", { opacity: 0, duration: .15 }, 48.15); tl.fromTo("#toast", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .22, ease: "power3.out" }, 48.06);
+    scene("#sD", 48.6, 57.3); inHead("#hD", 49.099999999999994);
+    inCard("#d0", 51.4); pop("#dt0", 51.75);
+    inCard("#d1", 52.0); pop("#dt1", 52.35);
+    inCard("#d2", 54.599999999999994); pop("#dt2", 54.949999999999996);
+    scene("#sP", 60.5, 64.6); inHead("#hP", 60.55);
+    [["#p1", "#q1p", .5], ["#p2", "#q2p", 1.1], ["#p3", "#q3p", 2.0]].forEach(([p, q, t]) => { inCard(p, 60.5 + t - .2); tl.fromTo(q, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .4, ease: "back.out(2.6)" }, 60.5 + t + .35); });
+    window.__timelines["cards40"] = tl;
+  </script>
+</template>
