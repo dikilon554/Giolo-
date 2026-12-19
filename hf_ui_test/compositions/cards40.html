@@ -209,6 +209,10 @@
     #root .abc .im img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 45%; }
     #root .abc .t { position: absolute; left: 34px; right: 34px; top: 530px; font-weight: 800; font-size: 40px; letter-spacing: -1px; line-height: 1.12; color: #24221f;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    #root .abc mark { background: rgba(255,216,77,0); color: inherit; padding: 0 6px; margin: 0 -2px; border-radius: 6px; }
+    #root .abr { left: 140px; right: 140px; height: 120px; }
+    #root .abr .num { position: absolute; left: 26px; top: 25px; width: 70px; height: 70px; border-radius: 22px; background: #24221f; color: #fff; font-weight: 800; font-size: 36px; display: flex; align-items: center; justify-content: center; }
+    #root .abr .t { left: 120px !important; font-size: 40px !important; }
     #root .fr { position: absolute; top: 1010px; width: 240px; height: 426px; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.3); opacity: 0; }
     #root .fr img { width: 100%; height: 100%; object-fit: cover; }
     #root .cap { position: absolute; top: 1460px; width: 280px; white-space: nowrap; text-align: center; background: #fffdf9; color: #24221f; font-weight: 800; font-size: 26px; padding: 12px 0 14px; border-radius: 22px; box-shadow: 0 10px 24px rgba(70,55,30,.12); opacity: 0; }
@@ -233,8 +237,8 @@
       <div class="note" id="nC" style="left:384px;top:600px;transform:rotate(-4deg)">самое вирусное!</div>
     </div>
     <div class="sc" id="sB"><div class="lbl"><span class="pill">Про что ролик</span></div>
-      <div class="card abc" id="abc"><div class="im"><img id="abi" src="assets/r40/v0.jpg"></div><div class="t">Как древние люди спали в ледниковый период и не замерзали</div></div>
-      <div class="fr" id="fr_0" style="left:120px"><img src="assets/r40/f0.jpg"></div><div class="fr" id="fr_1" style="left:420px"><img src="assets/r40/f1.jpg"></div><div class="fr" id="fr_2" style="left:720px"><img src="assets/r40/f2.jpg"></div><div class="cap" id="cp0" style="left:100px">Каменный век</div><div class="cap" id="cp1" style="left:400px">Быт древних людей</div><div class="cap" id="cp2" style="left:700px">Простая рисовка</div>
+      <div class="card abc" id="abc"><div class="im"><img id="abi" src="assets/r40/v0.jpg"></div><div class="t">Как древние люди спали <mark id="abm">в ледниковый период</mark> и не замерзали</div></div>
+      <div class="card row abr" id="ar0" style="top:1010px"><div class="num">1</div><div class="t">Каменный век</div></div><div class="card row abr" id="ar1" style="top:1160px"><div class="num">2</div><div class="t">Как спали древние люди</div></div><div class="card row abr" id="ar2" style="top:1310px"><div class="num">3</div><div class="t">Мороз −25° в пещере</div></div>
     </div>
     <div class="sc" id="sT"><div class="lbl"><span class="pill">Forge Vision</span></div><div class="h" id="hT">Ролик готов через<i></i></div>
       <div class="card sw" id="sw"><div class="tm" id="tm">00:00</div><div class="pb"><div id="pbar"></div></div>
@@ -296,7 +300,8 @@
     tl.to("#vr0", { opacity: 1, duration: .1 }, 20.080000000000002); tl.to("#v0", { scale: 1.06, duration: .2 }, 20.080000000000002); tl.to("#cur", { opacity: 0, duration: .12 }, 20.330000000000002);
     scene("#sB", 22.6, 24.2); tl.fromTo("#abc", { scale: .72, y: 120, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: .45, ease: "expo.out" }, 22.6);
     tl.fromTo("#abi", { scale: 1 }, { scale: 1.12, duration: 1.60, ease: "sine.inOut" }, 22.6);
-    [-7, 0, 7].forEach((r, i) => { tl.fromTo("#fr_" + i, { y: -420, scale: .4, rotation: 0, opacity: 0 }, { y: 0, scale: 1, rotation: r, opacity: 1, duration: .5, ease: "back.out(1.4)" }, 23.0 + i * 0.180); tl.fromTo("#cp" + i, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .3, ease: "power2.out" }, 23.25 + i * 0.180); });
+    tl.to("#abm", { backgroundColor: "rgba(255,216,77,1)", duration: .35, ease: "power2.out" }, 22.950000000000003);
+    [0, 1, 2].forEach(i => inCard("#ar" + i, 23.0 + i * 0.200));
     scene("#sT", 43.7, 44.6); inHead("#hT", 43.720000000000006); inCard("#sw", 43.75);
     const TM = { s: 0 }; tl.to(TM, { s: 900, duration: 0.60, ease: "power1.in", onUpdate: () => { const m = Math.floor(TM.s / 60), s = Math.floor(TM.s % 60); document.getElementById("tm").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0"); } }, 43.800000000000004);
     tl.to("#pbar", { width: "100%", duration: 0.60, ease: "power1.in" }, 43.800000000000004); ["#c1","#c2","#c3"].forEach((x, i) => tl.to(x, { opacity: 1, duration: .1 }, 43.900000000000006 + i * 0.20));

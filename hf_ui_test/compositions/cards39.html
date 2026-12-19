@@ -209,6 +209,10 @@
     #root .abc .im img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 45%; }
     #root .abc .t { position: absolute; left: 34px; right: 34px; top: 530px; font-weight: 800; font-size: 40px; letter-spacing: -1px; line-height: 1.12; color: #24221f;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    #root .abc mark { background: rgba(255,216,77,0); color: inherit; padding: 0 6px; margin: 0 -2px; border-radius: 6px; }
+    #root .abr { left: 140px; right: 140px; height: 120px; }
+    #root .abr .num { position: absolute; left: 26px; top: 25px; width: 70px; height: 70px; border-radius: 22px; background: #24221f; color: #fff; font-weight: 800; font-size: 36px; display: flex; align-items: center; justify-content: center; }
+    #root .abr .t { left: 120px !important; font-size: 40px !important; }
     #root .fr { position: absolute; top: 1010px; width: 240px; height: 426px; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.3); opacity: 0; }
     #root .fr img { width: 100%; height: 100%; object-fit: cover; }
     #root .cap { position: absolute; top: 1460px; width: 280px; white-space: nowrap; text-align: center; background: #fffdf9; color: #24221f; font-weight: 800; font-size: 26px; padding: 12px 0 14px; border-radius: 22px; box-shadow: 0 10px 24px rgba(70,55,30,.12); opacity: 0; }
@@ -222,28 +226,14 @@
     #root .gl svg { position: absolute; left: 50px; top: 160px; width: 800px; height: 460px; overflow: visible; }
     #root .gl .gt { position: absolute; left: 56px; top: 50px; font-weight: 800; font-size: 46px; letter-spacing: -1px; }
     #root .gl .up { position: absolute; right: 50px; top: 52px; background: #dff2e6; color: #1f7a47; font-weight: 800; font-size: 32px; padding: 10px 22px 12px; border-radius: 24px; opacity: 0; }
-
-    /* тёмная графитовая тема (№39, как у конкурента: приглушённо, не чёрное) */
-    #root { background: #232427; color: #f1efe9; }
-    #root .dots { background-image: radial-gradient(rgba(255,255,255,.07) 1.6px, transparent 1.7px); }
-    #root .vign { background: radial-gradient(ellipse at 50% 40%, rgba(255,240,215,.07) 0%, rgba(0,0,0,0) 62%), radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%); }
-    #root .pill { background: rgba(255,255,255,.08); color: #c9c5bc; box-shadow: none; }
-    #root .card { background: #313236; box-shadow: 0 40px 80px rgba(0,0,0,.45), 0 10px 24px rgba(0,0,0,.3), inset 0 0 0 1px rgba(255,255,255,.05); }
-    #root .row .ic { background: #3d3e43; }
-    #root .row .ok { background: rgba(47,158,98,.2); color: #7fd8a4; }
-    #root .chip2 { background: rgba(255,255,255,.08) !important; color: #d6d2c8 !important; }
-    #root .yv .vt { color: #f1efe9; } #root .yv .vm { color: #a8a399; }
-    #root .chh .m { color: #a8a399; }
-    #root .abc .t { color: #f1efe9; } #root .cap { background: #3a3b40; color: #f1efe9; }
-    #root .sw .tm { color: #f1efe9; }
 </style>
   <div id="root" data-composition-id="cards39" data-width="1080" data-height="1920">
     <div class="dots" id="dots"></div><div class="vign"></div>
     <svg class="cur" id="cur" viewBox="0 0 28 40"><path d="M2 2 L2 31 L9 24.5 L13.6 35.5 L18 33.6 L13.5 22.8 L22.6 22.8 Z" fill="#111" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>
     <div class="sc" id="sF"><div class="lbl"><span class="pill">Только нейросеть</span></div><div class="h" id="hF">Без лица и камеры<i></i></div>
-      <div class="card row" id="fr0" style="top:620px"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4" stroke="#e8e4da" stroke-width="1.7" fill="none"/><path d="M4.5 20c1.2-3.6 4-5.2 7.5-5.2s6.3 1.6 7.5 5.2" stroke="#e8e4da" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></div><div class="t">Без лица</div></div>
-      <div class="card row" id="fr1" style="top:850px"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2.5" stroke="#e8e4da" stroke-width="1.7" fill="none"/><path d="M16 11l5-3v8l-5-3" stroke="#e8e4da" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg></div><div class="t">Без камеры</div></div>
-      <div class="card row" id="fr2" style="top:1080px"><div class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" stroke="#e8e4da" stroke-width="1.7" fill="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="#e8e4da" stroke-width="1.7" fill="none"/></svg></div><div class="t">Без своего голоса</div></div>
+      <div class="card row" id="fr0" style="top:620px"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M4.5 20c1.2-3.6 4-5.2 7.5-5.2s6.3 1.6 7.5 5.2" stroke="#3a3631" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></div><div class="t">Без лица</div></div>
+      <div class="card row" id="fr1" style="top:850px"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2.5" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M16 11l5-3v8l-5-3" stroke="#3a3631" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg></div><div class="t">Без камеры</div></div>
+      <div class="card row" id="fr2" style="top:1080px"><div class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="#3a3631" stroke-width="1.7" fill="none"/></svg></div><div class="t">Без своего голоса</div></div>
     </div>
     <div class="sc" id="sC">
       <div class="lbl"><span class="pill">YouTube · популярный канал</span></div>
@@ -252,8 +242,8 @@
       <div class="note" id="nC" style="left:549px;top:600px;transform:rotate(-4deg)">самое вирусное!</div>
     </div>
     <div class="sc" id="sB"><div class="lbl"><span class="pill">Про что ролик</span></div>
-      <div class="card abc" id="abc"><div class="im"><img id="abi" src="assets/r39/v0.jpg"></div><div class="t">Как пережить зомби-апокалипсис? Пособие для выживания</div></div>
-      <div class="fr" id="fr_0" style="left:120px"><img src="assets/r39/f0.jpg"></div><div class="fr" id="fr_1" style="left:420px"><img src="assets/r39/f1.jpg"></div><div class="fr" id="fr_2" style="left:720px"><img src="assets/r39/f2.jpg"></div><div class="cap" id="cp0" style="left:100px">Зомби-апокалипсис</div><div class="cap" id="cp1" style="left:400px">Как выжить</div><div class="cap" id="cp2" style="left:700px">Правила по шагам</div>
+      <div class="card abc" id="abc"><div class="im"><img id="abi" src="assets/r39/v0.jpg"></div><div class="t">Как пережить <mark id="abm">зомби-апокалипсис</mark>? Пособие для выживания</div></div>
+      <div class="card row abr" id="ar0" style="top:1010px"><div class="num">1</div><div class="t">Зомби-апокалипсис</div></div><div class="card row abr" id="ar1" style="top:1160px"><div class="num">2</div><div class="t">Как выжить в первый день</div></div><div class="card row abr" id="ar2" style="top:1310px"><div class="num">3</div><div class="t">Пособие по шагам</div></div>
     </div>
     <div class="sc" id="sT"><div class="lbl"><span class="pill">Forge Vision</span></div><div class="h" id="hT">Ролик готов через<i></i></div>
       <div class="card sw" id="sw"><div class="tm" id="tm">00:00</div><div class="pb"><div id="pbar"></div></div>
@@ -278,12 +268,12 @@
       <div class="toast" id="toast"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" fill="none"/></svg></i>Видео опубликовано</div></div>
     <div class="sc" id="sG"><div class="lbl"><span class="pill">YouTube Studio</span></div>
       <div class="card gl" id="gl"><div class="gt">Просмотры</div><div class="up" id="gup">↑ растут</div>
-        <svg viewBox="0 0 800 460"><path d="M0 440 H800" stroke="rgba(255,255,255,.12)" stroke-width="3"/>
+        <svg viewBox="0 0 800 460"><path d="M0 440 H800" stroke="#ece6da" stroke-width="3"/>
         <path id="gline" d="M0 420 C 120 410, 170 380, 250 360 S 380 330, 450 270 S 560 230, 620 150 S 720 60, 800 20" stroke="#2f9e62" stroke-width="10" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div></div>
     <div class="sc" id="sP"><div class="lbl"><span class="pill">Первым пользователям</span></div><div class="h" id="hP">Сейчас раздают<i></i></div>
-      <div class="card row" id="p1" style="top:620px"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-2a2.5 2.5 0 0 0 0-5Z" stroke="#e8e4da" stroke-width="1.7" fill="none"/><path d="M14 5v14" stroke="#e8e4da" stroke-width="1.7" stroke-dasharray="2 2.2"/></svg></div><div class="t">Промокоды</div><div class="tag ok" id="q1p">✓</div></div>
-      <div class="card row" id="p2" style="top:850px"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10" rx="2" stroke="#e8e4da" stroke-width="1.7" fill="none"/><path d="M8 10.5V7.5a4 4 0 0 1 7.7-1.5" stroke="#e8e4da" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.4" fill="#e8e4da"/></svg></div><div class="t">Бесплатный доступ</div><div class="tag ok" id="q2p">✓</div></div>
-      <div class="card row" id="p3" style="top:1080px"><div class="ic"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8L3.5 9.2l5.9-.8Z" stroke="#e8e4da" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg></div><div class="t">Полная версия</div><div class="tag ok" id="q3p">все функции</div></div>
+      <div class="card row" id="p1" style="top:620px"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a2.5 2.5 0 0 0 0 5v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 15.5v-2a2.5 2.5 0 0 0 0-5Z" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M14 5v14" stroke="#3a3631" stroke-width="1.7" stroke-dasharray="2 2.2"/></svg></div><div class="t">Промокоды</div><div class="tag ok" id="q1p">✓</div></div>
+      <div class="card row" id="p2" style="top:850px"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10" rx="2" stroke="#3a3631" stroke-width="1.7" fill="none"/><path d="M8 10.5V7.5a4 4 0 0 1 7.7-1.5" stroke="#3a3631" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.4" fill="#3a3631"/></svg></div><div class="t">Бесплатный доступ</div><div class="tag ok" id="q2p">✓</div></div>
+      <div class="card row" id="p3" style="top:1080px"><div class="ic"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8L3.5 9.2l5.9-.8Z" stroke="#3a3631" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg></div><div class="t">Полная версия</div><div class="tag ok" id="q3p">все функции</div></div>
 
 
 
@@ -316,7 +306,8 @@
     tl.to("#vr0", { opacity: 1, duration: .1 }, 26.03); tl.to("#v0", { scale: 1.06, duration: .2 }, 26.03); tl.to("#cur", { opacity: 0, duration: .12 }, 26.28);
     scene("#sB", 26.3, 28.9); tl.fromTo("#abc", { scale: .72, y: 120, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: .45, ease: "expo.out" }, 26.3);
     tl.fromTo("#abi", { scale: 1 }, { scale: 1.12, duration: 2.60, ease: "sine.inOut" }, 26.3);
-    [-7, 0, 7].forEach((r, i) => { tl.fromTo("#fr_" + i, { y: -420, scale: .4, rotation: 0, opacity: 0 }, { y: 0, scale: 1, rotation: r, opacity: 1, duration: .5, ease: "back.out(1.4)" }, 27.6 + i * 0.180); tl.fromTo("#cp" + i, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: .3, ease: "power2.out" }, 27.85 + i * 0.180); });
+    tl.to("#abm", { backgroundColor: "rgba(255,216,77,1)", duration: .35, ease: "power2.out" }, 26.650000000000002);
+    [0, 1, 2].forEach(i => inCard("#ar" + i, 27.6 + i * 0.233));
     scene("#sT", 43.0, 44.0); inHead("#hT", 43.02); inCard("#sw", 43.05);
     const TM = { s: 0 }; tl.to(TM, { s: 900, duration: 0.65, ease: "power1.in", onUpdate: () => { const m = Math.floor(TM.s / 60), s = Math.floor(TM.s % 60); document.getElementById("tm").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0"); } }, 43.1);
     tl.to("#pbar", { width: "100%", duration: 0.65, ease: "power1.in" }, 43.1); ["#c1","#c2","#c3"].forEach((x, i) => tl.to(x, { opacity: 1, duration: .1 }, 43.2 + i * 0.22));

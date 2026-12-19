@@ -35,7 +35,7 @@ def scroll_for(i, y=980):                  # прокрутка, при кото
 
 CFG = {
  "39": dict(
-    dur=59.09, theme="dark", subs="serif", music=(f"{S}/рилс39/drive/музыка_напряг.mp4", 0.0, -27),
+    dur=59.09, theme="light", avdark=True, subs="phrase", music=(f"{S}/рилс39/drive/музыка_напряг.mp4", 0.0, -27),
     topic="Как пережить зомби-апокалипсис", style=58,
     q1=None, q2="Напиши сценарий для минутного ролика: как пережить зомби-апокалипсис",
     text="Пять правил, которые помогут пережить зомби-апокалипсис. Выживает не самый сильный, а самый внимательный. Номер один. Никогда не шуми. Зомби могут не видеть тебя, но любой громкий звук выдаст твое местоположение. Номер два. Не выходи ночью: в темноте ты не заметишь их первым. Номер три. Запасай воду, а не только еду: без воды не протянешь и трёх дней. Номер четыре. Всегда знай, куда бежать: в каждом укрытии должен быть второй выход. Номер пять. Не оставайся один. Вдвоём проще и спать по очереди, и отбиться.",
@@ -46,13 +46,13 @@ CFG = {
         ("Жизнь после конца света – зомби-апокалипсис. ФИНАЛ", 709, "тыс."), ("Как восстановить цивилизацию после зомби-апокалипсиса?", 406, "тыс."),
         ("Как выжить после зомби-апокалипсиса и восстановить цивилизацию?", 314, "тыс."), ("Как пережить ЧУМУ? Средневековая чума – ты бы выжил", 257, "тыс.")]),
     c=(16.1, 20.2), hiT=18.7, pl=(20.2, 22.9), c2=(22.9, 26.3), c2rows=(23.6, 25.0), clickT=26.0,
-    ab=(26.3, 28.9), abcap=["Зомби-апокалипсис", "Как выжить", "Правила по шагам"], abT=27.6,
+    ab=(26.3, 28.9), abcap=["Зомби-апокалипсис", "Как выжить в первый день", "Пособие по шагам"], abmark="зомби-апокалипсис", abT=27.6,
     gp=(28.9, 34.0), gq2=1.0, gcopy=4.3,
     fv=(34.0, 43.0), intro=dict(dur=4.25, tag="Машина по производству контента", tagT=1.8, chips=[]),
     fvt=dict(field=4.35, paste=4.55, s1=4.9, fmt=6.2, scroll=[(6.35, 7.75, "end")], sty=7.9, cre=8.35),
     tm=(43.0, 44.0), rd=(44.0, 46.4), rss=3.4, up=(46.4, 48.3), gr=(48.3, 49.8), dy=None, pr=(53.0, 56.7), cta=56.7),
  "40": dict(
-    dur=66.76, theme="light", subs="word", music=(f"{S}/рилс40/drive/видео_583.mp4", 35.5, -28),
+    dur=66.76, theme="light", subs="phrase", music=(f"{S}/рилс40/drive/видео_583.mp4", 35.5, -28),
     topic="Как проходил день древнего человека", style=52,
     q1="Придумай 5 идей роликов в духе этого канала", q2="Сценарий по второй идее: как проходил день древнего человека",
     ideas=["Как древние люди спасались от холода", "Как проходил день древнего человека", "Почему древние люди боялись темноты", "Как люди научились добывать огонь", "Что ели люди каменного века"],
@@ -65,7 +65,7 @@ CFG = {
         ("Чем древние люди занимались по ночам?", 58, "тыс."), ("Как люди поняли, что пищу нужно готовить", 40, "тыс."),
         ("Почему древние люди покинули Африку и едва не исчезли", 34, "тыс.")]),
     c=(15.4, 20.5), hiT=19.9, clickT=None, pl=(20.5, 22.6), c2=None,
-    ab=(22.6, 24.2), abcap=["Каменный век", "Быт древних людей", "Простая рисовка"], abT=23.0,
+    ab=(22.6, 24.2), abcap=["Каменный век", "Как спали древние люди", "Мороз −25° в пещере"], abmark="в ледниковый период", abT=23.0,
     gp=(24.2, 33.7), gq1=1.2, gq2=4.6, gcopy=8.8,
     fv=(33.7, 43.7), intro=dict(dur=5.4, tag="ОДНА ПРОГРАММА", tagT=4.35, chips=[("Картинка", 2.7, "img"), ("Озвучка", 3.4, "mic"), ("Монтаж", 3.9, "cut")]),
     fvt=dict(field=5.5, paste=5.65, s1=6.0, fmt=6.8, scroll=[(6.95, 8.3, "end")], sty=8.45, cre=8.85),
@@ -73,7 +73,7 @@ CFG = {
     dy=dict(t0=48.6, t1=52.7, head="По 2 ролика в день", ht=49.3, rows=[("Без лимитов", 51.6), ("Без токенов", 52.2)]),
     gr=(52.7, 57.3), grT=dict(views=54.8, money=55.9), pr=(60.5, 64.3), cta=64.3),
  "42": dict(
-    dur=73.41, theme="light", subs="word", music=None,
+    dur=73.41, theme="light", subs="phrase", music=None,
     topic="Технологии древних, которые удивляют учёных", style=1,
     q1="Предложи 5 тем для роликов, похожих на этот канал", q2="Сценарий по второй теме: технологии древних, которые удивляют учёных",
     ideas=["Как на самом деле строили пирамиды", "Технологии древних, которые удивляют учёных", "Затерянные города в джунглях", "Что скрывает легенда об Атлантиде", "Как жили люди в Помпеях"],
@@ -85,7 +85,7 @@ CFG = {
         ("УТЕРЯННЫЕ ТЕХНОЛОГИИ: Тайны исчезнувших цивилизаций", 10, "млн"), ("Атлантида и другие легендарные города", 9, "млн"),
         ("КАТАКЛИЗМИЧЕСКИЕ СОБЫТИЯ | Катастрофы, которые сформировали человечество", 8, "млн"), ("Звездное путешествие: Чудеса Солнечной системы", 7.9, "млн")]),
     c=(26.0, 30.5), hiT=29.3, clickT=None, pl=(30.5, 32.8), c2=None,
-    ab=(32.8, 34.3), abcap=["Древний мир", "Загадки технологий", "Фотореализм"], abT=33.1,
+    ab=(32.8, 34.3), abcap=["Древние цивилизации", "Утерянные технологии", "Загадки истории"], abmark="УТЕРЯННЫЕ ТЕХНОЛОГИИ", abT=33.1,
     gp=(34.3, 44.0), gq1=1.0, gq2=5.0, gcopy=8.9,
     fv=(44.0, 52.7), intro=dict(dur=3.6, tag="РОЛИК СОБИРАЕТСЯ САМ", tagT=2.6, chips=[("Картинка", 2.7, "img"), ("Озвучка", 2.95, "mic"), ("Монтаж", 3.2, "cut")]),
     fvt=dict(field=3.75, paste=4.3, s1=4.6, fmt=6.35, scroll=[(4.75, 5.8, 3600), (5.8, 6.2, 700)], sty=6.75, cre=7.75),
@@ -138,6 +138,10 @@ EXTRA_CSS = """
     #root .abc .im img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 45%; }
     #root .abc .t { position: absolute; left: 34px; right: 34px; top: 530px; font-weight: 800; font-size: 40px; letter-spacing: -1px; line-height: 1.12; color: #24221f;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    #root .abc mark { background: rgba(255,216,77,0); color: inherit; padding: 0 6px; margin: 0 -2px; border-radius: 6px; }
+    #root .abr { left: 140px; right: 140px; height: 120px; }
+    #root .abr .num { position: absolute; left: 26px; top: 25px; width: 70px; height: 70px; border-radius: 22px; background: #24221f; color: #fff; font-weight: 800; font-size: 36px; display: flex; align-items: center; justify-content: center; }
+    #root .abr .t { left: 120px !important; font-size: 40px !important; }
     #root .fr { position: absolute; top: 1010px; width: 240px; height: 426px; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.3); opacity: 0; }
     #root .fr img { width: 100%; height: 100%; object-fit: cover; }
     #root .cap { position: absolute; top: 1460px; width: 280px; white-space: nowrap; text-align: center; background: #fffdf9; color: #24221f; font-weight: 800; font-size: 26px; padding: 12px 0 14px; border-radius: 22px; box-shadow: 0 10px 24px rgba(70,55,30,.12); opacity: 0; }
@@ -224,17 +228,17 @@ def gen_html(n, c):
 
     # ---- «про что ролик» (Б): наезд на обложку, выезжают 3 кадра-сюжета с подписями
     a0, a1 = c["ab"]; at = c["abT"]; ttl = V[k][0]
-    frs = "".join(f'<div class="fr" id="fr_{i}" style="left:{[120, 420, 720][i]}px"><img src="assets/r{n}/f{i}.jpg"></div>' for i in range(3))
-    caps = "".join(f'<div class="cap" id="cp{i}" style="left:{[100, 400, 700][i]}px">{t}</div>' for i, t in enumerate(c["abcap"]))
+    tt_ = ttl.replace(c["abmark"], f'<mark id="abm">{c["abmark"]}</mark>', 1)
+    rows = "".join(f'<div class="card row abr" id="ar{i}" style="top:{1010 + i * 150}px"><div class="num">{i + 1}</div><div class="t">{t}</div></div>' for i, t in enumerate(c["abcap"]))
     b.append(f'''    <div class="sc" id="sB"><div class="lbl"><span class="pill">Про что ролик</span></div>
-      <div class="card abc" id="abc"><div class="im"><img id="abi" src="assets/r{n}/v{k}.jpg"></div><div class="t">{ttl}</div></div>
-      {frs}{caps}
+      <div class="card abc" id="abc"><div class="im"><img id="abi" src="assets/r{n}/v{k}.jpg"></div><div class="t">{tt_}</div></div>
+      {rows}
     </div>''')
     js.append(f'scene("#sB", {a0}, {a1}); tl.fromTo("#abc", {{ scale: .72, y: 120, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: .45, ease: "expo.out" }}, {a0});')
     js.append(f'tl.fromTo("#abi", {{ scale: 1 }}, {{ scale: 1.12, duration: {a1 - a0:.2f}, ease: "sine.inOut" }}, {a0});')
-    st = max(.08, min(.18, (a1 - at - .6) / 3))
-    js.append(f'[-7, 0, 7].forEach((r, i) => {{ tl.fromTo("#fr_" + i, {{ y: -420, scale: .4, rotation: 0, opacity: 0 }}, {{ y: 0, scale: 1, rotation: r, opacity: 1, duration: .5, ease: "back.out(1.4)" }}, {at} + i * {st:.3f}); '
-              f'tl.fromTo("#cp" + i, {{ y: 16, opacity: 0 }}, {{ y: 0, opacity: 1, duration: .3, ease: "power2.out" }}, {at + .25} + i * {st:.3f}); }});')
+    js.append(f'tl.to("#abm", {{ backgroundColor: "rgba(255,216,77,1)", duration: .35, ease: "power2.out" }}, {a0 + .35});')
+    st = max(.12, min(.3, (a1 - at - .6) / 3))
+    js.append(f'[0, 1, 2].forEach(i => inCard("#ar" + i, {at} + i * {st:.3f}));')
 
     # ---- таймер
     t0 = c["tm"][0]; td = c["tm"][1] - t0
@@ -347,17 +351,21 @@ def gen_html(n, c):
     thinking(TS2 + 0.3);
     const W0 = TS2 + 0.6;
 '''
-    body += f'''    const Wn = words.length, span = Math.max(0.8, Math.min(1.3, {c["gcopy"]} - 0.2 - W0));
+    body += f'''    const Wn = words.length, span = Math.max(0.6, Math.min(1.3, {c["gcopy"]} - 0.7 - W0));
+    const CT = parseFloat(document.getElementById("card").style.top);
     tl.fromTo("#card", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }}, W0 - 0.1);
     tl.fromTo("#card", {{ clipPath: "inset(0px 0px 92% 0px round 34px)" }}, {{ clipPath: "inset(0px 0px 0% 0px round 34px)", duration: span, ease: "none" }}, W0);
     words.forEach((w, i) => {{ tl.to(w, {{ opacity: 1, duration: 0.08 }}, W0 + span * i / Wn); }});
-    tl.to("#chat", {{ y: {"-760" if c.get("q1") else "-300"}, duration: 1.3, ease: "power2.inOut" }}, W0 + 0.2);
+    tl.to("#chat", {{ y: -(CT - 16), duration: Math.min(1.0, span), ease: "power2.inOut" }}, W0);
+    tl.to({json.dumps(["#bubble", "#bubble2", "#card1"] if c.get("q1") else ["#bubble"])}, {{ opacity: 0, duration: .35 }}, W0 + .2);
     const TC = {c["gcopy"]};
     tl.to("#cur", {{ x: 120, y: 760, duration: 0.25, ease: "power2.inOut" }}, TC - 0.3);
     words.forEach((w, i) => {{ tl.set(w, {{ className: "w sel" }}, TC + 0.32 * i / Wn); }});
     tl.to("#cur", {{ x: 900, y: 1000, duration: 0.32, ease: "none" }}, TC);
     tl.fromTo("#toast", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }}, TC + 0.38);
 '''
+    g = g.replace("acc += 0.024 + ((i * 53) % 7) * 0.005 + (c === \" \" ? 0.035 : 0);", "acc += (0.024 + ((i * 53) % 7) * 0.005 + (c === \" \" ? 0.035 : 0)) * 0.5;")
+    assert "* 0.5;" in g
     a = g.index("    // Запрос 1"); z = g.index('    window.__timelines')
     g = g[:a] + body + g[z:]
     open(f"{CMP}/gpt{n}.html", "w", encoding="utf-8").write(g)
@@ -450,7 +458,8 @@ def build(n, c):
     FIT = ("trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS,split[rb{k}][rf{k}];[rb{k}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:6,eq=brightness=-0.06[rbb{k}];"
            "[rf{k}]scale=1080:-2:flags=lanczos[rff{k}];[rbb{k}][rff{k}]overlay=0:(H-h)/2," + N)
     plan = []
-    for a, b in c["av"]: plan.append((a, b, cs(0, a, b)))
+    AVF = ",eq=brightness=-0.09:contrast=1.06:saturation=0.82,vignette=angle=0.75" if c.get("avdark") else ""
+    for a, b in c["av"]: plan.append((a, b, (0, f"trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS{AVF},{N}")))
     if c.get("feat"): plan.append((c["feat"]["t0"], c["feat"]["t1"], cs(1, c["feat"]["t0"], c["feat"]["t1"])))
     plan.append((*c["c"], cs(1, *c["c"])))
     plan.append((c["pl"][0], c["pl"][1], (4, "FIT0", 0, c["pl"][1] - c["pl"][0])))
@@ -487,39 +496,29 @@ def build(n, c):
     AVON = c["av"]; NOSUB = c["rd"] if READY else (0, 0)
     def clean(s): return s.replace("ForgeVision", "Forge Vision").replace("-настоящему", "по-настоящему").strip()
     subs = []
-    if c["subs"] == "serif":   # №39: мелкие белые, по 2–3 слова, как у конкурента
-        fnt = ImageFont.truetype(SERIF, 58); grp = []
-        def flush():
-            if not grp: return
-            txt = " ".join(clean(w["word"]) for w in grp).lower().strip(",.?!«»— ")
-            a = grp[0]["start"]; b = grp[-1]["end"] + 0.15
-            im = Image.new("RGBA", (1080, 140), (0, 0, 0, 0)); sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
-            x = 540 - fnt.getlength(txt) / 2; ImageDraw.Draw(sh).text((x, 40), txt, font=fnt, fill=(0, 0, 0, 220)); im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(7)))
-            ImageDraw.Draw(im).text((x, 38), txt, font=fnt, fill=(255, 255, 255, 255))
-            p = f"{TMP}/sub{len(subs):03d}.png"; im.save(p); subs.append([p, a, b, 1640 if any(x0 <= a < x1 for x0, x1 in AVON) else 1600])
-            grp.clear()
-        for i, w in enumerate(W):
-            if NOSUB[0] - 0.05 <= w["start"] < NOSUB[1] - 0.05: continue
-            grp.append(w)
-            if len(grp) == 3 or w["word"].strip()[-1:] in ",.?!" or (i + 1 < len(W) and W[i + 1]["start"] - w["end"] > 0.35): flush()
-        flush()
-        for i in range(len(subs) - 1): subs[i][2] = min(subs[i][2], subs[i + 1][1] - 0.02)
-        subs = [tuple(s_) for s_ in subs]
-    else:
-        def sub_png(i, txt, key):
-            size = 92; f = ImageFont.truetype(FM, size)
-            while f.getlength(txt) > 960 and size > 50: size -= 4; f = ImageFont.truetype(FM, size)
-            im = Image.new("RGBA", (1080, 180), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
-            dr.text((540 - f.getlength(txt) / 2, 30), txt, font=f, fill=(57, 230, 115, 255) if key else (255, 255, 255, 255), stroke_width=8, stroke_fill=(0, 0, 0, 255))
-            p = f"{TMP}/sub{i:03d}.png"; im.save(p); return p
-        for i, w in enumerate(W):
-            a = w["start"]; b = W[i + 1]["start"] if i + 1 < len(W) else D
-            b = min(b - 0.02, w["end"] + 0.35)
-            if NOSUB[0] - 0.05 <= a < NOSUB[1] - 0.05: continue
-            if a < NOSUB[0] < b: b = NOSUB[0]
-            word = clean(w["word"]).strip(",.?!«»").upper()
-            k = re.sub(r"[^\wё]", "", w["word"].lower()) in KEY
-            subs.append((sub_png(i, word, k), a, b, 1240 if any(x <= a < y for x, y in AVON) else 1600))
+    # субтитры фразами (правка 19.12: не по слову и не зелёным — читаемые фразы на тёмной плашке)
+    fnt = ImageFont.truetype(MX, 58); grp = []
+    def flush():
+        if not grp: return
+        txt = " ".join(clean(w["word"]) for w in grp).strip(" ,—")
+        if txt and txt[-1] in ".": txt = txt[:-1]
+        txt = txt[0].upper() + txt[1:] if txt else txt
+        a = grp[0]["start"]; b = grp[-1]["end"] + 0.2
+        tw = fnt.getlength(txt); w_ = int(tw + 64); im = Image.new("RGBA", (1080, 140), (0, 0, 0, 0)); x0 = int(540 - w_ / 2)
+        dr = ImageDraw.Draw(im); dr.rounded_rectangle((x0, 18, x0 + w_, 122), 28, fill=(16, 16, 18, 200))
+        dr.text((540 - tw / 2, 34), txt, font=fnt, fill=(255, 255, 255, 255))
+        p = f"{TMP}/sub{len(subs):03d}.png"; im.save(p); subs.append([p, a, b, 1500 if any(x0_ <= a < x1_ for x0_, x1_ in AVON) else 1600])
+        grp.clear()
+    for i, w in enumerate(W):
+        if NOSUB[0] - 0.05 <= w["start"] < NOSUB[1] - 0.05: continue
+        cur = " ".join(clean(x["word"]) for x in grp + [w])
+        if grp and fnt.getlength(cur) > 900: flush()
+        grp.append(w)
+        nxt_gap = W[i + 1]["start"] - w["end"] if i + 1 < len(W) else 9
+        if w["word"].strip()[-1:] in ".?!" or (w["word"].strip()[-1:] == "," and len(grp) >= 2) or nxt_gap > 0.35 or len(grp) >= 5: flush()
+    flush()
+    for i in range(len(subs) - 1): subs[i][2] = min(subs[i][2], subs[i + 1][1] - 0.02)
+    subs = [tuple(s_) for s_ in subs]
     def pill(txt, path):
         f = ImageFont.truetype(MX, 44); w = int(f.getlength(txt)) + 170
         im = Image.new("RGBA", (w + 40, 150), (0, 0, 0, 0)); sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
