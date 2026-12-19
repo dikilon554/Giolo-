@@ -13,6 +13,7 @@ ID чата, куда слать черновики, хранится в scripts
   python3 scripts/tg_send.py post.html          # отправить пост (HTML-разметка Telegram)
   python3 scripts/tg_send.py post.html --poll poll.txt   # + опрос: 1-я строка вопрос, дальше варианты
   python3 scripts/tg_send.py post.html --photo cover.jpg # обложка + текст (короткий ≤1024 — подписью к картинке, иначе следом)
+  python3 scripts/tg_send.py post.html --photo cover.jpg --doc файл.pdf  # + файл (PDF) следом за постом
   python3 scripts/tg_send.py post.html --album a.jpg,b.jpg,c.jpg [--poll poll.txt]  # альбом картинок, текст подписью к первой
 
 Разметка поста (parse_mode=HTML): <b>жирный</b>, <i>курсив</i>, <a href="URL">слово-ссылка</a>.
@@ -48,8 +49,8 @@ def api(method, **params):
     return res["result"]
 
 
-def send_photo(path, caption=None):
-    """Отправка картинки (multipart/form-data, без сторонних библиотек)."""
+def send_photo(path, caption=None, method="sendPhoto", field="photo", filename=None):
+    """Отправка картинки или файла (multipart/form-data, без сторонних библиотек)."""
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     if not token:
         sys.exit("Нет TELEGRAM_BOT_TOKEN: добавь его в Environment variables окружения и открой новую сессию.")
@@ -60,10 +61,10 @@ def send_photo(path, caption=None):
         extra = (f'--{b}\r\nContent-Disposition: form-data; name="caption"\r\n\r\n{caption}\r\n'
                  f'--{b}\r\nContent-Disposition: form-data; name="parse_mode"\r\n\r\nHTML\r\n')
     body = (f'--{b}\r\nContent-Disposition: form-data; name="chat_id"\r\n\r\n{chat_id()}\r\n{extra}'
-            f'--{b}\r\nContent-Disposition: form-data; name="photo"; filename="cover{p.suffix}"\r\n'
+            f'--{b}\r\nContent-Disposition: form-data; name="{field}"; filename="{filename or ('cover' + p.suffix)}"\r\n'
             f'Content-Type: {mimetypes.guess_type(p.name)[0] or "image/jpeg"}\r\n\r\n').encode() \
         + p.read_bytes() + f'\r\n--{b}--\r\n'.encode()
-    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendPhoto", data=body,
+    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/{method}", data=body,
                                  headers={"Content-Type": f"multipart/form-data; boundary={b}"})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
@@ -72,6 +73,11 @@ def send_photo(path, caption=None):
         res = json.load(e)
     if not res.get("ok"):
         sys.exit(f"Telegram ответил ошибкой: {res.get('description')}")
+
+
+def send_document(path, caption=None):
+    """Файл (PDF и т. п.) через sendDocument; имя файла в Telegram — как на диске."""
+    send_photo(path, caption, method="sendDocument", field="document", filename=Path(path).name)
 
 
 def send_album(paths, caption=None):
@@ -159,6 +165,8 @@ def main(argv):
             send_photo(argv[argv.index("--photo") + 1])
         api("sendMessage", chat_id=chat_id(), text=text, parse_mode="HTML",
             link_preview_options={"is_disabled": True})
+    if "--doc" in argv:  # файл (PDF) следом за постом
+        send_document(argv[argv.index("--doc") + 1])
     if "--poll" in argv:
         lines = [l.strip() for l in Path(argv[argv.index("--poll") + 1]).read_text(encoding="utf-8").splitlines() if l.strip()]
         api("sendPoll", chat_id=chat_id(), question=lines[0],
