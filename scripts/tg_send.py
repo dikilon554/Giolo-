@@ -7,7 +7,7 @@ ID чата, куда слать черновики, хранится в scripts
 
 Использование:
   python3 scripts/tg_send.py --check            # проверить токен (getMe)
-  python3 scripts/tg_send.py --find-chat        # найти чат после того, как нажали Start у бота
+  python3 scripts/tg_send.py --find-chat        # найти личку Алексея (он пишет боту любое сообщение) → private_chat_id
   python3 scripts/tg_send.py --find-chat group  # найти группу (бота добавили, в группе написали /start@<бот>)
   python3 scripts/tg_send.py пост.html --photo x.jpg --private  # в личку Алексею вместо группы
   python3 scripts/tg_send.py post.html          # отправить пост (HTML-разметка Telegram)
@@ -137,7 +137,9 @@ def main(argv):
         if len(chats) > 1:
             print("Нашёл несколько чатов, сохраняю последний:", chats)
         cid, who = list(chats.items())[-1]
-        CONFIG.write_text(json.dumps({"chat_id": cid}, ensure_ascii=False, indent=2) + "\n")
+        conf = json.loads(CONFIG.read_text()) if CONFIG.exists() else {}
+        conf["chat_id" if "group" in argv[1:] else "private_chat_id"] = cid  # группа и личка хранятся рядом, не затирают друг друга
+        CONFIG.write_text(json.dumps(conf, ensure_ascii=False, indent=2) + "\n")
         print(f"Сохранил чат {who} в {CONFIG.name}")
         return
     text = Path(argv[0]).read_text(encoding="utf-8").strip()
