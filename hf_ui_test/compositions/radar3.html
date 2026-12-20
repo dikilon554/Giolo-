@@ -288,7 +288,7 @@
     // координаты элементов (до анимаций)
     const PP = id => { const r = document.getElementById(id).parentElement.getBoundingClientRect(); return [r.left - R0.left + r.width / 2, r.top - R0.top + r.height / 2]; };
     const F1 = PP("typ"), CATS = P("c2"), C1 = PL("c1"), TGL = P("tgl", -120), BT = PL("bT", -120), BTc = P("bT", -120), BS = PL("bS", -250), ASK = P("ask", -250);
-    const F3 = PP("typ3"), BA = PL("bA"), RES = P("res3"), F4 = PP("typ4"), SLD = P("sk1"), BP = PL("bP"), F5 = PP("typ5"), CHC = P("chc"), TABS = P("s3t");
+    const F3 = PP("typ3"), BA = PL("bA"), RES = P("res3"), F4 = PP("typ4"), SLD = P("sk1"), BP = PL("bP"), F5 = PP("typ5"), CHC = P("chc"), TABS = P("s3t"), FU = P("furl");
 
     // 0–3,1 ХУК: радар находит каналы
     tl.set("#s0", { opacity: 1 }, 0);
@@ -325,7 +325,7 @@
     // 11,8–17 РЕЗУЛЬТАТЫ
     tl.fromTo("#p2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .4, ease: "expo.out" }, 11.8); tl.to("#p2", { opacity: 0, duration: .3 }, 16.9);
     sub("#u2", 12.0, 16.9);
-    tl.fromTo("#ovc", { opacity: 0, y: -30, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .4, ease: "back.out(2)" }, 11.9); tl.to("#ovc", { opacity: 0, y: -20, duration: .3 }, 14.2);
+    tl.fromTo("#ovc", { opacity: 0, y: -30, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .4, ease: "back.out(2)" }, 11.9); tl.to("#ovc", { opacity: 0, y: -20, duration: .2 }, 13.85);
     cnt("ov1", 50, 12.0, 1.4); cnt("ov2", 41, 12.0, 1.4);
     cnt("nv", 50, 12.0, 1.4); cnt("nc", 41, 12.0, 1.4); cnt("nq", 52, 12.0, 1.6);
     tl.to("#b1", { width: "100%", duration: .7, ease: "power1.inOut" }, 12.0); tl.to("#b2", { width: "100%", duration: .9, ease: "power1.inOut" }, 12.5);
@@ -334,7 +334,7 @@
     cnt("s1t", 4, 13.3, .6, v => Math.round(v) + " кан. · " + Math.round(v * 1.5) + " видео"); cnt("s3t", 1, 13.5, .4, v => Math.round(v) + " кан. · " + Math.round(v) + " видео"); cnt("s4t", 1, 13.5, .4, v => Math.round(v) + " кан. · " + Math.round(v) + " видео");
     camReset(14.05, .4);
     tl.fromTo("#chc", { opacity: 0, y: 160, rotationX: 18 }, { opacity: 1, y: 0, rotationX: 0, duration: .6, ease: "expo.out" }, 14.2); tl.to("#chc", { opacity: 0, duration: .25 }, 16.85);
-    tl.to("#chc", { scale: 1.45, duration: .6, ease: "power3.inOut" }, 14.6);
+    tl.to("#chc", { scale: 1.3, y: -175, duration: .6, ease: "power3.inOut" }, 14.6);
     cnt("v103", 103, 14.9, .6); cnt("v425", 42.5, 15.1, .7, v => v.toFixed(1).replace(".", ",") + " тыс.");
     tl.to("#ks", { borderColor: "#c8963e", duration: .2 }, 14.9); tl.to("#kv", { borderColor: "#c8963e", duration: .2 }, 15.2);
     tl.fromTo("#x186", { scale: 1 }, { scale: 1.8, duration: .25, ease: "back.out(3)", transformOrigin: "100% 50%" }, 15.9); tl.to("#x186", { scale: 1.35, duration: .3 }, 16.15);
@@ -388,7 +388,7 @@
     tl.fromTo("#fnm", { y: 40, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: .45, ease: "power3.out" }, 36.9);
     tl.fromTo("#ffr", { scale: .7, opacity: 0 }, { scale: 1, opacity: 1, duration: .4, ease: "back.out(2.4)" }, 37.3);
     tl.fromTo("#furl", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .4, ease: "expo.out" }, 37.65);
-    curOn([1350, 1010], 37.9); move(1010, 880, 37.95, .45); click(38.55, "#furl");
+    curOn([1350, 1010], 37.9); move(FU[0] + 10, FU[1] + 8, 37.95, .5); click(38.55, "#furl");
     ["#rp1", "#rp2"].forEach((r, i) => tl.fromTo(r, { opacity: .9, scale: 1 }, { opacity: 0, scale: 60, duration: .9, ease: "power2.out" }, 38.6 + i * .15));
     tl.to("#furl", { boxShadow: "0 0 0 16px rgba(227,182,95,.25), 0 20px 60px rgba(227,182,95,.45)", duration: .3 }, 38.6);
     window.__timelines["radar3"] = tl;
