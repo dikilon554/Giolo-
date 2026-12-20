@@ -1,0 +1,20 @@
+    #root .blip { position: absolute; width: 104px; height: 104px; margin: -52px 0 0 -52px; border-radius: 50%; opacity: 0; }
+    #root .blip img { width: 104px; height: 104px; border-radius: 50%; box-shadow: 0 0 0 4px #e3b65f, 0 0 40px rgba(227,182,95,.6); }
+    #root .blip i { position: absolute; left: 0; top: 0; width: 104px; height: 104px; border-radius: 50%; border: 3px solid #e3b65f; opacity: 0; }
+    #root .blip b { position: absolute; left: 116px; top: 30px; font-weight: 800; font-size: 30px; color: #ff8d77; background: #3e1a14; padding: 4px 12px; border-radius: 10px; white-space: nowrap; }
+    #root .hcnt { position: absolute; left: 0; right: 0; top: 925px; text-align: center; font-weight: 800; font-size: 34px; color: #cfc7b8; opacity: 0; }
+    #root .hcnt b { color: #e8c27a; font-variant-numeric: tabular-nums; }
+    #root .fc { width: 430px !important; padding: 24px !important; }
+    #root .fc .r { font-size: 28px !important; } #root .fc .r img { width: 70px !important; height: 70px !important; }
+    #root .fc .x { font-size: 20px !important; } #root .fc .x b { font-size: 38px !important; font-variant-numeric: tabular-nums; }
+    #root .ovc { position: absolute; left: 0; right: 0; top: 70px; text-align: center; z-index: 28; opacity: 0; }
+    #root .ovc span { display: inline-block; font-weight: 800; font-size: 64px; letter-spacing: -1.5px; background: rgba(12,10,8,.92); border: 1px solid rgba(227,182,95,.45); border-radius: 26px; padding: 14px 40px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+    #root .ovc b { color: #e8c27a; font-variant-numeric: tabular-nums; }
+    #root .light .bars2 { margin-top: 40px; width: 1200px; }
+    #root .light .br { display: flex; align-items: center; gap: 24px; margin: 14px 0; font-weight: 800; font-size: 34px; }
+    #root .light .br span { width: 380px; text-align: right; flex: none; } #root .light .br i { display: block; height: 34px; border-radius: 17px; width: 0; min-width: 10px; }
+    #root .mrad { position: absolute; left: 960px; top: 520px; opacity: 0; z-index: 26; }
+    #root .mrad .ring { border-color: rgba(227,182,95,.35); }
+    #root .mrad .mchip { position: absolute; font-weight: 800; font-size: 26px; padding: 10px 18px; border-radius: 12px; background: #1a1611; border: 1px solid #c8963e; white-space: nowrap; transform: translate(-50%,-50%); }
+    #root .fin .frad { position: absolute; left: 960px; top: 290px; opacity: 0; }
+    #root .rip { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; border: 2px solid #f6dfa5; opacity: 0; }
