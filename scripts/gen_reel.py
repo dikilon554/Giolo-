@@ -104,7 +104,7 @@ CFG = {
     tm=None, rd=(26.95, 31.55), rss=20.0, up=(31.55, 33.2),
     globe=(33.2, 35.65), countries=["США", "Германия", "Бразилия", "Индия", "Япония", "Мексика"],
     pins=[[39, -98, .35], [51, 10, .6], [-10, -52, .85], [21, 78, 1.1], [36, 138, 1.35], [23, -102, 1.6], [55, 37, 1.8], [-25, 134, 2.0]],
-    gr=(35.65, 37.75), grlab="Выплаты", pr=(40.3, 44.0), cta=44.0),
+    inc2=(35.65, 37.75), pr=(40.3, 44.0), cta=44.0),
  "5k": dict(
     dur=57.60, theme="light", subs="phrase", music=None,
     topic="Каждый ранг в Римской империи", style=52,
@@ -125,7 +125,7 @@ CFG = {
     tm=None, rd=(39.6, 43.0), rss=0.3, up=None,
     dy=dict(t0=34.4, t1=39.6, label="Остальное — сам софт", head="Делает за тебя", ht=34.6, rows=[("Картинка", 36.5, "img"), ("Анимация", 37.3, "cut"), ("Озвучка", 38.3, "mic"), ("Монтаж", 39.0, "cut")]),
     ideas_cards=dict(t0=43.0, t1=45.5, label="Тот же формат", head="Новые темы", items=[("Каждый ранг в армии Наполеона", "Солдат", "Император", 43.15), ("Каждый ранг у викингов", "Раб", "Ярл", 43.55), ("Каждый ранг на пиратском корабле", "Юнга", "Капитан", 43.95)]),
-    gr=(45.5, 47.6), grlab="Просмотры и доход", pr=(50.4, 54.4), cta=54.4)
+    inc2=(45.5, 47.6), pr=(50.4, 54.4), cta=54.4)
 }
 
 INK = "#3a3631"
@@ -230,16 +230,17 @@ def gen_html(n, c):
         js.append(f'scene("#sF{fi}", {f["t0"]}, {f["t1"]}); inHead("#hF{fi}", {f["t0"] + .05});')
         for i, (t, tt, ic) in enumerate(f["rows"]): js.append(f'inCard("#fr{fi}_{i}", {tt - .15});')
 
-    if c.get("inc"):
-        i0, i1 = c["inc"]; q = 980 / 1000
-        rx, ry, rw = 457 * q, 428 * q, 135 * q
-        b.append(f'''    <div class="sc" id="sI"><div class="lbl"><span class="pill">YouTube Studio · мой канал</span></div><div class="h" id="hI" style="font-size:70px">Мой доход за 28 дней<i></i></div>
-      <div class="card grc" id="inc" style="left:50px;right:50px;top:560px;height:470px"><div class="gi" id="ii" style="width:980px"><img src="assets/r{n}/income.png" style="width:980px">
-        <div class="ul" id="iul" style="left:{rx:.0f}px;top:{ry:.0f}px"></div></div></div></div>''')
-        zs = 1.9
-        js.append(f'scene("#sI", {i0}, {i1}); inHead("#hI", {i0 + .02}); inCard("#inc", {i0 + .05});')
-        js.append(f'tl.to("#ii", {{ scale: {zs}, x: {-(rx * zs) + 160:.0f}, y: {-(ry * zs) + 330:.0f}, duration: .6, ease: "power3.inOut" }}, {i0 + min(.9, (i1 - i0) * .4):.2f});')
-        js.append(f'tl.to("#iul", {{ width: {rw:.0f}, duration: .3, ease: "power2.out" }}, {i0 + min(.9, (i1 - i0) * .4) + .55:.2f});')
+    for sx_, ky_, img_ in (("", "inc", "income.png"), ("2", "inc2", "income2.png")):
+      if c.get(ky_):
+          i0, i1 = c[ky_]; q = 980 / 1000
+          rx, ry, rw = 457 * q, 428 * q, 135 * q
+          b.append(f'''    <div class="sc" id="sI{sx_}"><div class="lbl"><span class="pill">YouTube Studio · мой канал</span></div><div class="h" id="hI{sx_}" style="font-size:70px">Мой доход за 28 дней<i></i></div>
+        <div class="card grc" id="inc{sx_}" style="left:50px;right:50px;top:560px;height:470px"><div class="gi" id="ii{sx_}" style="width:980px"><img src="assets/r{n}/{img_}" style="width:980px">
+          <div class="ul" id="iul{sx_}" style="left:{rx:.0f}px;top:{ry:.0f}px"></div></div></div></div>''')
+          zs = 1.9
+          js.append(f'scene("#sI{sx_}", {i0}, {i1}); inHead("#hI{sx_}", {i0 + .02}); inCard("#inc{sx_}", {i0 + .05});')
+          js.append(f'tl.to("#ii{sx_}", {{ scale: {zs}, x: {-(rx * zs) + 160:.0f}, y: {-(ry * zs) + 330:.0f}, duration: .6, ease: "power3.inOut" }}, {i0 + min(.9, (i1 - i0) * .4):.2f});')
+          js.append(f'tl.to("#iul{sx_}", {{ width: {rw:.0f}, duration: .3, ease: "power2.out" }}, {i0 + min(.9, (i1 - i0) * .4) + .55:.2f});')
 
     if c.get("c"):
         # ---- канал по скринам: шапка + обложки по одной, просмотры считаются
@@ -325,38 +326,39 @@ def gen_html(n, c):
         b.append('    </div>')
         js.append(f'scene("#sD", {dd["t0"]}, {dd["t1"]}); inHead("#hD", {dd["ht"] - .2});')
         for i, (t, tt, *_x) in enumerate(dd["rows"]): js.append(f'inCard("#d{i}", {tt - .2}); pop("#dt{i}", {tt + .15});')
-    # ---- рост просмотров
-    g0, g1 = c["gr"]
-    if c.get("grT"):   # скрин Studio пользователя: график открывается слева направо, потом наезд на доход
-        gv, gm = c["grT"]["views"], c["grT"]["money"]
-        q = 960 / 655  # 1000-шкала скрина → px в сцене (кроп x 0..655, y 45..440)
-        mx, my, mw, mh = 22 * q, (112 - 45) * q, 595 * q, (290 - 112) * q
-        rx, ry, rw = 457 * q, (428 - 45) * q, 135 * q
-        b.append(f'''    <div class="sc" id="sG"><div class="lbl"><span class="pill">YouTube Studio · 28 дней</span></div><div class="h" id="hG" style="top:330px;font-size:70px">Просмотры растут<i></i></div>
-      <div class="card grc" id="grc"><div class="gi" id="gi"><img src="assets/r{n}/studio.png">
-        <div class="mask" id="gmask" style="left:{mx:.0f}px;top:{my:.0f}px;width:{mw:.0f}px;height:{mh:.0f}px"></div>
-        <div class="ul" id="gul" style="left:{rx:.0f}px;top:{ry:.0f}px"></div></div></div>
-      <div class="note" id="nG" style="left:380px;top:1150px">доход канала</div></div>''')
-        js.append(f'scene("#sG", {g0}, {g1}); inHead("#hG", {g0 + .02}); inCard("#grc", {g0 + .05});')
-        js.append(f'tl.fromTo("#gmask", {{ left: {mx:.0f}, width: {mw:.0f} }}, {{ left: {mx + mw:.0f}, width: 0, duration: {max(.9, gv - g0):.2f}, ease: "power1.inOut" }}, {g0 + .3});')
-        zs = 1.8
-        js.append(f'tl.to("#gi", {{ scale: {zs}, x: {-(rx * zs) + 140:.0f}, y: {-(ry * zs) + 360:.0f}, duration: .6, ease: "power3.inOut" }}, {gm - .45});')
-        js.append(f'tl.to("#gul", {{ width: {rw:.0f}, duration: .35, ease: "power2.out" }}, {gm + .2}); note("#nG", {gm + .25});')
-    else:              # линия без цифр (скрина Studio нет)
-        b.append(f'''    <div class="sc" id="sG"><div class="lbl"><span class="pill">YouTube Studio</span></div>
-      <div class="card gl" id="gl"><div class="gt">{c.get("grlab", "Просмотры")}</div><div class="up" id="gup">↑ растут</div>
-        <svg viewBox="0 0 800 460"><path d="M0 440 H800" stroke="{"rgba(255,255,255,.12)" if dark else "#ece6da"}" stroke-width="3"/>
-        <defs><linearGradient id="gfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f9e62" stop-opacity=".22"/><stop offset="1" stop-color="#2f9e62" stop-opacity="0"/></linearGradient>
-        <clipPath id="gclip"><rect id="gcr" x="-20" y="-40" width="0" height="540"/></clipPath></defs>
-        <g clip-path="url(#gclip)"><path d="M0 420 C 120 410, 170 380, 250 360 S 380 330, 450 270 S 560 230, 620 150 S 720 60, 800 20 L 800 440 L 0 440 Z" fill="url(#gfill)"/>
-        <path id="gline" d="M0 420 C 120 410, 170 380, 250 360 S 380 330, 450 270 S 560 230, 620 150 S 720 60, 800 20" stroke="#2f9e62" stroke-width="10" fill="none" stroke-linecap="round"/></g>
-        <circle id="gdot" cx="0" cy="420" r="16" fill="#2f9e62" stroke="#fff" stroke-width="6" opacity="0"/></svg></div></div>''')
-        gd_ = max(1.2, g1 - g0 - .55)
-        js.append(f'scene("#sG", {g0}, {g1}); inCard("#gl", {g0 + .02}); tl.to("#gdot", {{ opacity: 1, duration: .15 }}, {g0 + .3});')
-        js.append(f'const GP = document.getElementById("gline"), GL = GP.getTotalLength(), GO = {{ p: 0 }};')
-        js.append(f'tl.to(GO, {{ p: 1, duration: {gd_:.2f}, ease: "power1.inOut", onUpdate: () => {{ let lo = 0, hi = GL, x = GO.p * 800, pt; for (let k = 0; k < 22; k++) {{ const m = (lo + hi) / 2; pt = GP.getPointAtLength(m); if (pt.x < x) lo = m; else hi = m; }} '
-                  f'document.getElementById("gcr").setAttribute("width", x + 20); const d = document.getElementById("gdot"); d.setAttribute("cx", pt.x); d.setAttribute("cy", pt.y); }} }}, {g0 + .3});')
-        js.append(f'pop("#gup", {g0 + .3 + gd_ * .7:.2f});')
+    if c.get("gr"):
+        # ---- рост просмотров
+        g0, g1 = c["gr"]
+        if c.get("grT"):   # скрин Studio пользователя: график открывается слева направо, потом наезд на доход
+            gv, gm = c["grT"]["views"], c["grT"]["money"]
+            q = 960 / 655  # 1000-шкала скрина → px в сцене (кроп x 0..655, y 45..440)
+            mx, my, mw, mh = 22 * q, (112 - 45) * q, 595 * q, (290 - 112) * q
+            rx, ry, rw = 457 * q, (428 - 45) * q, 135 * q
+            b.append(f'''    <div class="sc" id="sG"><div class="lbl"><span class="pill">YouTube Studio · 28 дней</span></div><div class="h" id="hG" style="top:330px;font-size:70px">Просмотры растут<i></i></div>
+          <div class="card grc" id="grc"><div class="gi" id="gi"><img src="assets/r{n}/studio.png">
+            <div class="mask" id="gmask" style="left:{mx:.0f}px;top:{my:.0f}px;width:{mw:.0f}px;height:{mh:.0f}px"></div>
+            <div class="ul" id="gul" style="left:{rx:.0f}px;top:{ry:.0f}px"></div></div></div>
+          <div class="note" id="nG" style="left:380px;top:1150px">доход канала</div></div>''')
+            js.append(f'scene("#sG", {g0}, {g1}); inHead("#hG", {g0 + .02}); inCard("#grc", {g0 + .05});')
+            js.append(f'tl.fromTo("#gmask", {{ left: {mx:.0f}, width: {mw:.0f} }}, {{ left: {mx + mw:.0f}, width: 0, duration: {max(.9, gv - g0):.2f}, ease: "power1.inOut" }}, {g0 + .3});')
+            zs = 1.8
+            js.append(f'tl.to("#gi", {{ scale: {zs}, x: {-(rx * zs) + 140:.0f}, y: {-(ry * zs) + 360:.0f}, duration: .6, ease: "power3.inOut" }}, {gm - .45});')
+            js.append(f'tl.to("#gul", {{ width: {rw:.0f}, duration: .35, ease: "power2.out" }}, {gm + .2}); note("#nG", {gm + .25});')
+        else:              # линия без цифр (скрина Studio нет)
+            b.append(f'''    <div class="sc" id="sG"><div class="lbl"><span class="pill">YouTube Studio</span></div>
+          <div class="card gl" id="gl"><div class="gt">{c.get("grlab", "Просмотры")}</div><div class="up" id="gup">↑ растут</div>
+            <svg viewBox="0 0 800 460"><path d="M0 440 H800" stroke="{"rgba(255,255,255,.12)" if dark else "#ece6da"}" stroke-width="3"/>
+            <defs><linearGradient id="gfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f9e62" stop-opacity=".22"/><stop offset="1" stop-color="#2f9e62" stop-opacity="0"/></linearGradient>
+            <clipPath id="gclip"><rect id="gcr" x="-20" y="-40" width="0" height="540"/></clipPath></defs>
+            <g clip-path="url(#gclip)"><path d="M0 420 C 120 410, 170 380, 250 360 S 380 330, 450 270 S 560 230, 620 150 S 720 60, 800 20 L 800 440 L 0 440 Z" fill="url(#gfill)"/>
+            <path id="gline" d="M0 420 C 120 410, 170 380, 250 360 S 380 330, 450 270 S 560 230, 620 150 S 720 60, 800 20" stroke="#2f9e62" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+            <circle id="gdot" cx="0" cy="420" r="16" fill="#2f9e62" stroke="#fff" stroke-width="6" opacity="0"/></svg></div></div>''')
+            gd_ = max(1.2, g1 - g0 - .55)
+            js.append(f'scene("#sG", {g0}, {g1}); inCard("#gl", {g0 + .02}); tl.to("#gdot", {{ opacity: 1, duration: .15 }}, {g0 + .3});')
+            js.append(f'const GP = document.getElementById("gline"), GL = GP.getTotalLength(), GO = {{ p: 0 }};')
+            js.append(f'tl.to(GO, {{ p: 1, duration: {gd_:.2f}, ease: "power1.inOut", onUpdate: () => {{ let lo = 0, hi = GL, x = GO.p * 800, pt; for (let k = 0; k < 22; k++) {{ const m = (lo + hi) / 2; pt = GP.getPointAtLength(m); if (pt.x < x) lo = m; else hi = m; }} '
+                      f'document.getElementById("gcr").setAttribute("width", x + 20); const d = document.getElementById("gdot"); d.setAttribute("cx", pt.x); d.setAttribute("cy", pt.y); }} }}, {g0 + .3});')
+            js.append(f'pop("#gup", {g0 + .3 + gd_ * .7:.2f});')
     # ---- глобус: зрители из разных стран (№25 перезапуск)
     if c.get("globe"):
         q0, q1 = c["globe"]
@@ -562,6 +564,7 @@ def build(n, c):
     if c.get("globe"): plan.append((*c["globe"], cs(1, *c["globe"])))
     if c.get("ideas_cards"): plan.append((c["ideas_cards"]["t0"], c["ideas_cards"]["t1"], cs(1, c["ideas_cards"]["t0"], c["ideas_cards"]["t1"])))
     if c.get("inc"): plan.append((*c["inc"], cs(1, *c["inc"])))
+    if c.get("inc2"): plan.append((*c["inc2"], cs(1, *c["inc2"])))
     if c.get("c"): plan.append((*c["c"], cs(1, *c["c"])))
     if c.get("pl"): plan.append((c["pl"][0], c["pl"][1], (4, "FIT0", 0, c["pl"][1] - c["pl"][0])))
     if c.get("c2"): plan.append((*c["c2"], cs(1, *c["c2"])))
@@ -585,7 +588,7 @@ def build(n, c):
         plan.append((c["rd"][0], c["rd"][1], (5, f"trim=0:{rlen:.3f},setpts=PTS-STARTPTS,{N}")))
     if c.get("up"): plan.append((*c["up"], cs(1, *c["up"])))
     if c.get("dy"): plan.append((c["dy"]["t0"], c["dy"]["t1"], cs(1, c["dy"]["t0"], c["dy"]["t1"])))
-    plan.append((*c["gr"], cs(1, *c["gr"])))
+    if c.get("gr"): plan.append((*c["gr"], cs(1, *c["gr"])))
     plan.append((*c["pr"], cs(1, *c["pr"])))
     plan.append((c["cta"], D, (6, f"setpts=(PTS-STARTPTS)/0.98,scale=-2:1920:flags=lanczos,crop=1080:1920,trim=0:{D - c['cta']:.3f},setpts=PTS-STARTPTS,{N}")))
     plan.sort(key=lambda x: x[0])

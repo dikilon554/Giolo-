@@ -194,8 +194,8 @@
     #root .glb { position: absolute; left: 160px; top: 520px; width: 760px; height: 760px; border-radius: 50%; padding: 0; background: transparent; box-shadow: 0 40px 90px rgba(60,50,30,.16); }
     #root .ctr { position: absolute; left: 70px; right: 70px; top: 1340px; display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
     #root .cn { opacity: 0; font-weight: 800; font-size: 40px; padding: 14px 28px; border-radius: 40px; background: #fffdf9; box-shadow: 0 10px 30px rgba(60,50,30,.12); color: #2a2723; }
-    #root .idc { position: absolute; left: 140px; right: 140px; height: 360px; padding: 18px; }
-    #root .idc .th { height: 220px; border-radius: 22px; display: flex; align-items: center; justify-content: space-around; color: #fff; font-weight: 800; font-size: 44px; text-shadow: 0 3px 12px rgba(0,0,0,.35); }
+    #root .idc { position: absolute; left: 140px; right: 140px; height: 320px; padding: 16px; }
+    #root .idc .th { height: 196px; border-radius: 22px; display: flex; align-items: center; justify-content: space-around; color: #fff; font-weight: 800; font-size: 44px; text-shadow: 0 3px 12px rgba(0,0,0,.35); }
     #root .idc .ar { font-size: 56px; }
     #root .idc .tt { margin-top: 18px; font-weight: 800; font-size: 40px; color: #2a2723; line-height: 1.15; }
     /* канал (по скринам пользователя) */
@@ -237,6 +237,9 @@
   <div id="root" data-composition-id="cards25" data-width="1080" data-height="1920">
     <div class="dots" id="dots"></div><div class="vign"></div>
     <svg class="cur" id="cur" viewBox="0 0 28 40"><path d="M2 2 L2 31 L9 24.5 L13.6 35.5 L18 33.6 L13.5 22.8 L22.6 22.8 Z" fill="#111" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>
+    <div class="sc" id="sI2"><div class="lbl"><span class="pill">YouTube Studio · мой канал</span></div><div class="h" id="hI2" style="font-size:70px">Мой доход за 28 дней<i></i></div>
+        <div class="card grc" id="inc2" style="left:50px;right:50px;top:560px;height:470px"><div class="gi" id="ii2" style="width:980px"><img src="assets/r25/income2.png" style="width:980px">
+          <div class="ul" id="iul2" style="left:448px;top:419px"></div></div></div></div>
     <div class="sc" id="sU"><div class="lbl"><span class="pill">YouTube Studio</span></div>
       <div class="ys" id="ys">
         <div class="hd"><b>Как лечили болезни 5000 лет назад</b><span>⋮</span><span>✕</span></div>
@@ -254,14 +257,6 @@
           <div class="pubb" id="pubb">Опубликовать</div></div>
       </div>
       <div class="toast" id="toast"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" fill="none"/></svg></i>Видео опубликовано</div></div>
-    <div class="sc" id="sG"><div class="lbl"><span class="pill">YouTube Studio</span></div>
-      <div class="card gl" id="gl"><div class="gt">Выплаты</div><div class="up" id="gup">↑ растут</div>
-        <svg viewBox="0 0 800 460"><path d="M0 440 H800" stroke="#ece6da" stroke-width="3"/>
-        <defs><linearGradient id="gfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f9e62" stop-opacity=".22"/><stop offset="1" stop-color="#2f9e62" stop-opacity="0"/></linearGradient>
-        <clipPath id="gclip"><rect id="gcr" x="-20" y="-40" width="0" height="540"/></clipPath></defs>
-        <g clip-path="url(#gclip)"><path d="M0 420 C 120 410, 170 380, 250 360 S 380 330, 450 270 S 560 230, 620 150 S 720 60, 800 20 L 800 440 L 0 440 Z" fill="url(#gfill)"/>
-        <path id="gline" d="M0 420 C 120 410, 170 380, 250 360 S 380 330, 450 270 S 560 230, 620 150 S 720 60, 800 20" stroke="#2f9e62" stroke-width="10" fill="none" stroke-linecap="round"/></g>
-        <circle id="gdot" cx="0" cy="420" r="16" fill="#2f9e62" stroke="#fff" stroke-width="6" opacity="0"/></svg></div></div>
     <div class="sc" id="sW"><div class="lbl"><span class="pill">Зрители по всему миру</span></div><div class="h" id="hW">Смотрят в разных странах<i></i></div>
       <div class="card glb" id="glb"><canvas id="gcv" width="760" height="760"></canvas></div>
       <div class="ctr" id="ctr"><span class="cn" id="cn0">США</span><span class="cn" id="cn1">Германия</span><span class="cn" id="cn2">Бразилия</span><span class="cn" id="cn3">Индия</span><span class="cn" id="cn4">Япония</span><span class="cn" id="cn5">Мексика</span></div></div>
@@ -285,17 +280,16 @@
     function pop(sel, t) { tl.fromTo(sel, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2.6)" }, t); }
     function move(x, y, t, d) { tl.to("#cur", { x: x, duration: d, ease: "power3.inOut" }, t); tl.to("#cur", { y: y, duration: d, ease: "back.out(1.2)" }, t); }
     function click(t) { tl.to("#cur", { scale: .86, duration: .07, transformOrigin: "0 0" }, t); tl.to("#cur", { scale: 1, duration: .1 }, t + .08); }
-        scene("#sU", 31.55, 33.2); inCard("#ys", 31.55);
+        scene("#sI2", 35.65, 37.75); inHead("#hI2", 35.67); inCard("#inc2", 35.699999999999996);
+    tl.to("#ii2", { scale: 1.9, x: -691, y: -467, duration: .6, ease: "power3.inOut" }, 36.49);
+    tl.to("#iul2", { width: 132, duration: .3, ease: "power2.out" }, 37.04);
+    scene("#sU", 31.55, 33.2); inCard("#ys", 31.55);
     const UP = { v: 60 }; tl.to(UP, { v: 100, duration: .6, ease: "power1.inOut", onUpdate: () => { document.getElementById("up1").textContent = UP.v >= 99.5 ? "Загрузка завершена · проверки пройдены" : "Загрузка… " + Math.round(UP.v) + "%"; } }, 31.650000000000002);
     tl.fromTo("#ubar", { width: "60%" }, { width: "100%", duration: .6, ease: "power1.inOut" }, 31.650000000000002); tl.to("#ubar", { backgroundColor: "#2ba640", duration: .1 }, 32.25);
     tl.set("#cur", { x: 760, y: 1500 }, 31.55); tl.to("#cur", { opacity: 1, duration: .1 }, 31.6); move(168, 912, 31.63, .3); click(31.95);
     tl.to("#r4", { borderColor: "#065fd4", duration: .1 }, 31.990000000000002); tl.to("#r4b", { scale: 1, duration: .18, ease: "back.out(3)" }, 31.990000000000002);
     move(850, 1150, 32.07, .3); click(32.410000000000004); tl.to("#pubb", { scale: .94, backgroundColor: "#0b4fb0", duration: .07 }, 32.410000000000004); tl.to("#pubb", { scale: 1, duration: .15 }, 32.49);
     tl.to("#cur", { opacity: 0, duration: .15 }, 32.6); tl.fromTo("#toast", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .22, ease: "power3.out" }, 32.51);
-    scene("#sG", 35.65, 37.75); inCard("#gl", 35.67); tl.to("#gdot", { opacity: 1, duration: .15 }, 35.949999999999996);
-    const GP = document.getElementById("gline"), GL = GP.getTotalLength(), GO = { p: 0 };
-    tl.to(GO, { p: 1, duration: 1.55, ease: "power1.inOut", onUpdate: () => { let lo = 0, hi = GL, x = GO.p * 800, pt; for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; pt = GP.getPointAtLength(m); if (pt.x < x) lo = m; else hi = m; } document.getElementById("gcr").setAttribute("width", x + 20); const d = document.getElementById("gdot"); d.setAttribute("cx", pt.x); d.setAttribute("cy", pt.y); } }, 35.949999999999996);
-    pop("#gup", 37.03);
     scene("#sW", 33.2, 35.65); inHead("#hW", 33.220000000000006); inCard("#glb", 33.25);
     const LAND = [[60,75,-165,-60],[45,60,-130,-55],[25,45,-125,-75],[15,25,-105,-85],[-5,12,-80,-50],[-20,-5,-75,-35],[-35,-20,-70,-45],[-55,-35,-75,-62],[60,72,-50,-20],[50,60,-10,2],[43,55,-5,30],[36,43,-9,28],[55,70,5,40],[45,70,30,140],[35,45,40,135],[20,35,35,60],[25,35,60,90],[8,25,68,90],[10,30,95,120],[20,40,100,122],[30,45,125,145],[-10,5,95,140],[15,35,-15,35],[0,15,-15,45],[-15,0,10,40],[-35,-15,15,35],[-38,-12,115,153],[-45,-38,145,150],[-25,-12,44,50]];
     const isLand = (la, lo) => LAND.some(([a, b, c, d]) => la >= a && la <= b && lo >= c && lo <= d);
