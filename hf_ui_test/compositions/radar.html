@@ -1,0 +1,336 @@
+<template>
+  <style>
+    @font-face { font-family: "MR"; src: url("assets/fonts/Manrope_600SemiBold.ttf"); font-weight: 600; }
+    @font-face { font-family: "MR"; src: url("assets/fonts/Manrope_800ExtraBold.ttf"); font-weight: 800; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f6f3ec; font-family: "MR", sans-serif; color: #1c1914; }
+    #root .dots { position: absolute; inset: -80px; background-image: radial-gradient(rgba(90,70,40,.13) 1.6px, transparent 1.8px); background-size: 34px 34px; }
+    #root .glow { position: absolute; left: 50%; top: 45%; width: 1600px; height: 1100px; margin: -550px 0 0 -800px; background: radial-gradient(ellipse, rgba(255,255,255,.9), rgba(255,255,255,0) 65%); }
+    #root .sc { position: absolute; inset: 0; opacity: 0; }
+    #root .gold { color: #b8862f; }
+    /* хук */
+    #root .rad { position: absolute; left: 960px; top: 470px; width: 0; height: 0; }
+    #root .ring { position: absolute; border-radius: 50%; border: 2px solid rgba(184,134,47,.28); }
+    #root .sweep { position: absolute; left: -330px; top: -330px; width: 660px; height: 660px; border-radius: 50%; background: conic-gradient(from 0deg, rgba(200,150,62,.0) 0deg, rgba(200,150,62,.0) 290deg, rgba(200,150,62,.35) 360deg); }
+    #root .blip { position: absolute; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 5px #fff, 0 12px 30px rgba(70,50,20,.25); opacity: 0; }
+    #root .blip img { width: 100%; height: 100%; object-fit: cover; }
+    #root .htitle { position: absolute; left: 0; right: 0; top: 820px; text-align: center; font-weight: 800; font-size: 96px; letter-spacing: -3px; }
+    #root .htitle span { display: inline-block; opacity: 0; }
+    /* окно приложения */
+    #root .win { position: absolute; left: 150px; top: 70px; width: 1620px; height: 860px; background: #fff; border-radius: 30px; box-shadow: 0 50px 120px rgba(70,50,20,.18), 0 10px 30px rgba(70,50,20,.08); overflow: hidden; transform-origin: 50% 50%; }
+    #root .side { position: absolute; left: 0; top: 0; bottom: 0; width: 330px; background: #faf7f0; border-right: 1px solid #efe8da; padding: 34px 26px; }
+    #root .brand { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 32px; color: #b8862f; margin-bottom: 34px; }
+    #root .brand svg { width: 44px; height: 44px; }
+    #root .grp { font-weight: 800; font-size: 17px; letter-spacing: 2.5px; color: #9a917f; margin: 22px 0 10px 14px; }
+    #root .it { font-weight: 600; font-size: 22px; color: #6d6555; padding: 13px 16px; border-radius: 14px; margin-bottom: 4px; display: flex; justify-content: space-between; }
+    #root .it.on { background: #f3e7cc; color: #8a6420; font-weight: 800; }
+    #root .it b { background: #e6b75a; color: #fff; font-size: 16px; padding: 2px 10px; border-radius: 12px; }
+    #root .main { position: absolute; left: 330px; top: 0; right: 0; bottom: 0; padding: 46px 56px; }
+    #root .ph1 { font-weight: 800; font-size: 50px; letter-spacing: -1.5px; }
+    #root .ph2 { font-weight: 600; font-size: 23px; color: #8a8273; margin-top: 8px; }
+    #root .lab { font-weight: 800; font-size: 21px; color: #3d372d; margin: 30px 0 12px; }
+    #root .field { height: 76px; border-radius: 16px; border: 2px solid #ece5d6; background: #fdfcf9; padding: 0 26px; display: flex; align-items: center; font-weight: 600; font-size: 28px; color: #1c1914; }
+    #root .caret { display: inline-block; width: 3px; height: 34px; background: #b8862f; margin-left: 2px; }
+    #root .cats { display: flex; gap: 22px; }
+    #root .cat { flex: 1; height: 250px; border-radius: 20px; border: 2px solid #ece5d6; background: #fff; position: relative; padding: 0 26px; }
+    #root .cat .art { height: 120px; margin: 0 -26px; border-radius: 18px 18px 0 0; background: #f7f2e6; display: flex; align-items: center; justify-content: center; }
+    #root .cat .art svg { width: 90px; height: 70px; }
+    #root .cat .n { font-weight: 800; font-size: 26px; margin-top: 18px; }
+    #root .cat .d { font-weight: 600; font-size: 18px; color: #8a8273; margin-top: 6px; line-height: 1.35; }
+    #root .chk { position: absolute; right: 18px; top: 18px; width: 34px; height: 34px; border-radius: 9px; border: 2px solid #d7cdb8; background: #fff; display: flex; align-items: center; justify-content: center; }
+    #root .chk svg { width: 22px; height: 22px; opacity: 0; }
+    #root .chk.on { background: #c8963e; border-color: #c8963e; } #root .chk.on svg { opacity: 1; }
+    #root .btn { display: inline-flex; align-items: center; gap: 18px; margin-top: 30px; height: 76px; padding: 0 40px; border-radius: 16px; background: linear-gradient(100deg, #b8862f, #e3b65f 55%, #c8963e); color: #fff; font-weight: 800; font-size: 24px; letter-spacing: 2px; box-shadow: 0 14px 30px rgba(184,134,47,.35); }
+    /* находки */
+    #root .tiles { display: flex; gap: 22px; margin-top: 34px; }
+    #root .tile { flex: 1; height: 220px; border-radius: 22px; border: 2px solid #ece5d6; padding: 28px 30px; position: relative; background: #fff; }
+    #root .tile.hot { background: #fbf3e2; border-color: #e6c27a; }
+    #root .tile .t { font-weight: 800; font-size: 25px; color: #3d372d; }
+    #root .tile .v { font-weight: 800; font-size: 74px; letter-spacing: -2px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+    #root .tile .bar { height: 10px; border-radius: 5px; background: #f0eadf; margin-top: 8px; overflow: hidden; }
+    #root .tile .bar div { height: 100%; width: 0; background: #e3b65f; border-radius: 5px; }
+    #root .tile .s { font-weight: 600; font-size: 19px; color: #8a8273; margin-top: 10px; }
+    #root .stat { margin-top: 34px; border-radius: 20px; background: #faf7f0; padding: 26px 32px; font-weight: 600; font-size: 24px; color: #6d6555; }
+    #root .stat b { color: #1c1914; font-weight: 800; }
+    /* карточки каналов */
+    #root .cards { display: flex; gap: 26px; margin-top: 28px; }
+    #root .cc { flex: 1; border-radius: 24px; border: 2px solid #ece5d6; background: #fff; padding: 26px; position: relative; box-shadow: 0 20px 50px rgba(70,50,20,.07); }
+    #root .cc .hd { display: flex; gap: 16px; align-items: center; }
+    #root .cc .hd img { width: 70px; height: 70px; border-radius: 50%; }
+    #root .cc .nm { font-weight: 800; font-size: 26px; line-height: 1.1; }
+    #root .cc .lg { position: absolute; right: 22px; top: 26px; font-weight: 600; font-size: 17px; color: #6d6555; border: 2px solid #ece5d6; padding: 4px 12px; border-radius: 10px; }
+    #root .cc .th { display: flex; gap: 12px; margin-top: 18px; }
+    #root .cc .th img { width: 200px; height: 112px; border-radius: 12px; object-fit: cover; }
+    #root .cc .kv { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+    #root .cc .k { border-radius: 14px; background: #faf7f0; padding: 14px 18px; }
+    #root .cc .k small { display: block; font-weight: 600; font-size: 17px; color: #8a8273; }
+    #root .cc .k b { font-weight: 800; font-size: 32px; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+    #root .cc .vir { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; font-weight: 600; font-size: 19px; color: #8a8273; }
+    #root .cc .vir span { font-weight: 800; font-size: 26px; color: #fff; background: #c8963e; padding: 4px 14px; border-radius: 12px; }
+    #root .cc .vir span.red { background: #d9543a; }
+    /* анализ */
+    #root .langs { display: flex; flex-wrap: wrap; gap: 14px; }
+    #root .lg2 { font-weight: 800; font-size: 22px; padding: 16px 22px; border-radius: 14px; border: 2px solid #ece5d6; color: #3d372d; background: #fff; }
+    #root .lg2.on { background: #fbf0d8; border-color: #e3b65f; color: #8a6420; }
+    #root .prog { margin-top: 26px; height: 14px; border-radius: 7px; background: #f0eadf; overflow: hidden; width: 900px; opacity: 0; }
+    #root .prog div { height: 100%; width: 0; background: linear-gradient(90deg, #c8963e, #e8c06c); }
+    /* контент-план */
+    #root .two { display: flex; gap: 46px; margin-top: 30px; padding-right: 70px; } #root .two > div { min-width: 0; }
+    #root .sl { margin-bottom: 34px; }
+    #root .sl .row { display: flex; justify-content: space-between; font-weight: 800; font-size: 25px; }
+    #root .sl .row b { font-variant-numeric: tabular-nums; }
+    #root .sl .tr { position: relative; height: 12px; border-radius: 6px; background: #f0eadf; margin-top: 16px; }
+    #root .sl .fl { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 6px; background: #e3b65f; }
+    #root .sl .kn { position: absolute; top: -10px; width: 32px; height: 32px; margin-left: -16px; border-radius: 50%; background: #fff; border: 4px solid #c8963e; box-shadow: 0 4px 10px rgba(70,50,20,.2); left: 0; }
+    #root .chip { display: inline-flex; gap: 10px; align-items: center; margin-top: 16px; font-weight: 800; font-size: 22px; padding: 10px 18px; border-radius: 12px; background: #faf7f0; border: 2px solid #ece5d6; }
+    #root .chip small { color: #8a8273; font-weight: 600; }
+    #root .plan { margin-top: 20px; }
+    #root .pl { height: 46px; border-radius: 12px; background: linear-gradient(90deg, #f6f0e2, #fbf7ee); margin-bottom: 12px; opacity: 0; display: flex; align-items: center; gap: 16px; padding: 0 18px; font-weight: 800; color: #b8862f; font-size: 20px; }
+    #root .pl i { flex: 1; height: 12px; border-radius: 6px; background: #ece3cf; }
+    /* лента */
+    #root .feed { margin-top: 30px; border-radius: 22px; border: 2px solid #ece5d6; padding: 26px 30px; }
+    #root .feed .hd2 { display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 32px; }
+    #root .ok { font-weight: 800; font-size: 19px; color: #1f8a52; background: #e3f4ea; padding: 6px 14px; border-radius: 20px; }
+    #root .fr { display: flex; align-items: center; gap: 22px; padding: 18px 10px; border-top: 1px solid #f0eadf; opacity: 0; }
+    #root .fr .dt { width: 14px; height: 14px; border-radius: 50%; background: #e3b65f; }
+    #root .fr img { width: 127px; height: 53px; border-radius: 26px; }
+    #root .fr .tx { flex: 1; font-weight: 800; font-size: 28px; }
+    #root .fr .tm { font-weight: 600; font-size: 20px; color: #9a917f; }
+    #root .tg { position: absolute; right: 70px; top: 90px; width: 560px; background: #fff; border-radius: 26px; padding: 24px 28px; box-shadow: 0 40px 90px rgba(40,30,15,.28); display: flex; gap: 20px; opacity: 0; }
+    #root .tg .ic { width: 72px; height: 72px; border-radius: 50%; background: #2aa3e0; display: flex; align-items: center; justify-content: center; flex: none; }
+    #root .tg .ic svg { width: 40px; height: 40px; }
+    #root .tg b { display: block; font-weight: 800; font-size: 26px; }
+    #root .tg span { font-weight: 600; font-size: 22px; color: #6d6555; }
+    /* финал */
+    #root .fin { position: absolute; left: 0; right: 0; top: 250px; text-align: center; }
+    #root .fin svg { width: 170px; height: 170px; }
+    #root .fin .nm2 { font-weight: 800; font-size: 120px; letter-spacing: -4px; margin-top: 10px; }
+    #root .fin .fr2 { display: inline-block; margin-top: 20px; font-weight: 800; font-size: 44px; color: #8a6420; background: #f6e7c6; padding: 14px 34px; border-radius: 22px; }
+    #root .fin .url { display: inline-block; margin-top: 46px; font-weight: 800; font-size: 40px; color: #fff; background: linear-gradient(100deg, #b8862f, #e3b65f 55%, #c8963e); padding: 24px 60px; border-radius: 22px; box-shadow: 0 20px 40px rgba(184,134,47,.35); }
+    /* субтитры */
+    #root .sub { position: absolute; left: 0; right: 0; bottom: 46px; text-align: center; opacity: 0; z-index: 30; }
+    #root .sub span { display: inline-block; background: #1c1914; color: #fff; font-weight: 800; font-size: 42px; padding: 16px 34px; border-radius: 20px; letter-spacing: -.5px; box-shadow: 0 16px 40px rgba(0,0,0,.25); }
+    #root .sub span em { font-style: normal; color: #f1c66d; }
+    #root .cur { position: absolute; left: 0; top: 0; width: 40px; height: 58px; z-index: 40; opacity: 0; filter: drop-shadow(0 4px 6px rgba(0,0,0,.3)); }
+    #root .flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 35; }
+  </style>
+  <div id="root" data-composition-id="radar" data-width="1920" data-height="1080">
+    <div class="dots" id="dots"></div><div class="glow"></div>
+
+    <!-- 0 ХУК -->
+    <div class="sc" id="s0">
+      <div class="rad" id="rad">
+        <div class="ring" style="left:-110px;top:-110px;width:220px;height:220px"></div>
+        <div class="ring" style="left:-220px;top:-220px;width:440px;height:440px"></div>
+        <div class="ring" style="left:-330px;top:-330px;width:660px;height:660px"></div>
+        <div class="sweep" id="sweep"></div>
+        <div class="blip" id="b1" style="left:170px;top:-150px"><img src="assets/radar/av1.jpg"></div>
+        <div class="blip" id="b2" style="left:-230px;top:-60px"><img src="assets/radar/av2.jpg"></div>
+        <div class="blip" id="b3" style="left:60px;top:200px"><img src="assets/radar/av3.jpg"></div>
+      </div>
+      <div class="htitle" id="ht"><span>Ниша</span> <span>на</span> <span>YouTube</span> <span class="gold">за</span> <span class="gold">5</span> <span class="gold">минут</span></div>
+    </div>
+
+    <!-- окно приложения (общая рамка, экраны меняются внутри) -->
+    <div class="win" id="win" style="opacity:0">
+      <div class="side">
+        <div class="brand"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" stroke="#c8963e" stroke-width="3.2" fill="none"/><circle cx="24" cy="24" r="12.5" stroke="#c8963e" stroke-width="3.2" fill="none" stroke-dasharray="52 30"/><circle cx="24" cy="24" r="4.5" fill="#c8963e"/><path d="M24 24 L40 10" stroke="#c8963e" stroke-width="3.2" stroke-linecap="round"/></svg>Forge Radar</div>
+        <div class="grp">НАЙТИ НИШУ</div>
+        <div class="it" id="n1">Поиск ниш</div><div class="it" id="n2">Анализ ниши</div><div class="it" id="n3">Контент-план</div>
+        <div class="grp">СЛЕДИТЬ</div>
+        <div class="it" id="n4">Лента находок <b>11</b></div><div class="it">Радары</div>
+        <div class="grp">МОЁ</div>
+        <div class="it" id="n5">Все находки</div><div class="it">Библиотека</div>
+      </div>
+      <div class="main">
+        <!-- 1 поиск -->
+        <div class="sc" id="p1">
+          <div class="ph1">Поиск ниш</div><div class="ph2">Найдём каналы и ролики, которые сейчас растут быстрее всех</div>
+          <div class="lab">Ключевые слова ниши</div>
+          <div class="field" id="f1"><span id="typ"></span><span class="caret" id="car"></span></div>
+          <div class="lab">Выберите категории каналов</div>
+          <div class="cats">
+            <div class="cat" id="c1"><div class="art"><svg viewBox="0 0 90 70"><path d="M15 58 Q40 50 70 14" stroke="#c8963e" stroke-width="3" fill="none" stroke-dasharray="5 6"/><path d="M60 22l14-10-4 17z" fill="#c8963e"/><circle cx="17" cy="56" r="9" stroke="#c8963e" stroke-width="3" fill="none"/></svg></div><div class="n">Новые вирусные каналы</div><div class="d">Ролики недавно, а просмотров в сотни раз больше подписчиков</div><div class="chk on"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" fill="none"/></svg></div></div>
+            <div class="cat" id="c2"><div class="art"><svg viewBox="0 0 90 70"><rect x="12" y="44" width="10" height="16" rx="2" fill="#d9c9a4"/><rect x="28" y="38" width="10" height="22" rx="2" fill="#d9c9a4"/><rect x="46" y="8" width="12" height="52" rx="2" fill="#c8963e"/><path d="M70 10l-8 16h8l-6 16" stroke="#c8963e" stroke-width="3" fill="none"/></svg></div><div class="n">Аномалии</div><div class="d">У канала мало роликов, но уже много просмотров</div><div class="chk" id="k2"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" fill="none"/></svg></div></div>
+            <div class="cat" id="c3"><div class="art"><svg viewBox="0 0 90 70"><circle cx="45" cy="35" r="24" stroke="#d9c9a4" stroke-width="3" fill="none"/><path d="M39 25v20l17-10z" fill="#c8963e"/></svg></div><div class="n">Виральность</div><div class="d">Ролик показывают далеко за пределами подписчиков</div><div class="chk" id="k3"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" fill="none"/></svg></div></div>
+          </div>
+          <div class="btn" id="bt1">ПЕРЕВЕСТИ ЗАПРОСЫ</div>
+        </div>
+        <!-- 2 находки -->
+        <div class="sc" id="p2">
+          <div class="ph1">Все находки</div><div class="ph2"><b id="v960" style="color:#1c1914">0</b> видео · всё, что нашли ваши поиски и радары</div>
+          <div class="tiles">
+            <div class="tile" id="t1"><div class="t">Все</div><div class="v" id="tv1">0</div><div class="bar"><div id="tb1"></div></div><div class="s">136 кан. · 189 видео</div></div>
+            <div class="tile hot" id="t2"><div class="t">Аномалии</div><div class="v gold" id="tv2">0</div><div class="bar"><div id="tb2"></div></div><div class="s">16 кан. · 22 видео</div></div>
+            <div class="tile" id="t3"><div class="t">Новые вирусные</div><div class="v" id="tv3">0</div><div class="bar"><div id="tb3"></div></div><div class="s">12 кан. · 14 видео</div></div>
+            <div class="tile" id="t4"><div class="t">Виральность</div><div class="v" id="tv4">0</div><div class="bar"><div id="tb4"></div></div><div class="s">39 кан. · 49 видео</div></div>
+          </div>
+          <div class="stat" id="st">Все найденные ролики вместе набирают <b>в среднем ≈ 209,3 тыс. просмотров в час</b></div>
+        </div>
+        <!-- 3 каналы -->
+        <div class="sc" id="p3">
+          <div class="ph1">Каналы</div><div class="ph2">Сортировка: макс. виральность в поиске</div>
+          <div class="cards">
+            <div class="cc" id="cc1"><div class="hd"><img src="assets/radar/av1.jpg"><div class="nm">Непарадная<br>история</div></div><div class="lg">английский</div>
+              <div class="th"><img src="assets/radar/t1a.jpg"><img src="assets/radar/t1b.jpg"></div>
+              <div class="kv"><div class="k" id="k1s"><small>Подписчики</small><b>≈5,1 тыс.</b></div><div class="k" id="k1v"><small>Просмотры</small><b id="v21">2,1 млн</b></div><div class="k"><small>RPM</small><b>$7,48</b></div><div class="k"><small>В час</small><b>1,8 тыс.</b></div></div>
+              <div class="vir">Макс. виральность в поиске <span class="red" id="x114">×114</span></div></div>
+            <div class="cc" id="cc2"><div class="hd"><img src="assets/radar/av2.jpg"><div class="nm">ДЕЛО №</div></div><div class="lg">русский</div>
+              <div class="th"><img src="assets/radar/t2.jpg"></div>
+              <div class="kv"><div class="k"><small>Подписчики</small><b>≈7 тыс.</b></div><div class="k"><small>Просмотры</small><b>1,6 млн</b></div><div class="k"><small>RPM</small><b>$0,67</b></div><div class="k"><small>В час</small><b>—</b></div></div>
+              <div class="vir">Макс. виральность в поиске <span>×78</span></div></div>
+            <div class="cc" id="cc3"><div class="hd"><img src="assets/radar/av3.jpg"><div class="nm">КАКОЙ БЫЛ<br>СССР</div></div><div class="lg">русский</div>
+              <div class="th"><img src="assets/radar/t3.jpg"></div>
+              <div class="kv"><div class="k"><small>Подписчики</small><b>≈4,8 тыс.</b></div><div class="k"><small>Просмотры</small><b>1,7 млн</b></div><div class="k"><small>RPM</small><b>$0,47</b></div><div class="k"><small>В час</small><b>—</b></div></div>
+              <div class="vir">Макс. виральность в поиске <span>×38</span></div></div>
+          </div>
+        </div>
+        <!-- 4 анализ -->
+        <div class="sc" id="p4">
+          <div class="ph1">Анализ ниши</div><div class="ph2">Скажем, на каком языке заходить, где рынок переполнен и кто из новичков растёт</div>
+          <div class="lab">Канал из ниши</div>
+          <div class="field" id="f4"><span id="typ4" style="color:#1c1914"></span></div>
+          <div class="lab">Языки</div>
+          <div class="langs"><div class="lg2">Русский</div><div class="lg2" id="L1">Английский</div><div class="lg2" id="L2">Испанский</div><div class="lg2" id="L3">Португальский</div><div class="lg2" id="L4">Французский</div><div class="lg2" id="L5">Немецкий</div><div class="lg2">Итальянский</div><div class="lg2">Польский</div><div class="lg2">Японский</div></div>
+          <div class="btn" id="bt4">НАЧАТЬ АНАЛИЗ</div>
+          <div class="prog" id="pg"><div id="pgf"></div></div>
+        </div>
+        <!-- 5 контент-план -->
+        <div class="sc" id="p5">
+          <div class="ph1">Контент-план</div><div class="ph2">По залетевшим роликам ваших конкурентов</div>
+          <div class="two">
+            <div style="flex:1">
+              <div class="lab" style="margin-top:0">Конкуренты</div>
+              <div class="field" style="color:#9a917f">https://youtube.com/@channel</div>
+              <div class="chip" id="chp">Control Shift <small>12,9 тыс.</small></div>
+              <div class="plan"><div class="pl" id="pl0">1<i></i></div><div class="pl" id="pl1">2<i style="flex:.8"></i></div><div class="pl" id="pl2">3<i style="flex:.9"></i></div><div class="pl" id="pl3">4<i style="flex:.7"></i></div></div>
+            </div>
+            <div style="flex:1">
+              <div class="sl"><div class="row">Сколько конкурентов разобрать <b id="sv1">0</b></div><div class="tr"><div class="fl" id="sf1"></div><div class="kn" id="sk1"></div></div></div>
+              <div class="sl"><div class="row">Смотреть ролики за последние <b id="sv2">0 дн.</b></div><div class="tr"><div class="fl" id="sf2"></div><div class="kn" id="sk2"></div></div></div>
+              <div class="sl"><div class="row">Сколько роликов в плане <b id="sv3">0</b></div><div class="tr"><div class="fl" id="sf3"></div><div class="kn" id="sk3"></div></div></div>
+              <div class="btn" id="bt5" style="margin-top:6px">СОСТАВИТЬ КОНТЕНТ-ПЛАН</div>
+            </div>
+          </div>
+        </div>
+        <!-- 6 лента -->
+        <div class="sc" id="p6">
+          <div class="ph1">Лента находок</div><div class="ph2">Сюда радары каждый день кладут новые каналы</div>
+          <div class="feed"><div class="hd2">Разнообразие <span class="ok">● работает</span></div>
+            <div class="fr" id="r2"><div class="dt"></div><img src="assets/radar/trio2.jpg"><div class="tx">+3 новых канала за 16 декабря</div><div class="tm">16 дек., 18:21</div></div>
+            <div class="fr" id="r1"><div class="dt"></div><img src="assets/radar/trio1.jpg"><div class="tx">+3 новых канала за 17 декабря</div><div class="tm">17 дек., 18:21</div></div>
+            <div class="fr" id="r0"><div class="dt"></div><img src="assets/radar/trio0.jpg"><div class="tx">+3 новых канала за 18 декабря</div><div class="tm">18 дек., 18:21</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tg" id="tg"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 11.5l17-6.5-3 15-5-4-3 3v-4.5l8-7-10 6z" fill="#fff"/></svg></div><div><b>Forge Radar</b><span>Радар «Разнообразие»: +3 новых канала</span></div></div>
+
+    <!-- 7 финал -->
+    <div class="sc" id="s7"><div class="fin">
+      <svg viewBox="0 0 48 48" id="flogo"><circle cx="24" cy="24" r="20" stroke="#c8963e" stroke-width="3" fill="none"/><circle cx="24" cy="24" r="12.5" stroke="#c8963e" stroke-width="3" fill="none" stroke-dasharray="52 30"/><circle cx="24" cy="24" r="4.5" fill="#c8963e"/><path d="M24 24 L40 10" stroke="#c8963e" stroke-width="3" stroke-linecap="round"/></svg>
+      <div class="nm2" id="fnm">Forge Radar</div>
+      <div class="fr2" id="ffr">Бесплатный тариф навсегда</div><br>
+      <div class="url" id="furl">forgeradar.net</div>
+    </div></div>
+
+    <div class="sub" id="sb1"><span>Пишешь тему — выбираешь, <em>что искать</em></span></div>
+    <div class="sub" id="sb2"><span>Radar находит каналы, которые <em>выстрелили</em></span></div>
+    <div class="sub" id="sb3"><span>Подписчиков мало — просмотров <em>в сотни раз больше</em></span></div>
+    <div class="sub" id="sb4"><span>Анализ ниши: <em>на каком языке</em> заходить</span></div>
+    <div class="sub" id="sb5"><span>Контент-план по <em>залетевшим роликам</em></span></div>
+    <div class="sub" id="sb6"><span>Радары сами присылают <em>новые каналы</em> в Telegram</span></div>
+    <svg class="cur" id="cur" viewBox="0 0 28 40"><path d="M2 2 L2 31 L9 24.5 L13.6 35.5 L18 33.6 L13.5 22.8 L22.6 22.8 Z" fill="#111" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>
+    <div class="flash" id="flash"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 30;
+    tl.fromTo("#dots", { x: 0, y: 0 }, { x: -60, y: -40, duration: D, ease: "none" }, 0);
+    const show = (id, a, b) => { tl.set(id, { opacity: 1 }, a); if (b) tl.set(id, { opacity: 0 }, b); };
+    const sub = (id, a, b) => { tl.fromTo(id, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .3, ease: "power3.out" }, a); tl.to(id, { opacity: 0, y: -10, duration: .2 }, b - .2); };
+    const move = (x, y, t, d) => { tl.to("#cur", { x: x, duration: d, ease: "power3.inOut" }, t); tl.to("#cur", { y: y, duration: d, ease: "back.out(1.1)" }, t); };
+    const click = (t, sel) => { tl.to("#cur", { scale: .82, duration: .07, transformOrigin: "0 0" }, t); tl.to("#cur", { scale: 1, duration: .12 }, t + .08); if (sel) { tl.to(sel, { scale: .95, duration: .07 }, t); tl.to(sel, { scale: 1, duration: .25, ease: "back.out(3)" }, t + .08); } };
+    const count = (el, to, t, d, fmt) => { const o = { v: 0 }; tl.to(o, { v: to, duration: d, ease: "power2.out", onUpdate: () => { document.getElementById(el).textContent = fmt ? fmt(o.v) : Math.round(o.v); } }, t); };
+    const page = (id, nav, a, b) => { tl.fromTo(id, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: .45, ease: "expo.out" }, a); if (b) tl.to(id, { opacity: 0, x: -50, duration: .3, ease: "power2.in" }, b - .3);
+      if (nav) { tl.set(nav, { className: "it on" }, a); if (b) tl.set(nav, { className: "it" }, b); } };
+    const zoom = (s, x, y, t, d) => tl.to("#win", { scale: s, x: x, y: y, duration: d, ease: "power3.inOut" }, t);
+
+    // 0–2.6 ХУК
+    show("#s0", 0, 2.75);
+    tl.fromTo("#rad", { scale: .6 }, { scale: 1.05, duration: 2.7, ease: "power2.out" }, 0);
+    tl.fromTo("#sweep", { rotation: 0 }, { rotation: 540, duration: 2.7, ease: "none" }, 0);
+    [["#b1", .35], ["#b2", .7], ["#b3", 1.05]].forEach(([b, t]) => tl.fromTo(b, { opacity: 0, scale: .3 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(2.5)" }, t));
+    tl.fromTo("#ht span", { opacity: 0, y: 50, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: .45, stagger: .14, ease: "power3.out" }, .5);
+    tl.to("#s0", { scale: 1.6, opacity: 0, duration: .35, ease: "power2.in", transformOrigin: "50% 45%" }, 2.4);
+
+    // окно
+    tl.fromTo("#win", { opacity: 0, scale: .82, y: 80 }, { opacity: 1, scale: 1, y: 0, duration: .6, ease: "expo.out" }, 2.55);
+    // 2.6–7 поиск
+    page("#p1", "#n1", 2.6, 7.0); sub("#sb1", 2.9, 6.9);
+    const Q = "история"; const QT = { n: 0 };
+    tl.to(QT, { n: Q.length, duration: .7, ease: "none", onUpdate: () => { document.getElementById("typ").textContent = Q.slice(0, Math.round(QT.n)); } }, 3.15);
+    tl.set("#cur", { x: 1500, y: 980 }, 3.0); tl.to("#cur", { opacity: 1, duration: .1 }, 3.0);
+    move(1080, 470, 3.1, .5);
+    click(4.2, "#c2"); tl.set("#k2", { className: "chk on" }, 4.24); tl.to("#c2", { borderColor: "#e3b65f", backgroundColor: "#fffaf0", duration: .15 }, 4.24);
+    move(1540, 470, 4.45, .35); click(4.9, "#c3"); tl.set("#k3", { className: "chk on" }, 4.94); tl.to("#c3", { borderColor: "#e3b65f", backgroundColor: "#fffaf0", duration: .15 }, 4.94);
+    move(600, 690, 5.15, .4); click(5.7, "#bt1");
+    tl.to("#bt1", { filter: "brightness(1.15)", duration: .1 }, 5.72);
+    tl.to("#flash", { opacity: .55, duration: .08 }, 6.75); tl.to("#flash", { opacity: 0, duration: .3 }, 6.83);
+
+    // 7–11.5 находки
+    page("#p2", "#n5", 7.0, 11.5); sub("#sb2", 7.2, 11.4); tl.to("#cur", { opacity: 0, duration: .1 }, 6.9);
+    count("v960", 960, 7.2, 1.0);
+    [["#t1", 7.3], ["#t2", 7.45], ["#t3", 7.6], ["#t4", 7.75]].forEach(([s, t]) => tl.fromTo(s, { y: 60, opacity: 0, rotationX: 10 }, { y: 0, opacity: 1, rotationX: 0, duration: .6, ease: "expo.out" }, t));
+    count("tv1", 136, 7.5, 1.2); count("tv2", 16, 7.65, 1.2); count("tv3", 12, 7.8, 1.2); count("tv4", 39, 7.95, 1.2);
+    [["#tb1", "100%"], ["#tb2", "12%"], ["#tb3", "9%"], ["#tb4", "29%"]].forEach(([s, w], i) => tl.to(s, { width: w, duration: 1.1, ease: "power2.out" }, 7.6 + i * .15));
+    tl.fromTo("#st", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .5, ease: "power3.out" }, 8.9);
+    zoom(1.12, 120, -80, 9.4, 1.6); tl.to("#t2", { scale: 1.06, boxShadow: "0 0 0 6px rgba(227,182,95,.45)", duration: .35, ease: "back.out(2)" }, 9.8);
+    zoom(1, 0, 0, 11.1, .4);
+
+    // 11.5–16.5 каналы
+    page("#p3", "#n5", 11.5, 16.5); sub("#sb3", 11.7, 16.4);
+    [["#cc1", 11.6], ["#cc2", 11.8], ["#cc3", 12.0]].forEach(([s, t]) => tl.fromTo(s, { y: 120, opacity: 0, rotationX: 14 }, { y: 0, opacity: 1, rotationX: 0, duration: .7, ease: "expo.out" }, t));
+    zoom(1.5, 380, 30, 13.0, .9);
+    tl.to("#k1s", { backgroundColor: "#fdeee9", duration: .2 }, 13.7); tl.to("#k1v", { backgroundColor: "#fbf0d8", duration: .2 }, 14.1);
+    count("v21", 2.1, 14.1, .7, v => v.toFixed(1).replace(".", ",") + " млн");
+    tl.fromTo("#x114", { scale: 1 }, { scale: 1.6, duration: .25, ease: "back.out(3)", transformOrigin: "100% 50%" }, 14.8); tl.to("#x114", { scale: 1.25, duration: .3 }, 15.05);
+    zoom(1, 0, 0, 15.6, .6);
+
+    // 16.5–20 анализ
+    page("#p4", "#n2", 16.5, 20.0); sub("#sb4", 16.7, 19.9);
+    const Q4 = "youtube.com/@ControlShift"; const Q4T = { n: 0 };
+    tl.to(Q4T, { n: Q4.length, duration: .6, ease: "none", onUpdate: () => { document.getElementById("typ4").textContent = Q4.slice(0, Math.round(Q4T.n)); } }, 16.8);
+    tl.set("#cur", { x: 1500, y: 900 }, 17.0); tl.to("#cur", { opacity: 1, duration: .1 }, 17.0);
+    ["#L1", "#L2", "#L3", "#L4", "#L5"].forEach((s, i) => { tl.set(s, { className: "lg2 on" }, 17.5 + i * .16); tl.fromTo(s, { scale: .92 }, { scale: 1, duration: .25, ease: "back.out(3)" }, 17.5 + i * .16); });
+    move(640, 585, 17.2, .5); click(18.5, "#bt4");
+    tl.to("#pg", { opacity: 1, duration: .1 }, 18.6); tl.to("#pgf", { width: "100%", duration: 1.2, ease: "power1.inOut" }, 18.6);
+    
+
+    // 20–23.5 контент-план
+    page("#p5", "#n3", 20.0, 23.5); sub("#sb5", 20.2, 23.4);
+    tl.fromTo("#chp", { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2.5)" }, 20.3);
+    const sl = (i, val, max, txt, t) => { const o = { v: 0 }; tl.to(o, { v: val, duration: .7, ease: "power2.inOut", onUpdate: () => { const p = o.v / max * 100; document.getElementById("sf" + i).style.width = p + "%"; document.getElementById("sk" + i).style.left = p + "%"; document.getElementById("sv" + i).textContent = txt(o.v); } }, t); };
+    sl(1, 23, 40, v => Math.round(v), 20.4); sl(2, 7, 30, v => Math.round(v) + " дн.", 20.85); sl(3, 10, 30, v => Math.round(v), 21.3);
+    tl.set("#cur", { x: 1600, y: 900 }, 21.2); tl.to("#cur", { opacity: 1, duration: .1 }, 21.2); move(1400, 530, 21.4, .45);
+    click(22.0, "#bt5");
+    [0, 1, 2, 3].forEach(i => tl.fromTo("#pl" + i, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: .3, ease: "power3.out" }, 22.15 + i * .18));
+    
+
+    // 23.5–26.5 лента + Telegram
+    page("#p6", "#n4", 23.5, 26.5); sub("#sb6", 23.7, 26.4); tl.to("#cur", { opacity: 0, duration: .1 }, 23.4);
+    ["#r2", "#r1", "#r0"].forEach((s, i) => tl.fromTo(s, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .4, ease: "expo.out" }, 23.8 + i * .35));
+    tl.fromTo("#tg", { opacity: 0, x: 120, scale: .9 }, { opacity: 1, x: 0, scale: 1, duration: .5, ease: "back.out(1.8)" }, 25.0);
+    tl.to("#tg", { opacity: 0, x: 60, duration: .3 }, 26.2);
+    tl.to("#win", { scale: .9, opacity: 0, y: 40, duration: .35, ease: "power2.in" }, 26.25);
+
+    // 26.5–30 финал
+    show("#s7", 26.5);
+    tl.fromTo("#flogo", { scale: .3, rotation: -120, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: .7, ease: "back.out(1.6)" }, 26.55);
+    tl.fromTo("#fnm", { y: 40, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: .5, ease: "power3.out" }, 26.9);
+    tl.fromTo("#ffr", { scale: .7, opacity: 0 }, { scale: 1, opacity: 1, duration: .45, ease: "back.out(2.4)" }, 27.4);
+    tl.fromTo("#furl", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .45, ease: "expo.out" }, 27.9);
+    tl.set("#cur", { x: 1300, y: 1000 }, 28.2); tl.to("#cur", { opacity: 1, duration: .1 }, 28.2); move(1010, 860, 28.3, .5); click(28.9, "#furl");
+    tl.to("#furl", { boxShadow: "0 0 0 14px rgba(227,182,95,.35), 0 20px 40px rgba(184,134,47,.35)", duration: .3 }, 28.95);
+    window.__timelines["radar"] = tl;
+  </script>
+</template>
