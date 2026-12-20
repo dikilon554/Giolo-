@@ -157,8 +157,8 @@ EXTRA_CSS = """
     #root .glb { position: absolute; left: 160px; top: 520px; width: 760px; height: 760px; border-radius: 50%; padding: 0; background: transparent; box-shadow: 0 40px 90px rgba(60,50,30,.16); }
     #root .ctr { position: absolute; left: 70px; right: 70px; top: 1340px; display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
     #root .cn { opacity: 0; font-weight: 800; font-size: 40px; padding: 14px 28px; border-radius: 40px; background: #fffdf9; box-shadow: 0 10px 30px rgba(60,50,30,.12); color: #2a2723; }
-    #root .idc { position: absolute; left: 140px; right: 140px; height: 360px; padding: 18px; }
-    #root .idc .th { height: 220px; border-radius: 22px; display: flex; align-items: center; justify-content: space-around; color: #fff; font-weight: 800; font-size: 44px; text-shadow: 0 3px 12px rgba(0,0,0,.35); }
+    #root .idc { position: absolute; left: 140px; right: 140px; height: 320px; padding: 16px; }
+    #root .idc .th { height: 196px; border-radius: 22px; display: flex; align-items: center; justify-content: space-around; color: #fff; font-weight: 800; font-size: 44px; text-shadow: 0 3px 12px rgba(0,0,0,.35); }
     #root .idc .ar { font-size: 56px; }
     #root .idc .tt { margin-top: 18px; font-weight: 800; font-size: 40px; color: #2a2723; line-height: 1.15; }
     /* канал (по скринам пользователя) */
@@ -384,7 +384,7 @@ def gen_html(n, c):
     # ---- обложки новых тем по формуле канала (Форматы перезапуск)
     if c.get("ideas_cards"):
         ic = c["ideas_cards"]; ICOL = [("#3c5a8a", "#c9a24a"), ("#5a6b4a", "#b5652e"), ("#2f6f7a", "#8a3a2f")]
-        cards_ = "".join(f'<div class="card idc" id="id{i}" style="top:{560 + i * 400}px"><div class="th" style="background:linear-gradient(100deg,{ICOL[i % 3][0]} 0 49.6%,{ICOL[i % 3][1]} 50.4% 100%)"><span class="lo">{lo}</span><span class="ar">→</span><span class="hi">{hi}</span></div><div class="tt">{t}</div></div>' for i, (t, lo, hi, tt) in enumerate(ic["items"]))
+        cards_ = "".join(f'<div class="card idc" id="id{i}" style="top:{470 + i * 350}px"><div class="th" style="background:linear-gradient(100deg,{ICOL[i % 3][0]} 0 49.6%,{ICOL[i % 3][1]} 50.4% 100%)"><span class="lo">{lo}</span><span class="ar">→</span><span class="hi">{hi}</span></div><div class="tt">{t}</div></div>' for i, (t, lo, hi, tt) in enumerate(ic["items"]))
         b.append(f'    <div class="sc" id="sN"><div class="lbl"><span class="pill">{ic["label"]}</span></div><div class="h" id="hN">{ic["head"]}<i></i></div>{cards_}</div>')
         js.append(f'scene("#sN", {ic["t0"]}, {ic["t1"]}); inHead("#hN", {ic["t0"] + .02});')
         for i, (t, lo, hi, tt) in enumerate(ic["items"]): js.append(f'inCard("#id{i}", {tt});')
@@ -551,7 +551,7 @@ def build(n, c):
     READY = os.environ.get("READY"); RSS = float(os.environ.get("READY_SS", c.get("rss", 0)))
     D = c["dur"]; AV = f"{S}/рилс{n}/{n}_аватар.mp4"; it = c["intro"]["dur"]
     PH = f"{TMP}/ready_ph.png"; placeholder_img(PH, 1080, 1920, ["ГОТОВЫЙ РОЛИК", c["topic"][:24]], 64)
-    INP = [AV, f"{HF}/cards{n}.mp4", f"{HF}/gpt{n}.mp4", f"{HF}/fv{n}.mp4", f"{S}/общие/СКОЛЬКО_ПЛАТИТ_ЮТУБ.mp4", READY or PH, f"{S}/общие/СТА_ПОД_РИЛСЫ.mp4", f"{HF}/intro{n}.mp4"]
+    INP = [AV, f"{HF}/cards{n}.mp4", (f"{HF}/gpt{n}.mp4" if c.get("gp") else f"{HF}/cards{n}.mp4"), f"{HF}/fv{n}.mp4", f"{S}/общие/СКОЛЬКО_ПЛАТИТ_ЮТУБ.mp4", READY or PH, f"{S}/общие/СТА_ПОД_РИЛСЫ.mp4", f"{HF}/intro{n}.mp4"]
     def cs(i, a, b): return (i, f"trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS,{N}")
     FIT = ("trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS,split[rb{k}][rf{k}];[rb{k}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:6,eq=brightness=-0.06[rbb{k}];"
            "[rf{k}]scale=1080:-2:flags=lanczos[rff{k}];[rbb{k}][rff{k}]overlay=0:(H-h)/2," + N)
@@ -641,7 +641,7 @@ def build(n, c):
     def rd(p):
         w = wave.open(p); a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(float) / 32768; w.close(); return a
     KEYS = [rd(p) for p in sorted(glob.glob(f"{S}/звуки/клавиши/*.wav"))]
-    rng = np.random.default_rng(int(n))
+    rng = np.random.default_rng(int(n) if n.isdigit() else 55)
     def tock(f=520, dur=0.12):
         t = np.arange(int(SR * dur)) / SR; e = np.exp(-t * 45) * (1 - np.exp(-t * 900))
         return (np.sin(2 * np.pi * f * t) + 0.25 * np.sin(2 * np.pi * 2 * f * t)) * e
