@@ -1,0 +1,1 @@
+{ "name": "usage-band", "version": "0.1.0", "description": "Плашка над полем ввода: заполнение чата, лимит 5 часов и недели (синий/жёлтый/красный)", "types": "./types/index.d.ts", "license": "MIT" }
