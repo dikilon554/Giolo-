@@ -92,6 +92,40 @@ CFG = {
     tm=None, rd=(52.7, 55.5), rss=0.0, hold=(55.38, 2.0), holdmute=True, up=(55.5, 57.5),
     dy=dict(t0=57.5, t1=61.4, head="Выкладывай регулярно", ht=57.6, rows=[("Без лимитов", 58.3), ("Ролики каждый день", 59.8)]),
     gr=(61.4, 64.0), grlab="Просмотры и выплаты", pr=(67.2, 71.0), cta=71.0),
+ "25": dict(
+    dur=47.10, theme="light", subs="phrase", music=None,
+    topic="Как лечили болезни 5000 лет назад", style=1,
+    q1=None, q2="Напиши сценарий для минутного ролика: как лечили болезни 5000 лет назад",
+    text='Представь, что ты заболел 5000 лет назад. У тебя высокая температура, сильная боль и слабость. Но больниц, таблеток и врачей в привычном понимании еще не существует. Как же люди пытались вылечиться? В древности болезни часто считали наказанием богов или воздействием злых духов. Поэтому первым делом люди обращались к шаманам и жрецам. Те проводили странные ритуалы, читали заклинания и пытались изгнать болезни с тела.',
+    av=[(0, 8.05), (37.75, 40.3)], pills=[],
+    pl=(8.05, 11.15), gp=(11.15, 18.8), gq2=0.6, gcopy=6.85,
+    fv=(18.8, 26.95), intro=dict(dur=2.0, tag="Ролик из текста", tagT=0.9, chips=[]),
+    fvt=dict(field=2.1, paste=2.2, s1=2.6, s1v=700, fmt=3.8, scroll=[], sty=5.0, cre=6.2),
+    tm=None, rd=(26.95, 31.55), rss=20.0, up=(31.55, 33.2),
+    globe=(33.2, 35.65), countries=["США", "Германия", "Бразилия", "Индия", "Япония", "Мексика"],
+    pins=[[39, -98, .35], [51, 10, .6], [-10, -52, .85], [21, 78, 1.1], [36, 138, 1.35], [23, -102, 1.6], [55, 37, 1.8], [-25, 134, 2.0]],
+    gr=(35.65, 37.75), grlab="Выплаты", pr=(40.3, 44.0), cta=44.0),
+ "5k": dict(
+    dur=57.60, theme="light", subs="phrase", music=None,
+    topic="Каждый ранг в Римской империи", style=52,
+    text='Как живет человек на каждом ранге в Римской империи? Раб. Ты просыпаешься еще до рассвета, работаешь на хозяина с утра до ночи и мечтаешь хотя бы об одном выходном. У тебя нет ни свободы, ни собственных прав. Бедняк. Ты живешь в тесной многоэтажке, ешь хлеб с кашей и каждый день борешься за выживание. Один неудачный месяц, и ты можешь остаться без еды. Ремесленник. У тебя есть собственная мастерская, постоянные клиенты и небольшой заработок. Жизнь уже не такая тяжелая, но разбогатеть почти невозможно. Богатый торговец. Ты владеешь магазинами, рабами и большими складами. У тебя просторный дом, дорогая одежда и возможность путешествовать. Сенатор. Ты входишь в число самых влиятельных людей империи. Огромные поместья, перы, слуги и власть, о которой остальные могут только мечтать. Но есть один ранг, на котором ты можешь управлять судьбой миллионов.',
+    inc=(1.95, 4.0), av=[(0, 1.95), (4.0, 7.0), (47.6, 50.4)], pills=[("≈ 15 минут на ролик", 39.75, 42.95, 300)],
+    ch=dict(name="POVrank", meta="76,2 тыс. подписчиков · 68 видео", click=8, vids=[
+        ("Your Life as Every Rank in Pablo Escobar's Medellín Cartel", 1, "млн"), ("Your Life as Every Rank in North Korea's Army", 950, "тыс."),
+        ("Your Life as Every Rank in the Mafia", 644, "тыс."), ("Your Life as Every Rank in the Yakuza", 552, "тыс."),
+        ("Your Life as Every SWAT Rank", 505, "тыс."), ("Your Life as Every Rank in the Hells Angels", 504, "тыс."),
+        ("Your Life as a SWAT Operator", 501, "тыс."), ("Every Rank in a Mexican Cartel", 451, "тыс."),
+        ("Every Rank in the Roman Empire", 379, "тыс."), ("Your Life as Every Rank in Ancient Egypt", 371, "тыс."),
+        ("Your Life as Every Rank in the Chinese Communist Party", 365, "тыс."), ("Your Life as Every Rank in the KGB", 342, "тыс.")]),
+    c=(7.0, 15.4), hiT=12.2, clickT=None, c2=None,
+    feats=[dict(t0=15.4, t1=19.1, label="Главное", head="Рисовать не нужно", rows=[("Без художника", 17.45, "img"), ("Без аниматора", 18.2, "cut")]),
+           dict(t0=29.3, t1=34.4, label="Три шага", head="Как сделать ролик", rows=[("Вставь текст", 29.7, "img"), ("Выбери формат и стиль", 31.3, "cut"), ("Нажми кнопку", 33.2, "clock")])],
+    fv=(19.1, 29.3), intro=dict(dur=3.8, tag="Машина по производству контента", tagT=1.7, chips=[]),
+    fvt=dict(field=3.95, paste=4.1, s1=4.45, fmt=4.9, scroll=[(5.1, 7.9, "end")], sty=8.5, cre=9.75),
+    tm=None, rd=(39.6, 43.0), rss=0.3, up=None,
+    dy=dict(t0=34.4, t1=39.6, label="Остальное — сам софт", head="Делает за тебя", ht=34.6, rows=[("Картинка", 36.5, "img"), ("Анимация", 37.3, "cut"), ("Озвучка", 38.3, "mic"), ("Монтаж", 39.0, "cut")]),
+    ideas_cards=dict(t0=43.0, t1=45.5, label="Тот же формат", head="Новые темы", items=[("Каждый ранг в армии Наполеона", "Солдат", "Император", 43.15), ("Каждый ранг у викингов", "Раб", "Ярл", 43.55), ("Каждый ранг на пиратском корабле", "Юнга", "Капитан", 43.95)]),
+    gr=(45.5, 47.6), grlab="Просмотры и доход", pr=(50.4, 54.4), cta=54.4)
 }
 
 INK = "#3a3631"
@@ -120,6 +154,13 @@ DARK_CSS = """
     #root .sw .tm { color: #f1efe9; }
 """
 EXTRA_CSS = """
+    #root .glb { position: absolute; left: 160px; top: 520px; width: 760px; height: 760px; border-radius: 50%; padding: 0; background: transparent; box-shadow: 0 40px 90px rgba(60,50,30,.16); }
+    #root .ctr { position: absolute; left: 70px; right: 70px; top: 1340px; display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
+    #root .cn { opacity: 0; font-weight: 800; font-size: 40px; padding: 14px 28px; border-radius: 40px; background: #fffdf9; box-shadow: 0 10px 30px rgba(60,50,30,.12); color: #2a2723; }
+    #root .idc { position: absolute; left: 140px; right: 140px; height: 360px; padding: 18px; }
+    #root .idc .th { height: 220px; border-radius: 22px; display: flex; align-items: center; justify-content: space-around; color: #fff; font-weight: 800; font-size: 44px; text-shadow: 0 3px 12px rgba(0,0,0,.35); }
+    #root .idc .ar { font-size: 56px; }
+    #root .idc .tt { margin-top: 18px; font-weight: 800; font-size: 40px; color: #2a2723; line-height: 1.15; }
     /* канал (по скринам пользователя) */
     #root .chh { left: 70px; right: 70px; top: 330px; height: 170px; }
     #root .chh img { position: absolute; left: 26px; top: 20px; width: 130px; height: 130px; border-radius: 50%; object-fit: cover; }
@@ -181,14 +222,13 @@ def gen_html(n, c):
          '    <div class="dots" id="dots"></div><div class="vign"></div>',
          '    <svg class="cur" id="cur" viewBox="0 0 28 40"><path d="M2 2 L2 31 L9 24.5 L13.6 35.5 L18 33.6 L13.5 22.8 L22.6 22.8 Z" fill="#111" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>']
     js = []
-    if c.get("feat"):
-        f = c["feat"]
-        b.append(f'    <div class="sc" id="sF"><div class="lbl"><span class="pill">{f["label"]}</span></div><div class="h" id="hF">{f["head"]}<i></i></div>')
+    for fi, f in enumerate(c.get("feats") or ([c["feat"]] if c.get("feat") else [])):
+        b.append(f'    <div class="sc" id="sF{fi}"><div class="lbl"><span class="pill">{f["label"]}</span></div><div class="h" id="hF{fi}">{f["head"]}<i></i></div>')
         for i, (t, tt, ic) in enumerate(f["rows"]):
-            b.append(f'      <div class="card row" id="fr{i}" style="top:{620 + i * 230}px"><div class="ic">{svg(ic, ink)}</div><div class="t">{t}</div></div>')
+            b.append(f'      <div class="card row" id="fr{fi}_{i}" style="top:{620 + i * 230}px"><div class="ic">{svg(ic, ink)}</div><div class="t">{t}</div></div>')
         b.append('    </div>')
-        js.append(f'scene("#sF", {f["t0"]}, {f["t1"]}); inHead("#hF", {f["t0"] + .05});')
-        for i, (t, tt, ic) in enumerate(f["rows"]): js.append(f'inCard("#fr{i}", {tt - .15});')
+        js.append(f'scene("#sF{fi}", {f["t0"]}, {f["t1"]}); inHead("#hF{fi}", {f["t0"] + .05});')
+        for i, (t, tt, ic) in enumerate(f["rows"]): js.append(f'inCard("#fr{fi}_{i}", {tt - .15});')
 
     if c.get("inc"):
         i0, i1 = c["inc"]; q = 980 / 1000
@@ -201,55 +241,57 @@ def gen_html(n, c):
         js.append(f'tl.to("#ii", {{ scale: {zs}, x: {-(rx * zs) + 160:.0f}, y: {-(ry * zs) + 330:.0f}, duration: .6, ease: "power3.inOut" }}, {i0 + min(.9, (i1 - i0) * .4):.2f});')
         js.append(f'tl.to("#iul", {{ width: {rw:.0f}, duration: .3, ease: "power2.out" }}, {i0 + min(.9, (i1 - i0) * .4) + .55:.2f});')
 
-    # ---- канал по скринам: шапка + обложки по одной, просмотры считаются
-    ch = c["ch"]; V = ch["vids"]; nv = len(V); cols = 3 if nv > 6 else 2
-    if cols == 2: W_, G_, L_, IH, TF, VF, CH = 420, 30, 105, 220, 30, 32, 340
-    else: W_, G_, L_, IH, TF, VF, CH = 300, 20, 60, 169, 23, 23, 270
-    def vxy(i): return L_ + (i % cols) * (W_ + G_), 530 + (i // cols) * (CH + 20)
-    vids = []
-    for i, (t, v, u) in enumerate(V):
-        x, y = vxy(i)
-        vids.append(f'<div class="card yv" id="v{i}" style="left:{x}px;top:{y}px;width:{W_}px;height:{CH}px"><img src="assets/r{n}/v{i}.jpg" style="height:{IH}px">'
-                    f'<div class="vt" style="font-size:{TF}px">{t}</div><div class="vm" style="font-size:{VF}px"><b id="vn{i}">0</b> просмотров</div><div class="ring" id="vr{i}"></div></div>')
-    k = ch["click"]; kx, ky = vxy(k)
-    b.append(f'''    <div class="sc" id="sC">
-      <div class="lbl"><span class="pill">YouTube · популярный канал</span></div>
-      <div class="card chh" id="chh"><img src="assets/r{n}/ch_av.jpg"><div class="n">{ch["name"]}</div><div class="m">{ch["meta"]}</div><div class="tab">Популярные</div></div>
-      {"".join(vids)}
-      <div class="note" id="nC" style="left:{kx + W_ + 24 if k % cols == 0 else kx - 330}px;top:{ky + 70}px;transform:rotate(-4deg)">{"самое вирусное!" if k == 0 else "вот этот!"}</div>
-    </div>''')
-    c0 = c["c"][0]; c1 = (c["c2"] or c["c"])[1]
-    others = ",".join(f'"#v{i}"' for i in range(nv) if i != k); allv = ",".join(f'"#v{i}"' for i in range(nv))
-    js.append(f'scene("#sC", {c0}, {c1}); inCard("#chh", {c0 + .05});')
-    js.append(f'const VV = {json.dumps([[v, u] for _, v, u in V], ensure_ascii=False)};')
-    js.append(f'''VV.forEach(([v, u], i) => {{ const t = {c0 + .35} + i * {min(.22, 2.2 / nv):.3f}; inCard("#v" + i, t);
-      const o = {{ x: 0 }}; tl.to(o, {{ x: v, duration: .8, ease: "power2.out", onUpdate: () => {{ document.getElementById("vn" + i).textContent = u === "млн" ? (o.x >= v - .001 ? String(v).replace(".", ",") : o.x.toFixed(1).replace(".", ",")) + " млн" : Math.round(o.x) + " тыс."; }} }}, t + .15); }});''')
-    hi = c["hiT"]
-    js.append(f'tl.to("#vr{k}", {{ opacity: 1, duration: .25 }}, {hi}); tl.to("#v{k}", {{ scale: 1.04, duration: .3, ease: "back.out(2)" }}, {hi}); note("#nC", {hi + .1});')
-    js.append(f'tl.to([{others}], {{ opacity: .35, duration: .3 }}, {hi + .05});')
-    if c["c2"]:  # №39: «такие же выплаты с похожих роликов» → все карточки снова яркие, подсвечиваются по очереди; клик на вирусное
-        a2, b2 = c["c2"]; r0, r1 = c["c2rows"]
-        js.append(f'tl.set([{allv}], {{ opacity: 1, scale: 1 }}, {a2}); tl.set(["#vr{k}", "#nC"], {{ opacity: 0 }}, {a2});')
-        js.append(f'[...Array({nv}).keys()].forEach(i => {{ const t = {r0} + i * {(r1 - r0) / nv:.3f}; tl.to("#vr" + i, {{ opacity: .9, duration: .15 }}, t); tl.to("#vr" + i, {{ opacity: 0, duration: .3 }}, t + .35); }});')
-        ck = c["clickT"]
-    else:
-        ck = c["c"][1] - .45
-    js.append(f'tl.fromTo("#cur", {{ x: 760, y: 1600, opacity: 0 }}, {{ opacity: 1, duration: .1 }}, {ck - .6}); move({kx + W_ // 2}, {ky + IH // 2}, {ck - .5}, .42); click({ck});')
-    js.append(f'tl.to("#vr{k}", {{ opacity: 1, duration: .1 }}, {ck + .03}); tl.to("#v{k}", {{ scale: 1.06, duration: .2 }}, {ck + .03}); tl.to("#cur", {{ opacity: 0, duration: .12 }}, {ck + .28});')
+    if c.get("c"):
+        # ---- канал по скринам: шапка + обложки по одной, просмотры считаются
+        ch = c["ch"]; V = ch["vids"]; nv = len(V); cols = 3 if nv > 6 else 2
+        if cols == 2: W_, G_, L_, IH, TF, VF, CH = 420, 30, 105, 220, 30, 32, 340
+        else: W_, G_, L_, IH, TF, VF, CH = 300, 20, 60, 169, 23, 23, 270
+        def vxy(i): return L_ + (i % cols) * (W_ + G_), 530 + (i // cols) * (CH + 20)
+        vids = []
+        for i, (t, v, u) in enumerate(V):
+            x, y = vxy(i)
+            vids.append(f'<div class="card yv" id="v{i}" style="left:{x}px;top:{y}px;width:{W_}px;height:{CH}px"><img src="assets/r{n}/v{i}.jpg" style="height:{IH}px">'
+                        f'<div class="vt" style="font-size:{TF}px">{t}</div><div class="vm" style="font-size:{VF}px"><b id="vn{i}">0</b> просмотров</div><div class="ring" id="vr{i}"></div></div>')
+        k = ch["click"]; kx, ky = vxy(k)
+        b.append(f'''    <div class="sc" id="sC">
+          <div class="lbl"><span class="pill">YouTube · популярный канал</span></div>
+          <div class="card chh" id="chh"><img src="assets/r{n}/ch_av.jpg"><div class="n">{ch["name"]}</div><div class="m">{ch["meta"]}</div><div class="tab">Популярные</div></div>
+          {"".join(vids)}
+          <div class="note" id="nC" style="left:{kx + W_ + 24 if k % cols == 0 else kx - 330}px;top:{ky + 70}px;transform:rotate(-4deg)">{"самое вирусное!" if k == 0 else "вот этот!"}</div>
+        </div>''')
+        c0 = c["c"][0]; c1 = (c["c2"] or c["c"])[1]
+        others = ",".join(f'"#v{i}"' for i in range(nv) if i != k); allv = ",".join(f'"#v{i}"' for i in range(nv))
+        js.append(f'scene("#sC", {c0}, {c1}); inCard("#chh", {c0 + .05});')
+        js.append(f'const VV = {json.dumps([[v, u] for _, v, u in V], ensure_ascii=False)};')
+        js.append(f'''VV.forEach(([v, u], i) => {{ const t = {c0 + .35} + i * {min(.22, 2.2 / nv):.3f}; inCard("#v" + i, t);
+          const o = {{ x: 0 }}; tl.to(o, {{ x: v, duration: .8, ease: "power2.out", onUpdate: () => {{ document.getElementById("vn" + i).textContent = u === "млн" ? (o.x >= v - .001 ? String(v).replace(".", ",") : o.x.toFixed(1).replace(".", ",")) + " млн" : Math.round(o.x) + " тыс."; }} }}, t + .15); }});''')
+        hi = c["hiT"]
+        js.append(f'tl.to("#vr{k}", {{ opacity: 1, duration: .25 }}, {hi}); tl.to("#v{k}", {{ scale: 1.04, duration: .3, ease: "back.out(2)" }}, {hi}); note("#nC", {hi + .1});')
+        js.append(f'tl.to([{others}], {{ opacity: .35, duration: .3 }}, {hi + .05});')
+        if c["c2"]:  # №39: «такие же выплаты с похожих роликов» → все карточки снова яркие, подсвечиваются по очереди; клик на вирусное
+            a2, b2 = c["c2"]; r0, r1 = c["c2rows"]
+            js.append(f'tl.set([{allv}], {{ opacity: 1, scale: 1 }}, {a2}); tl.set(["#vr{k}", "#nC"], {{ opacity: 0 }}, {a2});')
+            js.append(f'[...Array({nv}).keys()].forEach(i => {{ const t = {r0} + i * {(r1 - r0) / nv:.3f}; tl.to("#vr" + i, {{ opacity: .9, duration: .15 }}, t); tl.to("#vr" + i, {{ opacity: 0, duration: .3 }}, t + .35); }});')
+            ck = c["clickT"]
+        else:
+            ck = c["c"][1] - .45
+        js.append(f'tl.fromTo("#cur", {{ x: 760, y: 1600, opacity: 0 }}, {{ opacity: 1, duration: .1 }}, {ck - .6}); move({kx + W_ // 2}, {ky + IH // 2}, {ck - .5}, .42); click({ck});')
+        js.append(f'tl.to("#vr{k}", {{ opacity: 1, duration: .1 }}, {ck + .03}); tl.to("#v{k}", {{ scale: 1.06, duration: .2 }}, {ck + .03}); tl.to("#cur", {{ opacity: 0, duration: .12 }}, {ck + .28});')
 
-    # ---- «про что ролик» (Б): наезд на обложку, выезжают 3 кадра-сюжета с подписями
-    a0, a1 = c["ab"]; at = c["abT"]; ttl = V[k][0]
-    tt_ = ttl.replace(c["abmark"], f'<mark id="abm">{c["abmark"]}</mark>', 1)
-    rows = "".join(f'<div class="card row abr" id="ar{i}" style="top:{1010 + i * 150}px"><div class="num">{i + 1}</div><div class="t">{t}</div></div>' for i, t in enumerate(c["abcap"]))
-    b.append(f'''    <div class="sc" id="sB"><div class="lbl"><span class="pill">Про что ролик</span></div>
-      <div class="card abc" id="abc"><div class="im"><img id="abi" src="assets/r{n}/v{k}.jpg"></div><div class="t">{tt_}</div></div>
-      {rows}
-    </div>''')
-    js.append(f'scene("#sB", {a0}, {a1}); tl.fromTo("#abc", {{ scale: .72, y: 120, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: .45, ease: "expo.out" }}, {a0});')
-    js.append(f'tl.fromTo("#abi", {{ scale: 1 }}, {{ scale: 1.12, duration: {a1 - a0:.2f}, ease: "sine.inOut" }}, {a0});')
-    js.append(f'tl.to("#abm", {{ backgroundColor: "rgba(255,216,77,1)", duration: .35, ease: "power2.out" }}, {a0 + .35});')
-    st = max(.12, min(.3, (a1 - at - .6) / 3))
-    js.append(f'[0, 1, 2].forEach(i => inCard("#ar" + i, {at} + i * {st:.3f}));')
+    if c.get("ab"):
+        # ---- «про что ролик» (Б): наезд на обложку, выезжают 3 кадра-сюжета с подписями
+        a0, a1 = c["ab"]; at = c["abT"]; ttl = V[k][0]
+        tt_ = ttl.replace(c["abmark"], f'<mark id="abm">{c["abmark"]}</mark>', 1)
+        rows = "".join(f'<div class="card row abr" id="ar{i}" style="top:{1010 + i * 150}px"><div class="num">{i + 1}</div><div class="t">{t}</div></div>' for i, t in enumerate(c["abcap"]))
+        b.append(f'''    <div class="sc" id="sB"><div class="lbl"><span class="pill">Про что ролик</span></div>
+          <div class="card abc" id="abc"><div class="im"><img id="abi" src="assets/r{n}/v{k}.jpg"></div><div class="t">{tt_}</div></div>
+          {rows}
+        </div>''')
+        js.append(f'scene("#sB", {a0}, {a1}); tl.fromTo("#abc", {{ scale: .72, y: 120, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: .45, ease: "expo.out" }}, {a0});')
+        js.append(f'tl.fromTo("#abi", {{ scale: 1 }}, {{ scale: 1.12, duration: {a1 - a0:.2f}, ease: "sine.inOut" }}, {a0});')
+        js.append(f'tl.to("#abm", {{ backgroundColor: "rgba(255,216,77,1)", duration: .35, ease: "power2.out" }}, {a0 + .35});')
+        st = max(.12, min(.3, (a1 - at - .6) / 3))
+        js.append(f'[0, 1, 2].forEach(i => inCard("#ar" + i, {at} + i * {st:.3f}));')
 
     # ---- таймер
     if c.get("tm"):
@@ -263,25 +305,26 @@ def gen_html(n, c):
         js.append(f'const TM = {{ s: 0 }}; tl.to(TM, {{ s: 900, duration: {cnt:.2f}, ease: "power1.in", onUpdate: () => {{ const m = Math.floor(TM.s / 60), s = Math.floor(TM.s % 60); document.getElementById("tm").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0"); }} }}, {t0 + .1});')
         js.append(f'tl.to("#pbar", {{ width: "100%", duration: {cnt:.2f}, ease: "power1.in" }}, {t0 + .1}); ["#c1","#c2","#c3"].forEach((x, i) => tl.to(x, {{ opacity: 1, duration: .1 }}, {t0 + .2} + i * {cnt / 3:.2f}));')
         js.append(f'tl.to("#pbar", {{ backgroundColor: "#2f9e62", duration: .2 }}, {t0 + .1 + cnt}); note("#nT", {t0 + .1 + cnt - .05});')
-    # ---- загрузка
-    u = c["up"][0]
-    b.append(f'    <div class="sc" id="sU"><div class="lbl"><span class="pill">YouTube Studio</span></div>\n{ys}      <div class="toast" id="toast"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" fill="none"/></svg></i>Видео опубликовано</div></div>')
-    js.append(f'scene("#sU", {u}, {c["up"][1]}); inCard("#ys", {u});')
-    js.append(f'const UP = {{ v: 60 }}; tl.to(UP, {{ v: 100, duration: .6, ease: "power1.inOut", onUpdate: () => {{ document.getElementById("up1").textContent = UP.v >= 99.5 ? "Загрузка завершена · проверки пройдены" : "Загрузка… " + Math.round(UP.v) + "%"; }} }}, {u + .1});')
-    js.append(f'tl.fromTo("#ubar", {{ width: "60%" }}, {{ width: "100%", duration: .6, ease: "power1.inOut" }}, {u + .1}); tl.to("#ubar", {{ backgroundColor: "#2ba640", duration: .1 }}, {u + .7});')
-    js.append(f'tl.set("#cur", {{ x: 760, y: 1500 }}, {u}); tl.to("#cur", {{ opacity: 1, duration: .1 }}, {u + .05}); move(168, 912, {u + .08}, .3); click({u + .4});')
-    js.append(f'tl.to("#r4", {{ borderColor: "#065fd4", duration: .1 }}, {u + .44}); tl.to("#r4b", {{ scale: 1, duration: .18, ease: "back.out(3)" }}, {u + .44});')
-    js.append(f'move(850, 1150, {u + .52}, .3); click({u + .86}); tl.to("#pubb", {{ scale: .94, backgroundColor: "#0b4fb0", duration: .07 }}, {u + .86}); tl.to("#pubb", {{ scale: 1, duration: .15 }}, {u + .94});')
-    js.append(f'tl.to("#cur", {{ opacity: 0, duration: .15 }}, {u + 1.05}); tl.fromTo("#toast", {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: .22, ease: "power3.out" }}, {u + .96});')
+    if c.get("up"):
+        # ---- загрузка
+        u = c["up"][0]
+        b.append(f'    <div class="sc" id="sU"><div class="lbl"><span class="pill">YouTube Studio</span></div>\n{ys}      <div class="toast" id="toast"><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" fill="none"/></svg></i>Видео опубликовано</div></div>')
+        js.append(f'scene("#sU", {u}, {c["up"][1]}); inCard("#ys", {u});')
+        js.append(f'const UP = {{ v: 60 }}; tl.to(UP, {{ v: 100, duration: .6, ease: "power1.inOut", onUpdate: () => {{ document.getElementById("up1").textContent = UP.v >= 99.5 ? "Загрузка завершена · проверки пройдены" : "Загрузка… " + Math.round(UP.v) + "%"; }} }}, {u + .1});')
+        js.append(f'tl.fromTo("#ubar", {{ width: "60%" }}, {{ width: "100%", duration: .6, ease: "power1.inOut" }}, {u + .1}); tl.to("#ubar", {{ backgroundColor: "#2ba640", duration: .1 }}, {u + .7});')
+        js.append(f'tl.set("#cur", {{ x: 760, y: 1500 }}, {u}); tl.to("#cur", {{ opacity: 1, duration: .1 }}, {u + .05}); move(168, 912, {u + .08}, .3); click({u + .4});')
+        js.append(f'tl.to("#r4", {{ borderColor: "#065fd4", duration: .1 }}, {u + .44}); tl.to("#r4b", {{ scale: 1, duration: .18, ease: "back.out(3)" }}, {u + .44});')
+        js.append(f'move(850, 1150, {u + .52}, .3); click({u + .86}); tl.to("#pubb", {{ scale: .94, backgroundColor: "#0b4fb0", duration: .07 }}, {u + .86}); tl.to("#pubb", {{ scale: 1, duration: .15 }}, {u + .94});')
+        js.append(f'tl.to("#cur", {{ opacity: 0, duration: .15 }}, {u + 1.05}); tl.fromTo("#toast", {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: .22, ease: "power3.out" }}, {u + .96});')
     # ---- «по 2 ролика в день»
     if c.get("dy"):
         dd = c["dy"]
-        b.append(f'    <div class="sc" id="sD"><div class="lbl"><span class="pill">Без ограничений</span></div><div class="h" id="hD">{dd["head"]}<i></i></div>')
-        for i, (t, tt) in enumerate(dd["rows"]):
-            b.append(f'      <div class="card row" id="d{i}" style="top:{620 + i * 230}px"><div class="ic">{svg("clock" if i == 1 else "cam", ink)}</div><div class="t" style="font-size:{44 if len(t) > 16 else 52}px">{t}</div><div class="tag ok" id="dt{i}">✓</div></div>')
+        b.append(f'    <div class="sc" id="sD"><div class="lbl"><span class="pill">{dd.get("label", "Без ограничений")}</span></div><div class="h" id="hD">{dd["head"]}<i></i></div>')
+        for i, (t, tt, *ic_) in enumerate(dd["rows"]):
+            b.append(f'      <div class="card row" id="d{i}" style="top:{620 + i * (230 if len(dd["rows"]) < 4 else 200)}px"><div class="ic">{svg(ic_[0] if ic_ else ("clock" if i == 1 else "cam"), ink)}</div><div class="t" style="font-size:{44 if len(t) > 16 else 52}px">{t}</div><div class="tag ok" id="dt{i}">✓</div></div>')
         b.append('    </div>')
         js.append(f'scene("#sD", {dd["t0"]}, {dd["t1"]}); inHead("#hD", {dd["ht"] - .2});')
-        for i, (t, tt) in enumerate(dd["rows"]): js.append(f'inCard("#d{i}", {tt - .2}); pop("#dt{i}", {tt + .15});')
+        for i, (t, tt, *_x) in enumerate(dd["rows"]): js.append(f'inCard("#d{i}", {tt - .2}); pop("#dt{i}", {tt + .15});')
     # ---- рост просмотров
     g0, g1 = c["gr"]
     if c.get("grT"):   # скрин Studio пользователя: график открывается слева направо, потом наезд на доход
@@ -314,6 +357,38 @@ def gen_html(n, c):
         js.append(f'tl.to(GO, {{ p: 1, duration: {gd_:.2f}, ease: "power1.inOut", onUpdate: () => {{ let lo = 0, hi = GL, x = GO.p * 800, pt; for (let k = 0; k < 22; k++) {{ const m = (lo + hi) / 2; pt = GP.getPointAtLength(m); if (pt.x < x) lo = m; else hi = m; }} '
                   f'document.getElementById("gcr").setAttribute("width", x + 20); const d = document.getElementById("gdot"); d.setAttribute("cx", pt.x); d.setAttribute("cy", pt.y); }} }}, {g0 + .3});')
         js.append(f'pop("#gup", {g0 + .3 + gd_ * .7:.2f});')
+    # ---- глобус: зрители из разных стран (№25 перезапуск)
+    if c.get("globe"):
+        q0, q1 = c["globe"]
+        cn_ = "".join(f'<span class="cn" id="cn{i}">{t}</span>' for i, t in enumerate(c["countries"]))
+        b.append(f'''    <div class="sc" id="sW"><div class="lbl"><span class="pill">Зрители по всему миру</span></div><div class="h" id="hW">Смотрят в разных странах<i></i></div>
+      <div class="card glb" id="glb"><canvas id="gcv" width="760" height="760"></canvas></div>
+      <div class="ctr" id="ctr">{cn_}</div></div>''')
+        js.append(f'scene("#sW", {q0}, {q1}); inHead("#hW", {q0 + .02}); inCard("#glb", {q0 + .05});')
+        cst = min(.3, (q1 - q0 - .9) / max(1, len(c["countries"])))
+        js.append('''const LAND = [[60,75,-165,-60],[45,60,-130,-55],[25,45,-125,-75],[15,25,-105,-85],[-5,12,-80,-50],[-20,-5,-75,-35],[-35,-20,-70,-45],[-55,-35,-75,-62],[60,72,-50,-20],[50,60,-10,2],[43,55,-5,30],[36,43,-9,28],[55,70,5,40],[45,70,30,140],[35,45,40,135],[20,35,35,60],[25,35,60,90],[8,25,68,90],[10,30,95,120],[20,40,100,122],[30,45,125,145],[-10,5,95,140],[15,35,-15,35],[0,15,-15,45],[-15,0,10,40],[-35,-15,15,35],[-38,-12,115,153],[-45,-38,145,150],[-25,-12,44,50]];
+    const isLand = (la, lo) => LAND.some(([a, b, c, d]) => la >= a && la <= b && lo >= c && lo <= d);
+    const GD = []; for (let la = -60; la <= 78; la += 3.2) { const st = 3.2 / Math.max(.25, Math.cos(la * Math.PI / 180)); for (let lo = -180; lo < 180; lo += st) GD.push([la, lo, isLand(la, lo)]); }
+    const GW = { r: 0, on: 0 }; const gcv = document.getElementById("gcv"), gx = gcv.getContext("2d");''')
+        js.append(f'const PINS = {json.dumps(c["pins"], ensure_ascii=False)};')
+        js.append('''function drawGlobe() { gx.clearRect(0, 0, 760, 760); const R = 330, cx = 380, cy = 380, tilt = 18 * Math.PI / 180;
+      gx.fillStyle = "#f4efe6"; gx.beginPath(); gx.arc(cx, cy, R, 0, 7); gx.fill(); gx.strokeStyle = "#e6dfd2"; gx.lineWidth = 3; gx.stroke();
+      const P = (la, lo) => { const f = la * Math.PI / 180, l = (lo + GW.r) * Math.PI / 180; const x = Math.cos(f) * Math.sin(l), y = Math.sin(f), z = Math.cos(f) * Math.cos(l);
+        const y2 = y * Math.cos(tilt) - z * Math.sin(tilt), z2 = y * Math.sin(tilt) + z * Math.cos(tilt); return [cx + R * x, cy - R * y2, z2]; };
+      for (const [la, lo, ld] of GD) { const [x, y, z] = P(la, lo); if (z <= 0) continue; gx.fillStyle = ld ? `rgba(58,54,49,${.25 + .6 * z})` : `rgba(58,54,49,${.05 + .05 * z})`; gx.beginPath(); gx.arc(x, y, ld ? 3.4 : 2, 0, 7); gx.fill(); }
+      PINS.forEach(([la, lo, t0]) => { const k = Math.max(0, Math.min(1, (GW.on - t0) / .3)); if (!k) return; const [x, y, z] = P(la, lo); if (z <= .05) return;
+        const pr = ((GW.on - t0) % 1.2) / 1.2; gx.strokeStyle = `rgba(47,158,98,${(1 - pr) * .6 * z})`; gx.lineWidth = 4; gx.beginPath(); gx.arc(x, y, 10 + 34 * pr, 0, 7); gx.stroke();
+        gx.fillStyle = `rgba(47,158,98,${k * z})`; gx.beginPath(); gx.arc(x, y, 11 * k, 0, 7); gx.fill(); gx.fillStyle = "#fff"; gx.beginPath(); gx.arc(x, y, 4.5 * k, 0, 7); gx.fill(); }); }''')
+        js.append(f'tl.to(GW, {{ r: {c.get("globe_rot", 110)}, on: {q1 - q0:.2f}, duration: {q1 - q0:.2f}, ease: "none", onUpdate: drawGlobe }}, {q0});')
+        js.append(f'{json.dumps(list(range(len(c["countries"]))))}.forEach(i => pop("#cn" + i, {q0 + .45} + i * {cst:.3f}));')
+    # ---- обложки новых тем по формуле канала (Форматы перезапуск)
+    if c.get("ideas_cards"):
+        ic = c["ideas_cards"]; ICOL = [("#3c5a8a", "#c9a24a"), ("#5a6b4a", "#b5652e"), ("#2f6f7a", "#8a3a2f")]
+        cards_ = "".join(f'<div class="card idc" id="id{i}" style="top:{560 + i * 400}px"><div class="th" style="background:linear-gradient(100deg,{ICOL[i % 3][0]} 0 49.6%,{ICOL[i % 3][1]} 50.4% 100%)"><span class="lo">{lo}</span><span class="ar">→</span><span class="hi">{hi}</span></div><div class="tt">{t}</div></div>' for i, (t, lo, hi, tt) in enumerate(ic["items"]))
+        b.append(f'    <div class="sc" id="sN"><div class="lbl"><span class="pill">{ic["label"]}</span></div><div class="h" id="hN">{ic["head"]}<i></i></div>{cards_}</div>')
+        js.append(f'scene("#sN", {ic["t0"]}, {ic["t1"]}); inHead("#hN", {ic["t0"] + .02});')
+        for i, (t, lo, hi, tt) in enumerate(ic["items"]): js.append(f'inCard("#id{i}", {tt});')
+
     # ---- промокоды
     p0 = c["pr"][0]
     b.append(f'    <div class="sc" id="sP"><div class="lbl"><span class="pill">Первым пользователям</span></div><div class="h" id="hP">Сейчас раздают<i></i></div>\n      {P}\n    </div>')
@@ -337,59 +412,60 @@ def gen_html(n, c):
 '''
     open(f"{CMP}/cards{n}.html", "w", encoding="utf-8").write(head + "\n".join(b) + "\n" + script)
 
-    # ---- ChatGPT: локальное время 0 = начало сцены
-    g = open(f"{CMP}/gpt38.html", encoding="utf-8").read().replace("gpt38", f"gpt{n}")
-    sents = re.split(r'(?<=[.!?])\s+', c["text"]); k4 = max(1, len(sents) // 4)
-    paras = [" ".join(sents[i:i + k4]) for i in range(0, len(sents), k4)]
-    g = re.sub(r'    const L = \[.*?\];', '    const L = ' + json.dumps(paras, ensure_ascii=False) + ';', g, count=1, flags=re.S)
-    g = g.replace("Сценарий · Древние люди", f"Сценарий · {c['topic']}")
-    gd = c["gp"][1] - c["gp"][0]
-    g = g.replace('duration: 9.4, ease: "sine.inOut"', f'duration: {gd:.2f}, ease: "sine.inOut"')
-    if c.get("q1"):
-        ideas = "".join(f'<div class="ln">{i + 1}. {t}</div>' for i, t in enumerate(c["ideas"]))
-        g = re.sub(r'(<div class="card" id="card1"[^>]*><div class="hd">)[^<]*(</div>).*?(</div>\s*<div class="bubble" id="bubble2")', lambda m: m.group(1) + "Ответ ChatGPT · 5 идей" + m.group(2) + ideas + m.group(3), g, count=1, flags=re.S)
-        g = g.replace("Придумай 5 идей роликов в стиле этого канала", c["q1"])
-        g = re.sub(r'(<div class="bubble" id="bubble2"[^>]*>)[^<]*', lambda m: m.group(1) + c["q2"], g, count=1)
-        body = f'''    tl.to("#hello", {{ opacity: 0, y: -20, duration: 0.2 }}, {c["gq1"] + 1.2});
-    const TS1 = typeMsg({json.dumps(c["q1"], ensure_ascii=False)}, {c["gq1"]});
-    tl.fromTo("#bubble", {{ y: 40, opacity: 0, scale: 0.96 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }}, TS1 + 0.08);
-    thinking(TS1 + 0.3);
-    tl.fromTo("#card1", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }}, TS1 + 0.6);
-    tl.to("#cur", {{ x: 700, y: 1380, duration: 0.5, ease: "power2.inOut" }}, {c["gq2"] - .4});
-    const TS2 = typeMsg({json.dumps(c["q2"], ensure_ascii=False)}, {c["gq2"]});
-    tl.to("#chat", {{ y: -300, duration: 0.4, ease: "power2.inOut" }}, TS2 + 0.2);
-    tl.fromTo("#bubble2", {{ y: 40, opacity: 0, scale: 0.96 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }}, TS2 + 0.08);
-    thinking(TS2 + 0.3);
-    const W0 = TS2 + 0.85;
-'''
-    else:
-        g = g.replace("Придумай 5 идей роликов в стиле этого канала", c["q2"])
-        g = re.sub(r'<div class="card" id="card1".*?</div></div>\s*<div class="bubble" id="bubble2"[^>]*>[^<]*</div>\s*', '', g, count=1, flags=re.S)
-        g = g.replace('<div class="card" id="card" style="top:730px">', '<div class="card" id="card" style="top:200px">')
-        body = f'''    tl.to("#hello", {{ opacity: 0, y: -20, duration: 0.2 }}, {c["gq2"] + .8});
-    const TS2 = typeMsg({json.dumps(c["q2"], ensure_ascii=False)}, {c["gq2"]});
-    tl.fromTo("#bubble", {{ y: 40, opacity: 0, scale: 0.96 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }}, TS2 + 0.08);
-    thinking(TS2 + 0.3);
-    const W0 = TS2 + 0.6;
-'''
-    body += f'''    const Wn = words.length, span = Math.max(0.6, Math.min(1.3, {c["gcopy"]} - 0.7 - W0));
-    const CT = parseFloat(document.getElementById("card").style.top);
-    tl.fromTo("#card", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }}, W0 - 0.1);
-    tl.fromTo("#card", {{ clipPath: "inset(0px 0px 92% 0px round 34px)" }}, {{ clipPath: "inset(0px 0px 0% 0px round 34px)", duration: span, ease: "none" }}, W0);
-    words.forEach((w, i) => {{ tl.to(w, {{ opacity: 1, duration: 0.08 }}, W0 + span * i / Wn); }});
-    tl.to("#chat", {{ y: -(CT - 16), duration: Math.min(1.0, span), ease: "power2.inOut" }}, W0);
-    tl.to({json.dumps(["#bubble", "#bubble2", "#card1"] if c.get("q1") else ["#bubble"])}, {{ opacity: 0, duration: .35 }}, W0 + .2);
-    const TC = {c["gcopy"]};
-    tl.to("#cur", {{ x: 120, y: 760, duration: 0.25, ease: "power2.inOut" }}, TC - 0.3);
-    words.forEach((w, i) => {{ tl.set(w, {{ className: "w sel" }}, TC + 0.32 * i / Wn); }});
-    tl.to("#cur", {{ x: 900, y: 1000, duration: 0.32, ease: "none" }}, TC);
-    tl.fromTo("#toast", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }}, TC + 0.38);
-'''
-    g = g.replace("acc += 0.024 + ((i * 53) % 7) * 0.005 + (c === \" \" ? 0.035 : 0);", "acc += (0.024 + ((i * 53) % 7) * 0.005 + (c === \" \" ? 0.035 : 0)) * 0.5;")
-    assert "* 0.5;" in g
-    a = g.index("    // Запрос 1"); z = g.index('    window.__timelines')
-    g = g[:a] + body + g[z:]
-    open(f"{CMP}/gpt{n}.html", "w", encoding="utf-8").write(g)
+    if c.get("gp"):
+        # ---- ChatGPT: локальное время 0 = начало сцены
+        g = open(f"{CMP}/gpt38.html", encoding="utf-8").read().replace("gpt38", f"gpt{n}")
+        sents = re.split(r'(?<=[.!?])\s+', c["text"]); k4 = max(1, len(sents) // 4)
+        paras = [" ".join(sents[i:i + k4]) for i in range(0, len(sents), k4)]
+        g = re.sub(r'    const L = \[.*?\];', '    const L = ' + json.dumps(paras, ensure_ascii=False) + ';', g, count=1, flags=re.S)
+        g = g.replace("Сценарий · Древние люди", f"Сценарий · {c['topic']}")
+        gd = c["gp"][1] - c["gp"][0]
+        g = g.replace('duration: 9.4, ease: "sine.inOut"', f'duration: {gd:.2f}, ease: "sine.inOut"')
+        if c.get("q1"):
+            ideas = "".join(f'<div class="ln">{i + 1}. {t}</div>' for i, t in enumerate(c["ideas"]))
+            g = re.sub(r'(<div class="card" id="card1"[^>]*><div class="hd">)[^<]*(</div>).*?(</div>\s*<div class="bubble" id="bubble2")', lambda m: m.group(1) + "Ответ ChatGPT · 5 идей" + m.group(2) + ideas + m.group(3), g, count=1, flags=re.S)
+            g = g.replace("Придумай 5 идей роликов в стиле этого канала", c["q1"])
+            g = re.sub(r'(<div class="bubble" id="bubble2"[^>]*>)[^<]*', lambda m: m.group(1) + c["q2"], g, count=1)
+            body = f'''    tl.to("#hello", {{ opacity: 0, y: -20, duration: 0.2 }}, {c["gq1"] + 1.2});
+        const TS1 = typeMsg({json.dumps(c["q1"], ensure_ascii=False)}, {c["gq1"]});
+        tl.fromTo("#bubble", {{ y: 40, opacity: 0, scale: 0.96 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }}, TS1 + 0.08);
+        thinking(TS1 + 0.3);
+        tl.fromTo("#card1", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }}, TS1 + 0.6);
+        tl.to("#cur", {{ x: 700, y: 1380, duration: 0.5, ease: "power2.inOut" }}, {c["gq2"] - .4});
+        const TS2 = typeMsg({json.dumps(c["q2"], ensure_ascii=False)}, {c["gq2"]});
+        tl.to("#chat", {{ y: -300, duration: 0.4, ease: "power2.inOut" }}, TS2 + 0.2);
+        tl.fromTo("#bubble2", {{ y: 40, opacity: 0, scale: 0.96 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }}, TS2 + 0.08);
+        thinking(TS2 + 0.3);
+        const W0 = TS2 + 0.85;
+    '''
+        else:
+            g = g.replace("Придумай 5 идей роликов в стиле этого канала", c["q2"])
+            g = re.sub(r'<div class="card" id="card1".*?</div></div>\s*<div class="bubble" id="bubble2"[^>]*>[^<]*</div>\s*', '', g, count=1, flags=re.S)
+            g = g.replace('<div class="card" id="card" style="top:730px">', '<div class="card" id="card" style="top:200px">')
+            body = f'''    tl.to("#hello", {{ opacity: 0, y: -20, duration: 0.2 }}, {c["gq2"] + .8});
+        const TS2 = typeMsg({json.dumps(c["q2"], ensure_ascii=False)}, {c["gq2"]});
+        tl.fromTo("#bubble", {{ y: 40, opacity: 0, scale: 0.96 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }}, TS2 + 0.08);
+        thinking(TS2 + 0.3);
+        const W0 = TS2 + 0.6;
+    '''
+        body += f'''    const Wn = words.length, span = Math.max(0.6, Math.min(1.3, {c["gcopy"]} - 0.7 - W0));
+        const CT = parseFloat(document.getElementById("card").style.top);
+        tl.fromTo("#card", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }}, W0 - 0.1);
+        tl.fromTo("#card", {{ clipPath: "inset(0px 0px 92% 0px round 34px)" }}, {{ clipPath: "inset(0px 0px 0% 0px round 34px)", duration: span, ease: "none" }}, W0);
+        words.forEach((w, i) => {{ tl.to(w, {{ opacity: 1, duration: 0.08 }}, W0 + span * i / Wn); }});
+        tl.to("#chat", {{ y: -(CT - 16), duration: Math.min(1.0, span), ease: "power2.inOut" }}, W0);
+        tl.to({json.dumps(["#bubble", "#bubble2", "#card1"] if c.get("q1") else ["#bubble"])}, {{ opacity: 0, duration: .35 }}, W0 + .2);
+        const TC = {c["gcopy"]};
+        tl.to("#cur", {{ x: 120, y: 760, duration: 0.25, ease: "power2.inOut" }}, TC - 0.3);
+        words.forEach((w, i) => {{ tl.set(w, {{ className: "w sel" }}, TC + 0.32 * i / Wn); }});
+        tl.to("#cur", {{ x: 900, y: 1000, duration: 0.32, ease: "none" }}, TC);
+        tl.fromTo("#toast", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }}, TC + 0.38);
+    '''
+        g = g.replace("acc += 0.024 + ((i * 53) % 7) * 0.005 + (c === \" \" ? 0.035 : 0);", "acc += (0.024 + ((i * 53) % 7) * 0.005 + (c === \" \" ? 0.035 : 0)) * 0.5;")
+        assert "* 0.5;" in g
+        a = g.index("    // Запрос 1"); z = g.index('    window.__timelines')
+        g = g[:a] + body + g[z:]
+        open(f"{CMP}/gpt{n}.html", "w", encoding="utf-8").write(g)
 
     # ---- заставка Forge Vision (своя для каждого рилса)
     it = c["intro"]; s = open(f"{CMP}/intro37.html", encoding="utf-8").read().replace("intro37", f"intro{n}")
@@ -463,11 +539,12 @@ def gen_html(n, c):
 '''
     f = f[:s0] + fj + f[s1:]
     open(f"{CMP}/fv{n}.html", "w", encoding="utf-8").write(f)
-    print("html ok", n, "| cards", D, "| gpt", f"{gd:.2f}", "| fv", f"{fd:.2f}", "| intro", it["dur"], "| style", STYLES[c["style"]], "scroll", last, "click", (sx, sy_))
+    gd_ = (c["gp"][1] - c["gp"][0]) if c.get("gp") else 0
+    print("html ok", n, "| cards", D, "| gpt", f"{gd_:.2f}", "| fv", f"{fd:.2f}", "| intro", it["dur"], "| style", STYLES[c["style"]], "scroll", last, "click", (sx, sy_))
 
 # ---------------------------------------------------------------- сборка
 def build(n, c):
-    OUT = f"{ROOT}/монтаж_2026-12-19/рилс{n}"; os.makedirs(OUT, exist_ok=True)
+    OUT = f"{ROOT}/{os.environ.get('OUT_DIR', 'монтаж_2026-12-19')}/рилс{n}"; os.makedirs(OUT, exist_ok=True)
     TMP = f"/tmp/claude-0/s/528700751458/scratchpad/r{n}build"; os.makedirs(TMP, exist_ok=True)
     for p in glob.glob(f"{TMP}/sub*.png"): os.remove(p)
     NAME = os.environ["OUT_NAME"]  # обязателен (правило 18.12: не перезаписывать старые версии)
@@ -481,13 +558,15 @@ def build(n, c):
     plan = []
     AVF = ",eq=brightness=-0.09:contrast=1.06:saturation=0.82,vignette=angle=0.75" if c.get("avdark") else ""
     for a, b in c["av"]: plan.append((a, b, (0, f"trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS{AVF},{N}")))
-    if c.get("feat"): plan.append((c["feat"]["t0"], c["feat"]["t1"], cs(1, c["feat"]["t0"], c["feat"]["t1"])))
+    for f_ in (c.get("feats") or ([c["feat"]] if c.get("feat") else [])): plan.append((f_["t0"], f_["t1"], cs(1, f_["t0"], f_["t1"])))
+    if c.get("globe"): plan.append((*c["globe"], cs(1, *c["globe"])))
+    if c.get("ideas_cards"): plan.append((c["ideas_cards"]["t0"], c["ideas_cards"]["t1"], cs(1, c["ideas_cards"]["t0"], c["ideas_cards"]["t1"])))
     if c.get("inc"): plan.append((*c["inc"], cs(1, *c["inc"])))
-    plan.append((*c["c"], cs(1, *c["c"])))
-    plan.append((c["pl"][0], c["pl"][1], (4, "FIT0", 0, c["pl"][1] - c["pl"][0])))
-    if c["c2"]: plan.append((*c["c2"], cs(1, *c["c2"])))
-    plan.append((*c["ab"], cs(1, *c["ab"])))
-    plan.append((c["gp"][0], c["gp"][1], cs(2, 0, c["gp"][1] - c["gp"][0])))
+    if c.get("c"): plan.append((*c["c"], cs(1, *c["c"])))
+    if c.get("pl"): plan.append((c["pl"][0], c["pl"][1], (4, "FIT0", 0, c["pl"][1] - c["pl"][0])))
+    if c.get("c2"): plan.append((*c["c2"], cs(1, *c["c2"])))
+    if c.get("ab"): plan.append((*c["ab"], cs(1, *c["ab"])))
+    if c.get("gp"): plan.append((c["gp"][0], c["gp"][1], cs(2, 0, c["gp"][1] - c["gp"][0])))
     plan.append((c["fv"][0], c["fv"][0] + it, (7, f"trim=0:{it:.3f},setpts=PTS-STARTPTS,{N}")))
     plan.append((c["fv"][0] + it, c["fv"][1], cs(3, it, c["fv"][1] - c["fv"][0])))
     if c.get("tm"): plan.append((*c["tm"], cs(1, *c["tm"])))
@@ -504,7 +583,7 @@ def build(n, c):
             plan.append((c["rd"][0], c["rd"][1], rseg(*c["rd"], RSS)))
     else:
         plan.append((c["rd"][0], c["rd"][1], (5, f"trim=0:{rlen:.3f},setpts=PTS-STARTPTS,{N}")))
-    plan.append((*c["up"], cs(1, *c["up"])))
+    if c.get("up"): plan.append((*c["up"], cs(1, *c["up"])))
     if c.get("dy"): plan.append((c["dy"]["t0"], c["dy"]["t1"], cs(1, c["dy"]["t0"], c["dy"]["t1"])))
     plan.append((*c["gr"], cs(1, *c["gr"])))
     plan.append((*c["pr"], cs(1, *c["pr"])))
@@ -586,18 +665,26 @@ def build(n, c):
     for a, b, _ in plan:
         if not (HOLD and abs(a - HOLD[0]) < .01): add(a, whoosh(0.45), 0.07)
     for t_ in [p[1] for p in c["pills"]]: add(t_, tock(760, 0.07), 0.12)
-    if c.get("feat"):
-        for _, tt, _ in c["feat"]["rows"]: add(tt, tock(760, 0.07), 0.11)
-    nv = len(c["ch"]["vids"])
-    for i in range(nv): add(c["c"][0] + .35 + i * min(.22, 2.2 / nv), tock(900, 0.05), 0.05)
-    add(c["hiT"], tock(760, 0.07), 0.10)
-    add(c["clickT"] if c.get("clickT") else c["c"][1] - .45, tock(520), CL)
-    for i in range(3): add(c["abT"] + i * 0.15, whoosh(0.3, 1400), 0.05)
-    g0 = c["gp"][0]
-    if c.get("q1"):
-        for x in typeTimes(c["q1"]): key(g0 + c["gq1"] + x - 0.012)
-    for x in typeTimes(c["q2"]): key(g0 + c["gq2"] + x - 0.012)
-    add(g0 + c["gcopy"], tock(700, 0.06), 0.10)
+    for f_ in (c.get("feats") or ([c["feat"]] if c.get("feat") else [])):
+        for _, tt, _ in f_["rows"]: add(tt, tock(760, 0.07), 0.11)
+    if c.get("globe"):
+        q0, q1 = c["globe"]; add(q0, whoosh(0.6, 900), 0.07)
+        for i in range(len(c["countries"])): add(q0 + .45 + i * min(.3, (q1 - q0 - .9) / max(1, len(c["countries"]))), tock(820, 0.06), 0.09)
+    if c.get("ideas_cards"):
+        for *_, tt in c["ideas_cards"]["items"]: add(tt + .1, tock(760, 0.07), 0.11)
+    if c.get("c"):
+        nv = len(c["ch"]["vids"])
+        for i in range(nv): add(c["c"][0] + .35 + i * min(.22, 2.2 / nv), tock(900, 0.05), 0.05)
+        add(c["hiT"], tock(760, 0.07), 0.10)
+        add(c["clickT"] if c.get("clickT") else c["c"][1] - .45, tock(520), CL)
+        if c.get("ab"):
+            for i in range(3): add(c["abT"] + i * 0.15, whoosh(0.3, 1400), 0.05)
+    if c.get("gp"):
+        g0 = c["gp"][0]
+        if c.get("q1"):
+            for x in typeTimes(c["q1"]): key(g0 + c["gq1"] + x - 0.012)
+        for x in typeTimes(c["q2"]): key(g0 + c["gq2"] + x - 0.012)
+        add(g0 + c["gcopy"], tock(700, 0.06), 0.10)
     f0 = c["fv"][0]; T = c["fvt"]; it_ = c["intro"]
     add(f0 + 0.2, whoosh(1.0, 600), 0.12); add(f0 + 0.3, tock(110, 0.5), 0.16)
     for _, tt, _ in it_["chips"]: add(f0 + tt + .2, tock(880, 0.07), 0.08)
@@ -610,9 +697,9 @@ def build(n, c):
         t0, t1 = c["tm"]
         for k in range(16): add(t0 + 0.1 + (t1 - t0 - .4) * (k / 16) ** 0.6, tock(1500, 0.02), 0.03)
         add(t1 - .3, tock(880, 0.12), 0.13)
-    u = c["up"][0]; add(u + 0.4, tock(480), CL); add(u + 0.86, tock(520), CL); add(u + 0.96, tock(880, 0.08), 0.10)
+    if c.get("up"): u = c["up"][0]; add(u + 0.4, tock(480), CL); add(u + 0.86, tock(520), CL); add(u + 0.96, tock(880, 0.08), 0.10)
     if c.get("dy"):
-        for _, tt in c["dy"]["rows"]: add(tt + .15, tock(760, 0.07), 0.12)
+        for _, tt, *_x in c["dy"]["rows"]: add(tt + .15, tock(760, 0.07), 0.12)
     if c.get("grT"): add(c["grT"]["money"] + .2, tock(880, 0.1), 0.12)
     for tt in (.85, 1.45, 2.35): add(c["pr"][0] + tt, tock(760, 0.07), 0.12)
     w = wave.open(f"{TMP}/sfx.wav", "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
