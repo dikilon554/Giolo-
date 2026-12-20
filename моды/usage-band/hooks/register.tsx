@@ -17,6 +17,8 @@ const resetText = (iso?: string) => {
   return h >= 24 ? `${Math.floor(h / 24)} дн ${h % 24} ч` : h > 0 ? `${h} ч ${m} мин` : `${m} мин`
 }
 
+const line = (u: Usage) => u.levels.map(l => `${Math.round(l.percent) >= 80 ? '🔴' : Math.round(l.percent) >= 50 ? '🟡' : '🔵'} ${l.label} ${Math.round(l.percent)}%`).join('  ')
+
 const build = (context: SessionContextUsage, rateLimits: readonly SessionRateLimit[]): Usage => {
   const levels: Level[] = []
   if (context.percent !== undefined) levels.push({ label: 'Чат', percent: context.percent })
@@ -30,7 +32,7 @@ const build = (context: SessionContextUsage, rateLimits: readonly SessionRateLim
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     const result = await next(e)
-    await $.command.register({ name: 'usage-band', description: 'Показать или скрыть плашку использования' })
+    await $.command.register({ name: 'usage-band', description: 'Сколько использовано: чат, 5 часов, неделя' })
     try {
       const u = await $.session.usage()
       await update($, usage, () => build(u.context, u.rateLimits))
@@ -39,16 +41,20 @@ export const register: Register = on => {
   })
 
   on('session.measure', async ($, e, next) => {
-    await update($, usage, () => build(e.context, e.rateLimits))
+    const built = build(e.context, e.rateLimits)
+    await update($, usage, () => built)
+    if (built.levels.length) $.ui.status(line(built))
     const ctx = e.context.percent ?? 0
     if (e.changed.includes('context') && ctx >= 85) $.ui.toast(`Чат заполнен на ${ctx}%`)
     return next(e)
   })
 
   on('command.run', { command: 'usage-band' }, async ($, e, next) => {
-    const hidden = await read($, isHidden)
-    await update($, isHidden, () => !hidden)
-    return { text: hidden ? 'Плашка использования включена' : 'Плашка использования скрыта' }
+    if ((e.args ?? '').trim() === 'скрыть') { await update($, isHidden, () => true); return { text: 'Плашка скрыта' } }
+    await update($, isHidden, () => false)
+    let u = await read($, usage)
+    try { const x = await $.session.usage(); u = build(x.context, x.rateLimits) } catch {}
+    return { text: u && u.levels.length ? line(u) + (u.levels.map(l => l.resets ? `\n${l.label}: сброс через ${l.resets}` : '').join('')) : 'Цифр пока нет — придут после ответа Claude' }
   })
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
