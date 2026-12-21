@@ -1,0 +1,85 @@
+"""Обложки Shorts 1080x1920: сгенерированное фото + надписи/плашки (HTML → скрин Chromium).
+Запуск: /home/user/gigaam-venv/bin/python scripts/covers.py  → монтаж_<дата>/обложки/*.jpg
+Стиль по примерам пользователя (Drive «ОБЛОЖКИ»): узкий жирный шрифт капсом, белые буквы с тенью,
+плашки красная / жёлтая / чёрная с лёгким наклоном, иконки YouTube / FV, вырезка Studio с красным кругом.
+"""
+import os, sys, json, subprocess
+ROOT = "/home/user/Giolo-"; G = f"{ROOT}/исходники/обложки/ген"; F = f"{ROOT}/assets/fonts/oswald"
+OUT = f"{ROOT}/{os.environ.get('OUT_DIR', 'монтаж_2026-12-21')}/обложки"; os.makedirs(OUT, exist_ok=True)
+
+YT = '<svg viewBox="0 0 68 48" class="yt"><path d="M66.5 7.7A8.5 8.5 0 0 0 60.5 1.6C55.2.2 34 .2 34 .2S12.8.2 7.5 1.6A8.5 8.5 0 0 0 1.5 7.7 89 89 0 0 0 .1 24a89 89 0 0 0 1.4 16.3 8.5 8.5 0 0 0 6 6.1c5.3 1.4 26.5 1.4 26.5 1.4s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6.1A89 89 0 0 0 67.9 24a89 89 0 0 0-1.4-16.3z" fill="#f00"/><path d="M27 34.3 44.6 24 27 13.7z" fill="#fff"/></svg>'
+
+
+def line(t, kind="w", size=150):
+    """kind: w — белые буквы с тенью; r/y/k — плашка красная/жёлтая/чёрная."""
+    return f'<div class="ln {kind}" style="font-size:{size}px"><span>{t}</span></div>'
+
+
+def page(photo, top="", bottom="", extra="", align="center", top_y=90, bottom_y=110, shift=0):
+    return f'''<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face {{ font-family: Osw; src: url("file://{F}/oswald-cyrillic-700-normal.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }}
+@font-face {{ font-family: Osw; src: url("file://{F}/oswald-latin-700-normal.woff2") format("woff2"); }}
+* {{ margin: 0; padding: 0; box-sizing: border-box; }}
+body {{ width: 1080px; height: 1920px; overflow: hidden; background: #111; font-family: Osw, sans-serif; }}
+.bg {{ position: absolute; inset: 0; background: url("file://{photo}") center {shift}px / cover; filter: saturate(1.08) contrast(1.04); }}
+.v1 {{ position: absolute; left: 0; right: 0; top: 0; height: 620px; background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,0)); }}
+.v2 {{ position: absolute; left: 0; right: 0; bottom: 0; height: 760px; background: linear-gradient(0deg, rgba(0,0,0,.6), rgba(0,0,0,0)); }}
+.blk {{ position: absolute; left: 50px; right: 50px; display: flex; flex-direction: column; align-items: {"flex-start" if align == "left" else "center"}; gap: 6px; }}
+.top {{ top: {top_y}px; }} .bot {{ bottom: {bottom_y}px; }}
+.ln {{ line-height: 1.02; text-transform: uppercase; letter-spacing: -1px; transform: rotate(-3deg); }}
+.ln span {{ white-space: nowrap; display: inline-block; padding: 4px 26px 10px; border-radius: 14px; }}
+.ln.w span {{ color: #fff; text-shadow: 0 6px 0 rgba(0,0,0,.55), 0 0 30px rgba(0,0,0,.7), 3px 3px 0 #000; padding: 0 6px; }}
+.ln.r span {{ background: linear-gradient(180deg, #ff3b2f, #d41a10); color: #fff; box-shadow: 0 14px 30px rgba(0,0,0,.5), inset 0 -6px 0 rgba(0,0,0,.18); text-shadow: 0 3px 0 rgba(0,0,0,.35); }}
+.ln.y span {{ background: linear-gradient(180deg, #ffe14a, #ffc400); color: #111; box-shadow: 0 14px 30px rgba(0,0,0,.5), inset 0 -6px 0 rgba(0,0,0,.12); }}
+.ln.k span {{ background: #111; color: #fff; box-shadow: 0 14px 30px rgba(0,0,0,.55); }}
+.yt {{ width: 210px; filter: drop-shadow(0 14px 24px rgba(0,0,0,.6)); }}
+.card {{ position: absolute; background: #fff; border-radius: 26px; padding: 18px; box-shadow: 0 30px 70px rgba(0,0,0,.6); transform: rotate(-3deg); }}
+.card img {{ display: block; border-radius: 14px; }}
+.ring {{ position: absolute; border: 9px solid #ff2a1f; border-radius: 50%; }}
+.badge {{ position: absolute; font-size: 64px; color: #fff; background: #ff2a1f; padding: 2px 22px 8px; border-radius: 14px; transform: rotate(4deg); box-shadow: 0 10px 24px rgba(0,0,0,.5); }}
+.arrow {{ position: absolute; }}
+</style></head><body><div class="bg"></div><div class="v1"></div><div class="v2"></div>
+<div class="blk top">{top}</div><div class="blk bot">{bottom}</div>{extra}</body></html>'''
+
+
+COVERS = {
+    # №25 «Ролики для других стран»: указывает на себя, текст снизу
+    "25_A": dict(photo="25_A.png", bottom=line("Миллионы", "r", 190) + line("просмотров", "w", 150) + line("по всему миру", "y", 120),
+                 extra=f'<div style="position:absolute;right:70px;top:120px;transform:rotate(6deg)">{YT}</div>', bottom_y=120),
+    # №25: показывает рукой в левый верх на надпись
+    "25_B": dict(photo="25_B.png", align="left", top=line("Один ролик", "w", 120) + line("миллионы", "y", 150) + line("просмотров", "w", 120),
+                 bottom=line("за 15 минут", "r", 140) + line("без лица и камеры", "k", 86), bottom_y=120),
+    # Форматы: раскрытые ладони «смотри», сверху «формат», снизу вырезка Studio
+    "5k_A": dict(photo="5k_A.png", top=line("Формат", "k", 120) + line("на $5000", "r", 170) + line("в месяц", "w", 110), top_y=60,
+                 extra=f'<div class="card" style="left:210px;bottom:170px;width:660px"><img src="file://{G}/studio5k.png" style="width:624px"></div>'
+                       f'<div class="ring" style="left:250px;bottom:150px;width:600px;height:240px;transform:rotate(-4deg)"></div>'),
+    # Форматы: думает, рука у подбородка, текст сверху
+    "5k_B": dict(photo="5k_B.png", top=line("Этот формат", "w", 130) + line("приносит", "w", 130) + line("$5000 / мес", "y", 170), top_y=70,
+                 bottom=line("3–4 часа в неделю", "k", 92), bottom_y=130),
+    # Такие ролики: палец в камеру, снизу обложка вирусного ролика с «7 млн»
+    "tr_A": dict(photo="tr_A.png", top=line("Ты точно видел", "w", 116) + line("такие ролики", "r", 136), top_y=70,
+                 extra=f'<div class="card" style="left:170px;bottom:150px;width:740px;padding:14px"><img src="file://{ROOT}/hf_ui_test/assets/rtr/cover.jpg" style="width:712px"></div>'
+                       f'<div class="badge" style="right:110px;bottom:520px">7 МЛН</div>'),
+    # Такие ролики: оба пальца вниз на текст, внизу вырезка Studio
+    "tr_B": dict(photo="tr_B.png", bottom=line("Такие ролики", "w", 150) + line("приносят", "w", 120) + line("тысячи $", "y", 170), bottom_y=420,
+                 extra=f'<div class="card" style="left:240px;bottom:110px;width:600px;padding:14px"><img src="file://{G}/studiotr.png" style="width:572px"></div>'
+                       f'<div class="ring" style="left:260px;bottom:90px;width:560px;height:230px;transform:rotate(-4deg)"></div>'),
+}
+
+
+def main(names):
+    jobs = []
+    for n in names:
+        c = dict(COVERS[n]); photo = f"{G}/{c.pop('photo')}"
+        html = f"/tmp/claude-0/s/528700751458/scratchpad/cover_{n}.html"
+        open(html, "w", encoding="utf-8").write(page(photo, **c)); jobs.append([html, f"{OUT}/обложка_{n}.jpg"])
+    js = """const { chromium } = require('playwright'); const jobs = %s;
+(async () => { const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+  for (const [h, o] of jobs) { await pg.goto('file://' + h); await pg.waitForTimeout(500); await pg.screenshot({ path: o, type: 'jpeg', quality: 93 }); console.log(o); }
+  await b.close(); })();""" % json.dumps(jobs, ensure_ascii=False)
+    jf = "/tmp/claude-0/s/528700751458/scratchpad/covers_shot.js"; open(jf, "w", encoding="utf-8").write(js)
+    subprocess.run(["node", jf], check=True)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:] or list(COVERS))
