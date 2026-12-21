@@ -125,7 +125,22 @@ CFG = {
     tm=None, rd=(39.6, 43.0), rss=0.3, up=None,
     dy=dict(t0=34.4, t1=39.6, label="Остальное — сам софт", head="Делает за тебя", ht=34.6, rows=[("Картинка", 36.5, "img"), ("Анимация", 37.3, "cut"), ("Озвучка", 38.3, "mic"), ("Монтаж", 39.0, "cut")]),
     ideas_cards=dict(t0=43.0, t1=45.5, label="Тот же формат", head="Новые темы", items=[("Каждый ранг в армии Наполеона", "Солдат", "Император", 43.15), ("Каждый ранг у викингов", "Раб", "Ярл", 43.55), ("Каждый ранг на пиратском корабле", "Юнга", "Капитан", 43.95)]),
-    inc2=(45.5, 47.6), pr=(50.4, 54.4), cta=54.4)
+    inc2=(45.5, 47.6), pr=(50.4, 54.4), cta=54.4),
+ "tr": dict(
+    dur=28.83, theme="light", subs="phrase", music=None,
+    topic="Тайна старого книжного магазина", style=1,
+    q1=None, q2="Напиши сценарий для минутного ролика в духе этого видео: драма с неожиданной развязкой",
+    text='Тайна старого книжного магазина. Мона работала в маленьком книжном на углу улицы. В дождливый вечер к ней зашёл незнакомец и спросил книгу, которой не было ни в одном каталоге. «Меня зовут Томас, — сказал он. — Мой дед оставил здесь кое-что важное». Вместе они обошли все полки, и за последним стеллажом нашли узкую дверь. За ней в пыльном сундуке лежали старые письма, перевязанные бечёвкой. Весь следующий час они читали их и узнали историю, которую магазин хранил почти сто лет. А потом Мона перевернула табличку на двери на «Открыто».',
+    av=[(0, 1.0), (7.55, 9.40)], pills=[("Сохрани видео", 24.5, 26.2, 1250)],
+    clips=[(1.0, 2.2, "/home/user/Giolo-/исходники/такие_ролики/тр_вирусный.mp4", 5.0)],
+    vcard=dict(t0=2.2, t1=4.0, img="cover.jpg", channel="Hearthside Drama", views=7047208, likes="32 тыс.", date="6 дек.", year="2026",
+               title="A Homeless Man Told a Billionaire Her Son Wasn’t Hers — 10 Minutes Later, a Young Cook Saved Her Life"),
+    inc=(4.0, 5.6), inc2=(5.6, 7.55),
+    gp=(9.40, 15.5), gq2=0.3, gcopy=4.58,
+    fv=(15.5, 22.3), intro=dict(dur=1.4, tag="Ролик из текста", tagT=0.6, chips=[]),
+    fvt=dict(field=1.5, paste=1.62, s1=1.95, s1v=700, fmt=3.28, scroll=[], sty=4.32, cre=6.1),
+    tm=None, rd=(22.3, 24.5), rss=140.0, up=None,
+    pr=(24.5, 27.3), cta=27.3)
 }
 
 INK = "#3a3631"
@@ -154,6 +169,13 @@ DARK_CSS = """
     #root .sw .tm { color: #f1efe9; }
 """
 EXTRA_CSS = """
+    #root .vcd { position: absolute; left: 60px; right: 60px; top: 470px; padding: 22px; }
+    #root .vcd .im { height: 540px; border-radius: 26px; overflow: hidden; } #root .vcd .im img { width: 100%; height: 100%; object-fit: cover; }
+    #root .vcd .tt { margin-top: 22px; font-weight: 800; font-size: 40px; line-height: 1.18; color: #2a2723; }
+    #root .vcd .st { margin-top: 22px; display: flex; gap: 16px; }
+    #root .vcd .st > div { background: #f3eee5; border-radius: 22px; padding: 16px 24px; display: flex; flex-direction: column; }
+    #root .vcd .st b { font-weight: 800; font-size: 44px; color: #2a2723; font-variant-numeric: tabular-nums; } #root .vcd .st span { font-size: 26px; color: #8a8378; }
+    #root .vcd .st .big { flex: 1; } #root .vcd .st .big b { font-size: 64px; color: #d33f2e; }
     #root .glb { position: absolute; left: 160px; top: 520px; width: 760px; height: 760px; border-radius: 50%; padding: 0; background: transparent; box-shadow: 0 40px 90px rgba(60,50,30,.16); }
     #root .ctr { position: absolute; left: 70px; right: 70px; top: 1340px; display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
     #root .cn { opacity: 0; font-weight: 800; font-size: 40px; padding: 14px 28px; border-radius: 40px; background: #fffdf9; box-shadow: 0 10px 30px rgba(60,50,30,.12); color: #2a2723; }
@@ -359,6 +381,16 @@ def gen_html(n, c):
             js.append(f'tl.to(GO, {{ p: 1, duration: {gd_:.2f}, ease: "power1.inOut", onUpdate: () => {{ let lo = 0, hi = GL, x = GO.p * 800, pt; for (let k = 0; k < 22; k++) {{ const m = (lo + hi) / 2; pt = GP.getPointAtLength(m); if (pt.x < x) lo = m; else hi = m; }} '
                       f'document.getElementById("gcr").setAttribute("width", x + 20); const d = document.getElementById("gdot"); d.setAttribute("cx", pt.x); d.setAttribute("cy", pt.y); }} }}, {g0 + .3});')
             js.append(f'pop("#gup", {g0 + .3 + gd_ * .7:.2f});')
+    # ---- карточка одного ролика: обложка, название, счётчик просмотров (Такие ролики)
+    if c.get("vcard"):
+        v = c["vcard"]; v0, v1 = v["t0"], v["t1"]
+        b.append(f'''    <div class="sc" id="sV"><div class="lbl"><span class="pill">YouTube · {v["channel"]}</span></div>
+      <div class="card vcd" id="vcd"><div class="im"><img id="vci" src="assets/r{n}/{v["img"]}"></div><div class="tt">{v["title"]}</div>
+        <div class="st"><div class="big"><b id="vcn">0</b><span>просмотров</span></div><div class="sm"><b>{v["likes"]}</b><span>лайков</span></div><div class="sm"><b>{v["date"]}</b><span>{v.get("year", "")}</span></div></div></div></div>''')
+        js.append(f'scene("#sV", {v0}, {v1}); tl.fromTo("#vcd", {{ scale: .8, y: 90, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: .45, ease: "expo.out" }}, {v0});')
+        js.append(f'tl.fromTo("#vci", {{ scale: 1.12 }}, {{ scale: 1, duration: {v1 - v0:.2f}, ease: "sine.out" }}, {v0});')
+        js.append(f'const VC = {{ x: 0 }}; tl.to(VC, {{ x: {v["views"]}, duration: {max(.8, v1 - v0 - .7):.2f}, ease: "power2.out", onUpdate: () => {{ document.getElementById("vcn").textContent = Math.round(VC.x).toString().replace(/\\B(?=(\\d{{3}})+(?!\\d))/g, " "); }} }}, {v0 + .25});')
+
     # ---- глобус: зрители из разных стран (№25 перезапуск)
     if c.get("globe"):
         q0, q1 = c["globe"]
@@ -562,6 +594,8 @@ def build(n, c):
     for a, b in c["av"]: plan.append((a, b, (0, f"trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS{AVF},{N}")))
     for f_ in (c.get("feats") or ([c["feat"]] if c.get("feat") else [])): plan.append((f_["t0"], f_["t1"], cs(1, f_["t0"], f_["t1"])))
     if c.get("globe"): plan.append((*c["globe"], cs(1, *c["globe"])))
+    if c.get("vcard"): plan.append((c["vcard"]["t0"], c["vcard"]["t1"], cs(1, c["vcard"]["t0"], c["vcard"]["t1"])))
+    for ci_, (ca_, cb_, cp_, css_) in enumerate(c.get("clips", [])): INP.append(cp_); plan.append((ca_, cb_, (len(INP) - 1, "FIT0", css_, css_ + cb_ - ca_)))
     if c.get("ideas_cards"): plan.append((c["ideas_cards"]["t0"], c["ideas_cards"]["t1"], cs(1, c["ideas_cards"]["t0"], c["ideas_cards"]["t1"])))
     if c.get("inc"): plan.append((*c["inc"], cs(1, *c["inc"])))
     if c.get("inc2"): plan.append((*c["inc2"], cs(1, *c["inc2"])))
