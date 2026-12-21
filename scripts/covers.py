@@ -67,6 +67,23 @@ COVERS = {
 }
 
 
+# v2 (21.12, после обратки): лицо ближе (nano-banana-3 + все фото ген-айди + примеры), руки не закрываем, жест показывает на элемент
+CARD = lambda img, l, b, w, rot=-3: f'<div class="card" style="left:{l}px;bottom:{b}px;width:{w}px;padding:12px;transform:rotate({rot}deg)"><img src="file://{img}" style="width:{w - 24}px"></div>'
+COVERS.update({
+    "v2_25_A": dict(photo="v2_25_A.jpg", top=line("Миллионы", "r", 170) + line("просмотров", "w", 140), top_y=50,
+                    bottom=line("по всему миру", "y", 104), bottom_y=40),
+    "v2_25_B": dict(photo="v2_25_B.jpg", align="left", top=line("Один ролик", "w", 118) + line("миллионы", "y", 150) + line("просмотров", "w", 118), top_y=40,
+                    extra=f'<div class="blk" style="left:30px;right:auto;bottom:170px;align-items:flex-start">{line("за 15 минут", "r", 96)}{line("без лица", "k", 72)}</div>'),
+    "v2_5k_A": dict(photo="v2_5k_A.jpg", top=line("Формат", "k", 112) + line("на $5000", "r", 168) + line("в месяц", "w", 108), top_y=36,
+                    extra=CARD(f"{G}/studio5k.png", 250, 560, 580) + '<div class="ring" style="left:270px;bottom:540px;width:540px;height:210px;transform:rotate(-4deg)"></div>'),
+    "v2_5k_B": dict(photo="v2_5k_B.jpg", top=line("Этот формат", "w", 118) + line("$5000 / мес", "y", 160) + line("3–4 часа в неделю", "k", 78), top_y=40),
+    "v2_tr_A": dict(photo="v2_tr_A.jpg", top=line("Ты точно видел", "w", 116) + line("такие ролики", "r", 136), top_y=50,
+                    extra=CARD(f"{ROOT}/hf_ui_test/assets/rtr/cover.jpg", 30, 640, 420, -5) + '<div class="badge" style="left:330px;bottom:900px;font-size:54px">7 МЛН</div>'),
+    "v2_tr_B": dict(photo="v2_tr_B.jpg", top=line("Такие ролики", "w", 124) + line("приносят тысячи $", "y", 112), top_y=50,
+                    extra=CARD(f"{G}/studiotr.png", 20, 800, 400, -5) + '<div class="ring" style="left:22px;bottom:780px;width:380px;height:160px;transform:rotate(-6deg)"></div>'),
+})
+
+
 def main(names):
     jobs = []
     for n in names:
