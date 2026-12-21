@@ -83,6 +83,19 @@ COVERS.update({
                     extra=CARD(f"{G}/studiotr.png", 20, 800, 400, -5) + '<div class="ring" style="left:22px;bottom:780px;width:380px;height:160px;transform:rotate(-6deg)"></div>'),
 })
 
+COVERS.update({
+    "v3_38_A": dict(photo="o38_A.jpg", top=line("+$10 000", "r", 176) + line("в месяц", "w", 124) + line("без свободного времени", "k", 70), top_y=40),
+    "v3_38_B": dict(photo="o38_B.jpg", top=line("Я ничего", "w", 136) + line("не продаю", "r", 156), top_y=60),
+    "v3_39_A": dict(photo="o39_A.jpg", top=line("Мне не стоит", "w", 120) + line("это говорить", "y", 132), top_y=60),
+    "v3_39_B": dict(photo="o39_B.jpg", top=line("Ролик без лица", "w", 112) + line("одной нейросетью", "y", 112), top_y=50,
+                    extra=CARD(f"{ROOT}/hf_ui_test/assets/r39/v0.jpg", 620, 800, 450, 4)),
+    "v3_40_A": dict(photo="o40_A.jpg", top=line("$90 в час", "r", 180) + line("на YouTube", "w", 124), top_y=50),
+    "v3_40_B": dict(photo="o40_B.jpg", top=line("По шагам", "y", 160) + line("как я делаю $90 в час", "w", 82), top_y=60),
+    "v3_42_A": dict(photo="o42_A.jpg", top=line("Подработка", "w", 130) + line("$300–5000 / мес", "r", 124) + line("ничего не продаю", "k", 70), top_y=40),
+    "v3_42_B": dict(photo="o42_B.jpg", top=line("Простая подработка", "w", 104) + line("на YouTube", "y", 136), top_y=50,
+                    extra=CARD(f"{G}/studio42.png", 12, 820, 370, -5) + '<div class="ring" style="left:10px;bottom:812px;width:375px;height:170px;transform:rotate(-6deg)"></div>'),
+})
+
 
 def main(names):
     jobs = []
