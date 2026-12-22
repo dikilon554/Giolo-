@@ -139,6 +139,20 @@ CFG = {
     fvt=dict(field=2.75, paste=3.05, s1=3.3, s1v=700, fmt=3.8, scroll=[(4.0, 4.45, "end")], sty=4.8, cre=5.55),
     tm=None, rd=(32.96, 39.74), rss=28.42, up=None,
     inc2=(39.74, 42.40), pr=(42.40, 46.60), cta=46.60),
+ "op": dict(
+    dur=39.30, theme="light", subs="phrase", music=None,
+    topic="Как эскимосы выживали в −40", style=1,
+    q1=None, q2="Напиши сценарий для Shorts: как эскимосы выживали среди белых медведей в −40",
+    text='Минус сорок. Вокруг только снег и белые медведи. Как эскимосы здесь выживали? Дом они строили из снежных блоков. Вход делали ниже пола, чтобы холод не поднимался внутрь. Горела лампа на тюленьем жире, и в иглу становилось тепло. Одежду шили из оленьих шкур в два слоя. А о медведе первыми предупреждали собаки. Они лаяли, и охотники хватали копья.',
+    av=[(0, 6.68)], pills=[],
+    ch=dict(name="Incognito files", meta="15,8 тыс. подписчиков · 18 видео", click=0, vids=[('Как Эскимосы Выживали Среди Белых Медведей', 4.2, 'млн'), ('Как В Средневековом Замке Было +22°C', 3.5, 'млн'), ('6 замков, которые невозможно взять штурмом', 2.1, 'млн'), ('Как Римляне Перехитрили Армии в 10 Раз Больше', 1.8, 'млн'), ('Как древние римляне грелись зимой', 695, 'тыс.'), ('Как Спящие Римляне Разбивали Армии', 687, 'тыс.'), ('6 Древних Кораблей, Которые Невозможно Потопить', 416, 'тыс.'), ('6 Древних Мостов надёжнее современных', 230, 'тыс.'), ('9 римских изобретений', 150, 'тыс.'), ('Почему железо стоило дороже золота', 89, 'тыс.'), ('8 жутких находок на дне океана', 73, 'тыс.'), ('Что скрывают самые опасные острова', 42, 'тыс.')]),
+    c=(6.68, 10.75), hiT=9.2, clickT=None, c2=None,
+    gp=(10.75, 15.55), gq2=0.2, gcopy=3.95,
+    fv=(15.55, 23.10), intro=dict(dur=4.0, tag="Дальше всё делает сам", tagT=1.9, chips=[]),
+    fvt=dict(field=4.15, paste=4.4, s1=5.05, s1v=700, fmt=5.5, scroll=[], sty=6.05, cre=6.75),
+    tight=True, nonote=True, rdsubs=True,
+    tm=(23.10, 24.50), rd=(24.50, 27.90), rss=4.6, up=(27.90, 29.35),
+    inc2=(29.35, 30.66), pr=(30.66, 35.00), cta=35.00),
  "tr": dict(
     dur=28.83, theme="light", subs="phrase", music=None,
     topic="Тайна старого книжного магазина", style=1,
@@ -295,7 +309,8 @@ def gen_html(n, c):
         ch = c["ch"]; V = ch["vids"]; nv = len(V); cols = 3 if nv > 6 else 2
         if cols == 2: W_, G_, L_, IH, TF, VF, CH = 420, 30, 105, 220, 30, 32, 340
         else: W_, G_, L_, IH, TF, VF, CH = 300, 20, 60, 169, 23, 23, 270
-        def vxy(i): return L_ + (i % cols) * (W_ + G_), 530 + (i // cols) * (CH + 20)
+        if nv > 9 and c.get("tight"): CH = 248
+        def vxy(i): return L_ + (i % cols) * (W_ + G_), (520 + (i // cols) * (CH + 14)) if c.get("tight") else (530 + (i // cols) * (CH + 20))
         vids = []
         for i, (t, v, u) in enumerate(V):
             x, y = vxy(i)
@@ -306,7 +321,7 @@ def gen_html(n, c):
           <div class="lbl"><span class="pill">YouTube · популярный канал</span></div>
           <div class="card chh" id="chh"><img src="assets/r{n}/ch_av.jpg"><div class="n">{ch["name"]}</div><div class="m">{ch["meta"]}</div><div class="tab">Популярные</div></div>
           {"".join(vids)}
-          <div class="note" id="nC" style="left:{kx + W_ + 24 if k % cols == 0 else kx - 330}px;top:{ky + 70}px;transform:rotate(-4deg)">{"самое вирусное!" if k == 0 else "вот этот!"}</div>
+          <div class="note" id="nC" style="{"display:none;" if c.get("nonote") else ""}left:{kx + W_ + 24 if k % cols == 0 else kx - 330}px;top:{ky + 70}px;transform:rotate(-4deg)">{"самое вирусное!" if k == 0 else "вот этот!"}</div>
         </div>''')
         c0 = c["c"][0]; c1 = (c["c2"] or c["c"])[1]
         others = ",".join(f'"#v{i}"' for i in range(nv) if i != k); allv = ",".join(f'"#v{i}"' for i in range(nv))
@@ -665,7 +680,7 @@ def build(n, c):
     W = [w for w in json.load(open(f"{ROOT}/монтаж_слова/{n}_аватар.words.json", encoding="utf-8"))["words"] if w["start"] < D - 0.25]
     KEY = {"ютуб", "youtube", "миллион", "миллионы", "миллионов", "gpt", "forge", "vision", "forgevision", "15", "минут", "лимитов", "токенов", "промокоды", "бесплатный",
            "шапке", "профиля", "сохрани", "лица", "камеры", "голоса", "нейросеть", "просмотров", "просмотры", "копируешь", "2", "20", "45", "лайк", "готов", "ролик"}
-    AVON = c["av"]; NOSUB = c["rd"] if READY else (0, 0)
+    AVON = c["av"]; NOSUB = c["rd"] if (READY and not c.get("rdsubs")) else (0, 0)
     def clean(s): return s.replace("ForgeVision", "Forge Vision").replace("-настоящему", "по-настоящему").strip()
     subs = []
     # субтитры фразами (правка 19.12: не по слову и не зелёным — читаемые фразы на тёмной плашке)
