@@ -127,18 +127,18 @@ CFG = {
     ideas_cards=dict(t0=43.0, t1=45.5, label="Тот же формат", head="Новые темы", items=[("Каждый ранг в армии Наполеона", "Солдат", "Император", 43.15), ("Каждый ранг у викингов", "Раб", "Ярл", 43.55), ("Каждый ранг на пиратском корабле", "Юнга", "Капитан", 43.95)]),
     inc2=(45.5, 47.6), pr=(50.4, 54.4), cta=54.4),
  "dn": dict(
-    dur=50.93, theme="light", subs="phrase", music=None,
-    topic="Щенок и бездомный старик", style=10,
-    text="Маленький щенок каждый день приносил бездомному старику кусочек хлеба. Старик всегда делил его пополам.",
+    dur=51.03, theme="light", subs="phrase", music=None,
+    topic="Последний день Помпей", style=1,
+    text='Представь, ты просыпаешься обычным утром, выходишь на улицу, а через несколько часов твой город перестает существовать. В нескольких километрах находится вулкан Везувий. Внезапно он начинает извергаться. В небо взлетает гигантский столб пепла, а затем на город обрушиваются раскаленные камни и вулканический пепел. Улицы погружаются во тьму. Люди пытаются бежать, но выбраться удается далеко не всем.',
     av=[(0, 6.96)], pills=[],
-    zeros=dict(t0=6.96, t1=12.17, label="Первые ролики", head="Почти ноль", head2="Это нормально", t2=9.75, views=[12, 27, 10, 18, 30, 14]),
+    zeros=dict(t0=6.96, t1=12.17, label="Первые ролики", head="Почти ноль", head2="Это нормально", t2=9.75, views=[12, 27, 10, 18, 30, 14], img=True),
     gr=(12.17, 16.30), grlab="Просмотры · 2 недели",
-    dy=dict(t0=16.30, t1=22.20, label="Что важно", head="2 ролика в день", ht=16.6, rows=[("Ролик утром", 18.0, "clock"), ("Ролик вечером", 18.9, "clock"), ("Без твоего участия", 21.0, "no")]),
-    feats=[dict(t0=22.20, t1=25.95, label="Раньше", head="Один ролик — это", rows=[("Неделя работы", 24.0, "clock"), ("Целая команда", 25.0, "face")])],
+    dy=dict(t0=16.30, t1=22.20, label="Что важно", head="2 ролика в день", ht=16.6, rows=[("Ролик утром", 16.75, "clock"), ("Ролик вечером", 18.9, "clock"), ("Без твоего участия", 21.0, "no")]),
+    feats=[dict(t0=22.20, t1=25.95, label="Раньше", head="Один ролик — это", rows=[("Неделя работы", 22.55, "clock"), ("Целая команда", 25.0, "face")])],
     fv=(25.95, 32.96), intro=dict(dur=2.0, tag="Нужен только сценарий", tagT=0.9, chips=[]),
-    fvt=dict(field=2.75, paste=3.05, s1=3.3, s1v=700, fmt=3.8, scroll=[(4.0, 4.45, "end")], sty=4.8, cre=5.55),
-    tm=None, rd=(32.96, 39.74), rss=28.42, up=None,
-    inc2=(39.74, 42.40), pr=(42.40, 46.60), cta=46.60),
+    fvt=dict(field=2.75, paste=3.05, s1=3.6, s1v=700, fmt=4.1, scroll=[], sty=4.75, cre=5.5),
+    tm=None, rd=(32.96, 39.86), rss=13.65, up=None,
+    dark_inc=True, inc2=(39.86, 42.50), pr=(42.50, 46.70), cta=46.70),
  "op": dict(
     dur=39.30, theme="light", subs="phrase", music=None,
     topic="Как эскимосы выживали в −40", style=1,
@@ -150,9 +150,10 @@ CFG = {
     gp=(10.75, 15.55), gq2=0.2, gcopy=3.95,
     fv=(15.55, 23.10), intro=dict(dur=4.0, tag="Дальше всё делает сам", tagT=1.9, chips=[]),
     fvt=dict(field=4.15, paste=4.4, s1=5.05, s1v=700, fmt=5.5, scroll=[], sty=6.05, cre=6.75),
+    dark_inc=True,
     tight=True, nonote=True, rdsubs=True,
-    tm=(23.10, 24.50), rd=(24.50, 27.90), rss=4.6, up=(27.90, 29.35),
-    inc2=(29.35, 30.66), pr=(30.66, 35.00), cta=35.00),
+    tm=(23.10, 24.50), rd=(24.50, 27.90), rss=4.6, up=(27.90, 29.15),
+    inc2=(29.15, 30.66), pr=(30.66, 35.00), cta=35.00),
  "tr": dict(
     dur=28.83, theme="light", subs="phrase", music=None,
     topic="Тайна старого книжного магазина", style=1,
@@ -284,7 +285,7 @@ def gen_html(n, c):
         z = c["zeros"]; z0, z1 = z["t0"], z["t1"]
         cl = [("#8fa7c9", "#c9d6ea"), ("#c9a58f", "#ead6c9"), ("#9fbf9a", "#d3e6cf"), ("#b7a0c9", "#ded1ea"), ("#c9bd8f", "#eae3c4"), ("#8fc0c4", "#cbe5e7")]
         cards_ = "".join(f'<div class="card" id="z{i}" style="position:absolute;left:{80 + (i % 2) * 480}px;top:{540 + (i // 2) * 320}px;width:440px;height:295px;padding:14px">'
-                         f'<div style="height:200px;border-radius:24px;background:linear-gradient(135deg,{cl[i % 6][0]},{cl[i % 6][1]});display:flex;align-items:center;justify-content:center"><svg width="86" height="86" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="rgba(255,255,255,.85)"/><path d="M10 8l6 4-6 4z" fill="#3a3631"/></svg></div>'
+                         f'<div style="height:200px;border-radius:24px;background:{f"url(assets/r{n}/z{i}.jpg) center/cover" if z.get("img") else f"linear-gradient(135deg,{cl[i % 6][0]},{cl[i % 6][1]})"};display:flex;align-items:center;justify-content:center"><svg width="86" height="86" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="rgba(255,255,255,.85)"/><path d="M10 8l6 4-6 4z" fill="#3a3631"/></svg></div>'
                          f'<div style="padding:16px 8px 0;font-weight:800;font-size:36px;color:#6f695f"><b id="zn{i}" style="color:#d4522a">0</b> просмотров</div></div>' for i in range(len(z["views"])))
         b.append(f'    <div class="sc" id="sZ"><div class="lbl"><span class="pill">{z["label"]}</span></div><div class="h" id="hZ">{z["head"]}<i></i></div><div class="h" id="hZ2" style="opacity:0">{z["head2"]}<i></i></div>{cards_}</div>')
         js.append(f'scene("#sZ", {z0}, {z1}); inHead("#hZ", {z0 + .02}); tl.to("#hZ", {{ opacity: 0, y: -20, duration: .2 }}, {z["t2"] - .15}); inHead("#hZ2", {z["t2"]});')
@@ -293,7 +294,17 @@ def gen_html(n, c):
             js.append(f'inCard("#z{i}", {t_:.2f}); {{ const o = {{ x: 0 }}; tl.to(o, {{ x: {v}, duration: 1.4, ease: "power1.out", onUpdate: () => {{ document.getElementById("zn{i}").textContent = Math.round(o.x); }} }}, {t_ + .1:.2f}); }}')
 
     for sx_, ky_, img_ in (("", "inc", "income.png"), ("2", "inc2", "income2.png")):
-      if c.get(ky_):
+      if c.get(ky_) and ky_ == "inc2" and c.get("dark_inc"):
+          # тёмный скрин Studio с телефона (правка 22.12: $7 003 не повторять): файл 1440x1570, карточка 900x981
+          i0, i1 = c[ky_]; zs = 1.35; q = 900 / 720
+          b.append(f'''    <div class="sc" id="sI{sx_}"><div class="lbl"><span class="pill">YouTube Studio · с телефона</span></div><div class="h" id="hI{sx_}" style="font-size:70px">Расчётный доход<i></i></div>
+        <div class="card grc" id="inc{sx_}" style="left:90px;right:90px;top:520px;height:981px;background:#0f0f0f"><div class="gi" id="ii{sx_}" style="width:900px"><img src="assets/r{n}/income_dark.png" style="width:900px">
+          <div class="ul" id="iul{sx_}" style="left:{136 * q:.0f}px;top:{430 * q:.0f}px"></div></div></div></div>''')
+          t_ = i0 + min(.55, (i1 - i0) * .3)
+          js.append(f'scene("#sI{sx_}", {i0}, {i1}); inHead("#hI{sx_}", {i0 + .02}); inCard("#inc{sx_}", {i0 + .05});')
+          js.append(f'tl.to("#ii{sx_}", {{ scale: {zs}, x: 0, y: {-(430 * q * zs) + 430:.0f}, duration: .5, ease: "power3.inOut" }}, {t_:.2f});')
+          js.append(f'tl.to("#iul{sx_}", {{ width: {262 * q:.0f}, duration: .3, ease: "power2.out" }}, {t_ + .42:.2f});')
+      elif c.get(ky_):
           i0, i1 = c[ky_]; q = 980 / 1000
           rx, ry, rw = 457 * q, 428 * q, 135 * q
           b.append(f'''    <div class="sc" id="sI{sx_}"><div class="lbl"><span class="pill">YouTube Studio · мой канал</span></div><div class="h" id="hI{sx_}" style="font-size:70px">Мой доход за 28 дней<i></i></div>

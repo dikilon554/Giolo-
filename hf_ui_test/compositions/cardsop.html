@@ -244,9 +244,9 @@
   <div id="root" data-composition-id="cardsop" data-width="1080" data-height="1920">
     <div class="dots" id="dots"></div><div class="vign"></div>
     <svg class="cur" id="cur" viewBox="0 0 28 40"><path d="M2 2 L2 31 L9 24.5 L13.6 35.5 L18 33.6 L13.5 22.8 L22.6 22.8 Z" fill="#111" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>
-    <div class="sc" id="sI2"><div class="lbl"><span class="pill">YouTube Studio · мой канал</span></div><div class="h" id="hI2" style="font-size:70px">Мой доход за 28 дней<i></i></div>
-        <div class="card grc" id="inc2" style="left:50px;right:50px;top:560px;height:470px"><div class="gi" id="ii2" style="width:980px"><img src="assets/rop/income2.png" style="width:980px">
-          <div class="ul" id="iul2" style="left:448px;top:419px"></div></div></div></div>
+    <div class="sc" id="sI2"><div class="lbl"><span class="pill">YouTube Studio · с телефона</span></div><div class="h" id="hI2" style="font-size:70px">Расчётный доход<i></i></div>
+        <div class="card grc" id="inc2" style="left:90px;right:90px;top:520px;height:981px;background:#0f0f0f"><div class="gi" id="ii2" style="width:900px"><img src="assets/rop/income_dark.png" style="width:900px">
+          <div class="ul" id="iul2" style="left:170px;top:538px"></div></div></div></div>
     <div class="sc" id="sC">
           <div class="lbl"><span class="pill">YouTube · популярный канал</span></div>
           <div class="card chh" id="chh"><img src="assets/rop/ch_av.jpg"><div class="n">Incognito files</div><div class="m">15,8 тыс. подписчиков · 18 видео</div><div class="tab">Популярные</div></div>
@@ -294,9 +294,9 @@
     function pop(sel, t) { tl.fromTo(sel, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2.6)" }, t); }
     function move(x, y, t, d) { tl.to("#cur", { x: x, duration: d, ease: "power3.inOut" }, t); tl.to("#cur", { y: y, duration: d, ease: "back.out(1.2)" }, t); }
     function click(t) { tl.to("#cur", { scale: .86, duration: .07, transformOrigin: "0 0" }, t); tl.to("#cur", { scale: 1, duration: .1 }, t + .08); }
-        scene("#sI2", 29.35, 30.66); inHead("#hI2", 29.37); inCard("#inc2", 29.400000000000002);
-    tl.to("#ii2", { scale: 1.9, x: -691, y: -467, duration: .6, ease: "power3.inOut" }, 29.87);
-    tl.to("#iul2", { width: 132, duration: .3, ease: "power2.out" }, 30.42);
+        scene("#sI2", 29.15, 30.66); inHead("#hI2", 29.169999999999998); inCard("#inc2", 29.2);
+    tl.to("#ii2", { scale: 1.35, x: 0, y: -296, duration: .5, ease: "power3.inOut" }, 29.60);
+    tl.to("#iul2", { width: 328, duration: .3, ease: "power2.out" }, 30.02);
     scene("#sC", 6.68, 10.75); inCard("#chh", 6.7299999999999995);
     const VV = [[4.2, "млн"], [3.5, "млн"], [2.1, "млн"], [1.8, "млн"], [695, "тыс."], [687, "тыс."], [416, "тыс."], [230, "тыс."], [150, "тыс."], [89, "тыс."], [73, "тыс."], [42, "тыс."]];
     VV.forEach(([v, u], i) => { const t = 7.029999999999999 + i * 0.183; inCard("#v" + i, t);
@@ -309,7 +309,7 @@
     const TM = { s: 0 }; tl.to(TM, { s: 900, duration: 1.05, ease: "power1.in", onUpdate: () => { const m = Math.floor(TM.s / 60), s = Math.floor(TM.s % 60); document.getElementById("tm").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0"); } }, 23.200000000000003);
     tl.to("#pbar", { width: "100%", duration: 1.05, ease: "power1.in" }, 23.200000000000003); ["#c1","#c2","#c3"].forEach((x, i) => tl.to(x, { opacity: 1, duration: .1 }, 23.3 + i * 0.35));
     tl.to("#pbar", { backgroundColor: "#2f9e62", duration: .2 }, 24.25); note("#nT", 24.2);
-    scene("#sU", 27.9, 29.35); inCard("#ys", 27.9);
+    scene("#sU", 27.9, 29.15); inCard("#ys", 27.9);
     const UP = { v: 60 }; tl.to(UP, { v: 100, duration: .6, ease: "power1.inOut", onUpdate: () => { document.getElementById("up1").textContent = UP.v >= 99.5 ? "Загрузка завершена · проверки пройдены" : "Загрузка… " + Math.round(UP.v) + "%"; } }, 28.0);
     tl.fromTo("#ubar", { width: "60%" }, { width: "100%", duration: .6, ease: "power1.inOut" }, 28.0); tl.to("#ubar", { backgroundColor: "#2ba640", duration: .1 }, 28.599999999999998);
     tl.set("#cur", { x: 760, y: 1500 }, 27.9); tl.to("#cur", { opacity: 1, duration: .1 }, 27.95); move(168, 912, 27.979999999999997, .3); click(28.299999999999997);
