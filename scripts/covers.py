@@ -97,7 +97,7 @@ COVERS.update({
 })
 
 COVERS.update({
-    "v4_dn": dict(photo="v4_dn.jpg", top=line("0 просмотров?", "r", 146) + line("не бросай", "w", 150), top_y=50),
+    "v5_dn": dict(photo="v5_dn.jpg", top=line("0 просмотров?", "r", 146) + line("не бросай", "w", 150), top_y=50),
     "v4_op": dict(photo="v4_op.jpg", top=line("YouTube + ИИ", "w", 140) + line("= деньги", "y", 160) + line("объясняю просто", "k", 72), top_y=40,
                   extra=CARD(f"{ROOT}/hf_ui_test/assets/rop/v0.jpg", 660, 660, 400, 4) + '<div class="badge" style="left:760px;bottom:910px;font-size:54px">4,2 МЛН</div>'),
 })
