@@ -126,6 +126,19 @@ CFG = {
     dy=dict(t0=34.4, t1=39.6, label="Остальное — сам софт", head="Делает за тебя", ht=34.6, rows=[("Картинка", 36.5, "img"), ("Анимация", 37.3, "cut"), ("Озвучка", 38.3, "mic"), ("Монтаж", 39.0, "cut")]),
     ideas_cards=dict(t0=43.0, t1=45.5, label="Тот же формат", head="Новые темы", items=[("Каждый ранг в армии Наполеона", "Солдат", "Император", 43.15), ("Каждый ранг у викингов", "Раб", "Ярл", 43.55), ("Каждый ранг на пиратском корабле", "Юнга", "Капитан", 43.95)]),
     inc2=(45.5, 47.6), pr=(50.4, 54.4), cta=54.4),
+ "dn": dict(
+    dur=50.93, theme="light", subs="phrase", music=None,
+    topic="Щенок и бездомный старик", style=10,
+    text="Маленький щенок каждый день приносил бездомному старику кусочек хлеба. Старик всегда делил его пополам.",
+    av=[(0, 6.96)], pills=[],
+    zeros=dict(t0=6.96, t1=12.17, label="Первые ролики", head="Почти ноль", head2="Это нормально", t2=9.75, views=[12, 27, 10, 18, 30, 14]),
+    gr=(12.17, 16.30), grlab="Просмотры · 2 недели",
+    dy=dict(t0=16.30, t1=22.20, label="Что важно", head="2 ролика в день", ht=16.6, rows=[("Ролик утром", 18.0, "clock"), ("Ролик вечером", 18.9, "clock"), ("Без твоего участия", 21.0, "no")]),
+    feats=[dict(t0=22.20, t1=25.95, label="Раньше", head="Один ролик — это", rows=[("Неделя работы", 24.0, "clock"), ("Целая команда", 25.0, "face")])],
+    fv=(25.95, 32.96), intro=dict(dur=2.0, tag="Нужен только сценарий", tagT=0.9, chips=[]),
+    fvt=dict(field=2.75, paste=3.05, s1=3.3, s1v=700, fmt=3.8, scroll=[(4.0, 4.45, "end")], sty=4.8, cre=5.55),
+    tm=None, rd=(32.96, 39.74), rss=28.42, up=None,
+    inc2=(39.74, 42.40), pr=(42.40, 46.60), cta=46.60),
  "tr": dict(
     dur=28.83, theme="light", subs="phrase", music=None,
     topic="Тайна старого книжного магазина", style=1,
@@ -251,6 +264,19 @@ def gen_html(n, c):
         b.append('    </div>')
         js.append(f'scene("#sF{fi}", {f["t0"]}, {f["t1"]}); inHead("#hF{fi}", {f["t0"] + .05});')
         for i, (t, tt, ic) in enumerate(f["rows"]): js.append(f'inCard("#fr{fi}_{i}", {tt - .15});')
+
+    if c.get("zeros"):
+        # ---- первые ролики: нарисованные обложки-значки, просмотров почти нет
+        z = c["zeros"]; z0, z1 = z["t0"], z["t1"]
+        cl = [("#8fa7c9", "#c9d6ea"), ("#c9a58f", "#ead6c9"), ("#9fbf9a", "#d3e6cf"), ("#b7a0c9", "#ded1ea"), ("#c9bd8f", "#eae3c4"), ("#8fc0c4", "#cbe5e7")]
+        cards_ = "".join(f'<div class="card" id="z{i}" style="position:absolute;left:{80 + (i % 2) * 480}px;top:{540 + (i // 2) * 320}px;width:440px;height:295px;padding:14px">'
+                         f'<div style="height:200px;border-radius:24px;background:linear-gradient(135deg,{cl[i % 6][0]},{cl[i % 6][1]});display:flex;align-items:center;justify-content:center"><svg width="86" height="86" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="rgba(255,255,255,.85)"/><path d="M10 8l6 4-6 4z" fill="#3a3631"/></svg></div>'
+                         f'<div style="padding:16px 8px 0;font-weight:800;font-size:36px;color:#6f695f"><b id="zn{i}" style="color:#d4522a">0</b> просмотров</div></div>' for i in range(len(z["views"])))
+        b.append(f'    <div class="sc" id="sZ"><div class="lbl"><span class="pill">{z["label"]}</span></div><div class="h" id="hZ">{z["head"]}<i></i></div><div class="h" id="hZ2" style="opacity:0">{z["head2"]}<i></i></div>{cards_}</div>')
+        js.append(f'scene("#sZ", {z0}, {z1}); inHead("#hZ", {z0 + .02}); tl.to("#hZ", {{ opacity: 0, y: -20, duration: .2 }}, {z["t2"] - .15}); inHead("#hZ2", {z["t2"]});')
+        for i, v in enumerate(z["views"]):
+            t_ = z0 + .15 + i * .18
+            js.append(f'inCard("#z{i}", {t_:.2f}); {{ const o = {{ x: 0 }}; tl.to(o, {{ x: {v}, duration: 1.4, ease: "power1.out", onUpdate: () => {{ document.getElementById("zn{i}").textContent = Math.round(o.x); }} }}, {t_ + .1:.2f}); }}')
 
     for sx_, ky_, img_ in (("", "inc", "income.png"), ("2", "inc2", "income2.png")):
       if c.get(ky_):
@@ -594,6 +620,7 @@ def build(n, c):
     for a, b in c["av"]: plan.append((a, b, (0, f"trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS{AVF},{N}")))
     for f_ in (c.get("feats") or ([c["feat"]] if c.get("feat") else [])): plan.append((f_["t0"], f_["t1"], cs(1, f_["t0"], f_["t1"])))
     if c.get("globe"): plan.append((*c["globe"], cs(1, *c["globe"])))
+    if c.get("zeros"): plan.append((c["zeros"]["t0"], c["zeros"]["t1"], cs(1, c["zeros"]["t0"], c["zeros"]["t1"])))
     if c.get("vcard"): plan.append((c["vcard"]["t0"], c["vcard"]["t1"], cs(1, c["vcard"]["t0"], c["vcard"]["t1"])))
     for ci_, (ca_, cb_, cp_, css_) in enumerate(c.get("clips", [])): INP.append(cp_); plan.append((ca_, cb_, (len(INP) - 1, "FIT0", css_, css_ + cb_ - ca_)))
     if c.get("ideas_cards"): plan.append((c["ideas_cards"]["t0"], c["ideas_cards"]["t1"], cs(1, c["ideas_cards"]["t0"], c["ideas_cards"]["t1"])))
@@ -660,7 +687,7 @@ def build(n, c):
         if grp and fnt.getlength(cur) > 900: flush()
         grp.append(w)
         nxt_gap = W[i + 1]["start"] - w["end"] if i + 1 < len(W) else 9
-        if w["word"].strip()[-1:] in ".?!" or (w["word"].strip()[-1:] == "," and len(grp) >= 2) or nxt_gap > 0.35 or len(grp) >= 5: flush()
+        if w["word"].strip()[-1:] in ".?!" or (w["word"].strip()[-1:] == "," and len(grp) >= 2) or nxt_gap > 0.35 or (len(grp) >= 5 and w["word"].strip().lower() not in ("не", "и", "в", "на")) or len(grp) >= 6: flush()
     flush()
     for i in range(len(subs) - 1): subs[i][2] = min(subs[i][2], subs[i + 1][1] - 0.02)
     for s_ in subs:
@@ -704,6 +731,8 @@ def build(n, c):
     for t_ in [p[1] for p in c["pills"]]: add(t_, tock(760, 0.07), 0.12)
     for f_ in (c.get("feats") or ([c["feat"]] if c.get("feat") else [])):
         for _, tt, _ in f_["rows"]: add(tt, tock(760, 0.07), 0.11)
+    if c.get("zeros"):
+        for i in range(len(c["zeros"]["views"])): add(c["zeros"]["t0"] + .15 + i * .18, tock(760, 0.07), 0.09)
     if c.get("globe"):
         q0, q1 = c["globe"]; add(q0, whoosh(0.6, 900), 0.07)
         for i in range(len(c["countries"])): add(q0 + .45 + i * min(.3, (q1 - q0 - .9) / max(1, len(c["countries"]))), tock(820, 0.06), 0.09)
