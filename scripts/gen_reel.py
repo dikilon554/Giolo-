@@ -161,9 +161,9 @@ CFG = {
     topic="Кяриз: вода в пустыне", style=1, rdsubs=True, dark_inc=False,
     text='Посреди иранской пустыни вода выходит из песка, из гор, которых вы даже не видите. Она течет уже 27 веков. Без насосов, без двигателей, без электричества.',
     av=[(0, 5.2)], pills=[], inc2=(5.2, 6.9),
-    clips=[(6.9, 17.9, '/home/user/Giolo-/исходники/досмотрел/кяриз_чистый.mp4', 0.0)],
-    feats=[dict(t0=17.9, t1=22.3, label="Досмотрел?", head="Ты всё ещё тут", rows=[("До этого места", 18.9, "clock"), ("Такой формат", 20.4, "img"), ("Набирает миллионы", 21.4, "face")]),
-           dict(t0=24.8, t1=28.6, label="Сделал сам", head="Без съёмок", rows=[("Без камеры", 26.5, "cam"), ("Без микрофона", 27.2, "mic"), ("Без монтажа", 28.2, "cut")])],
+    clips=[(6.9, 17.9, '/home/user/Giolo-/исходники/досмотрел/кяриз_крупнее.mp4', 0.0)],
+    feats=[dict(t0=17.9, t1=22.3, kind="watch", img="water.jpg", label="Досмотрел?", head="Ты всё ещё тут", rows=[("До этого места", 18.9, "clock"), ("Такой формат", 20.4, "img"), ("Набирает миллионы", 21.4, "face")]),
+           dict(t0=24.8, t1=28.6, kind="cross", label="Сделал сам", head="Без съёмок", rows=[("Без камеры", 26.5, "cam"), ("Без микрофона", 27.2, "mic"), ("Без монтажа", 28.2, "cut")])],
     vcard=dict(t0=22.3, t1=24.8, img="cover.jpg", channel="Astraway", views=2018167, likes="6,4 тыс.", date="28 авг.", year="2026", title="Утраченная технология Древнего Египта"),
     fv=(28.6, 32.4), intro=dict(dur=1.2, tag="Вставь текст", tagT=0.5, chips=[]),
     fvt=dict(field=1.25, paste=1.35, s1=2.45, s1v=700, fmt=2.85, scroll=[], sty=3.2, cre=3.55),
@@ -176,7 +176,7 @@ CFG = {
     q1=None, q2="Напиши сценарий для минутного ролика: что будет, если на сутки пропадёт электричество",
     text='Что будет, если на всей планете на один день пропадёт электричество? Сначала погаснет свет и замолчат телефоны. Потом встанут поезда, лифты и заправки. В магазинах не заработают кассы. Воду перестанет подавать на верхние этажи. А ночью люди впервые за много лет увидят над городом тысячи звёзд.',
     av=[(0, 6.3)], pills=[("Без лимитов", 24.4, 25.9, 1660), ("Без токенов", 25.0, 26.4, 1765)],
-    feats=[dict(t0=6.3, t1=13.3, label="YouTube", head="Без съёмок", rows=[("Ролики на YouTube", 7.2, "img"), ("Не нужно монтировать", 9.0, "cut"), ("Не нужно снимать", 9.7, "cam"), ("Почти без участия", 12.0, "no")])],
+    feats=[dict(t0=6.3, t1=13.3, kind="slider", label="YouTube", head="Без съёмок", rows=[("Ролики на YouTube", 7.2, "img"), ("Не нужно монтировать", 9.0, "cut"), ("Не нужно снимать", 9.7, "cam"), ("Почти без участия", 12.0, "no")])],
     gp=(13.3, 18.6), gq2=1.2, gcopy=4.3,
     fv=(18.6, 28.6), intro=dict(dur=5.0, tag="Машина по производству контента", tagT=2.4, chips=[]),
     fvt=dict(field=5.3, paste=5.6, s1=6.3, s1v=700, fmt=7.0, scroll=[], sty=7.9, cre=9.3),
@@ -300,6 +300,57 @@ def gen_html(n, c):
          '    <svg class="cur" id="cur" viewBox="0 0 28 40"><path d="M2 2 L2 31 L9 24.5 L13.6 35.5 L18 33.6 L13.5 22.8 L22.6 22.8 Z" fill="#111" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>']
     js = []
     for fi, f in enumerate(c.get("feats") or ([c["feat"]] if c.get("feat") else [])):
+        if f.get("kind"):
+            t0_, t1_ = f["t0"], f["t1"]; rt = [r[0] for r in f["rows"]]
+            b.append(f'    <div class="sc" id="sF{fi}"><div class="lbl"><span class="pill">{f["label"]}</span></div><div class="h" id="hF{fi}">{f["head"]}<i></i></div>')
+            js.append(f'scene("#sF{fi}", {t0_}, {t1_}); inHead("#hF{fi}", {t0_ + .05});')
+            def pill_(id_, txt, top, color=INK):
+                return f'<div id="{id_}" style="position:absolute;left:0;right:0;top:{top}px;text-align:center;opacity:0"><span class="card" style="position:relative;white-space:nowrap;display:inline-block;padding:24px 44px;font-weight:800;font-size:46px;color:{color}">{txt}</span></div>'
+            def show(id_, t): js.append(f'tl.fromTo("#{id_}", {{ opacity: 0, y: 34, scale: .94 }}, {{ opacity: 1, y: 0, scale: 1, duration: .4, ease: "back.out(1.6)" }}, {t:.2f});')
+            def tile(id_, ic, cap, left, top, size=270):
+                return (f'<div id="{id_}" class="card" style="position:absolute;left:{left}px;top:{top}px;width:{size}px;height:{size + 40}px;opacity:0">'
+                        f'<div class="tic" style="position:absolute;left:{(size - 132) // 2}px;top:50px;width:132px;height:132px">{svg(ic, INK).replace("<svg ", "<svg width=132 height=132 ")}</div>'
+                        f'<div style="position:absolute;left:0;right:0;bottom:34px;text-align:center;font-weight:800;font-size:36px;color:#6f695f">{cap}</div>'
+                        f'<svg width="{size}" height="{size + 40}" style="position:absolute;left:0;top:0"><path id="{id_}x1" d="M52 46 L{size - 52} {size - 58}" stroke="#d4522a" stroke-width="20" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" opacity="0"/>'
+                        f'<path id="{id_}x2" d="M{size - 52} 46 L52 {size - 58}" stroke="#d4522a" stroke-width="20" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" opacity="0"/></svg></div>')
+            def cross(id_, t):
+                for k_, x_ in enumerate(("x1", "x2")):
+                    js.append(f'tl.set("#{id_}{x_}", {{ opacity: 1 }}, {t + k_ * .12:.2f}); tl.to("#{id_}{x_}", {{ strokeDashoffset: 0, duration: .18, ease: "power2.out" }}, {t + k_ * .12:.2f});')
+                js.append(f'tl.to("#{id_} .tic", {{ opacity: .35, duration: .25 }}, {t + .2:.2f}); tl.fromTo("#{id_}", {{ rotation: -3 }}, {{ rotation: 0, duration: .45, ease: "elastic.out(1,.35)" }}, {t + .22:.2f});')
+            if f["kind"] == "watch":
+                b.append(f'''      <div class="card" id="pl{fi}" style="position:absolute;left:180px;top:500px;width:720px;height:730px;padding:24px">
+        <div style="position:relative;height:560px;border-radius:28px;overflow:hidden"><div id="pi{fi}" style="position:absolute;inset:0;background:url(assets/r{n}/{f["img"]}) center/cover"></div></div>
+        <div style="position:absolute;left:48px;right:48px;top:632px;height:14px;border-radius:7px;background:#e4dfd5"><div id="pb{fi}" style="width:0;height:14px;border-radius:7px;background:#d4522a"></div>
+          <div id="pk{fi}" style="position:absolute;left:0;top:-13px;width:40px;height:40px;margin-left:-20px;border-radius:20px;background:#d4522a;border:5px solid #fff;box-sizing:border-box;box-shadow:0 4px 12px rgba(0,0,0,.2)"></div></div>
+        <div style="position:absolute;left:48px;right:48px;top:668px;display:flex;justify-content:space-between;font-weight:800;font-size:30px;color:#8a847a"><span id="pc{fi}">0 %</span><span>досмотрено</span></div></div>''')
+                b.append(pill_(f"w1_{fi}", rt[0] + " ✓", 1275, "#2f8f5b"))
+                b.append(pill_(f"w2_{fi}", rt[2] + " просмотров", 1275))
+                js.append(f'inCard("#pl{fi}", {t0_ + .1:.2f}); tl.fromTo("#pi{fi}", {{ scale: 1 }}, {{ scale: 1.18, duration: {t1_ - t0_:.2f}, ease: "none" }}, {t0_:.2f});')
+                d_ = f["rows"][0][1] - t0_ - .2
+                js.append(f'{{ const o = {{ x: 0 }}; tl.to(o, {{ x: 100, duration: {d_:.2f}, ease: "power2.inOut", onUpdate: () => {{ document.getElementById("pb{fi}").style.width = o.x + "%"; document.getElementById("pk{fi}").style.left = o.x + "%"; document.getElementById("pc{fi}").textContent = Math.round(o.x) + " %"; }} }}, {t0_ + .25:.2f}); }}')
+                show(f"w1_{fi}", f["rows"][0][1]); js.append(f'tl.to("#w1_{fi}", {{ opacity: 0, y: -26, duration: .2 }}, {f["rows"][2][1] - .2:.2f});'); show(f"w2_{fi}", f["rows"][2][1])
+                js.append(f'tl.to("#pl{fi}", {{ scale: 1.04, duration: .3, yoyo: true, repeat: 1, ease: "power2.inOut" }}, {f["rows"][1][1]:.2f});')
+            elif f["kind"] == "cross":
+                for i_, (cap, t_, ic) in enumerate(f["rows"]):
+                    b.append(tile(f"k{fi}_{i_}", ic, cap.replace("Без камеры", "Камера").replace("Без микрофона", "Микрофон").replace("Без монтажа", "Монтаж"), 90 + i_ * 315, 700))
+                    show(f"k{fi}_{i_}", t0_ + .15 + i_ * .14); cross(f"k{fi}_{i_}", min(t_, t1_ - .65))
+            else:  # "slider": ролики на YouTube → не монтировать, не снимать → участие на минимум
+                t_v, t_c1, t_c2, t_s = [r[1] for r in f["rows"]]
+                b.append(f'''      <div class="card" id="yv{fi}" style="position:absolute;left:250px;top:480px;width:580px;height:250px;opacity:0"><div style="position:absolute;left:215px;top:45px;width:150px;height:106px;border-radius:30px;background:#e33;display:flex;align-items:center;justify-content:center"><svg width="56" height="56" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div>
+        <div style="position:absolute;left:0;right:0;bottom:30px;text-align:center;font-weight:800;font-size:40px;color:#3a3631">Ролики на YouTube</div></div>''')
+                b.append(tile(f"k{fi}_0", "cut", "Монтаж", 225, 775, 290)); b.append(tile(f"k{fi}_1", "cam", "Съёмка", 565, 775, 290))
+                b.append(f'''      <div class="card" id="sl{fi}" style="position:absolute;left:150px;top:1150px;width:780px;height:240px;opacity:0">
+        <div style="position:absolute;left:50px;right:50px;top:40px;display:flex;justify-content:space-between;font-weight:800;font-size:42px;color:#3a3631"><span>Твоё участие</span><span id="sv{fi}" style="color:#d4522a">100 %</span></div>
+        <div style="position:absolute;left:60px;width:660px;top:148px;height:18px;border-radius:9px;background:#e4dfd5"><div id="sb{fi}" style="width:100%;height:18px;border-radius:9px;background:#d4522a"></div>
+          <div id="sk{fi}" style="position:absolute;left:100%;top:-21px;width:60px;height:60px;margin-left:-30px;border-radius:30px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25)"></div></div></div>
+      <svg id="sc{fi}" viewBox="0 0 28 40" width="56" height="80" style="position:absolute;left:0;top:0;opacity:0"><path d="M2 2 L2 31 L9 24.5 L13.6 35.5 L18 33.6 L13.5 22.8 L22.6 22.8 Z" fill="#111" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>''')
+                show(f"yv{fi}", t_v - .1); show(f"k{fi}_0", t_c1 - .35); show(f"k{fi}_1", t_c1 - .22); cross(f"k{fi}_0", t_c1 + .1); cross(f"k{fi}_1", t_c2)
+                show(f"sl{fi}", t_s - 1.2)
+                js.append(f'tl.fromTo("#sc{fi}", {{ opacity: 0, x: 980, y: 1520 }}, {{ opacity: 1, x: 868, y: 1305, duration: .5, ease: "power3.out" }}, {t_s - .75:.2f});')
+                js.append(f'{{ const o = {{ x: 100 }}; tl.to(o, {{ x: 5, duration: .9, ease: "power3.inOut", onUpdate: () => {{ document.getElementById("sb{fi}").style.width = o.x + "%"; document.getElementById("sk{fi}").style.left = o.x + "%"; document.getElementById("sv{fi}").textContent = Math.round(o.x) + " %"; }} }}, {t_s - .2:.2f}); }}')
+                js.append(f'tl.to("#sc{fi}", {{ x: {868 - .95 * 660:.0f}, duration: .9, ease: "power3.inOut" }}, {t_s - .2:.2f});')
+            b.append('    </div>')
+            continue
         b.append(f'    <div class="sc" id="sF{fi}"><div class="lbl"><span class="pill">{f["label"]}</span></div><div class="h" id="hF{fi}">{f["head"]}<i></i></div>')
         for i, (t, tt, ic) in enumerate(f["rows"]):
             b.append(f'      <div class="card row" id="fr{fi}_{i}" style="top:{620 + i * 230}px"><div class="ic">{svg(ic, ink)}</div><div class="t">{t}</div></div>')
@@ -704,7 +755,7 @@ def build(n, c):
     if c.get("dy"): plan.append((c["dy"]["t0"], c["dy"]["t1"], cs(1, c["dy"]["t0"], c["dy"]["t1"])))
     if c.get("gr"): plan.append((*c["gr"], cs(1, *c["gr"])))
     plan.append((*c["pr"], cs(1, *c["pr"])))
-    plan.append((c["cta"], D, (6, f"setpts=(PTS-STARTPTS)/0.98,scale=-2:1920:flags=lanczos,crop=1080:1920,trim=0:{D - c['cta']:.3f},setpts=PTS-STARTPTS,{N}")))
+    plan.append((c["cta"], D, (6, f"select='not(between(t,2.21,2.74))',setpts=N/FRAME_RATE/TB,setpts=PTS*{max(1.0, (D - c['cta']) / 3.54):.4f},fps=60,scale=-2:1920:flags=lanczos,crop=1080:1920,trim=0:{D - c['cta']:.3f},setpts=PTS-STARTPTS,{N}")))
     plan.sort(key=lambda x: x[0])
     t = 0
     for a, b, _ in plan:
