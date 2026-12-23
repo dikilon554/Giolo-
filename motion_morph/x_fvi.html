@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="gsap.min.js"></script><script src="base.js"></script><style>
+#st{background:#060607!important}.glow{position:absolute;left:50%;top:860px;width:1300px;height:1300px;margin:-650px 0 0 -650px;border-radius:50%;background:radial-gradient(circle,rgba(214,178,84,.22) 0%,rgba(214,178,84,.07) 35%,rgba(0,0,0,0) 65%);opacity:0}.floor{position:absolute;left:0;right:0;bottom:0;height:700px;background:linear-gradient(rgba(6,6,7,0),rgba(214,178,84,.05))}
+.streak{position:absolute;left:0;right:0;top:858px;height:4px;background:linear-gradient(90deg,rgba(227,194,102,0),#f3d98a 50%,rgba(227,194,102,0));filter:blur(1px);box-shadow:0 0 30px 6px rgba(227,194,102,.55);opacity:0}
+.brand{position:absolute;left:0;right:0;top:0;height:1920px;transform-origin:540px 860px;perspective:1400px}.mark{position:absolute;left:300px;top:620px;width:480px;height:408px}.mark img{width:100%;height:100%;display:block;filter:drop-shadow(0 0 40px rgba(227,194,102,.28))}
+.shine{position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,0) 35%,rgba(255,250,225,.95) 50%,rgba(255,255,255,0) 65%);background-size:300% 100%;background-position:120% 0;-webkit-mask:url(a/logo.png) 0 0/100% 100%;mix-blend-mode:screen}
+.word{position:absolute;left:0;right:0;top:1080px;text-align:center;font-size:96px;letter-spacing:-2px}.word span,.cap2 em{display:inline-block;background:linear-gradient(180deg,#fbe7a8 0%,#d6b254 55%,#9c7a2c 100%);-webkit-background-clip:text;color:transparent;font-style:normal}
+.cap2{position:absolute;left:60px;right:60px;top:1010px;text-align:center;font-size:84px;line-height:1.08;letter-spacing:-2.5px;color:#f4ecd6}.cap2 span{display:inline-block}
+#cam{position:absolute;inset:0;perspective:1200px}#w3{position:absolute;inset:0;transform-style:preserve-3d}.f{position:absolute;left:400px;top:530px;width:280px;height:498px;border-radius:32px;overflow:hidden}.f img{width:100%;height:100%;object-fit:cover}.f:after{content:"";position:absolute;inset:0;border-radius:32px;box-shadow:inset 0 0 0 2px rgba(243,217,138,.3)}
+</style></head><body><div id="st"><div class="glow" id="glow"></div><div class="floor"></div><div id="cam"><div id="w3"></div></div>
+<div id="vg" class="a" style="inset:0;background:radial-gradient(ellipse 600px 640px at 50% 43%,rgba(6,6,7,.96) 30%,rgba(6,6,7,.6) 66%,rgba(6,6,7,.12));opacity:0"></div><div class="streak" id="streak"></div>
+<div class="brand" id="brand"><div class="mark" id="mark"><img src="a/logo.png"><div class="shine" id="shine"></div></div><div class="word" id="word"><span>Forge</span>&nbsp;<span>Vision</span></div></div>
+<div class="cap2" id="cap2"></div>
+<script>
+const F=P.imgs;$('#cap2').innerHTML=P.cap.map((c,i)=>`<span>${i==P.cap.length-1?'<em>'+c+'</em>':c}</span>`).join(' ');$('#w3').innerHTML=F.map(f=>`<div class="f"><img src="a/${f}.jpg"></div>`).join('');const E=$$('.f');
+tl.fromTo('#streak',{opacity:0,scaleX:0},{opacity:1,scaleX:1,duration:.35,ease:'power3.out'},.1).to('#streak',{opacity:0,scaleY:6,duration:.5,ease:'power2.in'},.4).fromTo('#glow',{opacity:0,scale:.6},{opacity:1,scale:1,duration:1.2,ease:'power2.out'},.25)
+ .fromTo('#mark',{z:-1400,rotationY:38,rotationX:10,opacity:0},{z:0,rotationY:0,rotationX:0,opacity:1,duration:1.05,ease:'expo.out'},.4).fromTo('#shine',{backgroundPosition:'120% 0'},{backgroundPosition:'-20% 0',duration:.7,ease:'power2.inOut'},1.05)
+ .fromTo('#word span',{opacity:0,y:30},{opacity:1,y:0,duration:.5,stagger:.26,ease:'power3.out'},1.4)
+ .to('#brand',{y:-330,scale:.72,duration:.7,ease:'power3.inOut'},2.35).to('#vg',{opacity:1,duration:.4},2.4);
+[3.08,3.44,3.6,4.12].forEach((t,i)=>tl.fromTo($$('#cap2 > span')[i],{opacity:0,y:40},{opacity:1,y:0,duration:.45,ease:'power3.out'},t));
+tl.to('#glow',{scale:1.15,duration:3,ease:'sine.inOut'},2.5).set({},{},6);
+start([[0,1.3,'Дальше вставляешь текст'],[1.3,2.24,'В Forge Vision'],[2.28,3.48,'Это настоящая машина'],[3.48,6,'По производству контента']],t=>{E.forEach((e,i)=>{const u=(t-2.55-i*.105)/1.75;if(u<=0||u>=1){e.style.opacity=0;return}const L=i%2?1:-1,z=-2300+3150*Math.pow(u,1.25),h=((i*53)%9)/8;e.style.opacity=Math.min(1,u*5)*Math.min(1,(1-u)*8);e.style.transform=`translate3d(${L*(330+150*((i*37)%7)/6)*(.55+u*.75)}px,${[-620,640,-330,-760,780,-120,700][i%7]*(.3+u*.8)}px,${z}px) rotateY(${-L*24}deg) rotateZ(${L*4}deg)`;e.style.zIndex=Math.round(z+3000)})});
+</script></div></body></html>
