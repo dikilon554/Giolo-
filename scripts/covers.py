@@ -103,6 +103,14 @@ COVERS.update({
 })
 
 
+COVERS.update({
+    "v6_dA": dict(photo="v6_dA.jpg", top=line("досмотришь", "w", 150) + line("до конца?", "y", 150) + line("ролик за 15 минут", "k", 68), top_y=30,
+                  extra=CARD(f"{ROOT}/hf_ui_test/assets/rdA2/card.jpg", 50, 60, 560, -4)),
+    "v6_tB": dict(photo="v6_tB.jpg", top=line("без камеры", "w", 150) + line("и без лица", "r", 146) + line("за 15 минут", "k", 72), top_y=30,
+                  extra=CARD(f"{ROOT}/hf_ui_test/assets/rtB/card.jpg", 200, 50, 600, -3)),
+})
+
+
 def main(names):
     jobs = []
     for n in names:
