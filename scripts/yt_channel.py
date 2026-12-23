@@ -22,6 +22,11 @@ def short(n):
     if n >= 1e6: return f"{n/1e6:.1f}".replace(".0", "").replace(".", ",") + " млн"
     return f"{n//1000} тыс." if n >= 1000 else str(n)
 
+def subs(n):
+    if n < 1000: return str(n)
+    a, u = (n/1e6, " млн") if n >= 1e6 else (n/1e3, " тыс.")
+    return f"{a:.3g}".replace(".", ",") + u
+
 def main():
     h = sys.argv[1]; n = int(sys.argv[2]) if len(sys.argv) > 2 else 50
     d = sys.argv[3] if len(sys.argv) > 3 else "исходники/каналы/" + h.strip("@")
@@ -47,11 +52,13 @@ def main():
     with ThreadPoolExecutor(8) as e: list(e.map(cover, enumerate(vs[:24], 1)))
     get(c["snippet"]["thumbnails"]["high"]["url"], f"{d}/аватар.jpg")
     s = c["statistics"]
-    json.dump(dict(канал=c["snippet"]["title"], id=c["id"], подписчики=int(s.get("subscriberCount", 0)), видео=int(s["videoCount"]), ролики=vs),
+    json.dump(dict(канал=c["snippet"]["title"], id=c["id"], подписчики=int(s.get("subscriberCount", 0)), подписчики_коротко=subs(int(s.get("subscriberCount", 0))), видео=int(s["videoCount"]), ролики=vs),
               open(f"{d}/данные.json", "w"), ensure_ascii=False, indent=1)
     im = Image.new("RGB", (1960, 1330), "#0f0f0f"); g = ImageDraw.Draw(im)
     F = lambda z: ImageFont.truetype("DejaVuSans.ttf", z)
-    g.text((20, 16), f"{c['snippet']['title']} · {short(int(s.get('subscriberCount', 0)))} подписчиков · {s['videoCount']} видео", "white", F(34))
+    if os.path.exists(f"{d}/аватар.jpg"):
+        a = Image.open(f"{d}/аватар.jpg").convert("RGB").resize((60, 60)); m = Image.new("L", (240, 240)); ImageDraw.Draw(m).ellipse((0, 0, 239, 239), fill=255); im.paste(a, (20, 10), m.resize((60, 60)))
+    g.text((96, 20), f"{c['snippet']['title']} · {subs(int(s.get('subscriberCount', 0)))} подписчиков · {s['videoCount']} видео", "white", F(34))
     for k, v in enumerate(vs[:12]):
         x, y = 20 + k % 4 * 485, 80 + k // 4 * 415
         if v.get("обложка"):
