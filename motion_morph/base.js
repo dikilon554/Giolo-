@@ -1,0 +1,11 @@
+// общее для сцен: фон-графит, субтитры, шум, загрузка, seek
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],tl=gsap.timeline({paused:true}),pad=n=>String(n).padStart(3,'0'),IM={};
+const css=document.createElement('style');css.textContent=`@font-face{font-family:M8;src:url(a/Manrope_800ExtraBold.ttf)}@font-face{font-family:M6;src:url(a/Manrope_600SemiBold.ttf)}
+${[400,500,700].map(w=>`@font-face{font-family:R;font-weight:${w};src:url(a/roboto-cyrillic-${w}-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:R;font-weight:${w};src:url(a/roboto-latin-${w}-normal.woff2)}`).join('')}
+*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#0d0f0f;font-family:M8;color:#fff}#st{position:absolute;inset:0;overflow:hidden;background:#0d0f0f}.a{position:absolute}.d3{transform-style:preserve-3d}
+#lt{position:absolute;left:-400px;top:-700px;width:1880px;height:1900px;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.115),transparent 68%)}
+#sub{position:absolute;left:0;right:0;top:1584px;text-align:center;z-index:99}#sub span{display:inline-block;padding:14px 34px 18px;border-radius:28px;background:rgba(24,24,27,.88);font:58px M8;white-space:nowrap;color:#fff}`;document.head.appendChild(css);
+let SUB=[],draw=()=>{};const load=n=>new Promise(r=>{const i=new Image;i.onload=()=>r(IM[n]=i);i.onerror=()=>r(0);i.src='a/'+n+'.jpg'});
+function start(sub,fn,extra=[]){SUB=sub;draw=fn;const s=document.createElement('div');s.id='sub';s.innerHTML='<span></span>';$('#st').appendChild(s);const n=document.createElement('div');n.style.cssText='position:absolute;inset:0;background:url(a/noise.png);opacity:.05;mix-blend-mode:overlay;z-index:98';$('#st').appendChild(n);
+ window.ready=Promise.all([...['10px M8','10px M6','400 10px R','500 10px R','700 10px R'].flatMap(f=>[document.fonts.load(f,'Аа'),document.fonts.load(f,'Aa1')]),...extra.map(load),...[...document.images].map(i=>i.decode().catch(()=>0))]).then(()=>{seek(0);return true})}
+window.seek=t=>{tl.time(t,false);const l=$('#lt');if(l)l.style.transform=`translate(${Math.sin(t*.7)*120}px,${Math.cos(t*.6)*80}px)`;draw(t);const S=SUB.find(x=>t>=x[0]&&t<x[1]);$('#sub').style.opacity=S?1:0;if(S&&$('#sub span').textContent!==S[2])$('#sub span').textContent=S[2]};

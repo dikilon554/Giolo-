@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="gsap.min.js"></script><script src="base.js"></script><style>
+#cam{position:absolute;inset:0;perspective:1300px}#w3{position:absolute;inset:0;transform-style:preserve-3d}.f{position:absolute;left:390px;top:300px;width:300px;height:533px;border-radius:34px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6)}.f img{width:100%;height:100%;object-fit:cover}.f:after{content:"";position:absolute;inset:0;border-radius:34px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.2)}
+#tx{position:absolute;left:90px;top:470px;width:900px;font:46px/1.5 M6;color:#e9e9ea}#tx span{display:inline-block;margin-right:13px}
+#lg{position:absolute;left:240px;top:430px;width:600px;height:510px}#lg img{width:600px}#shn{position:absolute;inset:0;-webkit-mask:url(a/logo.png) 0 0/600px auto no-repeat;overflow:hidden}
+#nm{position:absolute;left:0;right:0;top:1010px;text-align:center;font-size:124px;letter-spacing:-4px;white-space:nowrap}#nm span,#tg span{display:inline-block}#tg{position:absolute;left:0;right:0;top:1180px;text-align:center;font-size:92px;line-height:1.12;letter-spacing:-3px}
+</style></head><body><div id="st"><div id="lt"></div><div id="cam"><div id="w3"></div></div>
+<div id="vg" class="a" style="inset:0;background:radial-gradient(ellipse 620px 760px at 50% 44%,rgba(13,15,15,.93),rgba(13,15,15,.55) 60%,transparent);opacity:0"></div>
+<div id="tx"></div><div id="gl" class="a" style="left:-60px;top:80px;width:1200px;height:1200px;border-radius:50%;background:radial-gradient(circle,rgba(255,244,214,.85),rgba(255,214,130,.18) 34%,transparent 62%);opacity:0"></div>
+<div id="hd" class="a" style="inset:0"><div class="a" style="inset:0;perspective:1400px"><div id="lg"><img src="a/logo.png"><div id="shn"><div id="sw" class="a" style="left:-300px;top:-60px;width:170px;height:700px;transform:rotate(20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent)"></div></div></div></div><div id="nm"></div></div>
+<div id="tg"><div id="l1"><span>Машина</span></div><div id="l2"><span>по</span> <span>производству</span></div><div id="l3"><span style="color:#e8bf62">контента</span></div></div>
+<script>
+const TXT='Что будет, если ты упадёшь в чёрную дыру? Сначала ты даже ничего не почувствуешь. Потом ноги начнёт тянуть сильнее, чем голову. Свет звёзд позади сожмётся в одну яркую точку. Назад дороги уже нет. И что там, в самом центре, не знает никто.';
+$('#tx').innerHTML=TXT.split(' ').map(x=>`<span>${x}</span>`).join('');$('#nm').innerHTML=[...'Forge Vision'].map(x=>x==' '?'<span style="width:34px"></span>':`<span>${x}</span>`).join('');
+const F=['A001','h5','p3','m5','r0','z4','e5','v3','d3','h6','p9','m1','B060','v5','e6','d6','h2','r8','m4','p0','v0','z6','e9','h1','d1','m7'];$('#w3').innerHTML=F.map(f=>`<div class="f"><img src="a/${f}.jpg"></div>`).join('');const E=$$('.f');
+const m={k:0},W=$$('#tx span');
+// текст появляется и втягивается в точку, из неё вылетает логотип
+tl.fromTo('#tx',{opacity:0,y:300,scale:.9},{opacity:1,y:0,scale:1,duration:.42,ease:'power4.out'},0).fromTo(W,{color:'#6f7076'},{color:'#ffffff',duration:.12,stagger:.017},.12);
+W.forEach((e,i)=>{tl.to(e,{x:()=>450-e.offsetLeft-e.offsetWidth/2,y:()=>215-e.offsetTop-30,scale:.05,rotation:(i%2?1:-1)*(60+i*9%90),duration:.42,ease:'power3.in'},.86+((i*7)%W.length)*.0085).to(e,{opacity:0,duration:.03},1.27+((i*7)%W.length)*.0085)});
+tl.fromTo('#gl',{opacity:0,scale:.12},{opacity:1,scale:.7,duration:.4,ease:'power2.in'},1.12).to('#gl',{opacity:0,scale:1.5,duration:.55,ease:'power2.out'},1.52)
+ .fromTo('#lg',{opacity:0,z:-1500,rotationY:-150,rotationX:20},{opacity:1,z:0,rotationY:0,rotationX:0,duration:.72,ease:'power4.out'},1.46)
+ .to('#sw',{left:760,duration:.6,ease:'power2.inOut'},1.86).fromTo('#nm span',{opacity:0,y:90,rotationX:-80},{opacity:1,y:0,rotationX:0,duration:.42,stagger:.026,ease:'back.out(1.7)'},1.58)
+ .fromTo('#hd',{scale:1},{scale:1.03,duration:.7,ease:'sine.inOut',transformOrigin:'540px 700px'},2.0)
+ // машина: ролики вылетают из логотипа
+ .to('#hd',{y:-265,scale:.8,duration:.55,ease:'power3.inOut'},2.62).to('#vg',{opacity:1,duration:.5},2.75).to(m,{k:1,duration:2.6,ease:'none'},2.72)
+ .to('#lg',{scale:1.09,duration:.1,ease:'power2.out'},3.12).to('#lg',{scale:1,duration:.4,ease:'elastic.out(1,.45)'},3.22)
+ .fromTo('#l1 span',{opacity:0,y:120,scale:.7},{opacity:1,y:0,scale:1,duration:.38,ease:'back.out(1.8)'},3.1).fromTo('#l2 span',{opacity:0,y:120,scale:.7},{opacity:1,y:0,scale:1,duration:.36,stagger:.12,ease:'back.out(1.7)'},3.46).fromTo('#l3 span',{opacity:0,y:120,scale:.6},{opacity:1,y:0,scale:1,duration:.42,ease:'back.out(2)'},4.16).set('#sw',{left:-300},3.5).to('#sw',{left:760,duration:.7,ease:'power2.inOut'},4.1).set({},{},6);
+start([[0,1.3,'Дальше вставляешь текст'],[1.3,2.24,'В Forge Vision'],[2.28,3.48,'Это настоящая машина'],[3.48,6,'По производству контента']],t=>{const T=m.k*2.6;E.forEach((e,i)=>{const u=(T-i*.082)/1.25;if(u<=0||u>=1){e.style.opacity=0;return}const a=i*2.399+.4,z=-2600+3700*Math.pow(u,1.35),R=430+260*((i*37)%10)/10;e.style.opacity=Math.min(1,u*7)*Math.min(1,(1-u)*9);e.style.transform=`translate3d(${Math.cos(a)*R*(.25+u)}px,${Math.sin(a)*R*(Math.sin(a)>0?.62:1.25)*(.25+u)+150}px,${z}px) rotateY(${-Math.cos(a)*26}deg) rotateX(${Math.sin(a)*14}deg) rotateZ(${Math.cos(a)*7}deg)`;e.style.zIndex=Math.round(z+3000)})});
+</script></div></body></html>
