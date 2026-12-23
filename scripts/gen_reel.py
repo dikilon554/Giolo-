@@ -174,9 +174,9 @@ CFG = {
     dur=49.46, theme="light", subs="phrase", music=None,
     topic="Кяриз: вода в пустыне", style=1, rdsubs=True, dark_inc=False,
     text='Посреди иранской пустыни вода выходит из песка, из гор, которых вы даже не видите. Она течет уже 27 веков. Без насосов, без двигателей, без электричества.',
-    av=[(11.02, 13.36), (13.36, 18.56)], nosub=(11.02, 13.36), inc2=(18.56, 20.24),
+    av=[(11.27, 13.36), (13.36, 18.56)], nosub=(11.02, 13.36), inc2=(18.56, 20.24),
     pills=[("Картинка", 35.0, 35.7, 420), ("Анимация", 35.7, 36.5, 420), ("Озвучка", 36.5, 37.2, 420), ("Монтаж", 37.2, 39.0, 420)],
-    clips=[(0, 11.02, '/home/user/Giolo-/исходники/досмотрел/кяриз_крупнее.mp4', 0.0), (34.6, 38.0, '/home/user/Giolo-/исходники/досмотрел/кяриз_крупнее.mp4', 3.0)],
+    clips=[(0, 11.27, '/home/user/Giolo-/исходники/досмотрел/кяриз_A.mp4', 0.0), (34.6, 38.0, '/home/user/Giolo-/исходники/досмотрел/кяриз_крупнее.mp4', 3.0)],
     feats=[dict(t0=20.24, t1=24.8, kind="shot", label="", head="", rows=[("Набирают миллионы", 21.4, "img"), ("Сколько просмотров", 23.9, "face")]),
            dict(t0=24.8, t1=28.6, kind="cross", label="Сделал сам", head="Без съёмок", rows=[("Без камеры", 26.5, "cam"), ("Без микрофона", 27.2, "mic"), ("Без монтажа", 28.2, "cut")])],
     fv=(28.6, 32.4), intro=dict(dur=1.2, tag="Вставь текст", tagT=0.5, chips=[]),
@@ -185,15 +185,15 @@ CFG = {
     rd=(38.0, 39.0), rss=6.4, up=(39.0, 41.0), pr=(41.0, 45.8), cta=45.8),
  "tB": dict(
     dur=46.51, theme="light", subs="phrase", music=None,
-    topic="Что будет без электричества", style=1,
-    q1=None, q2="Напиши сценарий для минутного ролика: что будет, если на сутки пропадёт электричество",
-    text='Что будет, если на всей планете на один день пропадёт электричество? Сначала погаснет свет и замолчат телефоны. Потом встанут поезда, лифты и заправки. В магазинах не заработают кассы. Воду перестанет подавать на верхние этажи. А ночью люди впервые за много лет увидят над городом тысячи звёзд.',
+    topic="Если упасть в чёрную дыру", style=1,
+    q1=None, q2="Напиши сценарий для короткого ролика: что будет, если упасть в чёрную дыру",
+    text='Что будет, если ты упадёшь в чёрную дыру? Сначала ты даже ничего не почувствуешь. Потом ноги начнёт тянуть сильнее, чем голову. Твоё тело вытянется, как макаронина. Свет звёзд позади сожмётся в одну яркую точку. Друг на корабле увидит, что ты застыл на краю и медленно гаснешь. А для тебя время будет идти как обычно. Назад дороги уже нет. И что там в самом центре, не знает никто.',
     av=[(0, 6.24)], pills=[("Без лимитов", 24.4, 25.9, 1660), ("Без токенов", 25.0, 26.4, 1765)],
     feats=[dict(t0=6.24, t1=13.3, kind="slider", label="YouTube", head="Без съёмок", rows=[("Ролики на YouTube", 7.2, "img"), ("Не нужно монтировать", 9.0, "cut"), ("Не нужно снимать", 9.7, "cam"), ("Почти без участия", 12.0, "no")])],
     gp=(13.3, 18.6), gq2=1.2, gcopy=4.3,
     fv=(18.6, 28.6), intro=dict(dur=5.0, tag="Машина по производству контента", tagT=2.4, chips=[]),
     fvt=dict(field=5.3, paste=5.6, s1=6.3, s1v=700, fmt=7.0, scroll=[], sty=7.9, cre=9.3),
-    tm=(28.6, 30.1), rd=(30.1, 32.3), rss=0.0, up=(32.3, 34.0), pr=(34.0, 42.5), cta=42.5),
+    tm=(28.6, 30.1), rd=(30.1, 32.3), rss=0.0, hold=(32.03, 2.95), up=(32.3, 34.0), pr=(34.0, 42.5), cta=42.5),
  "tr": dict(
     dur=28.83, theme="light", subs="phrase", music=None,
     topic="Тайна старого книжного магазина", style=1,
@@ -348,13 +348,43 @@ def gen_html(n, c):
                     top_ = 640 + i_ * 195; nm = cap.replace("Без камеры", "Камера").replace("Без микрофона", "Микрофон").replace("Без монтажа", "Монтаж")
                     b.append(toggle(f"k{fi}_{i_}", nm, top_)); show(f"k{fi}_{i_}", t0_ + .15 + i_ * .14); off(f"k{fi}_{i_}", top_, min(t_, t1_ - .4))
                 b.append(cur_)
-            elif f["kind"] == "shot":  # настоящие скриншоты YouTube: вкладка с миллионами → страница ролика
-                q = 1080 / 1110; t_b = f["rows"][1][1] - 1.4
-                ul = lambda x, y, w, id_: f'<div id="{id_}" style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:0;height:7px;border-radius:4px;background:#ff2d2d" data-w="{w:.0f}"></div>'
-                b.append(f'''      <div id="ya{fi}" style="position:absolute;inset:0;background:#0f0f0f;overflow:hidden"><div id="yp{fi}" style="position:absolute;left:130px;top:-90px;width:2400px"><img src="assets/r{n}/s2.jpg" style="width:2400px;display:block">{ul(30, 1262, 86, f"u1_{fi}")}{ul(820, 1298, 104, f"u2_{fi}")}</div></div>
-      <div id="yb{fi}" style="position:absolute;inset:0;background:#0f0f0f;overflow:hidden;opacity:0"><div id="yq{fi}" style="position:absolute;left:0;top:420px;width:{1600 * q:.0f}px;transform-origin:0 0"><img src="assets/r{n}/s3.jpg" style="width:{1600 * q:.0f}px;display:block">{ul(70 * q, 743 * q, 158 * q, f"u3_{fi}")}</div></div>''')
-                js.append(f'tl.to("#yp{fi}", {{ x: -790, duration: .8, ease: "power3.inOut" }}, {t0_ + .85:.2f}); tl.to("#u1_{fi}", {{ width: 86, duration: .3 }}, {t0_ + .35:.2f}); tl.to("#u2_{fi}", {{ width: 104, duration: .3 }}, {t0_ + 1.55:.2f});')
-                js.append(f'tl.set("#yb{fi}", {{ opacity: 1 }}, {t_b:.2f}); tl.to("#yq{fi}", {{ x: {540 - 149 * q * 3:.0f}, y: {960 - 420 - 731 * q * 3:.0f}, scale: 3, duration: .8, ease: "power3.inOut" }}, {t_b + .55:.2f}); tl.to("#u3_{fi}", {{ width: {158 * q:.0f}, duration: .35 }}, {t_b + 1.25:.2f});')
+            elif f["kind"] == "shot":  # моушн по скриншотам: настоящие обложки и цифры, своя вёрстка
+                t_m, t_h = f["rows"][0][1], f["rows"][1][1] - 1.45
+                vids = [("v1", 2, "2", "Технология Египта"), ("v2", 10, "10", "Древние сооружения"), ("v3", 1.1, "1,1", "Мегацунами")]
+                rows_ = "".join(f'<div id="yr{fi}_{k}" style="position:absolute;left:40px;top:{470 + k * 330}px;width:1000px;height:300px;border-radius:40px;background:#1b1b1d;box-shadow:0 30px 70px rgba(0,0,0,.6);opacity:0">'
+                                f'<img src="assets/r{n}/{v}.jpg" style="position:absolute;left:18px;top:18px;width:473px;height:264px;border-radius:28px;object-fit:cover">'
+                                f'<div style="position:absolute;left:525px;top:40px;font-weight:800;font-size:{112 if len(tx) < 3 else 104}px;line-height:1;color:#fff;white-space:nowrap"><span id="yn{fi}_{k}">0</span> <span style="font-size:58px">млн</span></div>'
+                                f'<div style="position:absolute;left:528px;top:165px;font-weight:700;font-size:36px;color:#ff5a5a">просмотров</div>'
+                                f'<div style="position:absolute;left:528px;top:222px;font-weight:600;font-size:32px;color:#9b9ba0;white-space:nowrap">{cap}</div></div>' for k, (v, num, tx, cap) in enumerate(vids))
+                b.append(f'''      <div style="position:absolute;inset:0;background:#0c0c0e;overflow:hidden">
+        <div id="yg{fi}" style="position:absolute;left:-260px;top:120px;width:1600px;height:1600px;border-radius:800px;background:radial-gradient(circle,rgba(255,40,40,.34),rgba(255,40,40,0) 62%)"></div>
+        <div id="yw{fi}" style="position:absolute;inset:0;perspective:1600px">
+          <div id="yh{fi}" style="position:absolute;left:0;right:0;top:210px;display:flex;align-items:center;justify-content:center;gap:28px;opacity:0"><img src="assets/r{n}/ava.jpg" style="width:150px;height:150px;border-radius:75px">
+            <div><div style="font-weight:800;font-size:66px;color:#fff">Astraway <span style="font-size:40px;color:#aaa">✓</span></div><div style="font-weight:600;font-size:34px;color:#9b9ba0">1,7 млн подписчиков</div></div></div>
+          {rows_}
+          <div id="yx{fi}" style="position:absolute;left:40px;top:410px;width:1000px;opacity:0">
+            <div style="position:relative;width:1000px;height:560px;border-radius:44px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.7)"><img id="yi{fi}" src="assets/r{n}/v1.jpg" style="width:100%;height:100%;object-fit:cover">
+              <div id="yp{fi}" style="position:absolute;left:430px;top:210px;width:140px;height:140px;border-radius:70px;background:rgba(0,0,0,.55)"><svg width="140" height="140" viewBox="0 0 24 24"><path d="M9.5 7.5l7 4.5-7 4.5z" fill="#fff"/></svg></div></div>
+            <div style="padding:34px 10px 0;font-weight:800;font-size:48px;color:#fff;white-space:nowrap">Утраченная технология Египта</div>
+            <div style="padding:30px 10px 0;font-weight:800;font-size:158px;line-height:1;color:#fff;white-space:nowrap;text-align:center" id="yc{fi}">0</div>
+            <div style="text-align:center;font-weight:700;font-size:46px;color:#ff5a5a">просмотров</div>
+            <div style="display:flex;justify-content:center;gap:24px;padding-top:34px"><span id="yl{fi}_0" style="padding:18px 36px;border-radius:50px;background:#232326;color:#fff;font-weight:700;font-size:36px;opacity:0">👍 6,4 тыс.</span><span id="yl{fi}_1" style="padding:18px 36px;border-radius:50px;background:#232326;color:#fff;font-weight:700;font-size:36px;opacity:0">28 авг. 2026</span></div>
+          </div>
+        </div></div>''')
+                js.append(f'tl.fromTo("#yg{fi}", {{ scale: .7, x: -160 }}, {{ scale: 1.2, x: 160, duration: {t1_ - t0_:.2f}, ease: "sine.inOut" }}, {t0_:.2f});')
+                js.append(f'tl.fromTo("#yw{fi}", {{ scale: 1 }}, {{ scale: 1.045, duration: {t_h - t0_:.2f}, ease: "none" }}, {t0_:.2f}); tl.to("#yw{fi}", {{ scale: 1, duration: .5 }}, {t_h:.2f});')
+                js.append(f'tl.fromTo("#yh{fi}", {{ opacity: 0, y: -90 }}, {{ opacity: 1, y: 0, duration: .5, ease: "back.out(1.5)" }}, {t0_ + .05:.2f});')
+                for k, (v, num, tx, cap) in enumerate(vids):
+                    ta = t0_ + .2 + k * .3
+                    js.append(f'tl.fromTo("#yr{fi}_{k}", {{ opacity: 0, x: 700, rotationY: -55, z: -300 }}, {{ opacity: 1, x: 0, rotationY: -7 + {k * 7}, z: 0, duration: .65, ease: "power4.out" }}, {ta:.2f});')
+                    js.append(f'{{ const o = {{ x: 0 }}; tl.to(o, {{ x: {num}, duration: .9, ease: "power2.out", onUpdate: () => {{ document.getElementById("yn{fi}_{k}").textContent = ({num} % 1 ? o.x.toFixed(1).replace(".", ",") : Math.round(o.x)); }} }}, {ta + .1:.2f}); }}')
+                js.append(f'tl.to("#yr{fi}_1", {{ scale: 1.07, boxShadow: "0 0 90px rgba(255,50,50,.75)", duration: .35, ease: "back.out(2)" }}, {t_m + .15:.2f}); tl.to(["#yr{fi}_0", "#yr{fi}_2"], {{ opacity: .45, scale: .95, duration: .35 }}, {t_m + .15:.2f});')
+                js.append(f'tl.to(["#yr{fi}_1", "#yr{fi}_2", "#yh{fi}"], {{ x: -1200, rotationY: 45, opacity: 0, duration: .45, stagger: .05, ease: "power3.in" }}, {t_h:.2f}); tl.to("#yr{fi}_0", {{ y: -60, scale: 1.1, opacity: 0, duration: .45, ease: "power3.in" }}, {t_h + .1:.2f});')
+                js.append(f'tl.fromTo("#yx{fi}", {{ opacity: 0, y: 130, scale: .62, rotationX: 28 }}, {{ opacity: 1, y: 0, scale: 1, rotationX: 0, duration: .65, ease: "power4.out" }}, {t_h + .45:.2f}); tl.fromTo("#yi{fi}", {{ scale: 1.3 }}, {{ scale: 1.02, duration: {t1_ - t_h - .45:.2f}, ease: "sine.out" }}, {t_h + .45:.2f});')
+                js.append(f'tl.fromTo("#yp{fi}", {{ scale: .6 }}, {{ scale: 1, duration: .35, ease: "back.out(3)" }}, {t_h + .9:.2f});')
+                js.append(f'{{ const o = {{ x: 0 }}; tl.to(o, {{ x: 2018167, duration: 1.15, ease: "power3.out", onUpdate: () => {{ document.getElementById("yc{fi}").textContent = Math.round(o.x).toLocaleString("ru-RU"); }} }}, {t_h + .6:.2f}); }}')
+                js.append(f'tl.to("#yc{fi}", {{ scale: 1.08, duration: .18, yoyo: true, repeat: 1 }}, {t_h + 1.75:.2f});')
+                for k in (0, 1): js.append(f'tl.fromTo("#yl{fi}_{k}", {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: .3 }}, {t_h + 1.5 + k * .14:.2f});')
             else:  # "slider": ролики на YouTube → не монтировать, не снимать → участие на минимум
                 t_v, t_c1, t_c2, t_s = [r[1] for r in f["rows"]]
                 b.append(f'''      <div class="card" id="yv{fi}" style="position:absolute;left:250px;top:480px;width:580px;height:250px;opacity:0"><div style="position:absolute;left:215px;top:45px;width:150px;height:106px;border-radius:30px;background:#e33;display:flex;align-items:center;justify-content:center"><svg width="56" height="56" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div>

@@ -45,8 +45,8 @@
       <div class="hello" id="hello">Чем могу помочь?</div>
       <div id="win" style="position:absolute;left:0;right:0;top:300px;height:790px;overflow:hidden">
         <div id="chat" style="position:absolute;left:0;right:0;top:0;height:0">
-          <div class="bubble" id="bubble" style="top:40px">Напиши сценарий для минутного ролика: что будет, если на сутки пропадёт электричество</div>
-          <div class="card" id="card" style="top:200px"><div class="hd"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5" stroke="#a9a9a9" stroke-width="1.6" fill="none"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4" stroke="#a9a9a9" stroke-width="1.6" fill="none"/></svg>Сценарий · Что будет без электричества</div><div id="lines"></div></div>
+          <div class="bubble" id="bubble" style="top:40px">Напиши сценарий для короткого ролика: что будет, если упасть в чёрную дыру</div>
+          <div class="card" id="card" style="top:200px"><div class="hd"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5" stroke="#a9a9a9" stroke-width="1.6" fill="none"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4" stroke="#a9a9a9" stroke-width="1.6" fill="none"/></svg>Сценарий · Если упасть в чёрную дыру</div><div id="lines"></div></div>
         </div>
       </div>
       <div class="think" id="think"></div>
@@ -73,7 +73,7 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    const L = ["Что будет, если на всей планете на один день пропадёт электричество?", "Сначала погаснет свет и замолчат телефоны.", "Потом встанут поезда, лифты и заправки.", "В магазинах не заработают кассы.", "Воду перестанет подавать на верхние этажи.", "А ночью люди впервые за много лет увидят над городом тысячи звёзд."];
+    const L = ["Что будет, если ты упадёшь в чёрную дыру? Сначала ты даже ничего не почувствуешь.", "Потом ноги начнёт тянуть сильнее, чем голову. Твоё тело вытянется, как макаронина.", "Свет звёзд позади сожмётся в одну яркую точку. Друг на корабле увидит, что ты застыл на краю и медленно гаснешь.", "А для тебя время будет идти как обычно. Назад дороги уже нет.", "И что там в самом центре, не знает никто."];
     const box = document.getElementById("lines");
     const words = [];
     L.forEach((t) => {
@@ -116,7 +116,7 @@
     function thinking(t) { tl.fromTo("#think", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.15 }, t); tl.to("#think", { opacity: 0, duration: 0.1 }, t + 0.25); }
 
     tl.to("#hello", { opacity: 0, y: -20, duration: 0.2 }, 2.0);
-        const TS2 = typeMsg("Напиши сценарий для минутного ролика: что будет, если на сутки пропадёт электричество", 1.2);
+        const TS2 = typeMsg("Напиши сценарий для короткого ролика: что будет, если упасть в чёрную дыру", 1.2);
         tl.fromTo("#bubble", { y: 40, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, TS2 + 0.08);
         thinking(TS2 + 0.3);
         const W0 = TS2 + 0.6;
