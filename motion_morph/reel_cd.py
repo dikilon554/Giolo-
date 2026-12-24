@@ -6,14 +6,16 @@ J=lambda x:json.dumps(x,ensure_ascii=False)
 def words(n):
     d=json.load(open(R/f'монтаж_слова/{n}.words.json'));return d['words'] if isinstance(d,dict) else d
 if K=='C':
-    A=I/'мультик_мир';H,B,X='C_хук_новый','C_тело','C_вставка_3D';RD=4.2
+    A=I/'мультик_мир';H,B,X='C_хук_новый','C_тело','C_вставка_3D';RD=4.3
     # (файл, от, до) — порядок звука; None = готовый ролик
     E=[(H,.25,5.10),(B,4.10,6.75),(B,7.28,9.85),(B,9.95,12.15),(B,12.70,20.05),(X,.85,8.45),(B,29.15,34.55),(None,0,RD),(B,34.95,36.35),(B,36.35,44.50)]
     TX=(I/'мультик_мир/сценарий_для_FV.txt').read_text().strip()
 else:
-    A=I/'лента_d';H,B='D_хук_новый','D_тело';RD=4.2
+    A=I/'лента_d';H,B='D_хук_новый','D_тело';RD=3.6
     E=[(H,.30,5.72),(B,9.50,14.65),(B,15.48,20.05),(B,20.25,21.62),(B,22.0,28.20),(B,28.62,32.30),(B,32.70,35.95),(None,0,RD),(B,36.75,37.92),(B,37.92,45.75)]
     TX=(I/'лента_d/сценарий_для_FV.txt').read_text().strip()
+# голос готового ролика под его кадрами: (секунда в ролике, пауза перед ним, длина, фразы [от, до, текст] по времени ролика)
+RV={'C':(26.25,0,4.27,[(26.3,27.3,'От песни звёздочка'),(27.3,28.6,'Засияла так ярко'),(28.74,30.5,'Что взлетела прямо в небо')]),'D':(31.62,.95,2.45,[(31.68,32.34,'И один из них'),(32.34,33.0,'Прямо сейчас'),(33.0,34.0,'Может грызть акула')])}[K]
 S=[];t=0
 for f,a,b in E: S.append(round(t,3));t+=b-a
 VO=round(t,3);TAIL=1.55;DUR=round(VO+TAIL,2)
@@ -26,7 +28,8 @@ PH={'C':[[('Дети включают',2),('Один и тот же мульти
  [('А чтобы превратить',3),('Сценарий в готовый ролик',4),('Открывай Forge Vision',2),('Это настоящая студия',3),('В одной программе',3)],[('Картинка',1),('Озвучка',1),('Субтитры и монтаж',3),('Делаются сами',2)],[('Даёшь ей текст',3),('И через 15 минут',4),('Ролик готов',2)],[],*CT]}[K]
 subs=[]
 for (f,a,b),o,ph in zip(E,S,PH):
-    if not f: continue
+    if not f:
+        subs+=[[o+RV[1]+x-RV[0],o+RV[1]+y-RV[0],z] for x,y,z in RV[3]];continue
     ws=[w for w in words(f) if w['end']>a+.05 and w['start']<b-.05];assert len(ws)==sum(n for _,n in ph),(f,a,len(ws),[w['word'] for w in ws]);i=0
     for x,n in ph: q=ws[i:i+n];i+=n;subs.append([max(o,o+q[0]['start']-a),min(o+b-a,o+q[-1]['end']-a),x])
 for i,s in enumerate(subs):
@@ -89,7 +92,7 @@ if MODE=='build':
     # субтитры на аватаре и концовке + метка заглушки — прозрачные PNG тем же шрифтом
     items=[]
     for v in V:
-        if v['sc'] or v.get('ready'): continue
+        if v['sc']: continue
         for a,b,x in subs:
             if b>v['t0']+.02 and a<v['t1']-.02: items.append((v['n'],max(a,v['t0'])-v['t0'],min(b,v['t1'])-v['t0'],x))
     pj=W/'pngs.json';pj.write_text(J([x for *_,x in items]+['ЗАГЛУШКА · сюда встанет твой ролик']))
@@ -120,6 +123,7 @@ for(let i=0;i<L.length;i++){await p.evaluate(([t,z])=>{const s=document.querySel
     for f,a,b in E:
         if f:
             inp+=['-ss',a,'-t',b-a,'-i',A/f'{f}.mp4'];fc+=f'[{n}:a]aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.012,afade=t=out:st={b-a-.02:.3f}:d=0.02,apad,atrim=0:{b-a:.4f},asetpts=PTS-STARTPTS[a{n}];'
+        elif ready: inp+=['-ss',RV[0],'-t',RV[2],'-i',ready];fc+=f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,volume={os.environ.get('RV_DB','0')}dB,afade=t=in:d=0.03,afade=t=out:st={RV[2]-.06:.3f}:d=0.06,adelay={int(RV[1]*1000)}:all=1,aresample=48000:async=1:first_pts=0,apad,atrim=0:{b-a:.4f},asetpts=PTS-STARTPTS[a{n}];"
         else: inp+=['-f','lavfi','-t',b-a,'-i','anullsrc=r=48000:cl=stereo'];fc+=f'[{n}:a]atrim=0:{b-a:.4f},asetpts=PTS-STARTPTS[a{n}];'
         n+=1
     fc+=''.join(f'[a{i}]' for i in range(n))+f'concat=n={n}:v=0:a=1,apad=pad_dur=4,loudnorm=I=-16:TP=-3,atrim=0:{DUR}[o]'
