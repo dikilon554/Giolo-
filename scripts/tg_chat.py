@@ -55,8 +55,11 @@ elif c == "pair":
     else: print("код не пришёл")
 elif "chat" not in st: sys.exit("Сначала pair")
 elif c == "send": send(sys.argv[2], sys.argv[3:]); print("отправлено")
-elif c == "wait":
-    for m in updates(time.time() + float(sys.argv[2] if len(sys.argv) > 2 else 7000)):
-        if m["chat"]["id"] != st["chat"]: continue
-        print("СООБЩЕНИЕ:", m.get("text") or m.get("caption") or "", fetch(m)); break
-    else: print("тихо")
+elif c == "wait":  # ждёт первое сообщение, потом собирает всю пачку, пока не станет тихо 40 с
+    end = time.time() + float(sys.argv[2] if len(sys.argv) > 2 else 7000); got = False
+    while True:
+        for m in updates(time.time() + 40 if got else end):
+            if m["chat"]["id"] != st["chat"]: continue
+            print("СООБЩЕНИЕ:", m.get("text") or m.get("caption") or "", fetch(m), flush=True); got = True; break
+        else: break
+    if not got: print("тихо")
