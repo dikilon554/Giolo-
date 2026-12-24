@@ -15,14 +15,15 @@ def line(t, kind="w", size=150):
     return f'<div class="ln {kind}" style="font-size:{size}px"><span>{t}</span></div>'
 
 
-def page(photo, top="", bottom="", extra="", align="center", top_y=90, bottom_y=110, shift=0):
+def page(photo, top="", bottom="", extra="", align="center", top_y=90, bottom_y=110, shift=0, down=0):
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face {{ font-family: Osw; src: url("file://{F}/oswald-cyrillic-700-normal.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }}
 @font-face {{ font-family: Osw; src: url("file://{F}/oswald-latin-700-normal.woff2") format("woff2"); }}
 * {{ margin: 0; padding: 0; box-sizing: border-box; }}
 body {{ width: 1080px; height: 1920px; overflow: hidden; background: #111; font-family: Osw, sans-serif; }}
-.bg {{ position: absolute; inset: 0; background: url("file://{photo}") center {shift}px / cover; filter: saturate(1.08) contrast(1.04); }}
-.v1 {{ position: absolute; left: 0; right: 0; top: 0; height: 620px; background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,0)); }}
+.bg {{ position: absolute; inset: 0; background: url("file://{photo}") center {shift + down}px / 1080px auto no-repeat; filter: saturate(1.08) contrast(1.04); }}
+.mir {{ position: absolute; left: 0; top: 0; width: 1080px; height: {down}px; overflow: hidden; }} .mir i {{ position: absolute; left: 0; bottom: 0; width: 1080px; height: 1920px; transform: scaleY(-1); background: url("file://{photo}") 0 0 / 1080px auto no-repeat; filter: blur(22px) brightness(.8); }}
+.v1 {{ position: absolute; left: 0; right: 0; top: 0; height: {620 + down}px; background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,0)); }}
 .v2 {{ position: absolute; left: 0; right: 0; bottom: 0; height: 760px; background: linear-gradient(0deg, rgba(0,0,0,.6), rgba(0,0,0,0)); }}
 .blk {{ position: absolute; left: 50px; right: 50px; display: flex; flex-direction: column; align-items: {"flex-start" if align == "left" else "center"}; gap: 6px; }}
 .top {{ top: {top_y}px; }} .bot {{ bottom: {bottom_y}px; }}
@@ -38,7 +39,7 @@ body {{ width: 1080px; height: 1920px; overflow: hidden; background: #111; font-
 .ring {{ position: absolute; border: 9px solid #ff2a1f; border-radius: 50%; }}
 .badge {{ position: absolute; font-size: 64px; color: #fff; background: #ff2a1f; padding: 2px 22px 8px; border-radius: 14px; transform: rotate(4deg); box-shadow: 0 10px 24px rgba(0,0,0,.5); }}
 .arrow {{ position: absolute; }}
-</style></head><body><div class="bg"></div><div class="v1"></div><div class="v2"></div>
+</style></head><body><div class="bg"></div><div class="mir"><i></i></div><div class="v1"></div><div class="v2"></div>
 <div class="blk top">{top}</div><div class="blk bot">{bottom}</div>{extra}</body></html>'''
 
 
@@ -111,10 +112,11 @@ COVERS.update({
 })
 
 COVERS.update({
-    "v7_D": dict(photo="v7_D.jpg", top=line("листаешь", "w", 160) + line("бесплатно?", "r", 156) + line("а мог бы зарабатывать", "k", 70), top_y=14,
-                 extra=f'<img src="file://{G}/feed_screen.jpg" style="position:absolute;left:770px;top:1112px;width:182px;height:395px;object-fit:cover;object-position:100% 0;border-radius:20px;filter:brightness(1.05)">'),
-    "v7_C": dict(photo="v7_C.jpg", top=line("на мультиках", "w", 150) + line("зарабатывают", "y", 146) + line("делаю за 15 минут", "k", 72), top_y=50,
-                 extra=CARD(f"{G}/bear.jpg", 745, 625, 310, 4)),
+    # v8 (24.12): сетка Instagram показывает только y 240–1680, правый верх (x>860, y<460) закрыт значком → текст ниже
+    "v8_D": dict(photo="v7_D.jpg", down=290, align="left", top=line("листаешь", "w", 146) + line("бесплатно?", "r", 140) + line("а мог бы зарабатывать", "k", 70), top_y=300,
+                 extra=f'<img src="file://{G}/feed_screen.jpg" style="position:absolute;left:770px;top:1402px;width:182px;height:395px;object-fit:cover;object-position:100% 0;border-radius:20px;filter:brightness(1.05)">'),
+    "v8_C": dict(photo="v7_C.jpg", down=260, align="left", top=line("на мультиках", "w", 117) + line("зарабатывают", "y", 116) + line("делаю за 15 минут", "k", 74), top_y=310,
+                 extra=CARD(f"{G}/bear.jpg", 745, 365, 310, 4)),
 })
 
 
