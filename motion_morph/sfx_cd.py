@@ -23,11 +23,12 @@ if K=='C':
     for t in (.54,2.72,4.55): hit(at('fv',t),'cf8c',.3)
     hit(at('fv',5.76),'ee5e',.22);hit(at('fv',6.56),'ee5e',.22,.94);hit(at('fv',8.9),'5e1a',.3);hit(at('fv',9.8),'a4855',.11);hit(at('fv',12.0),'a485',.16,.9)
 if K=='D':
-    for t in (.12,.5,.92): hit(at('feed',t+.12),'a4855',.1,1.15,b=.35,fo=.15)
+    hit(at('feed',.34),'cf8c',.28) # d_feed2: касание иконки, два свайпа
+    for t in (.76,1.14): hit(at('feed',t+.12),'a4855',.1,1.15,b=.35,fo=.15)
     hit(at('feed',1.98),'bfc1',.2,1.05);hit(at('feed',2.52),'4558',.24);hit(at('plate',.4),'9b77',.17,1.2)
     hit(at('yt',.28),'a4855',.11,.9);hit(at('yt',1.3),'4558',.18);hit(at('yt',2.5),'cf8c',.3);hit(at('yt',4.14),'5e1a',.32)
     hit(at('gpt',.46),'cf8c',.22);keys(at('gpt',.62),at('gpt',2.06));hit(at('gpt',2.42),'cf8c',.28);hit(at('gpt',5.4),'0fae',.15)
-    hit(at('flip',1.35),'a4855',.16);hit(at('layers',.95),'ee5e',.18);hit(at('layers',1.8),'0fae',.14);hit(at('layers',2.95),'4558',.22)
+    hit(at('flip',1.62),'a4855',.16);hit(at('layers',.1),'0fae',.13);hit(at('layers',.9),'0fae',.13,.95);hit(at('layers',1.78),'0fae',.13,1.05);hit(at('layers',2.38),'0fae',.13,.9);hit(at('layers',3.05),'4558',.22)
     for t in (.26,1.12): hit(at('fv',t),'cf8c',.3)
     hit(at('fv',2.16),'5e1a',.3)
 hit(at('fvi',.8),'0b20',.24,b=.9,fo=.5);hit(at('fvi',2.75),'e89f',.15)

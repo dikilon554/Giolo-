@@ -49,11 +49,11 @@ if K=='C':
        seg('pro',S[9],S[9]+5.65,'pro2.html',None,[[0,.2],[.55,1.46],[1.6,2.55],[2.5,3.5],[3.7,4.5],[4.45,5.3],[5.65,6.6]]),seg('cta',S[9]+5.65,DUR,cta=1)]
 else:
     fv=dict(text=TX,style=1,pre=1,fr='DB',k=['n0','n1','n2','n3'],e=dict(paste=.34,sc=[[.62,1080,.36]],cr=1.12,t15=2.05,rd=2.12,fl=2.85,fd=.4),f0=2.12)
-    V=[seg('av1',0,.72,av=(H,.30,1.0)),seg('feed',.72,3.5,'d_feed.html'),seg('plate',3.5,S[1],'x_plate.html',dict(dur=1.92,num=0,t1=.05)),
-       seg('yt',S[1],S[2],'d_yt.html',None,[[0,0],[2.2,2.1],[2.9,2.5],[3.5,3.2],[4.6,4.2],[5.15,4.85]]),
-       seg('gpt',S[2],S[4],'d_gpt.html'),seg('flip',S[4],S[4]+2.2,'d_flip.html',dict(text=TX)),
+    V=[seg('av1',0,.72,av=(H,.30,1.0)),seg('feed',.72,3.5,'d_feed2.html'),seg('plate',3.5,S[1],'x_plate.html',dict(dur=1.92,num=0,t1=.05)),
+       seg('yt',S[1],S[2],'d_yt2.html',None,[[0,0],[2.45,2.1],[3.05,2.5],[3.6,3.2],[4.6,4.2],[5.15,4.85]]),
+       seg('gpt',S[2],S[4],'d_gpt.html'),seg('flip',S[4],S[4]+2.2,'d_flip2.html',dict(text=TX)),
        seg('fvi',S[4]+2.2,S[5],'x_fvi.html',dict(imgs=['h5','p3','m5','r0','z4','e5','v3','d3','h6','p9','m1','v5','z2','e6','r8','q5','d6','q7','v0','m4','h5','r7'],cap=['Настоящая','студия','в&nbsp;одной','программе']),[[0,.15],[.55,1.35],[1.35,2.35],[1.62,3.08],[2.15,3.44],[2.95,3.7],[3.1,4.12],[3.78,5.1]]),
-       seg('layers',S[5],S[6],'d_layers.html'),seg('fv',S[6],rdy,'x_fv.html',fv),seg('ready',rdy,S[8],ready=(I/'рилс37/drive/готовый_ролик.mp4',21.2)),
+       seg('layers',S[5],S[6],'d_layers2.html'),seg('fv',S[6],rdy,'x_fv.html',fv),seg('ready',rdy,S[8],ready=(I/'рилс37/drive/готовый_ролик.mp4',21.2)),
        seg('av3',S[8],S[9],av=(B,36.75,1.06)),seg('pro',S[9],S[9]+5.45,'pro2.html',None,[[0,.2],[.55,1.46],[1.55,2.55],[2.6,3.5],[3.5,4.5],[4.35,5.3],[5.45,6.6]]),seg('cta',S[9]+5.45,DUR,cta=1)]
 W=SC/f'cd_{K}';W.mkdir(exist_ok=True)
 def env(v):
