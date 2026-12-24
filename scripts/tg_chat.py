@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Личная связь с пользователем через отдельного Telegram-бота (токен: переменная TG_CHAT_TOKEN).
   check            проверить токен
-  pair             напечатать код и ждать до 10 мин, пока его пришлют боту; запомнить этот чат
+  pair [сек=7000]  напечатать код (при перезапуске тот же) и ждать его в боте; запомнить этот чат
   wait [сек=7000]  ждать сообщение от СВОЕГО чата; напечатать его и выйти (запускать в фоне)
   send "текст" [файл…]   ответить (файл до 50 МБ)
 Чужие сообщения молча отбрасываются. Номер чата хранится вне git: ~/.tg_chat.json"""
@@ -48,10 +48,10 @@ def fetch(m):
 c = sys.argv[1] if len(sys.argv) > 1 else "check"
 if c == "check": print("Бот @" + api("getMe")["username"], "| чат привязан" if "chat" in st else "| чат не привязан")
 elif c == "pair":
-    code = str(secrets.randbelow(900000) + 100000); print("КОД:", code, flush=True)
-    for m in updates(time.time() + 600):
+    code = st.setdefault("code", str(secrets.randbelow(900000) + 100000)); save(); print("КОД:", code, flush=True)
+    for m in updates(time.time() + float(sys.argv[2] if len(sys.argv) > 2 else 7000)):
         if m["chat"]["type"] == "private" and m.get("text", "").strip() == code:
-            st["chat"] = m["chat"]["id"]; save(); send("Готово, связь есть. Пиши сюда."); print("привязан"); break
+            st["chat"] = m["chat"]["id"]; st.pop("code", None); save(); send("Готово, связь есть. Пиши сюда."); print("привязан"); break
     else: print("код не пришёл")
 elif "chat" not in st: sys.exit("Сначала pair")
 elif c == "send": send(sys.argv[2], sys.argv[3:]); print("отправлено")
