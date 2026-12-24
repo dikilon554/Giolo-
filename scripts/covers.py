@@ -110,6 +110,13 @@ COVERS.update({
                   extra=CARD(f"{ROOT}/hf_ui_test/assets/rtB/card.jpg", 200, 50, 600, -3)),
 })
 
+COVERS.update({
+    "v7_D": dict(photo="v7_D.jpg", top=line("листаешь", "w", 160) + line("бесплатно?", "r", 156) + line("а мог бы зарабатывать", "k", 70), top_y=14,
+                 extra=f'<img src="file://{G}/feed_screen.jpg" style="position:absolute;left:770px;top:1112px;width:182px;height:395px;object-fit:cover;object-position:100% 0;border-radius:20px;filter:brightness(1.05)">'),
+    "v7_C": dict(photo="v7_C.jpg", top=line("на мультиках", "w", 150) + line("зарабатывают", "y", 146) + line("делаю за 15 минут", "k", 72), top_y=50,
+                 extra=CARD(f"{G}/bear.jpg", 745, 625, 310, 4)),
+})
+
 
 def main(names):
     jobs = []
