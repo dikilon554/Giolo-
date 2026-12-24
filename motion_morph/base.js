@@ -18,3 +18,5 @@ function silk(t){const c=SK.getContext('2d'),im=c.createImageData(108,192),P=PAL
 const bk=document.createElement('style');bk.textContent=`.bk{background:radial-gradient(120% 140% at 15% 0%,#2a2a2a 0,#0b0b0b 45%,#000 100%);box-shadow:0 60px 110px rgba(0,0,0,.62),0 14px 30px rgba(0,0,0,.4),inset 0 0 0 3px rgba(227,193,110,.95)}.gt{background:linear-gradient(180deg,#fbe7a8 0%,#e3bd5c 55%,#b08a35 100%);-webkit-background-clip:text;color:transparent}`;document.head.appendChild(bk);
 const seqN=(p,n)=>[...Array(n)].map((_,i)=>p+pad(i+1)),cover=(cv,im)=>{if(!im)return;const c=cv.getContext('2d'),k=Math.max(cv.width/im.width,cv.height/im.height),w=im.width*k,h=im.height*k;c.drawImage(im,(cv.width-w)/2,(cv.height-h)*(+cv.dataset.fy||.5),w,h)};
 const P=window.PARAMS||{};
+// стиль субтитров рилса (PARAMS._sub)
+if(P._sub){const s=document.createElement('style');s.textContent=`@font-face{font-family:ORA;src:url(a/oranienbaum-cyrillic-400-normal.woff2);unicode-range:U+0301,U+0400-045F}@font-face{font-family:ORA;src:url(a/oranienbaum-latin-400-normal.woff2)}`+P._sub;document.head.appendChild(s)}
