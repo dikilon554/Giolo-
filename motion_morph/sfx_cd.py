@@ -16,9 +16,9 @@ def keys(a,b,g=.16):
     while t<b:
         f=rnd.choice([x for x in fs if x!=last]);last=f;w=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).reshape(-1,2);w=w/(np.abs(w).max()+1e-9)*g*rnd.uniform(.6,1);q=int(t*SR);m=min(len(w),len(o)-q);o[q:q+m]+=w[:m];t+=rnd.uniform(.055,.13)
 if K=='C':
-    hit(at('kids',.05),'a4855',.13,.95);hit(at('kids',1.4),'4558',.24)
+    hit(at('kids',.05),'a4855',.13,.95);hit(at('kids',1.65),'4558',.24)
     hit(at('plate',.45),'bfc1',.2,1.05);hit(at('plate',1.75),'9b77',.15,1.2)
-    hit(at('world',.85),'0fae',.16);hit(at('world',2.55),'a4855',.13);hit(at('world',3.95),'4558',.24)
+    hit(at('world',.85),'0fae',.16);hit(at('world',2.55),'a4855',.13);hit(at('world',3.6),'a4855',.2,.85)
     hit(at('no3',1.42),'618e',.26,a=.05,b=.12);hit(at('no3',2.6),'ee5e',.26);hit(at('no3',3.45),'8639',.18)
     for t in (.54,2.72,4.55): hit(at('fv',t),'cf8c',.3)
     hit(at('fv',5.76),'ee5e',.22);hit(at('fv',6.56),'ee5e',.22,.94);hit(at('fv',8.9),'5e1a',.3);hit(at('fv',9.8),'a4855',.11);hit(at('fv',12.0),'a485',.16,.9)

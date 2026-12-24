@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="gsap.min.js"></script><script src="base.js"></script><style>#cam{position:absolute;inset:0;perspective:1600px}#w3{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:540px 660px}
+#pc{position:absolute;left:60px;top:290px;width:960px;height:716px;border-radius:44px;overflow:hidden;background:#0f0f0f;box-shadow:0 60px 120px rgba(0,0,0,.6)}#pc:after{content:'';position:absolute;inset:0;border-radius:44px;box-shadow:inset 0 0 0 3px rgba(227,193,110,.95)}
+.dt{position:absolute;width:62px;height:62px;border-radius:50%;background:rgba(0,0,0,.5);box-shadow:inset 0 0 0 3px rgba(227,193,110,.3)}.dt i{position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#f8e2a0,#d9a840 55%,#c08f30);transform:scale(0)}.dt svg{position:absolute;left:17px;top:14px;width:34px}</style></head><body><div id="st"><div id="cam"><div id="w3"><div id="pc">
+<div class="a" style="left:0;top:0;width:960px;height:540px;overflow:hidden"><img id="im" src="a/kd.jpg" style="width:960px;height:540px;object-fit:cover"></div>
+<div class="a" style="left:0;top:532px;width:960px;height:9px;background:rgba(255,255,255,.3)"><div id="pg" style="height:9px;background:#f03;width:0"></div></div>
+<img class="a" src="a/kdava.jpg" style="left:34px;top:580px;width:96px;height:96px;border-radius:50%"><div class="a" style="left:156px;top:572px;font:700 42px R;white-space:nowrap;color:#f1f1f1">В Африке реки вот такой ширины!</div><div class="a" style="left:156px;top:630px;font:400 32px R;color:#aaa;white-space:nowrap">Музыкаша&nbsp; • &nbsp;26,9 млн просмотров</div></div></div></div>
+<div id="nm" class="a gt" style="left:0;right:0;top:1024px;text-align:center;font-size:240px;letter-spacing:-12px;line-height:290px">×1</div><div id="ds"></div></div>
+<script>bg('emerald');
+// один мультик, под ним 20 повторов: загораются по одному, счётчик растёт до ×20 и замирает
+$('#ds').innerHTML=[...Array(20)].map((_,i)=>`<div class="dt" style="left:${158+(i%10)*78}px;top:${1330+(i>9?80:0)}px"><i></i><svg viewBox="0 0 24 24"><path d="M6 3.500v17L20.500 12z" fill="#1a1204" opacity="0"/></svg></div>`).join('');
+const I=$$('.dt i'),S=$$('.dt path'),T=i=>.42+1.2*i/19;
+tl.fromTo('#pc',{y:900,rotationX:24,scale:.9},{y:0,rotationX:0,scale:1,duration:.42,ease:'back.out(1.1)'},0).fromTo('#pg',{width:'0%'},{width:'100%',duration:2.6,ease:'none'},.2).fromTo('#im',{scale:1},{scale:1.07,duration:2.8,ease:'none'},0)
+ .fromTo('#nm',{opacity:0,y:60},{opacity:1,y:0,duration:.3,ease:'power3.out'},.16).fromTo('.dt',{opacity:0},{opacity:1,duration:.3},.2);
+I.forEach((e,i)=>tl.to(e,{scale:1,duration:.16,ease:'back.out(2)'},T(i)).to(S[i],{opacity:1,duration:.08},T(i)+.03));
+tl.to('#nm',{scale:1.14,duration:.14,ease:'power2.out'},T(19)+.03).to('#nm',{scale:1,duration:.28,ease:'power2.inOut'},T(19)+.18).set({},{},5);
+start([],t=>{silk(t);let n=1;for(let i=1;i<20;i++)if(t>=T(i))n=i+1;$('#nm').textContent='×'+n;$('#w3').style.transform=`rotateY(${-5+Math.min(t,3)*3}deg)`})</script></body></html>
