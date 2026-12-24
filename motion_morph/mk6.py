@@ -22,7 +22,7 @@ def yt(out, ch, k, name, handle, subs, dsc):
     y, mo, dd = x['дата'].split('-')
     s = rep(s, [INC, ('Правила выживания', name), ('@hosecop', handle), ('20,5 тыс. подписчиков • 26 видео', f"{subs} подписчиков • {d['видео']} видео"), ('20,5 тыс.', subs), ('a/pv05.jpg', f'a/{k}05.jpg'), ('a/pvava.jpg', f'a/{k}ava.jpg'),
                 ('a/pv01.jpg', f'a/{k}01.jpg'), ('Я построил тайный бункер внутри ветрогенератора на 365 дней вечной зимы', x['название']), ('1 958 282', f(x['просмотры'])), ('2 нед. назад&nbsp;', ago(x['дата']) + '&nbsp;'),
-                ('16 тыс.', f(x['лайки'])), ('1 тыс.</span>', f(x['комментарии']) + '</span>'), ('<b>3 дек.</b>', f'<b>{int(dd)} {MON[int(mo)-1]}</b>'), ('33:33', (f'{hh}:{mm:02d}' if hh else f'{mm}') + f':{ss:02d}'), ('Ролики о выживании: бункеры, вечная зима, ядерная война.', dsc)])
+                ('16 тыс.', f(x['лайки'])), ('Комментарии</b> <span style="color:#aaa">1 тыс.</span>', 'Комментарии</b> <span style="color:#aaa">' + f(x['комментарии']) + '</span>'), (' просмотра&nbsp;', ' просмотров&nbsp;'), ('<b>3 дек.</b>', f'<b>{int(dd)} {MON[int(mo)-1]}</b>'), ('33:33', (f'{hh}:{mm:02d}' if hh else f'{mm}') + f':{ss:02d}'), ('Ролики о выживании: бункеры, вечная зима, ядерная война.', dsc)])
     open(out, 'w').write(s)
 yt('n_yt_B.html', 'выживший', 'vj', 'Выживший', '@levsurvives', '2,01 тыс.', 'Истории о выживании: зомби-апокалипсис день за днём.')
 yt('n_yt_44.html', 'глубина_вселенной', 'gv', 'Глубина Вселенной', '@kosmoblack', '6,54 тыс.', 'Космос простыми словами: планеты, звёзды и края Вселенной.')
@@ -44,5 +44,6 @@ s = rep(s, [INC, ("if(E.sty){", "const at=e=>{let x=0,y=0;while(e&&e.id!='conten
             ("to('#pbt',{scale:.86,duration:.08},P.f0-.1).to('#pbt',{scale:1.6,opacity:0,duration:.24},P.f0)", "to('#pbt',{scale:.86,duration:.08},P.pb-.1).to('#pbt',{scale:1.6,opacity:0,duration:.24},P.pb)"),
             ("start([],t=>{silk(t);", "if(P.steps){$('#st').insertAdjacentHTML('beforeend',P.steps.map((x,i)=>`<div class=\"a sp\" style=\"left:0;right:0;top:64px;text-align:center;z-index:30;opacity:0\"><span style=\"display:inline-flex;align-items:center;gap:24px;background:#fff;color:#0c0c0c;border-radius:30px;padding:10px 40px 14px 14px;font-size:50px;letter-spacing:-2px\"><b class=\"gold\" style=\"width:70px;height:70px;border-radius:20px;display:inline-flex;align-items:center;justify-content:center;font-size:48px\">${i+1}</b>${x[1]}</span></div>`).join(''));$$('.sp').forEach((e,i)=>{tl.fromTo(e,{opacity:0,y:-130},{opacity:1,y:0,duration:.32,ease:'back.out(1.7)'},P.steps[i][0]).to(e,{opacity:0,y:-130,duration:.2},(P.steps[i+1]||[P.stEnd])[0]-.16)})}\nstart([],t=>{silk(t);")])
 s = s.replace("if(P.f0>E.rd+.5)", "if(P.pb)")
+s = rep(s, [('if(P.steps){', open('x_fv3_notes.js').read())])
 open('x_fv3.html', 'w').write(s)
 print('ок')
