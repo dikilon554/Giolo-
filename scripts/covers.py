@@ -118,6 +118,8 @@ COVERS.update({
                  extra=f'<img src="file://{G}/feed_screen.jpg" style="position:absolute;left:770px;top:1402px;width:182px;height:395px;object-fit:cover;object-position:100% 0;border-radius:20px;filter:brightness(1.05)">'),
     "v8_C": dict(photo="v7_C.jpg", down=260, align="left", top=line("на мультиках", "w", 117) + line("зарабатывают", "y", 116) + line("делаю за 15 минут", "k", 74), top_y=310,
                  extra=CARD(f"{G}/bear.jpg", 745, 365, 310, 4)),
+    # 25.12: «Три новые темы» (№57)
+    "v9_57": dict(photo="v9_57.jpg", down=270, align="left", top=line("три новые темы", "w", 105) + line("для YouTube", "r", 122) + line("о них почти молчат", "k", 72), top_y=300),
 })
 
 

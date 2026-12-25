@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="gsap.min.js"></script><script src="base.js"></script><script src="lib2.js"></script><style>
+/* «каждый день»: семь разных роликов ложатся каскадом, на каждом день недели; последний получает кнопку */
+.d{position:absolute;left:0;top:0;width:470px;height:836px;border-radius:50px;overflow:hidden;box-shadow:0 34px 70px rgba(0,0,0,.6);opacity:0}.d img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.d:after{content:'';position:absolute;inset:0;border-radius:50px;box-shadow:inset 0 0 0 4px rgba(227,193,110,.95)}.d .t{position:absolute;left:0;right:0;top:0;height:150px;background:linear-gradient(rgba(0,0,0,.78),transparent)}.d b{position:absolute;left:34px;top:20px;font-size:54px;letter-spacing:-2px}.d .c{position:absolute;right:26px;top:22px;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0}
+</style></head><body><div id="st"><div id="cam"><div id="w3"></div></div>
+<script>bg('emerald');const N=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],I=P.im||['XPq3','XGq0','XRq3','XEq5','XMq3','XZq3','XHq0'],w={ry:-16,rx:7,s:1.05},DX=70,DY=88;
+$('#w3').innerHTML=N.map((d,i)=>`<div class="d" id="d${i}"><img src="a/${I[i]}.jpg"><div class="t"></div><b>${d}</b><div class="c gold">${CK}</div></div>`).join('');
+N.forEach((_,i)=>{const X=95+i*DX,Y=190+i*DY,t=i*.105;tl.fromTo('#d'+i,{x:X+(i%2?700:-700),y:Y+500,rotation:i%2?26:-26,scale:1.25,opacity:0},{x:X,y:Y,rotation:0,scale:1,opacity:1,duration:.34,ease:'back.out(1.1)'},t).fromTo('#d'+i+' .c',{opacity:0,scale:.2},{opacity:1,scale:1,duration:.2,ease:'back.out(3)'},t+.3)});
+tl.to(w,{ry:9,rx:0,s:.98,duration:1.700,ease:'power1.out'},0).to('#d6',{scale:1.05,duration:.14},1.02).to('#d6',{scale:1,duration:.2},1.16).set({},{},6);
+start([],t=>{silk(t);$('#w3').style.transform=`scale(${w.s}) rotateX(${w.rx}deg) rotateY(${w.ry}deg)`})</script></div></body></html>
