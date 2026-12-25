@@ -134,7 +134,7 @@ if K=='B':
        seg('ready',rdy,aft,ready=1),seg('up',aft,wt('Программа вышла')-.04,'n_up.html',dict(fr='XZ',drop=.5,g=dict(t=a(38.1)-aft,d=1.25)),fx=[[.5,'cf8c',.26],[1.12,'4558',.24],[a(38.15)-aft,'a4855',.12]])]+tail()
 if K=='C':
     a=lambda x:at(x,B);h=lambda x:at(x,H);f0=S[5];rl=lambda x:round(a(x)-f0,3)
-    V=[seg('av1',0,h(.98),av=(H,.30,1.0)),seg('pay',h(.98),h(2.56),av=(H,.98,1.22)),
+    V=[seg('av1',0,h(.98),av=(H,.30,1.0)),seg('pay',h(.98),h(2.56),'n_inc.html',dict(im='inc_dark',w=1800,h=1962,box=[336,966,640,96],dur=1.55),fx=[[.05,'a4855',.12,.9],[.92,'4558',.2]]),
        seg('three',h(2.56),S[1],'n_three.html',dict(c=[dict(ic='doc',l='Сценарий'),dict(ic='brush',l='Стиль'),dict(ic='play',l='Ролик')],t=[.0,.3,.6],shake=1.15),fx=[[.1,'0fae',.16],[.4,'0fae',.16,.95],[.7,'0fae',.16,1.05]]),
        seg('save',S[1],S[2],'n_ig.html',dict(fr='SC',n=60,prev='XEq5',sw=.05,t=.72,cap='Три шага ...'),fx=[[.05,'a4855',.11,.9],[.72,'cf8c',.3]]),seg('plate',S[2],S[3],'n_pay.html',dict(dur=2.4,fr='XG'),fx=[[.42,'d813',.13],[1.68,'9b77',.2,1.1]]),
        seg('fvi',S[3],S[4],'x_fvi.html',dict(imgs=FI,cap=['Машина','по','производству','контента']),[[0,.1],[1.05,1.4],[1.9,2.3],[a(13.95)-S[3],3.08],[a(14.32)-S[3],3.44],[a(14.5)-S[3],3.6],[a(15.55)-S[3],4.12],[S[4]-S[3],4.7]],fx=FVI),
@@ -155,7 +155,7 @@ if K=='44':
        seg('fvi',gc,a(35.12),'x_fvi.html',dict(imgs=FI,cap=['Ролик','получается','сразу']),[[0,.1],[.75,1.3],[1.6,2.25],[a(34.0)-gc,3.08],[a(34.35)-gc,3.44],[a(34.76)-gc,3.6],[a(35.12)-gc,4.2]],fx=FVI),
        seg('icons',a(35.12),f0,'n_icons.html',LAY,fx=[[.26,'0fae',.14],[a(36.1)-a(35.12),'0fae',.14,.95],[a(37.2)-a(35.12),'ee5e',.22]]),
        seg('fv',f0,rdy,'x_fv3.html',dict(fv(KS,1,'XK',0,dict(paste=rl(38.45),sc=[[rl(38.95),700,.5]],fmt=rl(39.75),sf=[rl(39.9),.4],sty=rl(40.38),cr=rl(41.45),t15=rl(43.3),rd=rl(43.6),fl=rdy-f0-.3,fd=.28)),pb=rdy-f0-.32),fx=[[rl(38.45),'cf8c',.3],[rl(39.75),'cf8c',.26],[rl(41.45),'cf8c',.32]]),
-       seg('ready',rdy,aft,ready=1),seg('week',aft,a(46.86),'n_week2.html',None,fx=[[.1,'0fae',.13],[.42,'0fae',.13,.94],[.95,'4558',.18]]),seg('pay',a(46.86),wt('Программа вышла')-.04,av=(N,46.86,1.24))]+tail()
+       seg('ready',rdy,aft,ready=1),seg('week',aft,a(46.86),'n_week2.html',None,fx=[[.1,'0fae',.13],[.42,'0fae',.13,.94],[.95,'4558',.18]]),seg('pay',a(46.86),wt('Программа вышла')-.04,'n_inc.html',dict(im='inc_dark',w=1800,h=1962,box=[336,966,640,96],dur=1.5),fx=[[.05,'a4855',.12,.9],[.92,'4558',.2]])]+tail()
 if K=='45':
     from PIL import Image as _I
     _w,_h=_I.open('a/OLD001.jpg').size if Path('a/OLD001.jpg').exists() else (16,9);_k=min(960/_w,1000/_h);OLDW,OLDH=round(_w*_k),round(_h*_k)
