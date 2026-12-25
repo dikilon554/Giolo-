@@ -17,6 +17,9 @@ MD=['Представь, что ты заболел пять тысяч лет �
 FI=['XHq0','XPq2','XRq3','XMq3','XKq6','XEq1','XDq2','XZq3','XRq5','XTq2','XMq4','XPq5','XKq1','XGq1','XRq7','XHq3','XPq1','XEq3','XMq1','XKq4','XTq5','XRq1']
 fv=lambda txt,style,fr,L,e,**k:dict(text=' '.join(txt),style=style,fr=fr,k=[fr+f'q{i}' for i in (0,2,4,6)],e=dict(fy=700,**e),f0=99 if not k.get('f0') else k.pop('f0'),**k)
 MUS=None;SUBCSS=''
+PLAT=(I/'общие/СКОЛЬКО_ПЛАТИТ_ЮТУБ.mp4',.75,1.22)  # съёмка экрана камерой: файл, начало, увеличение
+from PIL import Image as _P
+INH=_P.open('a/inc_dark.jpg').height
 if K=='57':
     N='57_аватар';RD=5.0;RDY=I/'чай/готовый_чд.mp4'
     E=[(N,.30,50.12),(None,0,RD),(N,50.55,59.40)]
@@ -103,7 +106,7 @@ if K=='57':
     TH=[dict(l='«Что будет,<br>если»',im='hr01',ic='lock'),dict(l='Твои<br>органы',im='od01',ic='lock'),dict(l='Жизнь<br>семей',im='lh01',ic='lock')]
     V=[seg('av1',0,a(1.98),av=(N,.30,1.0)),seg('three',a(1.98),a(5.98),'n_three.html',dict(c=[dict(ic='lock',l='Тема')]*3,t=[.02,.22,.42],shake=.9,go='Как делать такие же',goT=a(3.72)-a(1.98)),fx=[[.1,'a4855',.11,.9],[.95,'4ce5',.16],[1.85,'4558',.2]]),
        ch(1,'hr','thehypotheticalroom','Hypo Room','@thehypotheticalroom','83,8 тыс.','64','1 нояб. 2026 г.','18 398 281',a(5.98),a(12.66),dict(vid=[[a(7.1),0],[a(7.9),1]],ab=a(8.75),date=a(9.5),view=a(11.0))),
-       seg('plate',a(12.66),a(15.3),'n_pay.html',dict(dur=2.6,fr='XE'),fx=[[.42,'d813',.13],[1.82,'9b77',.2,1.1]]),
+       seg('plate',a(12.66),a(15.3),clip=PLAT),
        ch(2,'od','OrganDramaEnglish','Organ Drama','@organdramaenglish','20,6 тыс.','94','28 сент. 2026 г.','9 505 291',a(15.3),a(22.5),dict(vid=[[a(17.3),0],[a(19.2),1]],ab=a(20.5),view=a(21.35))),
        ch(3,'lh','LittleLessHurry','Little Less Hurry','@littlelesshurry','4,09 тыс.','13','8 нояб. 2026 г.','3 824 399',a(22.5),a(30.3),dict(vid=[[a(23.7),0],[a(24.7),1]],ab=a(25.75),n=a(26.7),view=a(28.7))),
        seg('av2',a(30.3),a(32.6),av=(N,30.3,1.12)),
@@ -125,9 +128,9 @@ if K=='A':
        seg('ten',S[10],S[11],'n_ten.html',dict(im=['XHq0','XPq5','XZq3','XMq3','XRq3','XKq6','XEq1','XTq2','XDq5','XGq1'],t2=a(40.95)-S[10],st=.17),fx=[[.1,'0fae',.13],[a(40.95)-S[10]+.2,'82832',.1]])]+tail()
 if K=='B':
     a=lambda x:at(x,B);h=lambda x:at(x,H);f0=a(31.5);rl=lambda x:round(a(x)-f0,3)
-    V=[seg('av1',0,h(1.26),av=(H,.30,1.0)),seg('pay',h(1.26),h(2.9),'n_pay.html',dict(dur=1.6,short=1),fx=[[.2,'d813',.13],[0.98,'9b77',.2,1.1]]),tm('t15',h(2.9),S[1],'XZ',.55,58,ZM,99),
+    V=[seg('av1',0,h(1.26),av=(H,.30,1.0)),seg('pay',h(1.26),h(2.9),'n_inc.html',dict(im='inc_dark',w=1800,h=INH,box=[336,966,640,96],dur=1.6),fx=[[.05,'a4855',.12,.9],[.92,'4558',.2]]),tm('t15',h(2.9),S[1],'XZ',.55,58,ZM,99),
        seg('av2',S[1],S[2],av=(B,4.45,1.0)),seg('av3',S[2],S[3],av=(B,7.10,1.18)),seg('save',S[3],S[4],'n_ig.html',dict(fr='SB',n=90,prev='XEq5',sw=.12,t=.98,cap='YouTube без съёмки ...'),fx=[[.12,'a4855',.11,.9],[.98,'cf8c',.3]]),
-       seg('yt',S[4],S[5],'n_yt_B.html',None,VW,fx=[[.28,'a4855',.11,.9],[1.3,'4558',.18],[2.5,'cf8c',.3]]),seg('plate',S[5],S[6],'n_pay.html',dict(dur=2.3,fr='XG'),fx=[[.42,'d813',.13],[1.62,'9b77',.2,1.1]]),
+       seg('yt',S[4],S[5],'n_yt_B.html',None,VW,fx=[[.28,'a4855',.11,.9],[1.3,'4558',.18],[2.5,'cf8c',.3]]),seg('plate',S[5],S[6],clip=PLAT),
        seg('gpt',S[6],S[7],'n_gpt.html',dict(Q='Напиши сценарий для минутного ролика: как выжить в зомби-апокалипсисе',hd='Сценарий · «Зомби-апокалипсис»',L=ZM),[[0,0],[.6,.46],[2.3,2.06],[2.6,2.42],[3.9,4.3],[4.3,4.66],[4.75,5.28],[5.09,5.6]],fx=[[.46,'cf8c',.22],['keys',.62,2.06],[2.42,'cf8c',.28]]),
        seg('fvi',S[7],f0,'x_fvi.html',dict(imgs=FI,cap=['Любые','ролики','<em>пачками</em>','']),[[0,.15],[.9,1.35],[1.7,2.2],[a(30.15)-S[7],3.08],[a(30.53)-S[7],3.44],[a(30.85)-S[7],3.62],[f0-S[7],4.7]],fx=FVI),
        seg('fv',f0,rdy,'x_fv3.html',dict(fv(ZM,58,'XZ',0,dict(paste=rl(31.85),sc=[],sf=[rl(32.2),.85],sty=rl(33.3),cr=rl(33.95),t15=rl(34.95),rd=rl(35.0),fl=rdy-f0-.3,fd=.28)),pb=rdy-f0-.32),fx=[[rl(31.85),'cf8c',.3],[rl(33.3),'cf8c',.28],[rl(33.95),'cf8c',.32]]),
@@ -136,7 +139,7 @@ if K=='C':
     a=lambda x:at(x,B);h=lambda x:at(x,H);f0=S[5];rl=lambda x:round(a(x)-f0,3)
     V=[seg('av1',0,h(.98),av=(H,.30,1.0)),seg('pay',h(.98),h(2.56),'n_inc.html',dict(im='inc_dark',w=1800,h=1962,box=[336,966,640,96],dur=1.55),fx=[[.05,'a4855',.12,.9],[.92,'4558',.2]]),
        seg('three',h(2.56),S[1],'n_three.html',dict(c=[dict(ic='doc',l='Сценарий'),dict(ic='brush',l='Стиль'),dict(ic='play',l='Ролик')],t=[.0,.3,.6],shake=1.15),fx=[[.1,'0fae',.16],[.4,'0fae',.16,.95],[.7,'0fae',.16,1.05]]),
-       seg('save',S[1],S[2],'n_ig.html',dict(fr='SC',n=60,prev='XEq5',sw=.05,t=.72,cap='Три шага ...'),fx=[[.05,'a4855',.11,.9],[.72,'cf8c',.3]]),seg('plate',S[2],S[3],'n_pay.html',dict(dur=2.4,fr='XG'),fx=[[.42,'d813',.13],[1.68,'9b77',.2,1.1]]),
+       seg('save',S[1],S[2],'n_ig.html',dict(fr='SC',n=60,prev='XEq5',sw=.05,t=.72,cap='Три шага ...'),fx=[[.05,'a4855',.11,.9],[.72,'cf8c',.3]]),seg('plate',S[2],S[3],clip=PLAT),
        seg('fvi',S[3],S[4],'x_fvi.html',dict(imgs=FI,cap=['Машина','по','производству','контента']),[[0,.1],[1.05,1.4],[1.9,2.3],[a(13.95)-S[3],3.08],[a(14.32)-S[3],3.44],[a(14.5)-S[3],3.6],[a(15.55)-S[3],4.12],[S[4]-S[3],4.7]],fx=FVI),
        seg('av2',S[4],S[5],av=(B,16.38,1.1)),
        seg('fv',S[5],rdy,'x_fv3.html',dict(fv(MR,1,'XM',0,dict(paste=rl(19.2),sc=[],sf=[rl(23.75),.7],sty=rl(24.75),cr=rl(27.85),t15=rl(29.65),rd=rl(29.75),fl=rdy-f0-.3,fd=.28)),pb=rdy-f0-.32,zy=-20,nz=[rl(19.7),rl(23.3)],notes=[[rl(20.95),'Из ChatGPT',110],[rl(22.05),'Или свой текст',540]],steps=[[.02,'Вставь сценарий'],[rl(23.35),'Выбери стиль'],[rl(26.5),'Создай ролик']],stEnd=[rl(28.9)]),fx=[[.1,'0fae',.16],[rl(19.2),'cf8c',.3],[rl(23.4),'0fae',.16,.95],[rl(21.05),'0fae',.13],[rl(22.15),'0fae',.13,.95],[rl(24.75),'cf8c',.28],[rl(26.55),'0fae',.16,1.05],[rl(27.85),'cf8c',.32]]),
@@ -148,7 +151,7 @@ if K=='44':
     ID=['1. Почему инопланетяне до сих пор не прилетели','2. Космический мусор: ловушка вокруг Земли','3. Что будет, если Солнце погаснет на сутки','4. Один день на Марсе: что случится с телом','5. Что скрывает обратная сторона Луны'];ga,gb,gc=a(21.95),a(27.62),a(31.08)
     LAY=dict(items=[dict(k='mic',l='Озвучка',t=.18),dict(k='sub',l='Субтитры',t=a(36.02)-a(35.12)),dict(k='drop',l='Водяной знак',t=a(36.88)-a(35.12),off=1,fs=38)],lh=.35)
     V=[seg('strip',0,S[1],'n_strip2.html',dict(t=[[.25,2.0],[2.6,4.55],[5.0,6.85],7.42,8.0],coin=9.05),fx=[[.3,'59de',.2],[2.0,'44078',.26,1.2,.35],[4.55,'44078',.26,1.25,.35],[6.85,'44078',.26,1.15,.35],[8.0,'4558',.24],[9.1,'d813',.12]]),
-       seg('yt',S[1],a(16.02),'n_yt_44.html',None,VW,fx=[[.28,'a4855',.11,.9],[1.3,'4558',.18],[2.5,'cf8c',.3]]),seg('plate',a(16.02),a(18.8),'n_pay.html',dict(dur=2.7,fr='XG'),fx=[[.42,'d813',.13],[1.86,'9b77',.2,1.1]]),
+       seg('yt',S[1],a(16.02),'n_yt_44.html',None,VW,fx=[[.28,'a4855',.11,.9],[1.3,'4558',.18],[2.5,'cf8c',.3]]),seg('plate',a(16.02),a(18.8),clip=PLAT),
        seg('av2',a(18.8),ga,av=(N,18.8,1.08)),
        seg('gpt',ga,gb,'n_gpt.html',dict(link=dict(q='Придумай 5 идей для роликов в стиле этого канала:',url='youtube.com/@kosmoblack',ava='gvava',name='Глубина Вселенной',sub='6,54 тыс. подписчиков'),hd='Идеи для роликов',L=ID,pick=4.9,sel=1),[[0,0],[.95,.5],[3.0,2.06],[3.3,2.42],[4.3,4.3],[5.1,4.9],[5.67,5.35]],fx=[[.46,'cf8c',.22],['keys',.62,2.06],[2.42,'cf8c',.28],[4.9,'cf8c',.28]]),
        seg('gpt2',gb,gc,'n_gpt.html',dict(Q='Напиши сценарий для минутного ролика по второй идее',hd='Сценарий · «Космический мусор»',L=KS,prev=ID,sel=1),[[0,.4],[1.0,2.06],[1.2,2.42],[2.5,4.3],[2.72,4.66],[3.15,5.28],[3.46,5.6]],fx=[['keys',.62,2.06],[2.42,'cf8c',.28]]),
@@ -162,7 +165,7 @@ if K=='45':
     a=lambda x:at(x,N);f0=a(25.68);rl=lambda x:round(a(x)-f0,3);g0=S[3];w0=a(1.0)
     V=[seg('av1',0,w0,av=(N,.30,1.0)),seg('was',w0,a(4.42),'n_old.html',dict(fr='OLD',n=105,w=OLDW,h=OLDH,lb='ИИ-видео, май 2023',t2=round(a(3.1)-w0,2)),fx=[[.1,'a4855',.12,.9]]),
        seg('now',a(4.42),S[1],'d_flip3.html',None,[[0,.05],[.9,.95],[1.75,1.9],[2.4,2.5]],fx=[[.1,'0fae',.16],[1.2,'4558',.2]]),
-       seg('av2',S[1],S[2],av=(N,7.42,1.12)),seg('plate',S[2],S[3],'n_pay.html',dict(dur=2.4,fr='XG'),fx=[[.42,'d813',.13],[1.68,'9b77',.2,1.1]]),
+       seg('av2',S[1],S[2],av=(N,7.42,1.12)),seg('plate',S[2],S[3],clip=PLAT),
        seg('gpt',g0,a(19.72),'n_gpt.html',dict(Q='Напиши сценарий для минутного ролика: как лечились в древности',hd='Сценарий · «Ты заболел 5000 лет назад»',L=MD),[[0,0],[1.05,.5],[3.95,2.06],[4.25,2.42],[5.5,4.3],[6.36,5.0]],fx=[[.46,'cf8c',.22],['keys',.62,2.06],[2.42,'cf8c',.28]]),
        seg('fvi',a(19.72),a(22.72),'x_fvi.html',dict(imgs=FI,cap=['Ролик','из&nbsp;одного','текста']),[[0,.1],[.7,1.0],[1.5,1.9],[2.05,3.0],[2.4,3.6],[3.0,4.2]],fx=FVI[:1]),
        seg('no3',a(22.72),f0,'n_icons.html',dict(items=[dict(k='pen',l='Рисовать',t=.05,off=1),dict(k='mic',l='Озвучивать',t=a(23.88)-a(22.72),off=1),dict(k='cut',l='Монтировать',t=a(24.75)-a(22.72),off=1,fs=42)]),fx=[[.33,'ee5e',.22],[a(24.15)-a(22.72),'ee5e',.22,.94],[a(25.02)-a(22.72),'ee5e',.22,.88]]),
@@ -225,6 +228,8 @@ for(let i=0;i<L.length;i++){await p.evaluate(async t=>{window.SUBS=[[0,9,t]];win
         its=[(i,a,b) for i,(m,a,b,x) in enumerate(items) if m==v['n']]
         if v.get('av'):
             f,ss,z=v['av'];inp=['-ss',ss,'-i',A/f'{f}.mp4'];vf=f"fps=30,scale={int(1080*z/2)*2}:-2:flags=lanczos,crop=1080:1920:(iw-1080)/2:(ih-1920)*0.3"
+        elif v.get('clip'):
+            f,ss,z=v['clip'];inp=['-ss',ss,'-i',f];vf=f"fps=30,scale={int(1080*z/2)*2}:-2:flags=lanczos,crop=1080:1920:iw-1080:(ih-1920)*0.35,unsharp=5:5:0.5"
         elif v.get('ready'): inp=['-ss',RV[0],'-i',os.environ.get('READY') or RDY];vf="fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920"
         else: inp=['-i',I/'общие/СТА_ПОД_РИЛСЫ.mp4'];d=v['t1']-v['t0'];vf=f"select='lt(t,2.21)+between(t,2.74,2.82)',setpts=N/FRAME_RATE/TB,setpts=PTS*{max(1,d/3.3):.4f},fps=30,scale=1080:-2:flags=lanczos,pad=1080:1920:0:(oh-ih)*0.45:color=0x0b0f14"
         fc=f'[0:v]{vf},setsar=1[b0]';pre='b0'
