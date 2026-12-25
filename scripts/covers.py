@@ -121,6 +121,10 @@ COVERS.update({
     # 25.12: «Три новые темы» (№57)
     "v9_57": dict(photo="v9_57.jpg", down=270, align="left", top=line("три новые темы", "w", 105) + line("для YouTube", "r", 122) + line("о них почти молчат", "k", 72), top_y=300),
     "v9_A": dict(photo="v9_A.jpg", down=270, align="left", top=line("хватит", "w", 132) + line("переплачивать", "r", 112) + line("$500 в месяц за нейросети", "k", 62), top_y=300),
+    "v9_B": dict(photo="v9_B.jpg", down=180, align="left", top=line("звучит глупо", "w", 112) + line("но YouTube платит", "r", 90) + line("ролик за 15 минут", "k", 60), top_y=280),
+    "v9_C": dict(photo="v9_C.jpg", down=180, align="left", top=line("повтори", "w", 112) + line("эти 3 шага", "r", 108) + line("ролик за 15 минут", "k", 60), top_y=280),
+    "v9_44": dict(photo="v10_44.jpg", down=180, align="left", top=line("всего 2 часа", "w", 112) + line("в день", "r", 108) + line("после работы или школы", "k", 58), top_y=280),
+    "v9_45": dict(photo="v10_45.jpg", down=180, align="left", top=line("раньше: 2 секунды", "w", 84) + line("сейчас: целый ролик", "r", 75) + line("из одного текста", "k", 62), top_y=280),
 })
 
 
