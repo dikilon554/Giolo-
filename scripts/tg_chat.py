@@ -21,6 +21,8 @@ def curl(url, form=(), t=70):
 def api(m, form=(), t=70):
     try: r = json.loads(curl(f"{B}/bot{T}/{m}", form, t))
     except ValueError: return None
+    # временный сбой Telegram (5xx, 429): слушатель ждёт и пробует снова, остальное честно падает
+    if not r.get("ok") and m == "getUpdates" and (r.get("error_code", 0) >= 500 or r.get("error_code") == 429): time.sleep(10); return None
     if not r.get("ok"): sys.exit("Telegram: " + r.get("description", "ошибка"))
     return r["result"]
 def updates(end):
