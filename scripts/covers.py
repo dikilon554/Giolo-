@@ -120,6 +120,7 @@ COVERS.update({
                  extra=CARD(f"{G}/bear.jpg", 745, 365, 310, 4)),
     # 25.12: «Три новые темы» (№57)
     "v9_57": dict(photo="v9_57.jpg", down=270, align="left", top=line("три новые темы", "w", 105) + line("для YouTube", "r", 122) + line("о них почти молчат", "k", 72), top_y=300),
+    "v9_A": dict(photo="v9_A.jpg", down=270, align="left", top=line("хватит", "w", 132) + line("переплачивать", "r", 112) + line("$500 в месяц за нейросети", "k", 62), top_y=300),
 })
 
 
