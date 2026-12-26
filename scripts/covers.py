@@ -125,6 +125,10 @@ COVERS.update({
     "v9_C": dict(photo="v9_C.jpg", down=180, align="left", top=line("повтори", "w", 112) + line("эти 3 шага", "r", 108) + line("ролик за 15 минут", "k", 60), top_y=280),
     "v9_44": dict(photo="v10_44.jpg", down=180, align="left", top=line("всего 2 часа", "w", 112) + line("в день", "r", 108) + line("после работы или школы", "k", 58), top_y=280),
     "v9_45": dict(photo="v10_45.jpg", down=180, align="left", top=line("раньше: 2 секунды", "w", 84) + line("сейчас: целый ролик", "r", 75) + line("из одного текста", "k", 62), top_y=280),
+    # 26.12: новогодние
+    "v11_1": dict(photo="v11_1.jpg", down=180, align="left", top=line("загадал деньги?", "w", 106) + line("не сбылось", "r", 108) + line("попробуй вот это", "k", 64), top_y=280,
+                  extra=f'<style>@font-face{{font-family:CV;src:url("file://{ROOT}/assets/fonts/Caveat_700.ttf")}}</style><div style="position:absolute;left:655px;top:1122px;width:390px;text-align:center;font:112px/96px CV;color:#1d2c5c;transform:rotate(-1deg)">Больше<br>денег</div>'),
+    "v11_2": dict(photo="v11_2.jpg", down=180, align="left", top=line("через год", "w", 118) + line("всё так же?", "r", 108) + line("или начни сейчас", "k", 64), top_y=280),
 })
 
 
