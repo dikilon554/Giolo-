@@ -1,0 +1,5 @@
+# Dg33GpMguK- (colby_hh, 13.12, 402 лайка, реклама viblo.ai)
+Ссылка: https://www.instagram.com/reel/Dg33GpMguK-/ · скачано и расшифровано у себя (Whisper) 26.12, без кредитов.
+Make me a 30 second YouTube short about how to survive a bear attack. Now that it gave me a full script, I'm just going to copy that entire thing. Then I'm going to head over to this tool, viblo.ai. I'll paste my full script into this box right here and just click generate. Now I'm going to let this load. I'll go watch some Netflix and I'll come back when it's done. Okay, it just got done. Let's see what the video looks like. Spray when the bear is about 30 feet away. Okay, now that's insane. So I'm going to go post that video as a YouTube short. I'll come back seven days and show you how much it made. Okay, I lost track of time. It's actually been 19 days since I last posted that video. So let's take a look and see how it did. We got 21.7 million views, gained 5,100 new subscribers and made $5,800 in profit. And if you guys want to get started for completely free, just comment shorts and I'll DM you.
+
+Монтаж: не разбирали.
