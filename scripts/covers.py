@@ -130,6 +130,9 @@ COVERS.update({
                   extra=f'<style>@font-face{{font-family:CV;src:url("file://{ROOT}/assets/fonts/Caveat_700.ttf")}}</style><div style="position:absolute;left:655px;top:1122px;width:390px;text-align:center;font:112px/96px CV;color:#1d2c5c;transform:rotate(-1deg)">Больше<br>денег</div>'),
     "v11_2": dict(photo="v11_2.jpg", down=180, align="left", top=line("через год", "w", 118) + line("всё так же?", "r", 108) + line("или начни сейчас", "k", 64), top_y=280),
     # 27.12
+    "v12_65": dict(photo="v12_65.jpg", down=55, align="left", top=line("ролик на YouTube", "w", 92) + line("за 15 минут", "r", 104), top_y=262),
+    "v12_66": dict(photo="v12_66.jpg", down=180, align="left", top=line("канал без лица", "w", 108) + line("5 шагов", "r", 120) + line("ещё до Нового года", "k", 64), top_y=280),
+    "v12_63": dict(photo="v12_63.jpg", down=180, align="left", top=line("YouTube 2027", "w", 114) + line("вдвое сложнее", "r", 108) + line("что делать новичкам", "k", 64), top_y=280),
     "v12_68b": dict(photo="v12_68b.jpg", down=180, align="left", top=line("это мой год", "w", 116) + line("каждый январь", "r", 104) + line("в этот раз иначе", "k", 64), top_y=280),
 })
 
