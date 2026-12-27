@@ -40,7 +40,7 @@ def fetch(m):
     for k in ("document", "video", "voice", "audio", "video_note", "photo"):
         if k in m:
             o = m[k][-1] if k == "photo" else m[k]
-            if o.get("file_size", 0) > 20e6: return "[файл больше 20 МБ, бот его скачать не может: просить через Drive]"
+            if o.get("file_size", 0) > 20*1024*1024: return f"[{k} {o['file_size']/1048576:.1f} МБ, id {m['message_id']}: больше 20 МБ, бот скачать не может: просить через Drive]"
             p = api("getFile", [("file_id", o["file_id"], 0)])["file_path"]
             d = Path("исходники/из_телеграма"); d.mkdir(parents=True, exist_ok=True)
             out = d / f"{m['message_id']}_{Path(p).name}"; out.write_bytes(curl(f"{B}/file/bot{T}/{p}", t=300))
