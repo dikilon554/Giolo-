@@ -106,6 +106,7 @@ for (f,a,b),o,ph in zip(E,S,PH):
 for i,s in enumerate(subs):
     nx=subs[i+1][0] if i+1<len(subs) else DUR
     s[1]=nx if nx-s[1]<.45 else s[1]+.2
+    if None in [e[0] for e in E] and s[0]<S[[e[0] for e in E].index(None)+1]<=s[1]: s[1]=S[[e[0] for e in E].index(None)+1]
     s[0],s[1]=round(s[0],3),round(s[1],3)
 r_=None in [e[0] for e in E] and [e[0] for e in E].index(None);rdy=S[r_] if r_ else None;aft=S[r_+1] if r_ else None
 def seg(n,t0,t1,sc=None,P=None,W=None,**k): return dict(n=n,t0=round(t0,3),t1=round(t1,3),sc=sc,P=dict(P or {},_sub=SUBCSS),W=W,**k)
@@ -252,7 +253,7 @@ if K=='65':
        seg('sty',17.72,21.66,'nz_styles.html',dict(t=2.12,d=3.96),fx=[[.1,'0b20',.24],[2.05,'e89f',.15]]),
        FV(21.66,25.72,1,22.05,22.45,23.2,23.35,23.88,24.95),seg('balls',25.72,28.06,'nz_balls.html',None,fx=[[.5,SW,.1],[1.0,SW,.1,1.08],[1.6,HIT,.12]]),
        TM(28.06,2.25,1),SR,seg('up',aft,b(33.92),'n_up.html',UP,fx=[[.5,'cf8c',.26],[1.05,HIT,.18]]),
-       seg('sal',b(33.92),b(37.06),'nz_salut.html',dict(im=FR+'q3',d=3.0),fx=[[.4,'0fae',.13],[2.7,HIT,.15]]),seg('av2',b(37.06),b(38.64),av=(N,37.06,1.12)),
+       seg('sal',b(33.92),b(37.06),'nz_salut.html',dict(im=FR+'q0',d=3.0),fx=[[.4,'0fae',.13],[2.7,HIT,.15]]),seg('av2',b(37.06),b(38.64),av=(N,37.06,1.12)),
        seg('pro',b(38.64),b(42.58),'pro2.html',None,[[0,1.46],[.95,2.7],[1.6,3.5],[2.5,4.9],[3.1,5.7],[3.94,6.5]],fx=[[1.6,SW,.17],[2.96,'9b77',.2,1.2],[3.58,'debe',.34]]),seg('cta',b(42.58),DUR,cta=1)]
 if K=='68':
     V=[seg('av1',0,1.04,av=(N,0,1.0)),seg('yrs',1.04,3.34,'nz_years.html',dict(t=[.62,1.06,1.5]),fx=[[.1,'a4855',.11,.9],[.62,SW,.14],[1.06,SW,.13,1.06],[1.5,SW,.14,.95]]),
@@ -274,14 +275,14 @@ if K=='63':
        FV(34.2,38.5,2,34.6,35.0,36.0,36.15,36.6,37.65,hz=1),TM(38.5,.5,2),SR,seg('sd',aft,b(44.96),'nz_scale.html',dict(mode='d',e=dict(st=.52)),fx=[[.3,SW,.12],[2.4,SW,.11,1.05],[4.0,HIT,.18]]),
        seg('cta',b(44.96),b(47.7),cta=1),seg('pro',b(47.7),DUR,'pro2.html',None,[[0,2.62],[.35,3.0],[.9,3.5],[1.75,4.5],[2.6,5.3],[4.5,6.9]],fx=[[2.96,'9b77',.2,1.2],[3.58,'debe',.34],[5.42,'a485',.16,.85]])]
 if K=='66':
-    CI=dict(im=[FR+'q2','XMq3','XKq2','XNq3','XEq5','XGq0']);F5=lambda n,c,t0,t1:seg(n,t0,t1,'nz_five.html',dict(on=c,cur=c),fx=[[.25,SW,.14]])
+    CI=dict(im=[FR+'q0','XMq3','XKq2','XNq3','XEq5','XGq0']);F5=lambda n,c,t0,t1:seg(n,t0,t1,'nz_five.html',dict(on=c,cur=c),fx=[[.25,SW,.14]])
     V=[seg('av1',0,2.72,av=(N,0,1.0)),seg('five',2.72,5.6,'nz_five.html',dict(intro=1,st=.17,d=3),fx=[[.1,'a4855',.11,.9],[1.1,HIT,.14]]),F5('p1',0,5.6,6.66),
        seg('ch1',6.66,10.72,'nz_chan.html',dict(t=dict(n=1.35,v=9),vid=0,zoom=1,**CI),fx=[[.1,'a4855',.11,.9],[2.0,HIT,.15]]),F5('p2',1,10.72,11.56),seg('bell',11.56,16.42,'nz_bell.html',dict(t=[.95,2.2,3.4]),fx=[[.95,'ee5e',.2],[2.2,'ee5e',.2,.95],[3.4,'ee5e',.2,.9]]),
        F5('p3',2,16.42,17.06),seg('week',17.06,21.22,'n_week2.html',dict(im=['XHq0','XMq3','XKq2','XNq3','XEq5','XGq0','XMq1']),[[0,0],[2.4,1.2],[4.16,2.1]],fx=[[.3,SW,.12],[.95,SW,.12,1.06]]),PL(21.22,24.84),
        F5('p4',3,24.84,26.72),seg('gpt',26.72,28.62,'n_gpt.html',G(Q='Напиши сценарий на минуту: почему самолёты облетают Тибет'),[[0,.4],[.1,.62],[.6,2.06],[.75,2.42],[.9,3.05],[1.3,4.3],[1.4,4.66],[1.75,5.28],[1.9,5.5]],fx=[['keys',.62,2.0],GK]),
        seg('fvi',28.62,33.06,'x_fvi.html',dict(imgs=FI,cap=['Без','лимитов','и токенов']),[[0,.1],[1.2,1.4],[2.0,2.3],[2.85,3.05],[3.15,3.42],[3.65,3.6],[4.44,4.6]],fx=FVI),
        FV(33.06,rdy,18,33.45,33.9,34.85,35.0,35.35,36.4,to=38.6),SR,seg('ch2',aft,b(41.5),'nz_chan.html',dict(full=1,vid=1,sb='Первый ролик на канале',t=dict(v=.95),**CI),fx=[[.95,HIT,.18]]),F5('p5',4,b(41.5),b(42.42)),
-       seg('av2',b(42.42),b(43.86),av=(N,42.42,1.12)),seg('pub',b(43.86),b(46.84),'nz_pub.html',dict(im=FR+'q2',t=2.2,go=.6),fx=[[2.2,'cf8c',.32],[2.35,HIT,.18]]),
+       seg('av2',b(42.42),b(43.86),av=(N,42.42,1.12)),seg('pub',b(43.86),b(46.84),'nz_pub.html',dict(im=FR+'q0',t=2.2,go=.6),fx=[[2.2,'cf8c',.32],[2.35,HIT,.18]]),
        seg('all',b(46.84),b(48.22),'nz_five.html',dict(all=.1,dt='в январе'),fx=[[.15,SW,.12],[.95,HIT,.18]]),seg('ch3',b(48.22),b(50.12),'nz_chan.html',dict(full=1,vid=6,st=.13,sb='Канал с роликами',t=dict(v=.35),**CI),fx=[[.4,SW,.13]]),
        seg('gift',b(50.12),b(54.12),'ny_gift.html',dict(op=1.0,t2=2.4,t3=9),fx=[[.3,SW,.16],[.95,SW,.18,.9],[1.1,'debe',.28]]),seg('cta',b(54.12),DUR,cta=1)]
 for u,v in zip(V,V[1:]):
