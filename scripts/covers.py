@@ -129,6 +129,8 @@ COVERS.update({
     "v11_1": dict(photo="v11_1.jpg", down=180, align="left", top=line("загадал деньги?", "w", 106) + line("не сбылось", "r", 108) + line("попробуй вот это", "k", 64), top_y=280,
                   extra=f'<style>@font-face{{font-family:CV;src:url("file://{ROOT}/assets/fonts/Caveat_700.ttf")}}</style><div style="position:absolute;left:655px;top:1122px;width:390px;text-align:center;font:112px/96px CV;color:#1d2c5c;transform:rotate(-1deg)">Больше<br>денег</div>'),
     "v11_2": dict(photo="v11_2.jpg", down=180, align="left", top=line("через год", "w", 118) + line("всё так же?", "r", 108) + line("или начни сейчас", "k", 64), top_y=280),
+    # 27.12
+    "v12_68b": dict(photo="v12_68b.jpg", down=180, align="left", top=line("это мой год", "w", 116) + line("каждый январь", "r", 104) + line("в этот раз иначе", "k", 64), top_y=280),
 })
 
 
