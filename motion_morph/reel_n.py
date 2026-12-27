@@ -355,7 +355,7 @@ for(let i=0;i<L.length;i++){await p.evaluate(async t=>{window.SUBS=[[0,9,t]];win
     for f,a,b in E:
         if f and f!='sil': inp+=['-ss',a,'-t',b-a,'-i',A/f'{f}.mp4'];fc+=f'[{n}:a]aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.012,afade=t=out:st={b-a-.02:.3f}:d=0.02,apad,atrim=0:{b-a:.4f},asetpts=PTS-STARTPTS[a{n}];'
         elif f=='sil': inp+=['-f','lavfi','-t',b-a,'-i','anullsrc=r=48000:cl=stereo'];fc+=f'[{n}:a]atrim=0:{b-a:.4f},asetpts=PTS-STARTPTS[a{n}];'
-        else: inp+=['-ss',RV[0],'-t',RV[2],'-i',os.environ.get('READY') or RDY];fc+=f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I={os.environ.get('RV_I','-17')}:TP=-3,aresample=48000,afade=t=in:d=0.02,afade=t=out:st={RV[2]-.08:.3f}:d=0.08,apad,atrim=0:{b-a:.4f},asetpts=PTS-STARTPTS[a{n}];"
+        else: inp+=['-ss',RV[0],'-t',RV[2],'-i',os.environ.get('READY') or RDY];fc+=f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,apad=pad_dur=4,loudnorm=I={os.environ.get('RV_I','-17')}:TP=-3,aresample=48000,afade=t=in:d=0.02,afade=t=out:st={RV[2]-.08:.3f}:d=0.08,apad,atrim=0:{b-a:.4f},asetpts=PTS-STARTPTS[a{n}];"
         n+=1
     fc+=''.join(f'[a{i}]' for i in range(n))+f'concat=n={n}:v=0:a=1,apad=pad_dur=4,loudnorm=I=-16:TP=-3,atrim=0:{DUR}[o]'
     run(*FFQ,*inp,'-filter_complex',fc,'-map','[o]','-ar','48000',W/'voice.wav')
