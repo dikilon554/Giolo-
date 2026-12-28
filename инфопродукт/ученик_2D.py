@@ -1,6 +1,6 @@
 from тренер_2D import *
 import math
-ST=dict(green=('#93a884','#5d7051',INK,'#e9dfcd'),dark=('#3d3f41','#17181a','#f4eee2',O),cream=('#f3ecdf','#b5a88f',INK,'#7d8b95'))
+ST=dict(grey=('#a3a5a6','#6b6e70',INK,'#3f4a55'),blue=('#8fa3b5','#5c7184',INK,'#efe6d6'),green=('#93a884','#5d7051',INK,'#e9dfcd'),dark=('#55585b','#26282a','#f4eee2','#c9b79a'),cream=('#f6f1e8','#a89b84',INK,'#5b6a74'))
 def lp(a,b,m):return a+(b-a)*m
 def face(x,y,m,ink,side=0,k=1,eff=0):
     s='';w=0 if side else 1
@@ -37,12 +37,12 @@ def student(m,style='green',fc=True):
         for i,l in((3,25),(0,24),(1,31),(2,32)):s+=blob(seg(X(wx-1.5*g+i*g),520,X(wx-1.5*g+i*g-1),526+l+L(0,8),r,q*2),1,'clayS',c)
         s+=blob(seg(X(wx-L(9,17)),508,X(wx-L(15,27)),L(534,544),r*1.1,-q*3),1,'clayS',c)
     s+=blob([(300,202,51,300,206,51)],0,'clay',c)
-    if fc:s+=face(300,204,min(1,m*1.6),ink)
+    if fc:s+=face(300,204,min(1,max(0,(m-.2)*2.2)),ink)
     return s
 def limb(p,rs,c,k=8,f='clayM'):return blob([(*p[i],rs[i],*p[i+1],rs[i+1]) for i in range(len(p)-1)],k,f,c)
-def pushup(t,m=.12,style='green'):
+def pushup(t,m=.24,style='grey'):
     """вид сбоку, голова справа; t=0 верх, 1 низ. Пол y=700"""
-    c,dk,ink,shc=ST[style];L=lambda a,b:lp(a,b,m);far='#7d9170'
+    c,dk,ink,shc=ST[style];L=lambda a,b:lp(a,b,m);far='#85888a'
     A=np.array([96.,656.]);sy=lp(508,634,t);S_=np.array([A[0]+math.sqrt(370**2-(sy-A[1])**2),sy]);u=(S_-A)/370;n=np.array([-u[1],u[0]]);at=lambda d,o=0:tuple(A+u*d+n*o)
     W=np.array([436.,682.]);E=np.array([lp(430,394,t),lp(597,610,t)]);s='<rect x="20" y="700" width="600" height="5" rx="2.5" fill="#23211e" opacity=".22"/><ellipse cx="300" cy="706" rx="245" ry="9" fill="#000" opacity=".10"/>'
     def arm(d,col):
@@ -62,9 +62,10 @@ T=lambda x,y,t,z=26,c=INK,f='U':f'<text x="{x}" y="{y}" text-anchor="middle" fon
 M=lambda x,y,t:T(x,y,t,21,'#6d665b','Mn')
 def page(w,h,b):return W(w,h,b).replace('<style>','<style>@font-face{font-family:Mn;src:url(/home/user/Giolo-/assets/fonts/Manrope_600SemiBold.ttf)}')
 if __name__=='__main__':
-    v=''.join(g(f'translate({x} -110)',student(.0,k,f))+T(x+300,740,a)+M(x+300,774,b) for x,k,f,a,b in((-90,'dark',False,'А. Без лица','классический стикман'),(270,'cream',True,'Б. Светлый','с лицом'),(630,'green',True,'В. Зелёный','с лицом и шортами')))
-    open('p1.html','w').write(page(1140,810,v))
+    D1=.22
+    v=''.join(g(f'translate({x} -110)',student(D1,k))+T(x+300,740,a) for x,k,a in((-105,'grey','1. Серый'),(215,'dark','2. Тёмный'),(535,'cream','3. Светлый'),(855,'blue','4. Серо-синий')))
+    open('p1.html','w').write(page(1350,790,v))
     e=g('translate(-70 -40) scale(.98)',man(hipArm(-1)+hipArm(1),0))
-    for x,m,a,b in((255,0,'День 1','дрыщ'),(525,.2,'День 28','окреп'),(810,.42,'День 56','видны мышцы'),(1110,.64,'День 84','в форме')):e+=g(f'translate({x} -23)',student(m))+T(x+300,830,a)+M(x+300,864,b)
+    for x,m,a,b in((255,D1,'День 1','обычный худой'),(530,.36,'День 28','окреп'),(815,.5,'День 56','видны мышцы'),(1110,.66,'День 84','в форме')):e+=g(f'translate({x} -23)',student(m,'grey'))+T(x+300,830,a)+M(x+300,864,b)
     e+=T(224,830,'Тренер');open('p2.html','w').write(page(1620,900,e))
     open('p3.html','w').write(page(1280,470,''.join(g(f'translate({x} -340)',pushup(t))+T(x+300,420,a) for x,t,a in((10,0,'Вверху'),(650,1,'Внизу')))))
