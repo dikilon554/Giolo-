@@ -408,6 +408,11 @@ for(let i=0;i<L.length;i++){await p.evaluate(async t=>{window.SUBS=[[0,9,t]];win
         ps.append(subprocess.Popen([str(x) for x in FFQ+inp+['-filter_complex',fc+f';[{pre}]tpad=stop_mode=clone:stop_duration=3[o]','-map','[o]','-an','-frames:v',n]+X264+[o]]))
     assert all(p.wait()==0 for p in ps)
     (W/'l.txt').write_text(''.join(f"file 'v_{v['n']}.mp4'\n" for v in V));run(*FFQ,'-f','concat','-safe','0','-i',W/'l.txt',*X264,W/'video.mp4')
+    if BAR:  # полоска формулы поверх рилса: прозрачные кадры nm_bar.html
+        bd=W/'bar';bd.mkdir(exist_ok=True);f0,f1=int(BAR['a']*30)-1,int((BAR['b']+.4)*30);jb='_bar.js'
+        Path(jb).write_text('''const {chromium}=require('playwright');(async()=>{const[,,P,o,a,b]=process.argv,br=await chromium.launch({args:['--allow-file-access-from-files']}),p=await br.newPage({viewport:{width:1080,height:1920}});await p.addInitScript('window.PARAMS='+P);await p.goto('file://'+__dirname+'/nm_bar.html');await p.evaluate(()=>window.ready);for(let i=+a;i<+b;i++){await p.evaluate(t=>seek(t),i/30);await p.screenshot({path:o+'/'+String(i).padStart(5,'0')+'.png',omitBackground:true,clip:{x:0,y:0,width:1080,height:230}})}await br.close()})()''')
+        h=(f1-f0)//4+1;ps=[subprocess.Popen(['node',jb,J(BAR),str(bd),str(f0+k*h),str(min(f1,f0+(k+1)*h))]) for k in range(4)];assert all(p.wait()==0 for p in ps);os.remove(jb)
+        os.rename(W/'video.mp4',W/'video0.mp4');run(*FFQ,'-i',W/'video0.mp4','-itsoffset',f0/30,'-framerate','30','-start_number',f0,'-i',bd/'%05d.png','-filter_complex',f"[0:v][1:v]overlay=0:0:eof_action=pass[o]",'-map','[o]',*X264,W/'video.mp4')
     inp=[];fc='';n=0
     for f,a,b in E:
         if f and f!='sil': inp+=['-ss',a,'-t',b-a,'-i',A/f'{f}.mp4'];fc+=f'[{n}:a]aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.012,afade=t=out:st={b-a-.02:.3f}:d=0.02,apad,atrim=0:{b-a:.4f},asetpts=PTS-STARTPTS[a{n}];'

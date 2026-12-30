@@ -1,7 +1,7 @@
 """Тихий фон для №57 и №44 (свой синтез на базе music34.py, темп как у конкурентов). python scripts/music_night.py 57|44"""
 import sys,re
 K=sys.argv[1]
-C={'57':dict(DUR=66,BPM=92,HOOK=5.68,RISE=42.1,IMPACT=43.18,tr=-1,kick=.55,arp=.09,clap=.16),'44':dict(DUR=66,BPM=112,HOOK=10.8,RISE=29.3,IMPACT=30.38,tr=3,kick=.28,arp=.10,clap=.07)}[K]
+C={'69':dict(DUR=89,BPM=96,HOOK=3.72,RISE=41.0,IMPACT=42.05,tr=-2,kick=.34,arp=.09,clap=.08),'71':dict(DUR=64,BPM=108,HOOK=3.0,RISE=20.45,IMPACT=21.5,tr=2,kick=.36,arp=.10,clap=.09),'57':dict(DUR=66,BPM=92,HOOK=5.68,RISE=42.1,IMPACT=43.18,tr=-1,kick=.55,arp=.09,clap=.16),'44':dict(DUR=66,BPM=112,HOOK=10.8,RISE=29.3,IMPACT=30.38,tr=3,kick=.28,arp=.10,clap=.07)}[K]
 s=open('scripts/music34.py').read()
 def r(a,b):
     global s
