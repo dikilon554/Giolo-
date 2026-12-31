@@ -1,0 +1,105 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:U;src:url(../../assets/fonts/Unbounded_800ExtraBold.ttf)}
+@font-face{font-family:M;src:url(../../assets/fonts/Manrope_800ExtraBold.ttf)}
+@font-face{font-family:S;src:url(../../assets/fonts/Manrope_600SemiBold.ttf)}
+body{margin:0;background:#f3ebdc}svg{display:block}</style>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+const INK='#23211e',OR='#d9653b',SK='#a9abac',FAR='#8c8f91',SH='#3f4a55',SHF='#323b45',WOOD='#c29668',WOODF='#a67d53';
+const TITLE=['Приседание','на стул'];
+const STEPS=['Стопы на ширине плеч, руки вперёд','Медленно садись, таз уводи назад','Коснись сиденья и замри на секунду','Вставай на выдохе, дави пятками'];
+const DUR=14;
+// [начало, номер пункта]
+const CUE=[[0,0],[2.2,1],[4.8,2],[6.0,3],[8.2,1],[10.6,2],[11.6,3]];
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,m)=>a+(b-a)*m;
+const ease=x=>{x=cl(x);return x*x*x*(x*(x*6-15)+10)},span=(t,a,b)=>ease((t-a)/(b-a));
+// глубина приседа: вниз медленно, пауза, вверх быстрее
+function depth(t){
+  const rep=(a,b,c,d)=>{if(t<a)return 0;if(t<b)return span(t,a,b);if(t<c)return 1-0.012*Math.sin(Math.PI*cl((t-b)/0.5));if(t<d)return 1-span(t,c,d);return 0};
+  return Math.max(rep(2.3,4.8,6.0,7.6),rep(8.3,10.6,11.6,13.1));
+}
+const P=(x,y)=>({x,y}),add=(p,len,ang)=>P(p.x+len*Math.sin(ang*Math.PI/180),p.y-len*Math.cos(ang*Math.PI/180)); // угол: 0 вверх, + вперёд
+const mid=(a,b,k)=>P(lerp(a.x,b.x,k),lerp(a.y,b.y,k));
+// капсула с разной толщиной на концах
+function bone(a,b,r1,r2){
+  const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,an=Math.atan2(dy,dx),o=Math.acos(cl((r1-r2)/d,-1,1));
+  const pt=(c,r,g)=>`${(c.x+r*Math.cos(g)).toFixed(1)},${(c.y+r*Math.sin(g)).toFixed(1)}`;
+  return `<circle cx="${a.x}" cy="${a.y}" r="${r1}"/><circle cx="${b.x}" cy="${b.y}" r="${r2}"/><polygon points="${pt(a,r1,an+o)} ${pt(b,r2,an+o)} ${pt(b,r2,an-o)} ${pt(a,r1,an-o)}"/>`;
+}
+const chain=(pts,rs)=>pts.slice(1).map((p,i)=>bone(pts[i],p,rs[i],rs[i+1])).join('');
+const G=(c,body,f='clay')=>`<g fill="${c}" filter="url(#${f})">${body}</g>`;
+const line=(d,w,c=INK,o=1)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"/>`;
+
+const FLOOR=1340;
+function chair(){
+  const back=bone(P(366,1152),P(338,868),14,14)+bone(P(338,882),P(346,868),20,20);
+  const legsF=bone(P(400,1160),P(396,FLOOR-10),12,11)+bone(P(560,1160),P(566,FLOOR-10),12,11);
+  const legs=bone(P(368,1160),P(362,FLOOR-9),14,13)+bone(P(532,1160),P(536,FLOOR-9),14,13)+bone(P(368,1262),P(532,1262),8,8);
+  return G(WOODF,legsF,'clayS')+G(WOOD,legs,'clayS')+G(WOOD,back,'clayS')+G(WOOD,`<rect x="346" y="1140" width="238" height="34" rx="14"/>`,'clayS');
+}
+function hand(w,ang){ // ladon вниз, пальцы вперёд
+  const e=add(w,30,ang);let s=bone(w,e,13,15);
+  for(let i=0;i<3;i++){const a=P(e.x+2,e.y-9+i*9),m=add(a,20,ang+3+i*3),f=add(m,16,ang+12+i*4);s+=bone(a,m,6.2,5.6)+bone(m,f,5.6,5);}
+  const t0=add(w,14,ang+60),t1=add(t0,22,ang+40);return s+bone(w,t0,10,8)+bone(t0,t1,8,6);
+}
+function arm(sh,a,el){const e=add(sh,150,a),w=add(e,138,el);return{body:chain([sh,mid(sh,e,.45),e,mid(e,w,.28),w],[25,21,15.5,19,12.5])+hand(w,el),e,w};}
+function leg(ankle,knee,hip){
+  return chain([hip,mid(hip,knee,.45),knee,mid(knee,ankle,.32),ankle],[31,29,19,23,12.5])
+    +bone(P(ankle.x-4,ankle.y+4),P(ankle.x+8,ankle.y+14),14,15)+bone(P(ankle.x+2,ankle.y+14),P(ankle.x+66,ankle.y+17),16,11);
+}
+function face(c,t,u,rise){
+  const eff=cl(u*1.15)*0.7+rise*0.5,done=span(t,13.1,13.6);
+  const blink=[1.3,3.9,7.9,9.4,12.6].some(b=>Math.abs(t-b)<0.07)?0.12:1;
+  let s='';
+  [[14,1],[44,-1]].forEach(([ox,q],i)=>{const x=c.x+ox,y=c.y-6;
+    s+=`<ellipse cx="${x}" cy="${y}" rx="${i?5.6:6.4}" ry="${(i?8:9)*blink*lerp(1,.75,cl(eff))}" fill="${INK}"/>`;
+    const tilt=lerp(1,-7,cl(eff))*q*(1-done);
+    s+=line(`M${x-12} ${y-22+4*cl(eff)-tilt*.6} L${x+11} ${y-22+4*cl(eff)+tilt*.6}`,6);});
+  const mx=c.x+29,my=c.y+29,curve=done>0?lerp(3,14,done):lerp(6,-4,cl(eff));
+  s+=line(`M${mx-15} ${my} Q${mx} ${my+curve} ${mx+14} ${my-2}`,6);
+  return s;
+}
+function figure(t){
+  const u=depth(t),uPrev=depth(t-0.05),rising=cl((uPrev-u)*14),uLag=depth(t-0.1);
+  const breath=Math.sin(t*2.4)*0.9;
+  const ankle=P(628,FLOOR-30);
+  const knee=add(ankle,224,lerp(1,13,u));
+  const hip=add(knee,222,lerp(-3,-90,u));
+  const lean=lerp(3,31,u)+Math.sin(Math.PI*u)*7+rising*5;
+  const waist=add(hip,100,lean*.8),chest=add(hip,188,lean),sh=add(hip,222,lean+1);
+  const neck=add(sh,50,lean*.55+4),head=add(neck,66,lerp(5,16,uLag)+breath*.3);
+  head.y+=breath;
+  const raise=span(t,.55,1.9)*(1-0);
+  const down=span(t,13.35,13.95);
+  const r=raise*(1-down);
+  const aU=lerp(176,96,r)-uLag*2*r+breath*.4,aL=lerp(172,93,r)-uLag*4;
+  const near=arm(sh,aU,aL),far=arm(P(sh.x+16,sh.y-12),aU-2,aL-3);
+  const fAnk=P(ankle.x+30,ankle.y-10),fKnee=add(fAnk,224,lerp(1,13,u)),fHip=add(fKnee,222,lerp(-3,-90,u));
+  const thighEnd=mid(hip,knee,.56),fThighEnd=mid(fHip,fKnee,.56);
+  let s=`<ellipse cx="${lerp(650,600,u)}" cy="${FLOOR+4}" rx="${lerp(130,210,u)}" ry="17" fill="#000" opacity=".10"/>`;
+  s+=chair();
+  s+=G(FAR,leg(fAnk,fKnee,fHip))+G(SHF,chain([fHip,fThighEnd],[38,32]));
+  s+=G(FAR,far.body);
+  s+=G(SK,bone(P(hip.x,hip.y-14),waist,38,35+breath*.5)+bone(waist,chest,35+breath*.5,52+breath)+bone(chest,sh,52+breath,30)+bone(sh,neck,22,17)+bone(neck,mid(neck,head,.6),17,18),'clayB');
+  s+=G(SK,leg(ankle,knee,hip));
+  const butt=P(hip.x-12*(1-u*.4),hip.y-4);
+  s+=G(SH,`<circle cx="${butt.x}" cy="${butt.y}" r="45"/>`+bone(butt,add(hip,44,lean*.8),45,39)+chain([hip,mid(hip,knee,.3),thighEnd],[43,39,33]),'clayB');
+  s+=G(SK,`<circle cx="${head.x}" cy="${head.y}" r="70"/>`,'clayB');
+  s+=face(head,t,u,rising);
+  s+=G(SK,near.body);
+  s+=line(`M${near.e.x-6} ${near.e.y+7} q8 7 17 1`,5,'#6b6e70',.45);
+  s+=line(`M${knee.x-10} ${knee.y-4} q14 4 18 20`,5,'#6b6e70',.45);
+  return s;
+}
+function text(t){
+  let cur=0;for(const[a,n]of CUE)if(t>=a)cur=n;
+  let s=`<g font-family="U" font-size="86" fill="${INK}" text-anchor="middle"><text x="540" y="190">${TITLE[0]}</text><text x="540" y="294">${TITLE[1]}</text></g>`;
+  STEPS.forEach((v,i)=>{const y=1476+i*86,on=i===cur;
+    s+=`<g opacity="${on?1:.42}"><circle cx="112" cy="${y-15}" r="31" fill="${on?OR:'none'}" stroke="${on?OR:INK}" stroke-width="3.5"/><text x="112" y="${y-2}" font-family="M" font-size="36" text-anchor="middle" fill="${on?'#fff':INK}">${i+1}</text><text x="170" y="${y-1}" font-family="${on?'M':'S'}" font-size="43" fill="${INK}">${v}</text></g>`;});
+  s+=`<rect x="80" y="1832" width="920" height="14" rx="7" fill="${INK}" opacity=".12"/><rect x="80" y="1832" width="${Math.max(14,920*cl(t/DUR))}" height="14" rx="7" fill="${OR}"/>`;
+  return s;
+}
+const flt=(id,b,sc)=>`<filter id="${id}" filterUnits="userSpaceOnUse" x="150" y="300" width="900" height="1100" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="${b}" result="b"/><feDiffuseLighting in="b" surfaceScale="${sc}" diffuseConstant="1.18" lighting-color="#fff" result="l"><feDistantLight azimuth="235" elevation="56"/></feDiffuseLighting><feComposite in="SourceGraphic" in2="l" operator="arithmetic" k1=".85" k2=".2" k3="0" k4="0" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in"/></filter>`;
+window.seek=t=>{document.getElementById('s').innerHTML=`<defs>${flt('clayB',14,13)}${flt('clay',9,9)}${flt('clayS',5,5)}</defs>`+`<g transform="translate(540 1340) scale(1.1) translate(-672 -1340)">${figure(t)}</g>`+text(t);};
+window.DUR=DUR;seek(0);
+</script>
