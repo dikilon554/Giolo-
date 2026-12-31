@@ -8,7 +8,7 @@ body{margin:0;background:#f3ebdc}svg{display:block}</style>
 const INK='#23211e',OR='#d9653b',SK='#a9abac',FAR='#8c8f91',SH='#3f4a55',SHF='#323b45',WOOD='#c29668',WOODF='#a67d53';
 const TITLE=['Приседание','на стул'];
 const STEPS=['Стопы на ширине плеч, руки вперёд','Медленно садись, таз уводи назад','Коснись сиденья и замри на секунду','Вставай на выдохе, дави пятками'];
-const DUR=14;
+const DUR=16.5;
 // [начало, номер пункта]
 const CUE=[[0,0],[2.2,1],[4.8,2],[6.0,3],[8.2,1],[10.6,2],[11.6,3]];
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,m)=>a+(b-a)*m;
@@ -94,8 +94,12 @@ function figure(t){
 function text(t){
   let cur=0;for(const[a,n]of CUE)if(t>=a)cur=n;
   let s=`<g font-family="U" font-size="86" fill="${INK}" text-anchor="middle"><text x="540" y="190">${TITLE[0]}</text><text x="540" y="294">${TITLE[1]}</text></g>`;
+  const out=span(t,13.9,14.3),pop=span(t,14.15,14.75);
+  s+=`<g opacity="${1-out}">`;
   STEPS.forEach((v,i)=>{const y=1476+i*86,on=i===cur;
     s+=`<g opacity="${on?1:.42}"><circle cx="112" cy="${y-15}" r="31" fill="${on?OR:'none'}" stroke="${on?OR:INK}" stroke-width="3.5"/><text x="112" y="${y-2}" font-family="M" font-size="36" text-anchor="middle" fill="${on?'#fff':INK}">${i+1}</text><text x="170" y="${y-1}" font-family="${on?'M':'S'}" font-size="43" fill="${INK}">${v}</text></g>`;});
+  s+='</g>';
+  if(pop>0)s+=`<g opacity="${pop}" transform="translate(540 ${1605+40*(1-pop)}) scale(${0.92+0.08*pop})"><rect x="-420" y="-95" width="840" height="190" rx="95" fill="${OR}"/><text y="24" font-family="U" font-size="68" text-anchor="middle" fill="#fff">6–12 повторений</text></g>`;
   s+=`<rect x="80" y="1832" width="920" height="14" rx="7" fill="${INK}" opacity=".12"/><rect x="80" y="1832" width="${Math.max(14,920*cl(t/DUR))}" height="14" rx="7" fill="${OR}"/>`;
   return s;
 }
