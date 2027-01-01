@@ -78,12 +78,12 @@ function figure(t){
   const thighEnd=mid(hip,knee,.56),fThighEnd=mid(fHip,fKnee,.56);
   let s=`<ellipse cx="${lerp(650,600,u)}" cy="${FLOOR+4}" rx="${lerp(130,210,u)}" ry="17" fill="#000" opacity=".10"/>`;
   s+=chair();
-  s+=G(FAR,leg(fAnk,fKnee,fHip))+G(SHF,chain([fHip,fThighEnd],[33,28]));
+  s+=G(FAR,leg(fAnk,fKnee,fHip))+G(SHF,chain([fHip,fThighEnd],[30,26]));
   s+=G(FAR,far.body);
   s+=G(SK,bone(P(hip.x,hip.y-14),waist,38,35+breath*.5)+bone(waist,chest,35+breath*.5,52+breath)+bone(chest,sh,52+breath,30)+bone(sh,neck,22,17)+bone(neck,mid(neck,head,.6),17,18),'clayB');
   s+=G(SK,leg(ankle,knee,hip));
-  const butt=P(hip.x-12*(1-u*.4),hip.y-4);
-  s+=G(SH,`<circle cx="${butt.x}" cy="${butt.y}" r="45"/>`+bone(butt,add(hip,44,lean*.8),45,39)+chain([hip,mid(hip,knee,.3),thighEnd],[43,39,33]),'clayB');
+  const butt=P(hip.x-4*(1-u*.4),hip.y-2);
+  s+=G(SH,`<circle cx="${butt.x}" cy="${butt.y}" r="39"/>`+bone(butt,add(hip,44,lean*.8),39,37)+chain([hip,mid(hip,knee,.3),thighEnd],[39,37,32]),'clayB');
   s+=G(SK,`<circle cx="${head.x}" cy="${head.y}" r="70"/>`,'clayB');
   s+=face(head,t,u,rising);
   s+=G(SK,near.body);
