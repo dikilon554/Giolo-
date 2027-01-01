@@ -74,11 +74,11 @@ function figure(t){
   const r=raise*(1-down);
   const aU=lerp(176,96,r)-uLag*2*r+breath*.4,aL=lerp(172,93,r)-uLag*4;
   const near=arm(sh,aU,aL),far=arm(P(sh.x+16,sh.y-12),aU-2,aL-3);
-  const fAnk=P(ankle.x+30,ankle.y-10),fKnee=add(fAnk,224,lerp(1,13,u)),fHip=add(fKnee,222,lerp(-3,-90,u));
+  const fAnk=P(ankle.x+11,ankle.y-6),fKnee=add(fAnk,224,lerp(1,13,u)),fHip=add(fKnee,222,lerp(-3,-90,u));
   const thighEnd=mid(hip,knee,.56),fThighEnd=mid(fHip,fKnee,.56);
   let s=`<ellipse cx="${lerp(650,600,u)}" cy="${FLOOR+4}" rx="${lerp(130,210,u)}" ry="17" fill="#000" opacity=".10"/>`;
   s+=chair();
-  s+=G(FAR,leg(fAnk,fKnee,fHip))+G(SHF,chain([fHip,fThighEnd],[38,32]));
+  s+=G(FAR,leg(fAnk,fKnee,fHip))+G(SHF,chain([fHip,fThighEnd],[33,28]));
   s+=G(FAR,far.body);
   s+=G(SK,bone(P(hip.x,hip.y-14),waist,38,35+breath*.5)+bone(waist,chest,35+breath*.5,52+breath)+bone(chest,sh,52+breath,30)+bone(sh,neck,22,17)+bone(neck,mid(neck,head,.6),17,18),'clayB');
   s+=G(SK,leg(ankle,knee,hip));
