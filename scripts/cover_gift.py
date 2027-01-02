@@ -1,9 +1,10 @@
-"""Надписи на 3D-обложку «Новогодние скидки». python3 scripts/cover_gift.py <рендер.png> <выход.jpg>"""
+"""Надписи на 3D-обложку «Новогодние скидки». python3 scripts/cover_gift.py <рендер.png> <выход.jpg> [строка1] [строка2]"""
 import base64, subprocess, sys, tempfile
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent
 u = lambda p, m: f'data:{m};base64,' + base64.b64encode(Path(p).read_bytes()).decode()
 f = lambda n, w: f"@font-face{{font-family:M;font-weight:{w};src:url({u(R/'assets/fonts'/n,'font/ttf')})}}"
+A, B_ = (sys.argv[3:5] + ['Новогодние', 'Скидки'][len(sys.argv[3:5]):])
 html = f"""<meta charset=utf8><style>{f('Montserrat_900Black_full.ttf',900)}{f('Montserrat_800ExtraBold_full.ttf',800)}
 *{{margin:0;box-sizing:border-box}}body{{width:1280px;height:720px;overflow:hidden;position:relative;font-family:M;color:#fff;background:#060403}}
 .bg{{position:absolute;inset:0;width:100%;height:100%}}.gl{{position:absolute;inset:0;width:100%;height:100%;filter:blur(22px) brightness(1.1);mix-blend-mode:screen;opacity:.32}}
@@ -16,7 +17,7 @@ html = f"""<meta charset=utf8><style>{f('Montserrat_900Black_full.ttf',900)}{f('
 .d{{position:absolute;left:64px;top:560px;font-weight:800;font-size:30px;color:#180a02;background:linear-gradient(180deg,#ffa53c,#ff7410);border-radius:40px;padding:14px 32px}}</style>
 <img class=bg src="{u(sys.argv[1],'image/png')}"><img class=gl src="{u(sys.argv[1],'image/png')}"><div class=sh></div>
 <img class=lg src="{u(R/'assets/cover/fm_logo.png','image/png')}">
-<div class=t><div class=a>Новогодние</div><div class=b>Скидки</div></div>
+<div class=t><div class=a>{A}</div><div class=b>{B_}</div></div>
 <div class=r><div class=c><b>10%</b><i>Vision</i></div><div class=c><b>5%</b><i>Voice</i></div><div class=c><b>5%</b><i>Radar</i></div></div>
 <div class=d>до 5 января</div>"""
 d = Path(tempfile.mkdtemp()); (d/'p.html').write_text(html)

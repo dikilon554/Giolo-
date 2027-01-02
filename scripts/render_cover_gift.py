@@ -1,7 +1,8 @@
 """3D-сцена обложки «Новогодние скидки»: открытая чёрная коробка, из неё выходит оранжевый знак %.
 Запуск: /home/user/bpy-venv/bin/python scripts/render_cover_gift.py <выход.png> [ширина=640] [samples=48]
+Вторая сцена (будильник и закрытый подарок, для дожима): SCENE=clock перед командой.
 Установка Blender — в начале scripts/render3d.py. Надписи сверху кладёт scripts/cover_gift.py."""
-import math, random, sys
+import math, os, random, sys
 from pathlib import Path
 import bpy
 from mathutils import Vector
@@ -9,6 +10,7 @@ from mathutils import Vector
 ROOT = Path(__file__).resolve().parent.parent
 out = str(Path(sys.argv[1]).resolve()); W = int(sys.argv[2]) if len(sys.argv) > 2 else 640
 S = int(sys.argv[3]) if len(sys.argv) > 3 else 48
+CLOCK = os.environ.get('SCENE') == 'clock'
 random.seed(7)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -95,38 +97,89 @@ def ribbon(pts, wd, parent, rotz=0, pinch=True, fork=False):
     return o
 
 
-# ---------- коробка ----------
-B = empty((0, 0, 0), (0, 0, math.radians(32)))
-L, H, T = 2.2, 1.55, .07
-for sx, sy, lx, ly in ((0, -1, L, T), (0, 1, L, T), (-1, 0, T, L), (1, 0, T, L)):
-    box((lx, ly, H), (sx * (L - T) / 2, sy * (L - T) / 2, H / 2), BLACK, B, .018)
-box((L - .1, L - .1, .05), (0, 0, .75), INNER, B, .001)
-R = .34
-for sx, sy in ((0, -1), (0, 1), (-1, 0), (1, 0)):
-    o = box((R if sy else .03, .03 if sy else R, H + .012), (sx * (L / 2 + .003), sy * (L / 2 + .003), H / 2), SATIN, B, .008)
-# ---------- крышка, прислонена слева ----------
-LL = L + .14
-Ld = empty((-1.95, -.95, 1.02), (0, 0, 0)); Ld.rotation_euler = (math.radians(64), math.radians(0), math.radians(-24))
-box((LL, LL, .42), (0, 0, 0), BLACK, Ld, .03)
-box((R, LL + .02, .432), (0, 0, 0), SATIN, Ld, .012); box((LL + .02, R, .432), (0, 0, 0), SATIN, Ld, .012)
-K = empty((0, 0, .24), (0, 0, math.radians(20)), Ld)
-for a in (0, 180):
-    ribbon([(0, .03), (.36, .36), (.82, .56), (1.04, .34), (.7, .1), (0, .02)], .46, K, math.radians(a + 8))
-for a in (78, 262):
-    ribbon([(0, .05), (.28, .42), (.62, .62), (.80, .40), (.5, .14), (0, .04)], .40, K, math.radians(a))
-for a in (48, 128):
-    pass
-for a in (-42, 222):
-    ribbon([(0, .04), (.4, .12), (.85, .05), (1.2, .1)], .34, K, math.radians(a), False, True)
-ball(.17, (0, 0, .13), SATIN, K).scale = (1.15, 1, .85)
-# ---------- знак % ----------
-cu = bpy.data.curves.new('pc', 'FONT'); cu.body = '%'; cu.font = bpy.data.fonts.load(str(ROOT / 'assets/fonts/Montserrat_800ExtraBold_full.ttf'))
-cu.size = 2.45; cu.extrude = .2; cu.bevel_depth = .03; cu.bevel_resolution = 8; cu.resolution_u = 24; cu.align_x = 'CENTER'
-t = bpy.data.objects.new('pc', cu); sc.collection.objects.link(t); cu.materials.append(ORANGE)
-t.location = (.12, -.05, 1.5); t.rotation_euler = (math.radians(84), math.radians(-9), math.radians(10))
-# ---------- шары ----------
-bauble(.42, (1.78, -1.2), BALL_B, (math.radians(38), math.radians(28), 0))
-bauble(.28, (1.02, -1.95), BALL_O, (math.radians(50), math.radians(-35), 0))
+def cyl(r, d, loc, m, parent, rot=(math.pi / 2, 0, 0), bev=.03, v=128):
+    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=d, vertices=v); o = bpy.context.object
+    b = o.modifiers.new('b', 'BEVEL'); b.width = bev; b.segments = 5; b.limit_method = 'ANGLE'
+    bpy.ops.object.shade_auto_smooth(); o.data.materials.append(m); o.parent = parent; o.location = loc; o.rotation_euler = rot
+    return o
+
+
+def torus(R_, r_, loc, m, parent, rot=(math.pi / 2, 0, 0)):
+    bpy.ops.mesh.primitive_torus_add(major_radius=R_, minor_radius=r_, major_segments=128, minor_segments=32); o = bpy.context.object
+    bpy.ops.object.shade_smooth(); o.data.materials.append(m); o.parent = parent; o.location = loc; o.rotation_euler = rot
+
+
+def scene_clock():
+    FACE = mat('face', (.02, .018, .017), .45, 0, .2)
+    HAND = mat('hand', (1, .9, .78), .3, emit=.5)
+    TICK = mat('tick', (1, .24, .01), .3, emit=.7, ecol=(1, .2, .005))
+    # будильник
+    C = empty((-.72, -.7, 1.53), (0, 0, math.radians(-13)))
+    cyl(1.36, .78, (0, 0, 0), BLACK, C, bev=.1); torus(1.3, .11, (0, -.38, 0), ORANGE, C); cyl(1.24, .02, (0, -.395, 0), FACE, C, bev=.002)
+    for k in range(12):
+        a = math.radians(30 * k); big = k % 3 == 0; h = .24 if big else .13
+        o = box((.085 if big else .05, .03, h), (math.sin(a) * (1.07 - h / 2), -.415, math.cos(a) * (1.07 - h / 2)), TICK if big else HAND, C, .008); o.rotation_euler = (0, a, 0)
+    for deg, ln, wd, y, m in ((-2.5, .60, .105, -.435, HAND), (-30, .88, .075, -.465, HAND)):   # 11:55
+        a = math.radians(deg); o = box((wd, .025, ln + .14), (math.sin(a) * (ln - .14) / 2, y, math.cos(a) * (ln - .14) / 2), m, C, .012); o.rotation_euler = (0, a, 0)
+    cyl(.1, .12, (0, -.46, 0), ORANGE, C, bev=.02)
+    for s in (-1, 1):
+        e = empty((s * .78, 0, 1.36), (0, math.radians(s * 32), 0), C)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=.46, segments=64, ring_count=32); o = bpy.context.object; o.scale = (1, 1, .74)
+        import bmesh
+        bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0), plane_no=(0, 0, -1), clear_outer=True); bm.to_mesh(o.data); bm.free()
+        bpy.ops.object.shade_smooth(); q = o.modifiers.new('s', 'SOLIDIFY'); q.thickness = .035; o.data.materials.append(ORANGE); o.parent = e; o.location = (0, 0, .08)
+        cyl(.045, .3, (0, 0, 0), METAL, e, (0, 0, 0), .005, 32); ball(.07, (0, 0, .45), METAL, e)
+        f = empty((s * .82, 0, -1.28), (0, math.radians(-s * 32), 0), C); cyl(.09, .52, (0, 0, 0), ORANGE, f, (0, 0, 0), .03, 48)
+    cyl(.035, .34, (0, 0, 1.5), METAL, C, (0, 0, 0), .005, 32); cyl(.12, .2, (0, 0, 1.72), METAL, C, (0, math.pi / 2, 0), .03, 48)
+    # закрытый подарок сзади справа
+    G = empty((1.45, .75, 0), (0, 0, math.radians(28))); G.scale = (.86,) * 3
+    box((2.2, 2.2, 1.5), (0, 0, .75), BLACK, G); box((2.34, 2.34, .42), (0, 0, 1.6), BLACK, G)
+    for a, b in ((.34, 1), (1, .34)):
+        box((.34 if a < 1 else 2.215, 2.215 if a < 1 else .34, 1.5), (0, 0, .752), SATIN, G, .01)
+        box((.34 if a < 1 else 2.36, 2.36 if a < 1 else .34, .432), (0, 0, 1.6), SATIN, G, .012)
+    K = empty((0, 0, 1.84), (0, 0, math.radians(-30)), G)
+    for a in (8, 188): ribbon([(0, .03), (.36, .40), (.82, .66), (1.04, .42), (.7, .12), (0, .02)], .5, K, math.radians(a))
+    for a in (95, 275): ribbon([(0, .05), (.28, .5), (.62, .78), (.80, .5), (.5, .16), (0, .04)], .44, K, math.radians(a))
+    ball(.17, (0, 0, .14), SATIN, K).scale = (1.15, 1, .85)
+    bauble(.40, (1.72, -1.5), BALL_B, (math.radians(38), math.radians(28), 0))
+    bauble(.27, (.98, -2.0), BALL_O, (math.radians(50), math.radians(-35), 0))
+
+
+if CLOCK:
+    scene_clock()
+else:
+    # ---------- коробка ----------
+    B = empty((0, 0, 0), (0, 0, math.radians(32)))
+    L, H, T = 2.2, 1.55, .07
+    for sx, sy, lx, ly in ((0, -1, L, T), (0, 1, L, T), (-1, 0, T, L), (1, 0, T, L)):
+        box((lx, ly, H), (sx * (L - T) / 2, sy * (L - T) / 2, H / 2), BLACK, B, .018)
+    box((L - .1, L - .1, .05), (0, 0, .75), INNER, B, .001)
+    R = .34
+    for sx, sy in ((0, -1), (0, 1), (-1, 0), (1, 0)):
+        o = box((R if sy else .03, .03 if sy else R, H + .012), (sx * (L / 2 + .003), sy * (L / 2 + .003), H / 2), SATIN, B, .008)
+    # ---------- крышка, прислонена слева ----------
+    LL = L + .14
+    Ld = empty((-1.95, -.95, 1.02), (0, 0, 0)); Ld.rotation_euler = (math.radians(64), math.radians(0), math.radians(-24))
+    box((LL, LL, .42), (0, 0, 0), BLACK, Ld, .03)
+    box((R, LL + .02, .432), (0, 0, 0), SATIN, Ld, .012); box((LL + .02, R, .432), (0, 0, 0), SATIN, Ld, .012)
+    K = empty((0, 0, .24), (0, 0, math.radians(20)), Ld)
+    for a in (0, 180):
+        ribbon([(0, .03), (.36, .36), (.82, .56), (1.04, .34), (.7, .1), (0, .02)], .46, K, math.radians(a + 8))
+    for a in (78, 262):
+        ribbon([(0, .05), (.28, .42), (.62, .62), (.80, .40), (.5, .14), (0, .04)], .40, K, math.radians(a))
+    for a in (48, 128):
+        pass
+    for a in (-42, 222):
+        ribbon([(0, .04), (.4, .12), (.85, .05), (1.2, .1)], .34, K, math.radians(a), False, True)
+    ball(.17, (0, 0, .13), SATIN, K).scale = (1.15, 1, .85)
+    # ---------- знак % ----------
+    cu = bpy.data.curves.new('pc', 'FONT'); cu.body = '%'; cu.font = bpy.data.fonts.load(str(ROOT / 'assets/fonts/Montserrat_800ExtraBold_full.ttf'))
+    cu.size = 2.45; cu.extrude = .2; cu.bevel_depth = .03; cu.bevel_resolution = 8; cu.resolution_u = 24; cu.align_x = 'CENTER'
+    t = bpy.data.objects.new('pc', cu); sc.collection.objects.link(t); cu.materials.append(ORANGE)
+    t.location = (.12, -.05, 1.5); t.rotation_euler = (math.radians(84), math.radians(-9), math.radians(10))
+    # ---------- шары ----------
+    bauble(.42, (1.78, -1.2), BALL_B, (math.radians(38), math.radians(28), 0))
+    bauble(.28, (1.02, -1.95), BALL_O, (math.radians(50), math.radians(-35), 0))
 # ---------- пол, снег, боке ----------
 bpy.ops.mesh.primitive_plane_add(size=80); fl = bpy.context.object; fl.data.materials.append(FLOOR)
 for _ in range(70):
@@ -153,7 +206,7 @@ col = bpy.data.collections.new('lit'); sc.collection.children.link(col)
 for o in sc.objects:
     if o.type in ('MESH', 'FONT') and o is not fl: col.objects.link(o)
 rim = [o for o in sc.objects if o.type == 'LIGHT'][2]; rim.light_linking.receiver_collection = col
-p = bpy.data.lights.new('in', 'POINT'); p.energy = 130; p.color = (1, .42, .08); p.shadow_soft_size = .4
+p = bpy.data.lights.new('in', 'POINT'); p.energy = 0 if CLOCK else 130; p.color = (1, .42, .08); p.shadow_soft_size = .4
 po = bpy.data.objects.new('in', p); sc.collection.objects.link(po); po.location = (0, 0, 1.15)
 c = bpy.data.cameras.new('c'); c.lens = 54; c.shift_x = -.24; co = bpy.data.objects.new('c', c); sc.collection.objects.link(co); sc.camera = co
 co.location = (-.5, -15.6, 3.6); co.rotation_euler = (Vector((-.35, 0, 1.75)) - co.location).to_track_quat('-Z', 'Y').to_euler()
