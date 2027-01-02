@@ -5,3 +5,4 @@ I'm going to delete this video in 24 hours. Because I know if you guys copy ever
 
 ## Тот же текст, другой рилс автора
 https://www.instagram.com/reel/DhfqLHOBZsI/ · 28.12.2026, 266 269 просмотров. Начало дословно то же, другие только шаги в программе.
+https://www.instagram.com/reel/Dhc3N3TMrPp/ · 27.12.2026, 973 069 просмотров. https://www.instagram.com/reel/Dhn-ypCh1Zt/ · 31.12.2026, 277 369 за полтора дня. Текст начала тот же. Итого четыре залёта (данные на 2.01).
